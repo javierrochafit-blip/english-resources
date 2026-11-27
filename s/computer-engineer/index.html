@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 1: The Computer Engineer — SMR · English Hub</title>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<style>
+html,body{margin:0;height:100%;background:#0d0b18;overflow:hidden;font-family:Arial,Helvetica,sans-serif}
+.stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;box-shadow:0 20px 80px #000a;border-radius:6px;overflow:hidden;background:#fff}
+.stage *{box-sizing:border-box}
+.stage section{position:relative;width:1920px;height:1080px;overflow:hidden;box-sizing:border-box}
+.stage p,.stage h1,.stage h2,.stage h3,.stage ul,.stage ol{margin:0}
+.stage table{border-collapse:collapse;width:100%}
+.stage th,.stage td{padding:18px 24px;text-align:left;vertical-align:top;border-bottom:2px solid rgba(0,0,0,.12)}
+.stage th{font-weight:700}
+.stage img{max-width:none}
+</style>
+<style></style>
+<style>
+.stage > section:not(.on){display:none !important}
+.ui{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px max(14px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));font:700 15px/1 system-ui,sans-serif;color:#fff;z-index:5;pointer-events:none}
+.ui > *{pointer-events:auto}
+.btn{appearance:none;border:2px solid #ffffff55;background:#ffffff1a;color:#fff;border-radius:999px;padding:9px 16px;font:inherit;cursor:pointer;text-decoration:none;backdrop-filter:blur(6px)}
+.btn:hover{background:#ffffff33}
+.btn:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+.mid{display:flex;align-items:center;gap:10px}
+.count{min-width:70px;text-align:center;font-variant-numeric:tabular-nums;opacity:.85}
+.prog{position:fixed;left:0;top:0;height:4px;background:#ffd23f;z-index:6;transition:width .25s}
+@media (max-width:600px){.btn .lbl{display:none}}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<div class="stage" id="stage">
+<section id="cover" data-transition="fade" style="background:#10192e; color:#f6f7f5; font-family:'Helvetica Neue', Arial, sans-serif; padding:128px; display:flex; flex-direction:column; justify-content:center; gap:40px">
+  <div style="display:flex; align-items:center; gap:20px">
+    <div style="background:#22d3ee; color:#10192e; padding:14px 32px; border-radius:999px; font-size:28px; font-weight:700">UNIT 1</div>
+    <p style="font-size:28px; color:#9fb0c9">Sistemas Microinformáticos y Redes · Inglés Técnico</p>
+  </div>
+  <h1 style="font-size:120px; font-weight:800; line-height:1.05">THE COMPUTER<br>ENGINEER</h1>
+  <div style="display:flex; gap:24px">
+    <div style="background:#182544; border:1px solid #2c3c60; border-radius:16px; padding:24px 32px; font-size:28px; font-weight:600">HARDWARE</div>
+    <div style="background:#182544; border:1px solid #2c3c60; border-radius:16px; padding:24px 32px; font-size:28px; font-weight:600">SOFTWARE</div>
+    <div style="background:#182544; border:1px solid #2c3c60; border-radius:16px; padding:24px 32px; font-size:28px; font-weight:600">NETWORKS</div>
+    <div style="background:#182544; border:1px solid #2c3c60; border-radius:16px; padding:24px 32px; font-size:28px; font-weight:600">PROBLEM-SOLVING</div>
+  </div>
+</section>
+<section id="warmup" data-transition="fade" style="background:#f6f7f5; color:#10192e; font-family:'Helvetica Neue', Arial, sans-serif; padding:128px 128px 160px; display:flex; flex-direction:column; gap:40px">
+  <h2 style="font-size:56px; font-weight:800">BEFORE WE START</h2>
+  <p style="font-size:34px; font-weight:600; color:#26344f">What does a computer engineer actually do?</p>
+  <div style="display:flex; gap:48px; flex:1">
+    <div style="flex:1; background:#ffffff; border:1px solid #dfe3e0; border-radius:20px; padding:40px; display:flex; flex-direction:column; gap:20px">
+      <h3 style="font-size:30px; font-weight:800; color:#0e7490">🧠 BRAINSTORM · 2 MIN</h3>
+      <ul style="font-size:26px; line-height:1.5; color:#26344f">
+        <li>Work in pairs</li>
+        <li>Write down every idea</li>
+        <li>EN + ES: lluvia de ideas</li>
+      </ul>
+    </div>
+    <div style="flex:1; background:#ffffff; border:1px solid #dfe3e0; border-radius:20px; padding:40px; display:flex; flex-direction:column; gap:20px">
+      <h3 style="font-size:30px; font-weight:800; color:#0e7490">🗣️ ANSWER WITH YOUR PARTNER</h3>
+      <ul style="font-size:26px; line-height:1.5; color:#26344f">
+        <li>What skills does a CE need?</li>
+        <li>Hardware, software or both?</li>
+        <li>Would you like this job? Why?</li>
+      </ul>
+    </div>
+  </div>
+  <p style="position:absolute; left:128px; bottom:64px; font-size:24px; color:#5b6b82">Unit 1 · Before you start</p>
+</section>
+<section id="vocab-1" data-transition="fade" style="background:#f6f7f5; color:#10192e; font-family:'Helvetica Neue', Arial, sans-serif; padding:128px 128px 160px; display:flex; flex-direction:column; gap:40px">
+  <h2 style="font-size:52px; font-weight:800">KEY VOCABULARY (1/7)</h2>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:28px; flex:1">
+    <div style="background:#ffffff; border:1px solid #dfe3e0; border-radius:18px; padding:28px; display:flex; flex-direction:column; gap:10px">
+      <h3 style="font-size:30px; font-weight:800">COMPUTER ENGINEER</h3>
+      <p style="font-size:24px; color:#26344f; line-height:1.35">A person who designs, builds and studies computer systems (hardware and software).</p>
+      <p style="font-size:24px; color:#0e7490; font-weight:700">ES: ingeniero/a informático/a</p>
+      <p style="font-size:24px; color:#6b7686; line-height:1.3">Ex: A computer engineer develops new software and fixes hardware problems.</p>
+    </div>
+    <div style="background:#ffffff; border:1px solid #dfe3e0; border-radius:18px; padding:28px; display:flex; flex-direction:column; gap:10px">
+      <h3 style="font-size:30px; font-weight:800">COMPUTER SCIENCE</h3>
+      <p style="font-size:24px; color:#26344f; line-height:1.35">The study of computers and how to write programs.</p>
+      <p style="font-size:24px; color:#0e7490; font-weight:700">ES: informática (como ciencia)</p>
+      <p style="font-size:24px; color:#6b7686; line-height:1.3">Ex: She is studying computer science at university.</p>
+    </div>
+    <div style="background:#ffffff; border:1px solid #dfe3e0; border-radius:18px; padding:28px; display:flex; flex-direction:column; gap:10px">
+      <h3 style="font-size:30px; font-weight:800">MATHEMATICAL ANALYSIS</h3>
+      <p style="font-size:24px; color:#26344f; line-height:1.35">Using maths to study and solve problems.</p>
+      <p style="font-size:24px; color:#0e7490; font-weight:700">ES: análisis matemático</p>
+      <p style="font-size:24px; color:#6b7686; line-height:1.3">Ex: Computer engineers use mathematical analysis to design algorithms.</p>
+    </div>
+    <div style="background:#ffffff; border:1px solid #dfe3e0; border-radius:18px; padding:28px; display:flex; flex-direction:column; gap:10px">
+      <h3 style="font-size:30px; font-weight:800">GROWING FIELD</h3>
+      <p style="font-size:24px; color:#26344f; line-height:1.35">An area of work that is becoming bigger and more important.</p>
+      <p style="font-size:24px; color:#0e7490; font-weight:700">ES: campo en crecimiento</p>
+      <p style="font-size:24px; color:#6b7686; line-height:1.3">Ex: Computer engineering is a growing field with many jobs.</p>
+    </div>
+  </div>
+  <p style="position:absolute; left:128px; bottom:64px; font-size:24px; color:#5b6b82">Unit 1 · Key vocabulary</p>
+</section>
+<section id="vocab-2" data-transition="fade" style="background:#f6f7f5; color:#10192e; font-family:'Helvetica Neue', Arial, sans-serif; padding:128px 128px 160px; display:flex; flex-direction:column; gap:40px">
+  <h2 style="font-size:52px; font-weight:800">KEY VOCABULARY (2/7)</h2>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:28px; flex:1">
+    <div style="background:#ffffff; border:1px solid #dfe3e0; border-radius:18px; padding:28px; display:flex; flex-direction:column; gap:10px">
+      <h3 style="font-size:30px; font-weight:800">TEST</h3>
+      <p style="font-size:24px; color:#26344f; line-height:1.35">To check if something works correctly.</p>
+      <p style="font-size:24px; color:#0e7490; font-weight:700">ES: probar / testear</p>
+      <p style="font-size:24px; color:#6b7686; line-height:1.3">Ex: We test the software before we sell it.</p>
+    </div>
+    <div style="background:#ffffff; border:1px solid #dfe3e0; border-radius:18px; padding:28px; display:flex; flex-direction:column; gap:10px">
+      <h3 style="font-size:30px; font-weight:800">DEVELOP</h3>
+      <p style="font-size:24px; color:#26344f; line-height:1.35">To create or improve something.</p>
+      <p style="font-size:24px; color:#0e7490; font-weight:700">ES: desarrollar</p>
+      <p style="font-size:24px; color:#6b7686; line-height:1.3">Ex: Computer engineers develop software.</p>
+    </div>
+    <div style="background:#ffffff; border:1px solid #dfe3e0; border-radius:18px; padding:28px; display:flex; flex-direction:column; gap:10px">
+      <h3 style="font-size:30px; font-weight:800">DESIGN</h3>
+      <p style="font-size:24px; color:#26344f; line-height:1.35">To plan how something will look or work.</p>
+      <p style="font-size:24px; color:#0e7490; font-weight:700">ES: diseñar</p>
+      <p style="font-size:24px; color:#6b7686; line-height:1.3">Ex: She designs mobile apps.</p>
+    </div>
+    <div style="background:#ffffff; border:1px solid #dfe3e0; border-radius:18px; padding:28px; display:flex; flex-direction:column; gap:10px">
+      <h3 style="font-size:30px; font-weight:800">INVESTIGATE</h3>
+      <p style="font-size:24px; color:#26344f; line-height:1.35">To look closely to find the cause of a problem.</p>
+      <p style="font-size:24px; color:#0e7490; font-weight:700">ES: investigar</p>
+      <p style="font-size:24px; color:#6b7686; line-height:1.3">Ex: He investigates why the program crashes.</p>
+    </div>
+  </div>
+  <p style="position:absolute; left:128px; bottom:64px; font-size:24px; color:#5b6b82">Unit 1 · Key vocabulary</p>
+</section>
+<section id="vocab-3" data-transition="fade" style="background:#f6f7f5; color:#10192e; font-family:'Helvetica Neue', Arial, sans-serif; padding:128px 128px 160px; display:flex; flex-direction:column; gap:40px">
+  <h2 style="font-size:52px; font-weight:800">KEY VOCABULARY (3/7)</h2>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:28px; flex:1">
+    <div style="background:#ffffff; border:1px solid #dfe3e0; border-radius:18px; padding:28px; display:flex; flex-direction:column; gap:10px">
+      <h3 style="font-size:30px; font-weight:800">HARDWARE</h3>
+      <p style="font-size:24px; color:#26344f; line-height:1.35">The physical parts of a computer.</p>
+      <p style="font-size:24px; color:#0e7490; font-weight:700">ES: hardware (componentes físicos)</p>
+      <p style="font-size:24px; color:#6b7686; line-height:1.3">Ex: The keyboard and the monitor are hardware.</p>
+    </div>
+    <div style="background:#ffffff; border:1px solid #dfe3e0; border-radius:18px; padding:28px; display:flex; flex-direction:column; gap:10px">
+      <h3 style="font-size:30px; font-weight:800">SOFTWARE</h3>
+      <p style="font-size:24px; color:#26344f; line-height:1.35">Programs that run on a computer.</p>
+      <p style="font-size:24px; color:#0e7490; font-weight:700">ES: software (programas)</p>
+      <p style="font-size:24px; color:#6b7686; line-height:1.3">Ex: Windows is an example of software.</p>
+    </div>
+    <div style="background:#ffffff; border:1px solid #dfe3e0; border-radius:18px; padding:28px; display:flex; flex-direction:column; gap:10px">
+      <h3 style="font-size:30px; font-weight:800">EVALUATE</h3>
+      <p style="font-size:24px; color:#26344f; line-height:1.35">To judge how good or effective something is.</p>
+      <p style="font-size:24px; color:#0e7490; font-weight:700">ES: evaluar</p>
+      <p style="font-size:24px; color:#6b7686; line-height:1.3">Ex: We evaluate different solutions before choosing one.</p>
+    </div>
+    <div style="background:#ffffff; border:1px solid #dfe3e0; border-radius:18px; padding:28px; display:flex; flex-direction:column; gap:10px">
+      <h3 style="font-size:30px; font-weight:800">FUNCTIONALITY</h3>
+      <p style="font-size:24px; color:#26344f; line-height:1.35">What something can do; its features.</p>
+      <p style="font-size:24px; color:#0e7490; font-weight:700">ES: funcionalidad</p>
+      <p style="font-size:24px; color:#6b7686; line-height:1.3">Ex: This app has a lot of functionality.</p>
+    </div>
+  </div>
+  <p style="position:absolute; left:128px; bottom:64px; font-size:24px; color:#5b6b82">Unit 1 · Key vocabulary</p>
+</section>
+<section id="vocab-4" data-transition="fade" style="background:#f6f7f5; color:#10192e; font-family:'Helvetica Neue', Arial, sans-serif; padding:128px 128px 160px; display:flex; flex-direction:column; gap:40px">
+  <h2 style="font-size:52px; font-weight:800">KEY VOCABULARY (4/7)</h2>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:28px; flex:1">
+    <div style="background:#ffffff; border:1px solid #dfe3e0; border-radius:18px; padding:28px; display:flex; flex-direction:column; gap:10px">
+      <h3 style="font-size:30px; font-weight:800">USABILITY</h3>
+      <p style="font-size:24px; color:#26344f; line-height:1.35">How easy something is to use.</p>
+      <p style="font-size:24px; color:#0e7490; font-weight:700">ES: usabilidad</p>
+      <p style="font-size:24px; color:#6b7686; line-height:1.3">Ex: Good usability means the app is easy to use.</p>
+    </div>
+    <div style="background:#ffffff; border:1px solid #dfe3e0; border-radius:18px; padding:28px; display:flex; flex-direction:column; gap:10px">
+      <h3 style="font-size:30px; font-weight:800">CAUSE</h3>
+      <p style="font-size:24px; color:#26344f; line-height:1.35">The reason something happens.</p>
+      <p style="font-size:24px; color:#0e7490; font-weight:700">ES: causa</p>
+      <p style="font-size:24px; color:#6b7686; line-height:1.3">Ex: What is the cause of the problem?</p>
+    </div>
+    <div style="background:#ffffff; border:1px solid #dfe3e0; border-radius:18px; padding:28px; display:flex; flex-direction:column; gap:10px">
+      <h3 style="font-size:30px; font-weight:800">SOLUTION</h3>
+      <p style="font-size:24px; color:#26344f; line-height:1.35">An answer to a problem.</p>
+      <p style="font-size:24px; color:#0e7490; font-weight:700">ES: solución</p>
+      <p style="font-size:24px; color:#6b7686; line-height:1.3">Ex: We found a solution to the bug.</p>
+    </div>
+    <div style="background:#ffffff; border:1px solid #dfe3e0; border-radius:18px; padding:28px; display:flex; flex-direction:column; gap:10px">
+      <h3 style="font-size:30px; font-weight:800">GAIN</h3>
+      <p style="font-size:24px; color:#26344f; line-height:1.35">To get or obtain something, like experience or skills.</p>
+      <p style="font-size:24px; color:#0e7490; font-weight:700">ES: obtener / ganar</p>
+      <p style="font-size:24px; color:#6b7686; line-height:1.3">Ex: You will gain new skills in this course.</p>
+    </div>
+  </div>
+  <p style="position:absolute; left:128px; bottom:64px; font-size:24px; color:#5b6b82">Unit 1 · Key vocabulary</p>
+</section>
+<section id="vocab-5" data-transition="fade" style="background:#f6f7f5; color:#10192e; font-family:'Helvetica Neue', Arial, sans-serif; padding:128px 128px 160px; display:flex; flex-direction:column; gap:40px">
+  <h2 style="font-size:52px; font-weight:800">KEY VOCABULARY (5/7)</h2>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:28px; flex:1">
+    <div style="background:#ffffff; border:1px solid #dfe3e0; border-radius:18px; padding:28px; display:flex; flex-direction:column; gap:10px">
+      <h3 style="font-size:30px; font-weight:800">IMPLEMENT</h3>
+      <p style="font-size:24px; color:#26344f; line-height:1.35">To put a plan or idea into action.</p>
+      <p style="font-size:24px; color:#0e7490; font-weight:700">ES: implementar</p>
+      <p style="font-size:24px; color:#6b7686; line-height:1.3">Ex: The team implemented the new system.</p>
+    </div>
+    <div style="background:#ffffff; border:1px solid #dfe3e0; border-radius:18px; padding:28px; display:flex; flex-direction:column; gap:10px">
+      <h3 style="font-size:30px; font-weight:800">FUNDAMENTAL</h3>
+      <p style="font-size:24px; color:#26344f; line-height:1.35">Very important; a basic part of something.</p>
+      <p style="font-size:24px; color:#0e7490; font-weight:700">ES: fundamental</p>
+      <p style="font-size:24px; color:#6b7686; line-height:1.3">Ex: Maths is fundamental for computer engineers.</p>
+    </div>
+    <div style="background:#ffffff; border:1px solid #dfe3e0; border-radius:18px; padding:28px; display:flex; flex-direction:column; gap:10px">
+      <h3 style="font-size:30px; font-weight:800">APPROPRIATE</h3>
+      <p style="font-size:24px; color:#26344f; line-height:1.35">Suitable or correct for a situation.</p>
+      <p style="font-size:24px; color:#0e7490; font-weight:700">ES: apropiado / adecuado</p>
+      <p style="font-size:24px; color:#6b7686; line-height:1.3">Ex: Choose the appropriate software for the task.</p>
+    </div>
+    <div style="background:#ffffff; border:1px solid #dfe3e0; border-radius:18px; padding:28px; display:flex; flex-direction:column; gap:10px">
+      <h3 style="font-size:30px; font-weight:800">INVALUABLE</h3>
+      <p style="font-size:24px; color:#26344f; line-height:1.35">Extremely useful; very valuable.</p>
+      <p style="font-size:24px; color:#0e7490; font-weight:700">ES: muy valioso / inestimable</p>
+      <p style="font-size:24px; color:#6b7686; line-height:1.3">Ex: Your help was invaluable.</p>
+    </div>
+  </div>
+  <p style="position:absolute; left:128px; bottom:64px; font-size:24px; color:#5b6b82">Unit 1 · Key vocabulary</p>
+</section>
+<section id="vocab-6" data-transition="fade" style="background:#f6f7f5; color:#10192e; font-family:'Helvetica Neue', Arial, sans-serif; padding:128px 128px 160px; display:flex; flex-direction:column; gap:40px">
+  <h2 style="font-size:52px; font-weight:800">KEY VOCABULARY (6/7)</h2>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:28px; flex:1">
+    <div style="background:#ffffff; border:1px solid #dfe3e0; border-radius:18px; padding:28px; display:flex; flex-direction:column; gap:10px">
+      <h3 style="font-size:30px; font-weight:800">POTENTIAL</h3>
+      <p style="font-size:24px; color:#26344f; line-height:1.35">The possibility of becoming successful in the future.</p>
+      <p style="font-size:24px; color:#0e7490; font-weight:700">ES: potencial</p>
+      <p style="font-size:24px; color:#6b7686; line-height:1.3">Ex: This career has a lot of potential.</p>
+    </div>
+    <div style="background:#ffffff; border:1px solid #dfe3e0; border-radius:18px; padding:28px; display:flex; flex-direction:column; gap:10px">
+      <h3 style="font-size:30px; font-weight:800">SKILL</h3>
+      <p style="font-size:24px; color:#26344f; line-height:1.35">The ability to do something well.</p>
+      <p style="font-size:24px; color:#0e7490; font-weight:700">ES: habilidad</p>
+      <p style="font-size:24px; color:#6b7686; line-height:1.3">Ex: Problem-solving is an important skill.</p>
+    </div>
+    <div style="background:#ffffff; border:1px solid #dfe3e0; border-radius:18px; padding:28px; display:flex; flex-direction:column; gap:10px">
+      <h3 style="font-size:30px; font-weight:800">CAREER OPPORTUNITIES</h3>
+      <p style="font-size:24px; color:#26344f; line-height:1.35">Chances to get a good job in the future.</p>
+      <p style="font-size:24px; color:#0e7490; font-weight:700">ES: oportunidades profesionales</p>
+      <p style="font-size:24px; color:#6b7686; line-height:1.3">Ex: Computer engineering offers many career opportunities.</p>
+    </div>
+    <div style="background:#ffffff; border:1px solid #dfe3e0; border-radius:18px; padding:28px; display:flex; flex-direction:column; gap:10px">
+      <h3 style="font-size:30px; font-weight:800">UNDERSTANDING</h3>
+      <p style="font-size:24px; color:#26344f; line-height:1.35">Knowledge of how something works.</p>
+      <p style="font-size:24px; color:#0e7490; font-weight:700">ES: comprensión</p>
+      <p style="font-size:24px; color:#6b7686; line-height:1.3">Ex: You need a good understanding of hardware and software.</p>
+    </div>
+  </div>
+  <p style="position:absolute; left:128px; bottom:64px; font-size:24px; color:#5b6b82">Unit 1 · Key vocabulary</p>
+</section>
+<section id="vocab-7" data-transition="fade" style="background:#f6f7f5; color:#10192e; font-family:'Helvetica Neue', Arial, sans-serif; padding:128px 128px 160px; display:flex; flex-direction:column; gap:40px">
+  <h2 style="font-size:52px; font-weight:800">KEY VOCABULARY (7/7)</h2>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:28px; flex:1">
+    <div style="background:#ffffff; border:1px solid #dfe3e0; border-radius:18px; padding:28px; display:flex; flex-direction:column; gap:10px">
+      <h3 style="font-size:30px; font-weight:800">KNOWLEDGE</h3>
+      <p style="font-size:24px; color:#26344f; line-height:1.35">Information and understanding about a subject.</p>
+      <p style="font-size:24px; color:#0e7490; font-weight:700">ES: conocimiento</p>
+      <p style="font-size:24px; color:#6b7686; line-height:1.3">Ex: He has a lot of knowledge about computers.</p>
+    </div>
+    <div style="background:#ffffff; border:1px solid #dfe3e0; border-radius:18px; padding:28px; display:flex; flex-direction:column; gap:10px">
+      <h3 style="font-size:30px; font-weight:800">ADVISOR</h3>
+      <p style="font-size:24px; color:#26344f; line-height:1.35">A person who gives helpful advice.</p>
+      <p style="font-size:24px; color:#0e7490; font-weight:700">ES: asesor / consejero</p>
+      <p style="font-size:24px; color:#6b7686; line-height:1.3">Ex: Talk to your academic advisor about your studies.</p>
+    </div>
+    <div style="background:#ffffff; border:1px solid #dfe3e0; border-radius:18px; padding:28px; display:flex; flex-direction:column; gap:10px">
+      <h3 style="font-size:30px; font-weight:800">RECOMMEND</h3>
+      <p style="font-size:24px; color:#26344f; line-height:1.35">To suggest that something is good.</p>
+      <p style="font-size:24px; color:#0e7490; font-weight:700">ES: recomendar</p>
+      <p style="font-size:24px; color:#6b7686; line-height:1.3">Ex: I recommend studying computer engineering.</p>
+    </div>
+    <div style="background:#ffffff; border:1px solid #dfe3e0; border-radius:18px; padding:28px; display:flex; flex-direction:column; gap:10px">
+      <h3 style="font-size:30px; font-weight:800">ACHIEVE</h3>
+      <p style="font-size:24px; color:#26344f; line-height:1.35">To succeed in doing something.</p>
+      <p style="font-size:24px; color:#0e7490; font-weight:700">ES: lograr / conseguir</p>
+      <p style="font-size:24px; color:#6b7686; line-height:1.3">Ex: She achieved her goal of becoming an engineer.</p>
+    </div>
+  </div>
+  <p style="position:absolute; left:128px; bottom:64px; font-size:24px; color:#5b6b82">Unit 1 · Key vocabulary</p>
+</section>
+<section id="phrases" data-transition="fade" style="background:#10192e; color:#f6f7f5; font-family:'Helvetica Neue', Arial, sans-serif; padding:128px 128px 160px; display:flex; flex-direction:column; gap:40px">
+  <h2 style="font-size:48px; font-weight:800">USEFUL PHRASES · TALKING ABOUT GOALS</h2>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px">
+    <div style="background:#182544; border:1px solid #2c3c60; border-radius:18px; padding:26px; display:flex; flex-direction:column; gap:8px">
+      <h3 style="font-size:28px; font-weight:800; color:#22d3ee">"MY GOAL IS TO..."</h3>
+      <p style="font-size:24px; color:#c8d2e0; line-height:1.3">Used to talk about what you want to achieve.</p>
+      <p style="font-size:24px; color:#9fb0c9">ES: Mi objetivo es...</p>
+    </div>
+    <div style="background:#182544; border:1px solid #2c3c60; border-radius:18px; padding:26px; display:flex; flex-direction:column; gap:8px">
+      <h3 style="font-size:28px; font-weight:800; color:#22d3ee">"I SEE YOU ALREADY TOOK..."</h3>
+      <p style="font-size:24px; color:#c8d2e0; line-height:1.3">Used by an advisor to mention courses a student has done.</p>
+      <p style="font-size:24px; color:#9fb0c9">ES: Veo que ya has hecho...</p>
+    </div>
+    <div style="background:#182544; border:1px solid #2c3c60; border-radius:18px; padding:26px; display:flex; flex-direction:column; gap:8px">
+      <h3 style="font-size:28px; font-weight:800; color:#22d3ee">"I WANT TO DO..."</h3>
+      <p style="font-size:24px; color:#c8d2e0; line-height:1.3">Used to say what you want to study or work on.</p>
+      <p style="font-size:24px; color:#9fb0c9">ES: Quiero hacer...</p>
+    </div>
+    <div style="background:#182544; border:1px solid #2c3c60; border-radius:18px; padding:26px; display:flex; flex-direction:column; gap:8px">
+      <h3 style="font-size:28px; font-weight:800; color:#22d3ee">"I'D LIKE TO..."</h3>
+      <p style="font-size:24px; color:#c8d2e0; line-height:1.3">A polite way to say what you want.</p>
+      <p style="font-size:24px; color:#9fb0c9">ES: Me gustaría...</p>
+    </div>
+  </div>
+  <div style="background:#101a30; border:1px dashed #2c3c60; border-radius:16px; padding:24px 28px">
+    <p style="font-size:24px; color:#9fb0c9">ALSO USEFUL: I plan to... · I hope to... · I aim to... · I'd like to work as... · What do you recommend?</p>
+  </div>
+</section>
+<section id="challenges-overview" data-transition="fade" style="background:#10192e; color:#f6f7f5; font-family:'Helvetica Neue', Arial, sans-serif; padding:128px; display:flex; flex-direction:column; justify-content:center; gap:48px">
+  <div style="display:flex; align-items:center; gap:20px">
+    <div style="background:#22d3ee; color:#10192e; padding:14px 32px; border-radius:999px; font-size:28px; font-weight:700">4 CHALLENGES</div>
+    <p style="font-size:28px; color:#9fb0c9">Time to test what you've learned</p>
+  </div>
+  <h1 style="font-size:88px; font-weight:800; line-height:1.05">CHALLENGE OVERVIEW</h1>
+  <div style="display:flex; gap:32px">
+    <div style="flex:1; background:#182544; border:1px solid #2c3c60; border-radius:20px; padding:36px; display:flex; flex-direction:column; gap:16px">
+      <h3 style="font-size:32px; font-weight:800; color:#22d3ee">🎮 GAME FORMAT</h3>
+      <p style="font-size:26px; color:#c8d2e0; line-height:1.4">Quick mini-challenges</p>
+      <p style="font-size:26px; color:#c8d2e0; line-height:1.4">Real situations</p>
+    </div>
+    <div style="flex:1; background:#182544; border:1px solid #2c3c60; border-radius:20px; padding:36px; display:flex; flex-direction:column; gap:16px">
+      <h3 style="font-size:32px; font-weight:800; color:#22d3ee">🏆 SCORING SYSTEM</h3>
+      <p style="font-size:26px; color:#c8d2e0; line-height:1.4">1 point per answer</p>
+      <p style="font-size:26px; color:#c8d2e0; line-height:1.4">Team competition</p>
+    </div>
+  </div>
+</section>
+<section id="challenge-1" data-transition="fade" style="background:#f6f7f5; color:#10192e; font-family:'Helvetica Neue', Arial, sans-serif; padding:128px 128px 160px; display:flex; flex-direction:column; gap:36px">
+  <h2 style="font-size:48px; font-weight:800">CHALLENGE 1 · HARDWARE OR SOFTWARE</h2>
+  <p style="font-size:28px; color:#26344f">Classify each item as <b>HARDWARE</b> or <b>SOFTWARE</b>.</p>
+  <div style="background:#182544; border-radius:16px; padding:22px 28px">
+    <p style="font-size:26px; color:#22d3ee; font-weight:700">📣 Shout HARDWARE or SOFTWARE for each picture! · ¡Grita HARDWARE o SOFTWARE!</p>
+  </div>
+  <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:24px; flex:1">
+    <div style="background:#ffffff; border:1px solid #dfe3e0; border-radius:18px; padding:32px; display:flex; align-items:center; justify-content:center; text-align:center"><h3 style="font-size:32px; font-weight:800">⌨️ Keyboard</h3></div>
+    <div style="background:#ffffff; border:1px solid #dfe3e0; border-radius:18px; padding:32px; display:flex; align-items:center; justify-content:center; text-align:center"><h3 style="font-size:32px; font-weight:800">🖥️ CPU chip</h3></div>
+    <div style="background:#ffffff; border:1px solid #dfe3e0; border-radius:18px; padding:32px; display:flex; align-items:center; justify-content:center; text-align:center"><h3 style="font-size:32px; font-weight:800">🖵 Monitor</h3></div>
+    <div style="background:#ffffff; border:1px solid #dfe3e0; border-radius:18px; padding:32px; display:flex; align-items:center; justify-content:center; text-align:center"><h3 style="font-size:32px; font-weight:800">🖱️ Mouse</h3></div>
+    <div style="background:#ffffff; border:1px solid #dfe3e0; border-radius:18px; padding:32px; display:flex; align-items:center; justify-content:center; text-align:center"><h3 style="font-size:32px; font-weight:800">💻 Code editor</h3></div>
+    <div style="background:#ffffff; border:1px solid #dfe3e0; border-radius:18px; padding:32px; display:flex; align-items:center; justify-content:center; text-align:center"><h3 style="font-size:32px; font-weight:800">🌐 Web browser</h3></div>
+  </div>
+  <p style="position:absolute; left:128px; bottom:64px; font-size:24px; color:#5b6b82">Unit 1 · Challenge 1</p>
+</section>
+<section id="challenge-2" data-transition="fade" style="background:#f6f7f5; color:#10192e; font-family:'Helvetica Neue', Arial, sans-serif; padding:128px 128px 160px; display:flex; flex-direction:column; gap:32px">
+  <h2 style="font-size:48px; font-weight:800">CHALLENGE 2 · GUESS THE JOB</h2>
+  <p style="font-size:28px; color:#26344f">Read each situation and decide what the professional does.</p>
+  <div style="display:flex; gap:24px; flex:1">
+    <div style="flex:1; background:#ffffff; border:1px solid #dfe3e0; border-radius:18px; padding:28px; display:flex; flex-direction:column; gap:14px">
+      <h3 style="font-size:24px; font-weight:800; color:#0e7490">SITUATION 1</h3>
+      <p style="font-size:24px; color:#26344f; line-height:1.35">A computer isn't working. You investigate the problem and find the cause.</p>
+      <p style="font-size:24px; color:#5b6b82">→ What does this professional do?</p>
+      <div style="background:#eef1f4; border-radius:12px; padding:14px 18px"><p style="font-size:24px; font-weight:700; color:#17a673">diagnose problems</p></div>
+    </div>
+    <div style="flex:1; background:#ffffff; border:1px solid #dfe3e0; border-radius:18px; padding:28px; display:flex; flex-direction:column; gap:14px">
+      <h3 style="font-size:24px; font-weight:800; color:#0e7490">SITUATION 2</h3>
+      <p style="font-size:24px; color:#26344f; line-height:1.35">A program has a bug. You find out exactly what is wrong.</p>
+      <p style="font-size:24px; color:#5b6b82">→ What does this professional do?</p>
+      <div style="background:#eef1f4; border-radius:12px; padding:14px 18px"><p style="font-size:24px; font-weight:700; color:#17a673">investigate a problem</p></div>
+    </div>
+    <div style="flex:1; background:#ffffff; border:1px solid #dfe3e0; border-radius:18px; padding:28px; display:flex; flex-direction:column; gap:14px">
+      <h3 style="font-size:24px; font-weight:800; color:#0e7490">SITUATION 3</h3>
+      <p style="font-size:24px; color:#26344f; line-height:1.35">You check if a new solution actually works.</p>
+      <p style="font-size:24px; color:#5b6b82">→ What does this professional do?</p>
+      <div style="background:#eef1f4; border-radius:12px; padding:14px 18px"><p style="font-size:24px; font-weight:700; color:#17a673">evaluate a solution</p></div>
+    </div>
+  </div>
+  <div style="background:#182544; border-radius:16px; padding:20px 28px">
+    <p style="font-size:24px; color:#c8d2e0">VOCABULARY: diagnose (diagnosticar) · investigate (investigar) · evaluate (evaluar)</p>
+  </div>
+</section>
+<section id="challenge-3" data-transition="fade" style="background:#f6f7f5; color:#10192e; font-family:'Helvetica Neue', Arial, sans-serif; padding:128px 128px 160px; display:flex; flex-direction:column; gap:32px">
+  <h2 style="font-size:48px; font-weight:800">CHALLENGE 3 · IT SUPPORT ROLE PLAY</h2>
+  <p style="font-size:28px; color:#26344f">Work in pairs to practice IT support skills. Improvise a 1-minute conversation about a tech issue.</p>
+  <div style="background:#182544; border-radius:16px; padding:22px 28px">
+    <p style="font-size:24px; color:#22d3ee; font-weight:700">USEFUL PHRASES: What's the problem? · Can you describe the problem? · I think the problem is... · Let's try this solution.</p>
+  </div>
+  <p style="font-size:26px; font-weight:700; color:#26344f">Choose ONE card per pair:</p>
+  <div style="display:flex; gap:24px">
+    <div style="flex:1; background:#ffffff; border:1px solid #dfe3e0; border-radius:18px; padding:28px; display:flex; flex-direction:column; gap:10px">
+      <h3 style="font-size:22px; font-weight:800; color:#0e7490">PROBLEM CARD 1</h3>
+      <p style="font-size:26px; font-weight:700">The computer is very slow.</p>
+    </div>
+    <div style="flex:1; background:#ffffff; border:1px solid #dfe3e0; border-radius:18px; padding:28px; display:flex; flex-direction:column; gap:10px">
+      <h3 style="font-size:22px; font-weight:800; color:#0e7490">PROBLEM CARD 2</h3>
+      <p style="font-size:26px; font-weight:700">The wifi doesn't connect.</p>
+    </div>
+    <div style="flex:1; background:#ffffff; border:1px solid #dfe3e0; border-radius:18px; padding:28px; display:flex; flex-direction:column; gap:10px">
+      <h3 style="font-size:22px; font-weight:800; color:#0e7490">PROBLEM CARD 3</h3>
+      <p style="font-size:26px; font-weight:700">The screen is black.</p>
+    </div>
+  </div>
+  <p style="font-size:24px; color:#5b6b82">Student A = client with the problem. Student B = IT support. Improvise a 1-minute conversation.</p>
+</section>
+<section id="challenge-4" data-transition="fade" style="background:#f6f7f5; color:#10192e; font-family:'Helvetica Neue', Arial, sans-serif; padding:128px 128px 160px; display:flex; flex-direction:column; gap:36px">
+  <h2 style="font-size:48px; font-weight:800">CHALLENGE 4 · COMPUTER ENGINEER OR NOT</h2>
+  <p style="font-size:28px; color:#26344f">Decide <b>YES</b> or <b>NO</b>: is this a task a computer engineer does?</p>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; flex:1">
+    <div style="background:#ffffff; border:1px solid #dfe3e0; border-radius:16px; padding:22px 26px; display:flex; align-items:center; justify-content:space-between">
+      <p style="font-size:26px; font-weight:600">1. Develop software</p>
+      <div style="background:#17a673; border-radius:999px; padding:8px 22px"><p style="font-size:24px; font-weight:800; color:#ffffff">YES</p></div>
+    </div>
+    <div style="background:#ffffff; border:1px solid #dfe3e0; border-radius:16px; padding:22px 26px; display:flex; align-items:center; justify-content:space-between">
+      <p style="font-size:26px; font-weight:600">2. Cook a meal</p>
+      <div style="background:#ff6b6b; border-radius:999px; padding:8px 22px"><p style="font-size:24px; font-weight:800; color:#ffffff">NO</p></div>
+    </div>
+    <div style="background:#ffffff; border:1px solid #dfe3e0; border-radius:16px; padding:22px 26px; display:flex; align-items:center; justify-content:space-between">
+      <p style="font-size:26px; font-weight:600">3. Diagnose a hardware problem</p>
+      <div style="background:#17a673; border-radius:999px; padding:8px 22px"><p style="font-size:24px; font-weight:800; color:#ffffff">YES</p></div>
+    </div>
+    <div style="background:#ffffff; border:1px solid #dfe3e0; border-radius:16px; padding:22px 26px; display:flex; align-items:center; justify-content:space-between">
+      <p style="font-size:26px; font-weight:600">4. Design a website layout for art class</p>
+      <div style="background:#ff6b6b; border-radius:999px; padding:8px 22px"><p style="font-size:24px; font-weight:800; color:#ffffff">NO</p></div>
+    </div>
+    <div style="background:#ffffff; border:1px solid #dfe3e0; border-radius:16px; padding:22px 26px; display:flex; align-items:center; justify-content:space-between">
+      <p style="font-size:26px; font-weight:600">5. Test a new app</p>
+      <div style="background:#17a673; border-radius:999px; padding:8px 22px"><p style="font-size:24px; font-weight:800; color:#ffffff">YES</p></div>
+    </div>
+    <div style="background:#ffffff; border:1px solid #dfe3e0; border-radius:16px; padding:22px 26px; display:flex; align-items:center; justify-content:space-between">
+      <p style="font-size:26px; font-weight:600">6. Walk a dog</p>
+      <div style="background:#ff6b6b; border-radius:999px; padding:8px 22px"><p style="font-size:24px; font-weight:800; color:#ffffff">NO</p></div>
+    </div>
+  </div>
+  <p style="position:absolute; left:128px; bottom:64px; font-size:24px; color:#5b6b82">Unit 1 · Challenge 4</p>
+</section>
+<section id="recap" data-transition="fade" style="background:#10192e; color:#f6f7f5; font-family:'Helvetica Neue', Arial, sans-serif; padding:128px; display:flex; flex-direction:column; justify-content:center; gap:44px">
+  <h1 style="font-size:64px; font-weight:800; line-height:1.1">A COMPUTER ENGINEER<br>CAN DO MANY THINGS</h1>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px 40px">
+    <p style="font-size:28px; color:#e6ecf5">✓ Develop innovative software solutions</p>
+    <p style="font-size:28px; color:#e6ecf5">✓ Diagnose technical problems efficiently</p>
+    <p style="font-size:28px; color:#e6ecf5">✓ Evaluate various hardware options</p>
+    <p style="font-size:28px; color:#e6ecf5">✓ Design creative software</p>
+    <p style="font-size:28px; color:#e6ecf5">✓ Investigate hardware issues</p>
+    <p style="font-size:28px; color:#e6ecf5">✓ Work with hardware and software together</p>
+    <p style="font-size:28px; color:#22d3ee; font-weight:700">✓ Solve real technical problems</p>
+  </div>
+</section>
+<section id="basics" data-transition="fade" style="background:#f6f7f5; color:#10192e; font-family:'Helvetica Neue', Arial, sans-serif; padding:128px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:36px; text-align:center">
+  <h2 style="font-size:44px; font-weight:800; color:#5b6b82">UNDERSTANDING HARDWARE AND SOFTWARE BASICS</h2>
+  <p style="font-size:44px; font-weight:700; line-height:1.5; color:#10192e">Hardware includes physical computer parts.<br>Software consists of programs and applications.<br><span style="color:#0e7490">Both are essential for functionality.</span></p>
+</section>
+<section id="score" data-transition="fade" style="background:#10192e; color:#f6f7f5; font-family:'Helvetica Neue', Arial, sans-serif; padding:128px 128px 160px; display:flex; flex-direction:column; gap:36px">
+  <h2 style="font-size:56px; font-weight:800">YOUR SURVIVAL SCORE</h2>
+  <p style="font-size:28px; color:#c8d2e0; line-height:1.45; max-width:1400px">Count your points from the 4 challenges. Today we used English to solve real IT problems — exactly what a computer engineer does!</p>
+  <div style="display:flex; gap:28px; flex:1">
+    <div style="flex:1; background:#182544; border:1px solid #2c3c60; border-radius:20px; padding:32px; display:flex; flex-direction:column; gap:10px; justify-content:center">
+      <p style="font-size:26px; color:#9fb0c9; font-weight:700">0–2 POINTS</p>
+      <p style="font-size:30px; font-weight:800">Getting started</p>
+    </div>
+    <div style="flex:1; background:#182544; border:1px solid #2c3c60; border-radius:20px; padding:32px; display:flex; flex-direction:column; gap:10px; justify-content:center">
+      <p style="font-size:26px; color:#9fb0c9; font-weight:700">3–5 POINTS</p>
+      <p style="font-size:30px; font-weight:800">You've got potential</p>
+    </div>
+    <div style="flex:1; background:#22d3ee; border-radius:20px; padding:32px; display:flex; flex-direction:column; gap:10px; justify-content:center">
+      <p style="font-size:26px; color:#0b3b42; font-weight:700">6–8 POINTS</p>
+      <p style="font-size:30px; font-weight:800; color:#0b3b42">Future computer engineer!</p>
+    </div>
+  </div>
+  <p style="position:absolute; left:128px; bottom:64px; font-size:24px; color:#9fb0c9">Next session: Technical Vocabulary Deep Dive</p>
+</section>
+</div>
+<div class="ui">
+  <a class="btn" href="../../">← <span class="lbl">English Hub</span></a>
+  <div class="mid">
+    <button class="btn" id="prev" aria-label="Previous slide">‹</button>
+    <span class="count" id="count"></span>
+    <button class="btn" id="next" aria-label="Next slide">›</button>
+  </div>
+  <button class="btn" id="fs">⛶ <span class="lbl">Pantalla completa</span></button>
+</div>
+<script>
+(function(){
+  var stage=document.getElementById('stage'), slides=[].slice.call(stage.children), i=0;
+  var start=parseInt(location.hash.slice(1),10); if(start>0&&start<=slides.length) i=start-1;
+  function fit(){var s=Math.min(innerWidth/1920,(innerHeight-56)/1080);stage.style.transform='translate(-50%,calc(-50% - 22px)) scale('+s+')';stage.style.transformOrigin='center center';}
+  function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach(function(s,k){s.classList.toggle('on',k===i)});
+    document.getElementById('count').textContent=(i+1)+' / '+slides.length;document.getElementById('prog').style.width=((i+1)/slides.length*100)+'%';
+    history.replaceState(null,'','#'+(i+1));}
+  document.getElementById('prev').onclick=function(){show(i-1)};
+  document.getElementById('next').onclick=function(){show(i+1)};
+  document.getElementById('fs').onclick=function(){var d=document.documentElement;if(document.fullscreenElement)document.exitFullscreen();else if(d.requestFullscreen)d.requestFullscreen().catch(function(){});};
+  addEventListener('keydown',function(e){if(['ArrowRight','PageDown',' '].indexOf(e.key)>=0){e.preventDefault();show(i+1)}else if(['ArrowLeft','PageUp'].indexOf(e.key)>=0){e.preventDefault();show(i-1)}else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1);});
+  var x0=null;addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+  addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(i+(dx<0?1:-1));x0=null});
+  stage.addEventListener('click',function(e){if(e.target.closest('a'))return;show(i+(e.clientX>innerWidth/2?1:-1))});
+  addEventListener('resize',fit);fit();show(i);
+})();
+</script>
+</body>
+</html>

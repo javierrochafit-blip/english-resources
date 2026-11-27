@@ -21,7 +21,7 @@
     var c = courseOf(r.course);
     return '<a class="card" href="' + esc(r.href) + '" target="_blank" rel="noopener">' +
       '<div class="card-top"><span class="type t-' + r.type + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + ICONS[r.type] + '"/></svg>' + esc(TYPES[r.type]) + '</span>' +
-      (r.external ? '<span class="ext" title="Se abre en claude.ai">Claude ↗</span>' : r.pdf ? '<span class="ext">PDF</span>' : '') + '</div>' +
+      (r.deck ? '<span class="ext">Diapositivas</span>' : r.pdf ? '<span class="ext">PDF</span>' : '') + '</div>' +
       '<h3>' + esc(r.title) + '</h3><p>' + esc(r.desc || "") + '</p>' +
       '<div class="card-foot"><span>' + esc(showCourse && c ? c.name + " · " + r.unit : r.unit) + '</span><span class="open">Abrir <span aria-hidden="true">→</span></span></div></a>';
   }

@@ -3,16 +3,15 @@
   - course: id de un curso de COURSES (o "todos")
   - type: game | grammar | vocab | skills | speaking | project | slides | teacher
   - href: "r/<carpeta>/" para los recursos copiados en esta web,
-          o un enlace https://claude.ai/artifact/... para Slides, Docs y Designs
+          "s/<carpeta>/" para las presentaciones y "pdf/<archivo>.pdf" para las fichas
   - tags: palabras extra para el buscador y para las colecciones (p. ej. "halloween")
 */
 window.COURSES = [
-  { id: "1eso",  name: "1º ESO",  short: "1º", sub: "ESO",   blurb: "Starter Unit, My place, question words y misiones de clase.", color: "sun" },
+  { id: "1eso",  name: "1º ESO",  short: "1º", sub: "ESO",   blurb: "Starter Unit, My Spooky Family, My Dream Home y misiones de clase.", color: "sun" },
   { id: "2eso",  name: "2º ESO",  short: "2º", sub: "ESO",   blurb: "Fichas para recuperar la materia pendiente.", color: "mint" },
-  { id: "3eso",  name: "3º ESO",  short: "3º", sub: "ESO",   blurb: "El curso de un vistazo y Entertain Us.", color: "sky" },
+  { id: "3eso",  name: "3º ESO",  short: "3º", sub: "ESO",   blurb: "El curso de un vistazo, Entertain Us y Ghost Tour Guides.", color: "sky" },
   { id: "4eso",  name: "4º ESO",  short: "4º", sub: "ESO",   blurb: "It's all about me: present perfect, futuros, personalidad y repasos de examen.", color: "berry" },
   { id: "4div",  name: "4º Diversificación", short: "4º", sub: "DIVER", blurb: "Jobs, there is / there are, tiempo libre y direcciones.", color: "tangerine" },
-  { id: "1bach", name: "1º Bachillerato", short: "1º", sub: "BACH", blurb: "Proyectos de Halloween y Dark Tourism.", color: "grape" },
   { id: "smr",   name: "FP · SMR", short: "FP", sub: "SMR", blurb: "English for ICT: The Computer Engineer y Seacrest Computers.", color: "teal" },
   { id: "todos", name: "Para todos", short: "+", sub: "ALL", blurb: "Juegos que sirven para cualquier curso.", color: "lime" }
 ];
@@ -33,8 +32,6 @@ window.COLLECTIONS = [
   { tag: "examen",    name: "Repasos de examen", blurb: "Juegos de repaso y escape rooms para cerrar cada unidad.", color: "berry" }
 ];
 
-const C = "https://claude.ai/artifact/";
-
 window.RESOURCES = [
   // 1º ESO
   { title: "AURA LEVEL-UP", course: "1eso", unit: "Starter Unit", type: "game", href: "r/aura-level-up/", desc: "11 estaciones, una por cada parte de la Starter Unit. Solos o en parejas.", tags: "examen" },
@@ -44,7 +41,7 @@ window.RESOURCES = [
   { title: "Starter Unit · Practice", course: "1eso", unit: "Starter Unit", type: "vocab", href: "r/starter-unit-practice/", desc: "Práctica para 1º ESO B y C." },
   { title: "Starter Unit · Ficha guiada", course: "1eso", unit: "Starter Unit", type: "vocab", href: "pdf/starter-unit-ficha-guiada.pdf", desc: "Ficha paso a paso para el cuaderno.", pdf: true },
   { title: "Classroom Missions", course: "1eso", unit: "Starter Unit", type: "game", href: "r/classroom-missions/", desc: "Misiones de clase para practicar el inglés del aula." },
-  { title: "English Fan Zone", course: "1eso", unit: "Starter Unit", type: "grammar", href: C + "QA3yNkneu4XMFQb7Zc2HED", desc: "Póster de gramática en clave fan.", external: true },
+  { title: "English Fan Zone", course: "1eso", unit: "Starter Unit", type: "grammar", href: "pdf/english-fan-zone-1eso.pdf", desc: "8 fichas temáticas: días, números, colores, who/whose, this/that…", pdf: true },
   { title: "Room Raid Live", course: "1eso", unit: "Unit 2 · My place", type: "game", href: "r/room-raid-live/", desc: "Concurso por equipos: be, there is / there are y la casa.", tags: "examen" },
   { title: "Who, When & Whose", course: "1eso", unit: "Question words", type: "grammar", href: "r/who-when-whose/", desc: "Une cada pregunta con su respuesta: who, when, whose, how many…" },
 
@@ -67,11 +64,12 @@ window.RESOURCES = [
   { title: "Verb + Preposition Squads", course: "4eso", unit: "Unit 1 · Vocabulary 1.4", type: "vocab", href: "r/verb-preposition-squads/", desc: "Care about, worry about, think about… y las trampas del español." },
   { title: "Future Quest", course: "4eso", unit: "Unit 1 · Futuros", type: "grammar", href: "r/future-quest/", desc: "Will, be going to, present continuous y present simple con XP y niveles." },
   { title: "Future Group Chat", course: "4eso", unit: "Unit 1 · Futuros", type: "grammar", href: "r/future-group-chat/", desc: "Los futuros dentro de un chat de grupo." },
-  { title: "Past Simple & Continuous · Fan Zone", course: "4eso", unit: "Starter", type: "grammar", href: C + "3uMfvLDS8xrTwUMRkh2xhB", desc: "Póster de gramática.", external: true },
-  { title: "Present Simple & Continuous · Fan Zone", course: "4eso", unit: "Starter", type: "grammar", href: C + "Hh6Vwge83ggAe7HL7H6a5z", desc: "Póster de gramática.", external: true },
+  { title: "Past Simple & Continuous · Fan Zone", course: "4eso", unit: "Starter", type: "grammar", href: "pdf/past-simple-continuous-fan-zone.pdf", desc: "3 fichas: Match report, Before they were famous y Last night's stream.", pdf: true },
+  { title: "Past Simple & Continuous · Fan Zone (versión 2)", course: "4eso", unit: "Starter", type: "grammar", href: "pdf/past-simple-continuous-fan-zone-2.pdf", desc: "3 fichas: The big final, Backstage y Epic streams.", pdf: true },
+  { title: "Present Simple & Continuous · Fan Zone", course: "4eso", unit: "Starter", type: "grammar", href: "pdf/present-simple-continuous-fan-zone.pdf", desc: "3 fichas: El Clásico, Stars on stage y Live on stream.", pdf: true },
 
   // 4º Diversificación
-  { title: "Jobs & Routines", course: "4div", unit: "Unit 1", type: "slides", href: C + "BUsMPCv6bVXdButo7NGZiA", desc: "Presentación de la unidad.", external: true },
+  { title: "Jobs & Routines", course: "4div", unit: "Unit 1", type: "slides", href: "s/jobs-routines/", desc: "Presentación de la unidad: jobs, present simple vs continuous y prepositions.", deck: true },
   { title: "Jobs & Personal Info", course: "4div", unit: "Unit 1", type: "vocab", href: "r/jobs-personal-info/", desc: "Trabajos, información personal y there is / there are." },
   { title: "Midnight Escape", course: "4div", unit: "Unit 1 · Review", type: "game", href: "r/midnight-escape/", desc: "Escape room: sal de la mansión de un streamer abriendo 5 puertas.", tags: "examen" },
   { title: "Pop-Up Town", course: "4div", unit: "Unit 1", type: "game", href: "r/pop-up-town/", desc: "Trabajos y lugares de la ciudad con there is / there are." },
@@ -82,13 +80,12 @@ window.RESOURCES = [
   { title: "Street Signs Lab", course: "4div", unit: "Unit 2 · Directions", type: "vocab", href: "r/street-signs-lab/", desc: "Turn left, go straight, cross the street…" },
   { title: "Unit 2 Showdown", course: "4div", unit: "Unit 2 · Review", type: "game", href: "r/unit-2-showdown/", desc: "Concurso final de la unidad con podio.", tags: "examen" },
 
-  // 1º Bachillerato
-  { title: "Build your Ghost Tour", course: "1bach", unit: "Dark Tourism", type: "slides", href: C + "Vqif5Tob6Vp2V3EEKcD89a", desc: "Guía para diseñar vuestro ghost tour.", external: true, tags: "halloween" },
-  { title: "Ghost Tour Guides", course: "1bach", unit: "Dark Tourism", type: "slides", href: C + "31ndVGXHUQGSEe1MYd9ZGi", desc: "Presentación del proyecto de guías.", external: true, tags: "halloween" },
-  { title: "Listening: The Rise of Dark Tourism", course: "1bach", unit: "Dark Tourism", type: "skills", href: "pdf/listening-dark-tourism.pdf", desc: "Listening con preguntas.", pdf: true, tags: "halloween" },
+  { title: "Build your Ghost Tour", course: "4div", unit: "Halloween", type: "project", href: "s/build-your-ghost-tour/", desc: "Maqueta de un lugar oscuro (Edimburgo, París, Salem) y visita guiada.", deck: true, tags: "halloween" },
+  { title: "Ghost Tour Guides", course: "3eso", unit: "Dark Tourism", type: "project", href: "s/ghost-tour-guides/", desc: "Crea tu dark tour: póster con QR y vídeo como guías.", deck: true, tags: "halloween" },
+  { title: "Listening: The Rise of Dark Tourism", course: "4eso", unit: "Halloween", type: "skills", href: "pdf/listening-dark-tourism.pdf", desc: "Hoja del alumno con preguntas de listening.", pdf: true, tags: "halloween" },
 
   // FP SMR
-  { title: "The Computer Engineer", course: "smr", unit: "Unit 1", type: "slides", href: C + "ReDQoVgayvThtkg8RagGvT", desc: "Presentación de la unidad.", external: true },
+  { title: "The Computer Engineer", course: "smr", unit: "Unit 1", type: "slides", href: "s/computer-engineer/", desc: "Vocabulario clave y 4 challenges por equipos.", deck: true },
   { title: "The Computer Engineer · Práctica guiada", course: "smr", unit: "Unit 1", type: "vocab", href: "r/computer-engineer-practica/", desc: "Vocabulario, there is / there are e imperativos." },
   { title: "Computer Engineering · Readings", course: "smr", unit: "Unit 1", type: "skills", href: "r/computer-engineering-readings/", desc: "Dos lecturas con preguntas de comprensión." },
   { title: "Bill Gates · Listening", course: "smr", unit: "Unit 1", type: "skills", href: "r/bill-gates-listening/", desc: "Vídeo y 10 preguntas tipo test." },
@@ -103,14 +100,13 @@ window.RESOURCES = [
   { title: "Verbos Irregulares Arcade", course: "todos", unit: "Irregular verbs", type: "game", href: "r/verbos-irregulares-arcade/", desc: "Cartas, escribir, elegir y parejas para memorizar los irregulares." },
   { title: "Mission Day Audios", course: "todos", unit: "Listening", type: "skills", href: "r/mission-day-audios/", desc: "Llamadas y mensajes de voz para el Mission Day." },
   { title: "Blackwood Manor Escape", course: "todos", unit: "Halloween", type: "game", href: "r/blackwood-manor-escape/", desc: "Escape room de Halloween: Samhain, Jack-o'-lantern, Frankenstein…", tags: "halloween" },
-  { title: "Horror Movie Project", course: "todos", unit: "Halloween", type: "project", href: C + "LUSMd51oB2EQtJr9c21qTL", desc: "Rodad vuestro tráiler de terror.", external: true, tags: "halloween" },
-  { title: "My Spooky Family", course: "todos", unit: "Halloween · Family", type: "slides", href: C + "EWmAnvigZMfEYhFLRQwF7w", desc: "Presenta a tu familia monstruosa.", external: true, tags: "halloween" },
-  { title: "Halloween Candy Tasting", course: "todos", unit: "Halloween", type: "project", href: C + "26zTSKFmTEC7tfrdku2omR", desc: "Cata de chuches con vocabulario de sabores.", external: true, tags: "halloween" },
-  { title: "My Dream Home Project", course: "todos", unit: "Proyecto", type: "project", href: C + "LAYh5M734iBzNZPfpWe8Nn", desc: "Diseña y presenta la casa de tus sueños.", external: true },
-  { title: "Calendario My Dream Home", course: "todos", unit: "Proyecto", type: "project", href: C + "9WnfKdcCXX3p5LHJBr89Rm", desc: "Fechas y entregas del proyecto.", external: true },
+  { title: "Horror Movie Project", course: "4eso", unit: "Halloween", type: "project", href: "s/horror-movie-project/", desc: "Inventa tu película de terror: póster, reseña y tráiler.", deck: true, tags: "halloween" },
+  { title: "My Spooky Family", course: "1eso", unit: "Halloween", type: "project", href: "s/my-spooky-family/", desc: "Presenta a tu familia monstruosa: family, looks y personality.", deck: true, tags: "halloween" },
+  { title: "Halloween Candy Tasting", course: "todos", unit: "Halloween", type: "vocab", href: "pdf/halloween-candy-tasting.pdf", desc: "Ficha para puntuar chuches americanas: look, smell, texture, taste.", pdf: true, tags: "halloween" },
+  { title: "My Dream Home Project", course: "1eso", unit: "Unit 2 · My place", type: "project", href: "s/my-dream-home/", desc: "Escribe, crea en Canva y presenta la casa de tus sueños.", deck: true },
 
   // Para el profesor
-  { title: "Propuesta de Halloween: Dark Tourism", course: "1bach", unit: "Programación", type: "teacher", href: "pdf/propuesta-halloween-dark-tourism.pdf", desc: "La propuesta completa del proyecto.", pdf: true, tags: "halloween" },
-  { title: "Horror Movie Project · Rubric", course: "todos", unit: "Evaluación", type: "teacher", href: "pdf/horror-movie-rubric.pdf", desc: "Rúbrica de evaluación del proyecto.", pdf: true, tags: "halloween" },
+  { title: "Propuesta de Halloween: Dark Tourism", course: "todos", unit: "Programación", type: "teacher", href: "pdf/propuesta-halloween-dark-tourism.pdf", desc: "Propuesta para trabajar Halloween en 3º, 4º y Bachillerato.", pdf: true, tags: "halloween" },
+  { title: "Horror Movie Project · Rubric", course: "4eso", unit: "Evaluación", type: "teacher", href: "pdf/horror-movie-rubric.pdf", desc: "Rúbrica de evaluación del proyecto.", pdf: true, tags: "halloween" },
   { title: "Musical Chairs", course: "todos", unit: "Dinámica", type: "teacher", href: "pdf/musical-chairs.pdf", desc: "Dinámica de clase de las sillas musicales.", pdf: true }
 ];

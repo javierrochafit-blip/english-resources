@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Spooky Family · English Hub</title>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Creepster&family=Nunito:wght@400;700;800;900&display=swap">
+<style>
+html,body{margin:0;height:100%;background:#0d0b18;overflow:hidden;font-family:Arial,Helvetica,sans-serif}
+.stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;box-shadow:0 20px 80px #000a;border-radius:6px;overflow:hidden;background:#fff}
+.stage *{box-sizing:border-box}
+.stage section{position:relative;width:1920px;height:1080px;overflow:hidden;box-sizing:border-box}
+.stage p,.stage h1,.stage h2,.stage h3,.stage ul,.stage ol{margin:0}
+.stage table{border-collapse:collapse;width:100%}
+.stage th,.stage td{padding:18px 24px;text-align:left;vertical-align:top;border-bottom:2px solid rgba(0,0,0,.12)}
+.stage th{font-weight:700}
+.stage img{max-width:none}
+</style>
+<style></style>
+<style>
+.stage > section:not(.on){display:none !important}
+.ui{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px max(14px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));font:700 15px/1 system-ui,sans-serif;color:#fff;z-index:5;pointer-events:none}
+.ui > *{pointer-events:auto}
+.btn{appearance:none;border:2px solid #ffffff55;background:#ffffff1a;color:#fff;border-radius:999px;padding:9px 16px;font:inherit;cursor:pointer;text-decoration:none;backdrop-filter:blur(6px)}
+.btn:hover{background:#ffffff33}
+.btn:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+.mid{display:flex;align-items:center;gap:10px}
+.count{min-width:70px;text-align:center;font-variant-numeric:tabular-nums;opacity:.85}
+.prog{position:fixed;left:0;top:0;height:4px;background:#ffd23f;z-index:6;transition:width .25s}
+@media (max-width:600px){.btn .lbl{display:none}}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<div class="stage" id="stage">
+<section id="cover" data-transition="fade" style="display:flex; flex-direction:column; gap:32px; justify-content:center; padding:128px; background:radial-gradient(ellipse at 75% 30%, #3a2358 0%, #1b1229 55%, #0f0a18 100%)">
+  <iframe title="animation" style="position:absolute; top:96px; left:960px; width:832px; height:888px;border:0;background:transparent" srcdoc="&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;style&gt;
+html,body{margin:0;height:100%;overflow:hidden;background:transparent}
+svg{width:100%;height:100%;display:block}
+.moon{animation:glow 4s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:.85}50%{opacity:1}}
+.win{animation:flick 2.6s infinite}
+.win.b{animation-delay:.9s}.win.c{animation-delay:1.7s}
+@keyframes flick{0%,100%{fill:#FFB347}45%{fill:#FFB347}50%{fill:#5A3A10}55%{fill:#FFB347}70%{fill:#FFD27A}}
+.bat{animation:fly 9s linear infinite}
+.bat.b2{animation-duration:12s;animation-delay:-4s}
+.bat.b3{animation-duration:10s;animation-delay:-7s}
+@keyframes fly{0%{transform:translate(-120px,120px)}50%{transform:translate(420px,40px)}100%{transform:translate(950px,160px)}}
+.wing{transform-origin:50px 20px;animation:flap .35s ease-in-out infinite alternate}
+@keyframes flap{from{transform:scaleY(1)}to{transform:scaleY(.35)}}
+.ghost{animation:bob 3.5s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translate(560px,470px)}50%{transform:translate(560px,430px)}}
+.fog{animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateX(-40px)}to{transform:translateX(40px)}}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;svg viewBox=&quot;0 0 832 888&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;
+&lt;circle class=&quot;moon&quot; cx=&quot;610&quot; cy=&quot;170&quot; r=&quot;120&quot; fill=&quot;#F6E7B8&quot;/&gt;
+&lt;circle cx=&quot;570&quot; cy=&quot;140&quot; r=&quot;18&quot; fill=&quot;#E6D39A&quot;/&gt;&lt;circle cx=&quot;650&quot; cy=&quot;210&quot; r=&quot;26&quot; fill=&quot;#E6D39A&quot;/&gt;&lt;circle cx=&quot;630&quot; cy=&quot;120&quot; r=&quot;10&quot; fill=&quot;#E6D39A&quot;/&gt;
+&lt;g fill=&quot;#120B1C&quot;&gt;
+&lt;rect x=&quot;70&quot; y=&quot;760&quot; width=&quot;700&quot; height=&quot;128&quot;/&gt;
+&lt;polygon points=&quot;160,430 360,250 560,430&quot;/&gt;
+&lt;rect x=&quot;190&quot; y=&quot;430&quot; width=&quot;340&quot; height=&quot;340&quot;/&gt;
+&lt;polygon points=&quot;430,330 500,180 570,330&quot;/&gt;
+&lt;rect x=&quot;450&quot; y=&quot;330&quot; width=&quot;100&quot; height=&quot;440&quot;/&gt;
+&lt;rect x=&quot;300&quot; y=&quot;200&quot; width=&quot;22&quot; height=&quot;70&quot;/&gt;
+&lt;path d=&quot;M20 780 Q60 700 50 620 Q80 690 120 640 Q110 720 140 780 Z&quot;/&gt;
+&lt;path d=&quot;M700 780 L712 600 L690 560 L716 590 L722 520 L734 600 L760 570 L740 640 L748 780 Z&quot;/&gt;
+&lt;/g&gt;
+&lt;rect class=&quot;win&quot; x=&quot;230&quot; y=&quot;480&quot; width=&quot;60&quot; height=&quot;80&quot; fill=&quot;#FFB347&quot;/&gt;
+&lt;rect class=&quot;win b&quot; x=&quot;330&quot; y=&quot;480&quot; width=&quot;60&quot; height=&quot;80&quot; fill=&quot;#FFB347&quot;/&gt;
+&lt;rect class=&quot;win c&quot; x=&quot;475&quot; y=&quot;380&quot; width=&quot;50&quot; height=&quot;70&quot; fill=&quot;#FFB347&quot;/&gt;
+&lt;rect class=&quot;win b&quot; x=&quot;475&quot; y=&quot;520&quot; width=&quot;50&quot; height=&quot;70&quot; fill=&quot;#FFB347&quot;/&gt;
+&lt;path d=&quot;M330 640 Q360 600 390 640 L390 770 L330 770 Z&quot; fill=&quot;#2B1B3D&quot;/&gt;
+&lt;polygon points=&quot;230,330 270,300 270,360&quot; fill=&quot;#FFB347&quot; class=&quot;win c&quot;/&gt;
+&lt;g class=&quot;fog&quot; opacity=&quot;.35&quot; fill=&quot;#C9BFD9&quot;&gt;&lt;ellipse cx=&quot;200&quot; cy=&quot;800&quot; rx=&quot;260&quot; ry=&quot;40&quot;/&gt;&lt;ellipse cx=&quot;620&quot; cy=&quot;815&quot; rx=&quot;280&quot; ry=&quot;38&quot;/&gt;&lt;/g&gt;
+&lt;g class=&quot;ghost&quot;&gt;&lt;path d=&quot;M0 110 L0 50 C0 20 20 5 40 5 C60 5 80 20 80 50 L80 110 L67 98 L53 110 L40 98 L27 110 L13 98 Z&quot; fill=&quot;#F2EBDD&quot; opacity=&quot;.92&quot;/&gt;&lt;ellipse cx=&quot;28&quot; cy=&quot;48&quot; rx=&quot;7&quot; ry=&quot;10&quot; fill=&quot;#1B1229&quot;/&gt;&lt;ellipse cx=&quot;52&quot; cy=&quot;48&quot; rx=&quot;7&quot; ry=&quot;10&quot; fill=&quot;#1B1229&quot;/&gt;&lt;ellipse cx=&quot;40&quot; cy=&quot;74&quot; rx=&quot;8&quot; ry=&quot;10&quot; fill=&quot;#1B1229&quot;/&gt;&lt;/g&gt;
+&lt;g class=&quot;bat&quot;&gt;&lt;g class=&quot;wing&quot;&gt;&lt;path d=&quot;M50 20 C46 12 40 10 36 14 C30 6 18 6 8 14 C16 16 20 22 18 30 C24 26 32 28 36 34 C40 28 46 30 50 36 C54 30 60 28 64 34 C68 28 76 26 82 30 C80 22 84 16 92 14 C82 6 70 6 64 14 C60 10 54 12 50 20 Z&quot; fill=&quot;#0A0610&quot;/&gt;&lt;/g&gt;&lt;/g&gt;
+&lt;g class=&quot;bat b2&quot;&gt;&lt;g class=&quot;wing&quot;&gt;&lt;path d=&quot;M50 20 C46 12 40 10 36 14 C30 6 18 6 8 14 C16 16 20 22 18 30 C24 26 32 28 36 34 C40 28 46 30 50 36 C54 30 60 28 64 34 C68 28 76 26 82 30 C80 22 84 16 92 14 C82 6 70 6 64 14 C60 10 54 12 50 20 Z&quot; fill=&quot;#0A0610&quot;/&gt;&lt;/g&gt;&lt;/g&gt;
+&lt;g class=&quot;bat b3&quot;&gt;&lt;g class=&quot;wing&quot;&gt;&lt;path d=&quot;M50 20 C46 12 40 10 36 14 C30 6 18 6 8 14 C16 16 20 22 18 30 C24 26 32 28 36 34 C40 28 46 30 50 36 C54 30 60 28 64 34 C68 28 76 26 82 30 C80 22 84 16 92 14 C82 6 70 6 64 14 C60 10 54 12 50 20 Z&quot; fill=&quot;#0A0610&quot;/&gt;&lt;/g&gt;&lt;/g&gt;
+&lt;/svg&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+  <p style="width:820px; font-family:Nunito, Verdana, sans-serif; font-size:32px; font-weight:800; letter-spacing:6px; text-transform:uppercase; color:#ff7a1a">Unit 1 · Halloween Project</p>
+  <h1 style="width:820px; font-family:Creepster, 'Brush Script MT', serif; font-size:180px; font-weight:400; line-height:0.95; color:#9be35a; text-shadow:0 0 40px #4e8a1e">My Spooky Family</h1>
+  <p style="width:760px; font-family:Nunito, Verdana, sans-serif; font-size:40px; line-height:1.35; color:#c9bfd9">Present your monster family… if you dare!<br></p>
+  
+</section>
+<section id="mission" data-transition="fade" style="background:linear-gradient(180deg, #1B1229 0%, #120B1C 100%);color:#F2EBDD;font-family:'Nunito', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:48px">
+<svg aria-label="A small pumpkin" viewBox="0 0 120 110" width="120" height="110" style="position:absolute;left:1672px;top:64px;width:120px;height:110px"><rect x="54" y="2" width="12" height="22" rx="4" fill="#4E8A1E"/><ellipse cx="38" cy="64" rx="32" ry="40" fill="#D9580B"/><ellipse cx="82" cy="64" rx="32" ry="40" fill="#D9580B"/><ellipse cx="60" cy="64" rx="34" ry="44" fill="#FF7A1A"/><polygon points="36,52 50,52 43,40" fill="#1B1229"/><polygon points="70,52 84,52 77,40" fill="#1B1229"/><path d="M34 74 L44 82 L52 74 L60 82 L68 74 L76 82 L86 74 Q60 100 34 74 Z" fill="#1B1229"/></svg>
+<p style="font-size:32px;font-weight:800;letter-spacing:6px;text-transform:uppercase;color:#FF7A1A">Your mission · Tu misión</p>
+<h2 style="font-family:'Creepster', 'Brush Script MT', cursive;font-size:120px;font-weight:400;line-height:1;color:#F2EBDD">You are a monster…</h2>
+<div style="display:flex;flex-direction:column;gap:16px;background:#2B1B3D;border-left:12px solid #9BE35A;border-radius:24px;padding:48px 56px">
+<p style="font-size:52px;font-weight:800;line-height:1.25">Present your <span style="color:#9BE35A">spooky family</span>: who they are, what they look like and where they live in the haunted house.</p>
+<p style="font-size:36px;line-height:1.35;color:#C9BFD9">Eres un monstruo. Presenta a tu familia monstruosa: quién es cada uno, cómo es y en qué parte de la casa encantada vive.</p>
+</div>
+
+</section>
+<section id="monsters2" data-transition="fade" style="background:#1B1229;color:#F2EBDD;font-family:'Nunito', Verdana, sans-serif;padding:96px 128px 112px;display:flex;flex-direction:column;gap:40px">
+<h2 style="font-family:'Creepster', 'Brush Script MT', cursive;font-size:96px;font-weight:400;line-height:1;color:#FF7A1A">More monsters!</h2>
+<div style="display:grid;grid-template-columns:repeat(4, 1fr);gap:28px">
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px;background:#2B1B3D;border-radius:24px;padding:24px">
+<svg aria-label="Alien face" viewBox="0 0 120 120" width="120" height="120" style="width:150px;height:150px"><path d="M40 22 L28 4" stroke="#9BE35A" stroke-width="4"/><circle cx="27" cy="4" r="5" fill="#FF7A1A"/><path d="M80 22 L92 4" stroke="#9BE35A" stroke-width="4"/><circle cx="93" cy="4" r="5" fill="#FF7A1A"/><path d="M60 16 C92 16 106 40 100 66 C94 92 72 114 60 114 C48 114 26 92 20 66 C14 40 28 16 60 16 Z" fill="#9BE35A"/><path d="M28 56 C34 44 50 46 54 60 C50 74 34 74 28 56 Z" fill="#120B1C"/><path d="M92 56 C86 44 70 46 66 60 C70 74 86 74 92 56 Z" fill="#120B1C"/><path d="M52 94 Q60 98 68 94" stroke="#120B1C" stroke-width="3" fill="none"/></svg>
+<p style="font-size:40px;font-weight:900">alien</p><p style="font-size:28px;color:#C9BFD9">extraterrestre</p></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px;background:#2B1B3D;border-radius:24px;padding:24px">
+<svg aria-label="Devil face" viewBox="0 0 120 120" width="120" height="120" style="width:150px;height:150px"><path d="M26 40 C18 24 20 10 28 2 C30 16 36 24 44 30 Z" fill="#F2EBDD"/><path d="M94 40 C102 24 100 10 92 2 C90 16 84 24 76 30 Z" fill="#F2EBDD"/><path d="M60 22 C90 22 100 46 98 66 C96 86 80 104 60 116 C40 104 24 86 22 66 C20 46 30 22 60 22 Z" fill="#C8262F"/><path d="M34 50 L54 58 M86 50 L66 58" stroke="#120B1C" stroke-width="5"/><ellipse cx="46" cy="64" rx="6" ry="5" fill="#FFD23F"/><ellipse cx="74" cy="64" rx="6" ry="5" fill="#FFD23F"/><path d="M40 84 Q60 98 80 84" stroke="#120B1C" stroke-width="4" fill="none"/><path d="M54 100 L60 118 L66 100 Z" fill="#120B1C"/></svg>
+<p style="font-size:40px;font-weight:900">devil</p><p style="font-size:28px;color:#C9BFD9">diablo</p></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px;background:#2B1B3D;border-radius:24px;padding:24px">
+<svg aria-label="Goblin face" viewBox="0 0 120 120" width="120" height="120" style="width:150px;height:150px"><polygon points="4,40 34,56 30,72" fill="#7DA83A"/><polygon points="116,40 86,56 90,72" fill="#7DA83A"/><circle cx="60" cy="64" r="36" fill="#9CC24A"/><ellipse cx="46" cy="54" rx="8" ry="9" fill="#FFD23F"/><ellipse cx="74" cy="54" rx="8" ry="9" fill="#FFD23F"/><circle cx="46" cy="55" r="4" fill="#120B1C"/><circle cx="74" cy="55" r="4" fill="#120B1C"/><path d="M60 58 C54 72 52 80 62 82 C70 82 66 72 60 58 Z" fill="#6F9632"/><path d="M38 88 Q60 104 82 88 Q60 96 38 88 Z" fill="#120B1C"/><polygon points="46,90 50,90 48,96" fill="#F2EBDD"/><polygon points="70,90 74,90 72,96" fill="#F2EBDD"/></svg>
+<p style="font-size:40px;font-weight:900">goblin</p><p style="font-size:28px;color:#C9BFD9">duende malvado</p></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px;background:#2B1B3D;border-radius:24px;padding:24px">
+<svg aria-label="Frankenstein's monster face" viewBox="0 0 120 120" width="120" height="120" style="width:150px;height:150px"><rect x="10" y="80" width="14" height="10" fill="#8A8A8A"/><rect x="96" y="80" width="14" height="10" fill="#8A8A8A"/><rect x="24" y="16" width="72" height="96" rx="8" fill="#7FAF6A"/><rect x="24" y="14" width="72" height="22" fill="#120B1C"/><path d="M24 36 L36 44 L48 36 L60 44 L72 36 L84 44 L96 36" fill="#120B1C"/><path d="M34 40 L52 40 M68 40 L86 40" stroke="#120B1C" stroke-width="2"/><rect x="36" y="54" width="14" height="8" fill="#120B1C"/><rect x="70" y="54" width="14" height="8" fill="#120B1C"/><path d="M42 92 L78 92" stroke="#120B1C" stroke-width="5"/><path d="M70 68 L88 72 M74 64 L74 72 M80 66 L80 74 M86 68 L86 76" stroke="#3E5A32" stroke-width="2"/></svg>
+<p style="font-size:40px;font-weight:900">Frankenstein</p><p style="font-size:28px;color:#C9BFD9">Frankenstein</p></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px;background:#2B1B3D;border-radius:24px;padding:24px">
+<svg aria-label="Scarecrow face" viewBox="0 0 120 120" width="120" height="120" style="width:150px;height:150px"><path d="M30 104 L22 118 M44 108 L40 120 M76 108 L80 120 M90 104 L98 118" stroke="#E0B84A" stroke-width="4"/><circle cx="60" cy="68" r="36" fill="#CDAA72"/><path d="M10 40 L110 40 L96 30 L80 28 L74 4 L46 4 L40 28 L24 30 Z" fill="#6B4229"/><rect x="40" y="26" width="40" height="6" fill="#C8262F"/><circle cx="46" cy="62" r="7" fill="#120B1C"/><circle cx="74" cy="62" r="7" fill="#120B1C"/><circle cx="60" cy="74" r="4" fill="#D9580B"/><path d="M40 88 Q60 98 80 88" stroke="#120B1C" stroke-width="3" fill="none"/><path d="M46 86 L44 94 M54 90 L53 98 M62 91 L62 99 M70 90 L71 98 M76 87 L78 94" stroke="#120B1C" stroke-width="2"/></svg>
+<p style="font-size:40px;font-weight:900">scarecrow</p><p style="font-size:28px;color:#C9BFD9">espantapájaros</p></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px;background:#2B1B3D;border-radius:24px;padding:24px">
+<svg aria-label="Creepy clown face" viewBox="0 0 120 120" width="120" height="120" style="width:150px;height:150px"><circle cx="20" cy="48" r="16" fill="#FF7A1A"/><circle cx="16" cy="66" r="14" fill="#FF7A1A"/><circle cx="100" cy="48" r="16" fill="#FF7A1A"/><circle cx="104" cy="66" r="14" fill="#FF7A1A"/><ellipse cx="60" cy="62" rx="36" ry="44" fill="#F2EBDD"/><path d="M38 44 L54 48 L40 60 Z" fill="#3D6BC2"/><path d="M82 44 L66 48 L80 60 Z" fill="#3D6BC2"/><circle cx="46" cy="52" r="4" fill="#120B1C"/><circle cx="74" cy="52" r="4" fill="#120B1C"/><circle cx="60" cy="68" r="9" fill="#C8262F"/><path d="M30 80 Q60 112 90 80 Q60 96 30 80 Z" fill="#C8262F"/><path d="M40 86 L80 86" stroke="#F2EBDD" stroke-width="3"/></svg>
+<p style="font-size:40px;font-weight:900">creepy clown</p><p style="font-size:28px;color:#C9BFD9">payaso terrorífico</p></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px;background:#2B1B3D;border-radius:24px;padding:24px">
+<svg aria-label="Spider" viewBox="0 0 120 120" width="120" height="120" style="width:150px;height:150px"><path d="M60 0 L60 40" stroke="#C9BFD9" stroke-width="2"/><path d="M48 60 L20 40 L8 56 M48 66 L16 62 L6 80 M50 74 L20 86 L14 106 M54 80 L34 104 L34 118 M72 60 L100 40 L112 56 M72 66 L104 62 L114 80 M70 74 L100 86 L106 106 M66 80 L86 104 L86 118" stroke="#120B1C" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="60" cy="78" rx="18" ry="20" fill="#120B1C"/><circle cx="60" cy="52" r="12" fill="#120B1C"/><circle cx="55" cy="50" r="3" fill="#C8262F"/><circle cx="65" cy="50" r="3" fill="#C8262F"/><path d="M54 80 L66 80 L60 90 Z" fill="#FF7A1A"/></svg>
+<p style="font-size:40px;font-weight:900">spider</p><p style="font-size:28px;color:#C9BFD9">araña</p></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px;background:#2B1B3D;border-radius:24px;padding:24px">
+<svg aria-label="Black cat face" viewBox="0 0 120 120" width="120" height="120" style="width:150px;height:150px"><polygon points="22,10 50,40 18,52" fill="#0A0610"/><polygon points="98,10 70,40 102,52" fill="#0A0610"/><ellipse cx="60" cy="68" rx="42" ry="38" fill="#0A0610"/><ellipse cx="44" cy="62" rx="10" ry="9" fill="#FFD23F"/><ellipse cx="76" cy="62" rx="10" ry="9" fill="#FFD23F"/><ellipse cx="44" cy="62" rx="3" ry="8" fill="#0A0610"/><ellipse cx="76" cy="62" rx="3" ry="8" fill="#0A0610"/><polygon points="55,78 65,78 60,84" fill="#E58FA8"/><path d="M14 76 L44 80 M14 88 L44 84 M106 76 L76 80 M106 88 L76 84" stroke="#8F84A3" stroke-width="2"/></svg>
+<p style="font-size:40px;font-weight:900">black cat</p><p style="font-size:28px;color:#C9BFD9">gato negro</p></div>
+</div>
+
+</section>
+<section id="monsters" data-transition="fade" style="background:#1B1229;color:#F2EBDD;font-family:'Nunito', Verdana, sans-serif;padding:96px 128px 112px;display:flex;flex-direction:column;gap:40px">
+<h2 style="font-family:'Creepster', 'Brush Script MT', cursive;font-size:96px;font-weight:400;line-height:1;color:#9BE35A">Meet the monsters</h2>
+<div style="display:grid;grid-template-columns:repeat(4, 1fr);gap:28px">
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px;background:#2B1B3D;border-radius:24px;padding:24px">
+<svg aria-label="Vampire face" viewBox="0 0 120 120" width="120" height="120" style="width:150px;height:150px"><path d="M10 120 L30 70 L60 92 L90 70 L110 120 Z" fill="#B3202E"/><circle cx="60" cy="56" r="38" fill="#E9E4F0"/><path d="M22 50 C24 22 40 14 60 14 C80 14 96 22 98 50 C86 38 72 34 60 46 C48 34 34 38 22 50 Z" fill="#120B1C"/><ellipse cx="46" cy="58" rx="6" ry="7" fill="#B3202E"/><ellipse cx="74" cy="58" rx="6" ry="7" fill="#B3202E"/><path d="M44 76 Q60 86 76 76" stroke="#120B1C" stroke-width="4" fill="none"/><polygon points="49,78 55,79 52,90" fill="#FFFFFF"/><polygon points="65,79 71,78 68,90" fill="#FFFFFF"/></svg>
+<p style="font-size:40px;font-weight:900">vampire</p><p style="font-size:28px;color:#C9BFD9">vampiro</p></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px;background:#2B1B3D;border-radius:24px;padding:24px">
+<svg aria-label="Witch face" viewBox="0 0 120 120" width="120" height="120" style="width:150px;height:150px"><circle cx="60" cy="74" r="34" fill="#9BE35A"/><polygon points="60,2 34,52 86,52" fill="#120B1C"/><rect x="18" y="48" width="84" height="10" rx="5" fill="#120B1C"/><rect x="34" y="40" width="52" height="6" fill="#7A3FC2"/><circle cx="48" cy="72" r="5" fill="#120B1C"/><circle cx="72" cy="72" r="5" fill="#120B1C"/><path d="M60 74 L54 90 L62 88 Z" fill="#6FB13A"/><circle cx="76" cy="88" r="3" fill="#4E8A1E"/><path d="M48 96 Q60 102 72 96" stroke="#120B1C" stroke-width="4" fill="none"/></svg>
+<p style="font-size:40px;font-weight:900">witch</p><p style="font-size:28px;color:#C9BFD9">bruja</p></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px;background:#2B1B3D;border-radius:24px;padding:24px">
+<svg aria-label="Zombie face" viewBox="0 0 120 120" width="120" height="120" style="width:150px;height:150px"><rect x="22" y="14" width="76" height="96" rx="26" fill="#8FB07A"/><path d="M22 40 L98 40 L98 30 C90 14 30 14 22 30 Z" fill="#3D2A1E"/><circle cx="44" cy="58" r="10" fill="#F2EBDD"/><circle cx="44" cy="58" r="4" fill="#120B1C"/><circle cx="76" cy="60" r="6" fill="#F2EBDD"/><circle cx="76" cy="60" r="3" fill="#120B1C"/><path d="M40 90 L80 88" stroke="#120B1C" stroke-width="4"/><path d="M48 84 L48 94 M58 84 L58 94 M68 84 L68 94" stroke="#120B1C" stroke-width="3"/><path d="M84 70 L96 82 M88 66 L94 74 M80 76 L88 72" stroke="#4E6B3A" stroke-width="3"/></svg>
+<p style="font-size:40px;font-weight:900">zombie</p><p style="font-size:28px;color:#C9BFD9">zombi</p></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px;background:#2B1B3D;border-radius:24px;padding:24px">
+<svg aria-label="Ghost" viewBox="0 0 120 120" width="120" height="120" style="width:150px;height:150px"><path d="M20 112 L20 52 C20 24 38 8 60 8 C82 8 100 24 100 52 L100 112 L86 100 L73 112 L60 100 L47 112 L34 100 Z" fill="#F2EBDD"/><ellipse cx="46" cy="50" rx="8" ry="11" fill="#1B1229"/><ellipse cx="74" cy="50" rx="8" ry="11" fill="#1B1229"/><ellipse cx="60" cy="78" rx="9" ry="12" fill="#1B1229"/></svg>
+<p style="font-size:40px;font-weight:900">ghost</p><p style="font-size:28px;color:#C9BFD9">fantasma</p></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px;background:#2B1B3D;border-radius:24px;padding:24px">
+<svg aria-label="Mummy face" viewBox="0 0 120 120" width="120" height="120" style="width:150px;height:150px"><rect x="24" y="12" width="72" height="98" rx="30" fill="#E8DCC0"/><path d="M24 30 L96 38 M24 46 L96 40 M24 78 L96 70 M24 94 L96 88 M30 22 L90 26" stroke="#B8A57E" stroke-width="5"/><rect x="24" y="52" width="72" height="16" fill="#1B1229"/><circle cx="46" cy="60" r="5" fill="#FFD27A"/><circle cx="74" cy="60" r="5" fill="#FFD27A"/></svg>
+<p style="font-size:40px;font-weight:900">mummy</p><p style="font-size:28px;color:#C9BFD9">momia</p></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px;background:#2B1B3D;border-radius:24px;padding:24px">
+<svg aria-label="Werewolf face" viewBox="0 0 120 120" width="120" height="120" style="width:150px;height:150px"><polygon points="20,10 46,40 24,52" fill="#6B4229"/><polygon points="100,10 74,40 96,52" fill="#6B4229"/><circle cx="60" cy="62" r="40" fill="#8A5A3B"/><ellipse cx="60" cy="84" rx="24" ry="18" fill="#C79A6E"/><ellipse cx="60" cy="74" rx="9" ry="6" fill="#120B1C"/><ellipse cx="44" cy="54" rx="7" ry="6" fill="#FFD23F"/><ellipse cx="76" cy="54" rx="7" ry="6" fill="#FFD23F"/><circle cx="44" cy="54" r="3" fill="#120B1C"/><circle cx="76" cy="54" r="3" fill="#120B1C"/><path d="M46 92 L50 100 L54 92 L58 100 L62 92 L66 100 L70 92" stroke="#F2EBDD" stroke-width="3" fill="none"/></svg>
+<p style="font-size:40px;font-weight:900">werewolf</p><p style="font-size:28px;color:#C9BFD9">hombre lobo</p></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px;background:#2B1B3D;border-radius:24px;padding:24px">
+<svg aria-label="Skeleton skull" viewBox="0 0 120 120" width="120" height="120" style="width:150px;height:150px"><path d="M60 8 C30 8 16 30 18 56 C19 70 28 78 34 82 L34 104 L86 104 L86 82 C92 78 101 70 102 56 C104 30 90 8 60 8 Z" fill="#F2EBDD"/><ellipse cx="42" cy="56" rx="12" ry="14" fill="#1B1229"/><ellipse cx="78" cy="56" rx="12" ry="14" fill="#1B1229"/><polygon points="60,70 53,84 67,84" fill="#1B1229"/><path d="M44 92 L44 104 M54 92 L54 104 M66 92 L66 104 M76 92 L76 104" stroke="#1B1229" stroke-width="3"/></svg>
+<p style="font-size:40px;font-weight:900">skeleton</p><p style="font-size:28px;color:#C9BFD9">esqueleto</p></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px;background:#2B1B3D;border-radius:24px;padding:24px">
+<svg aria-label="One-eyed monster" viewBox="0 0 120 120" width="120" height="120" style="width:150px;height:150px"><polygon points="30,30 36,4 46,26" fill="#FF7A1A"/><polygon points="90,30 84,4 74,26" fill="#FF7A1A"/><path d="M14 110 C10 60 26 20 60 20 C94 20 110 60 106 110 Z" fill="#7A3FC2"/><circle cx="60" cy="56" r="22" fill="#F2EBDD"/><circle cx="60" cy="58" r="11" fill="#1B1229"/><circle cx="64" cy="54" r="4" fill="#F2EBDD"/><path d="M36 88 Q60 104 84 88" stroke="#1B1229" stroke-width="5" fill="none"/><polygon points="50,92 56,94 52,102" fill="#F2EBDD"/><polygon points="64,94 70,92 68,102" fill="#F2EBDD"/></svg>
+<p style="font-size:40px;font-weight:900">monster</p><p style="font-size:28px;color:#C9BFD9">monstruo</p></div>
+</div>
+
+</section>
+<section id="family" data-transition="fade" style="background:#140D20;color:#F2EBDD;font-family:'Nunito', Verdana, sans-serif;padding:88px 128px 104px;display:flex;flex-direction:column;gap:32px">
+<h2 style="font-family:'Creepster', 'Brush Script MT', cursive;font-size:96px;font-weight:400;line-height:1;color:#FF7A1A">The creepy family</h2>
+<div style="display:grid;grid-template-columns:repeat(4, 1fr);gap:20px">
+<div style="display:flex;flex-direction:column;align-items:center;background:#2B1B3D;border:3px solid #FF7A1A;border-radius:20px;padding:14px 16px"><p style="font-size:40px;font-weight:900">grandad</p><p style="font-size:26px;color:#C9BFD9">abuelo</p></div>
+<div style="display:flex;flex-direction:column;align-items:center;background:#2B1B3D;border:3px solid #FF7A1A;border-radius:20px;padding:14px 16px"><p style="font-size:40px;font-weight:900">grandma</p><p style="font-size:26px;color:#C9BFD9">abuela</p></div>
+<div style="display:flex;flex-direction:column;align-items:center;background:#2B1B3D;border:3px solid #FF7A1A;border-radius:20px;padding:14px 16px"><p style="font-size:40px;font-weight:900">grandson</p><p style="font-size:26px;color:#C9BFD9">nieto</p></div>
+<div style="display:flex;flex-direction:column;align-items:center;background:#2B1B3D;border:3px solid #FF7A1A;border-radius:20px;padding:14px 16px"><p style="font-size:40px;font-weight:900">granddaughter</p><p style="font-size:26px;color:#C9BFD9">nieta</p></div>
+<div style="display:flex;flex-direction:column;align-items:center;background:#2B1B3D;border:3px solid #9BE35A;border-radius:20px;padding:14px 16px"><p style="font-size:40px;font-weight:900">mum</p><p style="font-size:26px;color:#C9BFD9">madre</p></div>
+<div style="display:flex;flex-direction:column;align-items:center;background:#2B1B3D;border:3px solid #9BE35A;border-radius:20px;padding:14px 16px"><p style="font-size:40px;font-weight:900">dad</p><p style="font-size:26px;color:#C9BFD9">padre</p></div>
+<div style="display:flex;flex-direction:column;align-items:center;background:#2B1B3D;border:3px solid #9BE35A;border-radius:20px;padding:14px 16px"><p style="font-size:40px;font-weight:900">son</p><p style="font-size:26px;color:#C9BFD9">hijo</p></div>
+<div style="display:flex;flex-direction:column;align-items:center;background:#2B1B3D;border:3px solid #9BE35A;border-radius:20px;padding:14px 16px"><p style="font-size:40px;font-weight:900">daughter</p><p style="font-size:26px;color:#C9BFD9">hija</p></div>
+<div style="display:flex;flex-direction:column;align-items:center;background:#2B1B3D;border:3px solid #FFB347;border-radius:20px;padding:14px 16px"><p style="font-size:40px;font-weight:900">husband</p><p style="font-size:26px;color:#C9BFD9">marido</p></div>
+<div style="display:flex;flex-direction:column;align-items:center;background:#2B1B3D;border:3px solid #FFB347;border-radius:20px;padding:14px 16px"><p style="font-size:40px;font-weight:900">wife</p><p style="font-size:26px;color:#C9BFD9">mujer</p></div>
+<div style="display:flex;flex-direction:column;align-items:center;background:#2B1B3D;border:3px solid #FFB347;border-radius:20px;padding:14px 16px"><p style="font-size:40px;font-weight:900">brother</p><p style="font-size:26px;color:#C9BFD9">hermano</p></div>
+<div style="display:flex;flex-direction:column;align-items:center;background:#2B1B3D;border:3px solid #FFB347;border-radius:20px;padding:14px 16px"><p style="font-size:40px;font-weight:900">sister</p><p style="font-size:26px;color:#C9BFD9">hermana</p></div>
+<div style="display:flex;flex-direction:column;align-items:center;background:#2B1B3D;border:3px solid #C9BFD9;border-radius:20px;padding:14px 16px"><p style="font-size:40px;font-weight:900">uncle</p><p style="font-size:26px;color:#C9BFD9">tío</p></div>
+<div style="display:flex;flex-direction:column;align-items:center;background:#2B1B3D;border:3px solid #C9BFD9;border-radius:20px;padding:14px 16px"><p style="font-size:40px;font-weight:900">aunt</p><p style="font-size:26px;color:#C9BFD9">tía</p></div>
+<div style="display:flex;flex-direction:column;align-items:center;background:#2B1B3D;border:3px solid #C9BFD9;border-radius:20px;padding:14px 16px"><p style="font-size:40px;font-weight:900">nephew</p><p style="font-size:26px;color:#C9BFD9">sobrino</p></div>
+<div style="display:flex;flex-direction:column;align-items:center;background:#2B1B3D;border:3px solid #C9BFD9;border-radius:20px;padding:14px 16px"><p style="font-size:40px;font-weight:900">niece</p><p style="font-size:26px;color:#C9BFD9">sobrina</p></div>
+</div>
+<div style="display:flex;justify-content:center"><div style="display:flex;flex-direction:column;align-items:center;width:400px;background:#9BE35A;color:#140D20;border-radius:20px;padding:14px 16px"><p style="font-size:40px;font-weight:900">cousin</p><p style="font-size:26px;color:#2B3A12">primo / prima</p></div></div>
+
+</section>
+<section id="hair" data-transition="fade" style="background:#140d20">
+  <div id="p0b73ce245644r0-0545b787" style="position:absolute; top:88px; left:128px; width:1664px; height:96px; display:flex; flex-direction:row; align-items:end; justify-content:space-between">
+    <h2 style="font-family:Creepster, 'Brush Script MT', serif; font-size:96px; font-weight:400; line-height:1; color:#ff7a1a">Hair and faces</h2>
+    <p style="padding:8px 24px; font-family:Nunito, Verdana, sans-serif; font-size:40px; font-weight:900; color:#140d20; background:#9be35a; border-radius:16px">He / She has got…</p>
+  </div>
+  <div id="p0b73ce245644r1-0545b787" style="position:absolute; top:212px; left:128px; width:1664px; height:354px; display:grid; gap:24px; grid-template-columns:1fr 1fr 1fr">
+    <div style="display:flex; flex-direction:column; gap:10px; padding:24px 32px; background:#2b1b3d; border-top:10px solid #ff7a1a; border-radius:24px">
+      <h3 style="font-family:Nunito, Verdana, sans-serif; font-size:30px; font-weight:900; letter-spacing:3px; color:#ff7a1a">1 · LENGTH</h3>
+      <p style="font-family:Nunito, Verdana, sans-serif; font-size:26px; color:#8f84a3">largo del pelo</p>
+      <p style="font-family:Nunito, Verdana, sans-serif; font-size:34px; line-height:1.5; color:#f2ebdd"><b>short</b> <span style="color:#8f84a3">corto</span><br><b>shoulder-length</b> <span style="color:#8f84a3">por los hombros</span><br><b>long</b> <span style="color:#8f84a3">largo</span></p>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:10px; padding:24px 32px; background:#2b1b3d; border-top:10px solid #9be35a; border-radius:24px">
+      <h3 style="font-family:Nunito, Verdana, sans-serif; font-size:30px; font-weight:900; letter-spacing:3px; color:#9be35a">2 · SHAPE</h3>
+      <p style="font-family:Nunito, Verdana, sans-serif; font-size:26px; color:#8f84a3">forma</p>
+      <p style="font-family:Nunito, Verdana, sans-serif; font-size:34px; line-height:1.5; color:#f2ebdd"><b>straight</b> <span style="color:#8f84a3">liso</span> · <b>wavy</b> <span style="color:#8f84a3">ondulado</span><br><b>curly</b> <span style="color:#8f84a3">rizado</span><br><b>spiky</b> <span style="color:#8f84a3">de punta</span></p>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:10px; padding:24px 32px; background:#2b1b3d; border-top:10px solid #c9bfd9; border-radius:24px">
+      <h3 style="font-family:Nunito, Verdana, sans-serif; font-size:30px; font-weight:900; letter-spacing:3px; color:#c9bfd9">3 · COLOUR</h3>
+      <p style="font-family:Nunito, Verdana, sans-serif; font-size:26px; color:#8f84a3">color</p>
+      <p style="font-family:Nunito, Verdana, sans-serif; font-size:34px; line-height:1.5; color:#f2ebdd"><b>black</b> <span style="color:#8f84a3">negro</span> · <b>brown</b> <span style="color:#8f84a3">moreno</span><br><b>red</b> <span style="color:#8f84a3">pelirrojo</span> · <b>blond(e)</b> <span style="color:#8f84a3">rubio</span><br><b>grey</b> <span style="color:#8f84a3">gris</span> · <b>white</b> <span style="color:#8f84a3">blanco</span></p>
+    </div>
+  </div>
+  <div id="p0b73ce245644r2-0545b787" style="position:absolute; top:593px; left:128px; width:1664px; height:209px; display:flex; flex-direction:column; gap:10px; padding:24px 32px; background:#2b1b3d; border-top:10px solid #ffb347; border-radius:24px">
+    <h3 style="font-family:Nunito, Verdana, sans-serif; font-size:30px; font-weight:900; letter-spacing:3px; color:#ffb347">OTHERS · otros</h3>
+    <p style="font-family:Nunito, Verdana, sans-serif; font-size:34px; line-height:1.55; color:#f2ebdd"><b>a beard</b> <span style="color:#8f84a3">barba</span> · <b>a moustache</b> <span style="color:#8f84a3">bigote</span> · <b>glasses</b> <span style="color:#8f84a3">gafas</span> · <b>freckles</b> <span style="color:#8f84a3">pecas</span> · <b>a hat</b> <span style="color:#8f84a3">sombrero</span><br><b>braids</b> <span style="color:#8f84a3">trenzas</span> · <b>a fringe</b> <span style="color:#8f84a3">flequillo</span> · <b>a ponytail</b> <span style="color:#8f84a3">coleta</span> · <b>wavy hair</b> <span style="color:#8f84a3">pelo ondulado</span> · He’s <b>bald</b> <span style="color:#8f84a3">calvo</span></p>
+  </div>
+  
+</section>
+<section id="personality" data-transition="fade" style="background:#1b1229">
+  <div id="p8ade5846eed7r0-9e37a6cd" style="position:absolute; top:88px; left:128px; width:1664px; height:142px; display:flex; flex-direction:column; gap:4px">
+    <h2 style="font-family:Creepster, 'Brush Script MT', serif; font-size:96px; font-weight:400; line-height:1; color:#ff7a1a">What are they like?</h2>
+    <p style="font-family:Nunito, Verdana, sans-serif; font-size:30px; color:#8f84a3">Personality · ¿Cómo son de carácter?</p>
+  </div>
+  <div id="p8ade5846eed7r1-9e37a6cd" style="position:absolute; top:262px; left:128px; width:1664px; height:289px; display:grid; gap:24px; grid-template-columns:1fr 1fr 1fr 1fr">
+    <div style="display:flex; flex-direction:column; align-items:center; padding:20px; background:#2b1b3d; border-radius:20px">
+      <p style="font-family:Nunito, Verdana, sans-serif; font-size:40px; font-weight:900; color:#f2ebdd">smart</p>
+      <p style="font-family:Nunito, Verdana, sans-serif; font-size:26px; color:#c9bfd9">listo</p>
+    </div>
+    <div style="display:flex; flex-direction:column; align-items:center; padding:20px; background:#2b1b3d; border-radius:20px">
+      <p style="font-family:Nunito, Verdana, sans-serif; font-size:40px; font-weight:900; color:#f2ebdd">naughty</p>
+      <p style="font-family:Nunito, Verdana, sans-serif; font-size:26px; color:#c9bfd9">travieso</p>
+    </div>
+    <div style="display:flex; flex-direction:column; align-items:center; padding:20px; background:#2b1b3d; border-radius:20px">
+      <p style="font-family:Nunito, Verdana, sans-serif; font-size:40px; font-weight:900; color:#f2ebdd">funny</p>
+      <p style="font-family:Nunito, Verdana, sans-serif; font-size:26px; color:#c9bfd9">gracioso</p>
+    </div>
+    <div style="display:flex; flex-direction:column; align-items:center; padding:20px; background:#2b1b3d; border-radius:20px">
+      <p style="font-family:Nunito, Verdana, sans-serif; font-size:40px; font-weight:900; color:#f2ebdd">hard-working</p>
+      <p style="font-family:Nunito, Verdana, sans-serif; font-size:26px; color:#c9bfd9">trabajador</p>
+    </div>
+    <div style="display:flex; flex-direction:column; align-items:center; padding:20px; background:#2b1b3d; border-radius:20px">
+      <p style="font-family:Nunito, Verdana, sans-serif; font-size:40px; font-weight:900; color:#f2ebdd">talkative</p>
+      <p style="font-family:Nunito, Verdana, sans-serif; font-size:26px; color:#c9bfd9">hablador</p>
+    </div>
+    <div style="display:flex; flex-direction:column; align-items:center; padding:20px; background:#2b1b3d; border-radius:20px">
+      <p style="font-family:Nunito, Verdana, sans-serif; font-size:40px; font-weight:900; color:#f2ebdd">rude</p>
+      <p style="font-family:Nunito, Verdana, sans-serif; font-size:26px; color:#c9bfd9">maleducado</p>
+    </div>
+    <div style="display:flex; flex-direction:column; align-items:center; padding:20px; background:#2b1b3d; border-radius:20px">
+      <p style="font-family:Nunito, Verdana, sans-serif; font-size:40px; font-weight:900; color:#f2ebdd">sporty</p>
+      <p style="font-family:Nunito, Verdana, sans-serif; font-size:26px; color:#c9bfd9">deportista</p>
+    </div>
+    <div style="display:flex; flex-direction:column; align-items:center; padding:20px; background:#2b1b3d; border-radius:20px">
+      <p style="font-family:Nunito, Verdana, sans-serif; font-size:40px; font-weight:900; color:#f2ebdd">scary</p>
+      <p style="font-family:Nunito, Verdana, sans-serif; font-size:26px; color:#c9bfd9">que da miedo</p>
+    </div>
+  </div>
+  <p id="p8ade5846eed7r2-9e37a6cd" style="position:absolute; top:583px; left:128px; width:1664px; padding:24px 40px; font-family:Nunito, Verdana, sans-serif; font-size:40px; line-height:1.35; color:#1b1229; background:#f2ebdd; border-radius:20px">Little Boo is <b>naughty</b> and <b>talkative</b>. Zombie Pepe is <b>sporty</b>… but very slow!</p>
+  
+</section>
+<section id="looks" data-transition="fade" style="background:#1B1229;color:#F2EBDD;font-family:'Nunito', Verdana, sans-serif;padding:88px 128px 104px;display:flex;flex-direction:column;gap:32px">
+<div style="display:flex;justify-content:space-between;align-items:end">
+<h2 style="font-family:'Creepster', 'Brush Script MT', cursive;font-size:96px;font-weight:400;line-height:1;color:#9BE35A">What do they look like?</h2>
+<p style="font-size:40px;font-weight:900;background:#FF7A1A;color:#1B1229;border-radius:16px;padding:8px 24px">He’s / She’s…</p>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:28px">
+<div style="display:flex;flex-direction:column;gap:12px;background:#2B1B3D;border-radius:24px;padding:28px 40px;border-left:10px solid #FF7A1A">
+<h3 style="font-size:32px;font-weight:900;color:#FF7A1A;letter-spacing:3px">AGE · edad</h3>
+<p style="font-size:36px;line-height:1.5"><b>young</b> <span style="color:#8F84A3">joven</span> · <b>middle-aged</b> <span style="color:#8F84A3">de mediana edad</span> · <b>old</b> <span style="color:#8F84A3">mayor</span></p>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px;background:#2B1B3D;border-radius:24px;padding:28px 40px;border-left:10px solid #9BE35A">
+<h3 style="font-size:32px;font-weight:900;color:#9BE35A;letter-spacing:3px">HEIGHT · altura</h3>
+<p style="font-size:36px;line-height:1.5"><b>tall</b> <span style="color:#8F84A3">alto</span> · <b>medium height</b> <span style="color:#8F84A3">de estatura media</span> · <b>short</b> <span style="color:#8F84A3">bajo</span></p>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px;background:#2B1B3D;border-radius:24px;padding:28px 40px;border-left:10px solid #C9BFD9">
+<h3 style="font-size:32px;font-weight:900;color:#C9BFD9;letter-spacing:3px">WEIGHT · peso</h3>
+<p style="font-size:36px;line-height:1.5"><b>thin</b> <span style="color:#8F84A3">delgado</span> · <b>fit / strong</b> <span style="color:#8F84A3">en forma / fuerte</span> · <b>fat</b> <span style="color:#8F84A3">gordo</span></p>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px;background:#2B1B3D;border-radius:24px;padding:28px 40px;border-left:10px solid #FFB347">
+<h3 style="font-size:32px;font-weight:900;color:#FFB347;letter-spacing:3px">BEAUTY · belleza</h3>
+<p style="font-size:36px;line-height:1.5"><b>pretty</b> <span style="color:#8F84A3">guapa</span> · <b>handsome</b> <span style="color:#8F84A3">guapo</span> · <b>ugly</b> <span style="color:#8F84A3">feo</span></p>
+</div>
+</div>
+<p style="font-size:40px;line-height:1.35;background:#F2EBDD;color:#1B1229;border-radius:20px;padding:24px 40px">Count Fang <b>is</b> old, tall and thin. He’s very handsome… for a vampire!</p>
+
+</section>
+<section id="order" data-transition="fade" style="background:radial-gradient(ellipse at 50% 30%, #2E1D45 0%, #140D20 70%);color:#F2EBDD;font-family:'Nunito', Verdana, sans-serif;padding:88px 128px 104px;display:flex;flex-direction:column;gap:36px">
+<h2 style="font-family:'Creepster', 'Brush Script MT', cursive;font-size:96px;font-weight:400;line-height:1;color:#9BE35A">The order of adjectives</h2>
+<div style="display:flex;align-items:center;justify-content:center;gap:24px">
+<div style="display:flex;flex-direction:column;align-items:center;background:#FF7A1A;color:#140D20;border-radius:24px;padding:20px 40px"><p style="font-size:56px;font-weight:900">LENGTH</p><p style="font-size:28px;font-weight:700">1 · largo</p></div>
+<p style="font-size:72px;font-weight:900;color:#8F84A3">→</p>
+<div style="display:flex;flex-direction:column;align-items:center;background:#9BE35A;color:#140D20;border-radius:24px;padding:20px 40px"><p style="font-size:56px;font-weight:900">SHAPE</p><p style="font-size:28px;font-weight:700">2 · forma</p></div>
+<p style="font-size:72px;font-weight:900;color:#8F84A3">→</p>
+<div style="display:flex;flex-direction:column;align-items:center;background:#C9BFD9;color:#140D20;border-radius:24px;padding:20px 40px"><p style="font-size:56px;font-weight:900">COLOUR</p><p style="font-size:28px;font-weight:700">3 · color</p></div>
+<p style="font-size:72px;font-weight:900;color:#8F84A3">→</p>
+<div style="display:flex;flex-direction:column;align-items:center;background:#F2EBDD;color:#140D20;border-radius:24px;padding:20px 40px"><p style="font-size:56px;font-weight:900">hair</p><p style="font-size:28px;font-weight:700">pelo</p></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;flex-direction:column;gap:4px;background:#2B1B3D;border-radius:20px;padding:24px 40px"><p style="font-size:44px;font-weight:800">Brujilda has got <span style="color:#FF7A1A">long</span> <span style="color:#9BE35A">wavy</span> <span style="color:#C9BFD9">purple</span> hair.</p><p style="font-size:28px;color:#8F84A3">Brujilda tiene el pelo largo, ondulado y morado.</p></div>
+<div style="display:flex;flex-direction:column;gap:4px;background:#2B1B3D;border-radius:20px;padding:24px 40px"><p style="font-size:44px;font-weight:800">Uncle Cyclops has got <span style="color:#FF7A1A">short</span> <span style="color:#9BE35A">spiky</span> <span style="color:#C9BFD9">orange</span> hair.</p><p style="font-size:28px;color:#8F84A3">El tío Cyclops tiene el pelo corto, de punta y naranja.</p></div>
+</div>
+<div style="display:flex;gap:24px">
+<p style="flex:1;font-size:32px;line-height:1.4;background:#F2EBDD;color:#1B1229;border-radius:20px;padding:20px 32px">El adjetivo va <b>antes</b> del nombre y <b>nunca</b> lleva -s: <b>green eyes</b>, no <s>eyes greens</s>.</p>
+<p style="flex:1;font-size:32px;line-height:1.4;background:#F2EBDD;color:#1B1229;border-radius:20px;padding:20px 32px"><b>is</b> → age, height, weight · <b>has got</b> → hair, eyes, beard, glasses…</p>
+</div>
+
+</section>
+<section id="house" data-transition="fade" style="background:radial-gradient(ellipse at 50% 20%, #2E1D45 0%, #140D20 70%);color:#F2EBDD;font-family:'Nunito', Verdana, sans-serif;padding:80px 128px 96px;display:grid;grid-template-columns:560px 1fr;gap:64px;align-items:center">
+<div style="display:flex;flex-direction:column;gap:28px">
+<h2 style="font-family:'Creepster', 'Brush Script MT', cursive;font-size:96px;font-weight:400;line-height:1;color:#FF7A1A">The haunted house</h2>
+<p style="font-size:36px;line-height:1.4;color:#C9BFD9">Where does your family live?<br>¿En qué parte de la casa vive cada uno?</p>
+<p style="font-size:40px;line-height:1.35;background:#F2EBDD;color:#1B1229;border-radius:20px;padding:24px 32px">Grandma lives in the <b>basement</b>.</p>
+</div>
+<div style="display:flex;flex-direction:column;align-items:stretch">
+<svg aria-label="Roof of the haunted house" viewBox="0 0 1000 150" width="1000" height="150" style="width:1000px;height:150px"><polygon points="20,150 500,6 980,150" fill="#0A0610"/><rect x="700" y="20" width="50" height="90" fill="#0A0610"/><circle cx="500" cy="100" r="30" fill="#FFB347"/><path d="M500 70 L500 130 M470 100 L530 100" stroke="#0A0610" stroke-width="6"/></svg>
+<div style="display:flex;flex-direction:column;align-items:center;background:#3A2358;border:4px solid #0A0610;padding:14px"><p style="font-size:40px;font-weight:900">attic</p><p style="font-size:26px;color:#C9BFD9">desván</p></div>
+<div style="display:grid;grid-template-columns:1fr 1fr">
+<div style="display:flex;flex-direction:column;align-items:center;background:#2B1B3D;border:4px solid #0A0610;border-top:none;padding:14px"><p style="font-size:40px;font-weight:900">bedroom</p><p style="font-size:26px;color:#C9BFD9">dormitorio</p></div>
+<div style="display:flex;flex-direction:column;align-items:center;background:#2B1B3D;border:4px solid #0A0610;border-top:none;border-left:none;padding:14px"><p style="font-size:40px;font-weight:900">bathroom</p><p style="font-size:26px;color:#C9BFD9">cuarto de baño</p></div>
+<div style="display:flex;flex-direction:column;align-items:center;background:#3A2358;border:4px solid #0A0610;border-top:none;padding:14px"><p style="font-size:40px;font-weight:900">living room</p><p style="font-size:26px;color:#C9BFD9">salón</p></div>
+<div style="display:flex;flex-direction:column;align-items:center;background:#3A2358;border:4px solid #0A0610;border-top:none;border-left:none;padding:14px"><p style="font-size:40px;font-weight:900">kitchen</p><p style="font-size:26px;color:#C9BFD9">cocina</p></div>
+</div>
+<div style="display:flex;flex-direction:column;align-items:center;background:#0F0A18;border:4px solid #0A0610;border-top:none;padding:14px"><p style="font-size:40px;font-weight:900;color:#9BE35A">basement</p><p style="font-size:26px;color:#C9BFD9">sótano</p></div>
+<div style="display:flex;flex-direction:column;align-items:center;background:#24361A;border-radius:0px 0px 24px 24px;padding:12px"><p style="font-size:36px;font-weight:900">garden</p><p style="font-size:26px;color:#C9BFD9">jardín</p></div>
+</div>
+
+</section>
+<section id="meet" data-transition="fade" style="background:#140D20;color:#F2EBDD;font-family:'Nunito', Verdana, sans-serif;padding:80px 128px 96px;display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;flex-direction:column;gap:4px">
+<p style="font-size:30px;font-weight:800;letter-spacing:6px;text-transform:uppercase;color:#FF7A1A">An example · Un ejemplo</p>
+<h2 style="font-family:'Creepster', 'Brush Script MT', cursive;font-size:88px;font-weight:400;line-height:1;color:#9BE35A">Meet my spooky family!</h2>
+</div>
+<div style="display:grid;grid-template-columns:repeat(4, 1fr);gap:20px">
+<div style="display:flex;flex-direction:column;align-items:center;gap:4px;background:#2B1B3D;border-radius:20px;padding:16px"><svg aria-label="Vampire" viewBox="0 0 120 120" width="120" height="120" style="width:100px;height:100px"><path d="M10 120 L30 70 L60 92 L90 70 L110 120 Z" fill="#B3202E"/><circle cx="60" cy="56" r="38" fill="#E9E4F0"/><path d="M22 50 C24 22 40 14 60 14 C80 14 96 22 98 50 C86 38 72 34 60 46 C48 34 34 38 22 50 Z" fill="#120B1C"/><ellipse cx="46" cy="58" rx="6" ry="7" fill="#B3202E"/><ellipse cx="74" cy="58" rx="6" ry="7" fill="#B3202E"/><polygon points="49,78 55,79 52,90" fill="#FFFFFF"/><polygon points="65,79 71,78 68,90" fill="#FFFFFF"/></svg><p style="font-size:34px;font-weight:900">Count Fang</p><p style="font-size:26px;color:#FF7A1A;font-weight:800">my grandad · vampire</p><p style="font-size:24px;color:#C9BFD9">Granny Bandage’s husband</p></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:4px;background:#2B1B3D;border-radius:20px;padding:16px"><svg aria-label="Mummy" viewBox="0 0 120 120" width="120" height="120" style="width:100px;height:100px"><rect x="24" y="12" width="72" height="98" rx="30" fill="#E8DCC0"/><path d="M24 30 L96 38 M24 46 L96 40 M24 78 L96 70 M24 94 L96 88" stroke="#B8A57E" stroke-width="5"/><rect x="24" y="52" width="72" height="16" fill="#1B1229"/><circle cx="46" cy="60" r="5" fill="#FFD27A"/><circle cx="74" cy="60" r="5" fill="#FFD27A"/></svg><p style="font-size:34px;font-weight:900">Granny Bandage</p><p style="font-size:26px;color:#FF7A1A;font-weight:800">my grandma · mummy</p><p style="font-size:24px;color:#C9BFD9">Count Fang’s wife</p></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:4px;background:#2B1B3D;border-radius:20px;padding:16px"><svg aria-label="Witch" viewBox="0 0 120 120" width="120" height="120" style="width:100px;height:100px"><circle cx="60" cy="74" r="34" fill="#9BE35A"/><polygon points="60,2 34,52 86,52" fill="#120B1C"/><rect x="18" y="48" width="84" height="10" rx="5" fill="#120B1C"/><rect x="34" y="40" width="52" height="6" fill="#7A3FC2"/><circle cx="48" cy="72" r="5" fill="#120B1C"/><circle cx="72" cy="72" r="5" fill="#120B1C"/><path d="M60 74 L54 90 L62 88 Z" fill="#6FB13A"/><path d="M48 96 Q60 102 72 96" stroke="#120B1C" stroke-width="4" fill="none"/></svg><p style="font-size:34px;font-weight:900">Brujilda</p><p style="font-size:26px;color:#FF7A1A;font-weight:800">my mum · witch</p><p style="font-size:24px;color:#C9BFD9">Count Fang’s daughter</p></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:4px;background:#2B1B3D;border-radius:20px;padding:16px"><svg aria-label="Zombie" viewBox="0 0 120 120" width="120" height="120" style="width:100px;height:100px"><rect x="22" y="14" width="76" height="96" rx="26" fill="#8FB07A"/><path d="M22 40 L98 40 L98 30 C90 14 30 14 22 30 Z" fill="#3D2A1E"/><circle cx="44" cy="58" r="10" fill="#F2EBDD"/><circle cx="44" cy="58" r="4" fill="#120B1C"/><circle cx="76" cy="60" r="6" fill="#F2EBDD"/><circle cx="76" cy="60" r="3" fill="#120B1C"/><path d="M40 90 L80 88" stroke="#120B1C" stroke-width="4"/><path d="M48 84 L48 94 M58 84 L58 94 M68 84 L68 94" stroke="#120B1C" stroke-width="3"/></svg><p style="font-size:34px;font-weight:900">Zombie Pepe</p><p style="font-size:26px;color:#FF7A1A;font-weight:800">my dad · zombie</p><p style="font-size:24px;color:#C9BFD9">Brujilda’s husband</p></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:4px;background:#2B1B3D;border-radius:20px;padding:16px"><svg aria-label="One-eyed monster" viewBox="0 0 120 120" width="120" height="120" style="width:100px;height:100px"><polygon points="30,30 36,4 46,26" fill="#FF7A1A"/><polygon points="90,30 84,4 74,26" fill="#FF7A1A"/><path d="M14 110 C10 60 26 20 60 20 C94 20 110 60 106 110 Z" fill="#7A3FC2"/><circle cx="60" cy="56" r="22" fill="#F2EBDD"/><circle cx="60" cy="58" r="11" fill="#1B1229"/><circle cx="64" cy="54" r="4" fill="#F2EBDD"/><path d="M36 88 Q60 104 84 88" stroke="#1B1229" stroke-width="5" fill="none"/></svg><p style="font-size:34px;font-weight:900">Uncle Cyclops</p><p style="font-size:26px;color:#FF7A1A;font-weight:800">my uncle · monster</p><p style="font-size:24px;color:#C9BFD9">Count Fang’s son</p></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:4px;background:#2B1B3D;border-radius:20px;padding:16px"><svg aria-label="Skeleton" viewBox="0 0 120 120" width="120" height="120" style="width:100px;height:100px"><path d="M60 8 C30 8 16 30 18 56 C19 70 28 78 34 82 L34 104 L86 104 L86 82 C92 78 101 70 102 56 C104 30 90 8 60 8 Z" fill="#F2EBDD"/><ellipse cx="42" cy="56" rx="12" ry="14" fill="#1B1229"/><ellipse cx="78" cy="56" rx="12" ry="14" fill="#1B1229"/><polygon points="60,70 53,84 67,84" fill="#1B1229"/><path d="M44 92 L44 104 M54 92 L54 104 M66 92 L66 104 M76 92 L76 104" stroke="#1B1229" stroke-width="3"/></svg><p style="font-size:34px;font-weight:900">Skelly</p><p style="font-size:26px;color:#FF7A1A;font-weight:800">my cousin · skeleton</p><p style="font-size:24px;color:#C9BFD9">Uncle Cyclops’s daughter</p></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:4px;background:#2B1B3D;border-radius:20px;padding:16px"><svg aria-label="Ghost" viewBox="0 0 120 120" width="120" height="120" style="width:100px;height:100px"><path d="M20 112 L20 52 C20 24 38 8 60 8 C82 8 100 24 100 52 L100 112 L86 100 L73 112 L60 100 L47 112 L34 100 Z" fill="#F2EBDD"/><ellipse cx="46" cy="50" rx="8" ry="11" fill="#1B1229"/><ellipse cx="74" cy="50" rx="8" ry="11" fill="#1B1229"/><ellipse cx="60" cy="78" rx="9" ry="12" fill="#1B1229"/></svg><p style="font-size:34px;font-weight:900">Little Boo</p><p style="font-size:26px;color:#FF7A1A;font-weight:800">my sister · ghost</p><p style="font-size:24px;color:#C9BFD9">Uncle Cyclops’s niece</p></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:4px;background:#9BE35A;color:#140D20;border-radius:20px;padding:16px"><svg aria-label="Werewolf" viewBox="0 0 120 120" width="120" height="120" style="width:100px;height:100px"><polygon points="20,10 46,40 24,52" fill="#6B4229"/><polygon points="100,10 74,40 96,52" fill="#6B4229"/><circle cx="60" cy="62" r="40" fill="#8A5A3B"/><ellipse cx="60" cy="84" rx="24" ry="18" fill="#C79A6E"/><ellipse cx="60" cy="74" rx="9" ry="6" fill="#120B1C"/><ellipse cx="44" cy="54" rx="7" ry="6" fill="#FFD23F"/><ellipse cx="76" cy="54" rx="7" ry="6" fill="#FFD23F"/><circle cx="44" cy="54" r="3" fill="#120B1C"/><circle cx="76" cy="54" r="3" fill="#120B1C"/><path d="M46 92 L50 100 L54 92 L58 100 L62 92 L66 100 L70 92" stroke="#F2EBDD" stroke-width="3" fill="none"/></svg><p style="font-size:34px;font-weight:900">Lobito: ME!</p><p style="font-size:26px;font-weight:800;color:#2B3A12">werewolf</p><p style="font-size:24px;color:#2B3A12">Count Fang’s grandson</p></div>
+</div>
+<p style="font-size:30px;line-height:1.35;color:#C9BFD9">I’m Brujilda’s <b style="color:#F2EBDD">son</b> and Uncle Cyclops’s <b style="color:#F2EBDD">nephew</b>. Little Boo is Count Fang’s <b style="color:#F2EBDD">granddaughter</b>.</p>
+
+</section>
+<section id="member" data-transition="fade" style="background:radial-gradient(ellipse at 20% 50%, #2E1D45 0%, #140D20 70%);color:#F2EBDD;font-family:'Nunito', Verdana, sans-serif;padding:96px 128px 112px;display:grid;grid-template-columns:460px 1fr;gap:72px;align-items:center">
+<div style="display:flex;flex-direction:column;align-items:center;gap:16px">
+<svg aria-label="Brujilda the witch" viewBox="0 0 120 140" width="120" height="140" style="width:400px;height:466px"><path d="M22 140 L40 104 L80 104 L98 140 Z" fill="#3A2358"/><path d="M30 70 C18 90 20 110 24 126 L36 100 Z" fill="#7A3FC2"/><path d="M90 70 C102 90 100 110 96 126 L84 100 Z" fill="#7A3FC2"/><circle cx="60" cy="74" r="32" fill="#9BE35A"/><polygon points="60,2 34,52 86,52" fill="#120B1C"/><rect x="16" y="48" width="88" height="10" rx="5" fill="#120B1C"/><rect x="34" y="40" width="52" height="6" fill="#FF7A1A"/><circle cx="48" cy="72" r="5" fill="#120B1C"/><circle cx="72" cy="72" r="5" fill="#120B1C"/><circle cx="49" cy="71" r="2" fill="#9BE35A"/><circle cx="73" cy="71" r="2" fill="#9BE35A"/><path d="M60 74 L54 90 L62 88 Z" fill="#6FB13A"/><circle cx="76" cy="88" r="3" fill="#4E8A1E"/><path d="M48 96 Q60 102 72 96" stroke="#120B1C" stroke-width="4" fill="none"/></svg>
+<p style="font-family:'Creepster', 'Brush Script MT', cursive;font-size:72px;color:#9BE35A">Brujilda</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;flex-direction:column;gap:4px;background:#2B1B3D;border-left:12px solid #FF7A1A;border-radius:20px;padding:24px 36px"><p style="font-size:44px;font-weight:800;line-height:1.3">This is my mum, Brujilda. She’s a witch.</p><p style="font-size:28px;color:#8F84A3">Esta es mi madre, Brujilda. Es una bruja.</p></div>
+<div style="display:flex;flex-direction:column;gap:4px;background:#2B1B3D;border-left:12px solid #9BE35A;border-radius:20px;padding:24px 36px"><p style="font-size:44px;font-weight:800;line-height:1.3">She’s tall and thin. She has got long purple hair and green eyes.</p><p style="font-size:28px;color:#8F84A3">Es alta y delgada. Tiene el pelo largo morado y los ojos verdes.</p></div>
+<div style="display:flex;flex-direction:column;gap:4px;background:#2B1B3D;border-left:12px solid #C9BFD9;border-radius:20px;padding:24px 36px"><p style="font-size:44px;font-weight:800;line-height:1.3">She lives in the attic. She’s Count Fang’s daughter and Zombie Pepe’s wife.</p><p style="font-size:28px;color:#8F84A3">Vive en el desván. Es la hija del Conde Fang y la mujer de Zombie Pepe.</p></div>
+</div>
+
+</section>
+<section id="formula" data-transition="fade" style="background:#1B1229;color:#F2EBDD;font-family:'Nunito', Verdana, sans-serif;padding:96px 128px 112px;display:flex;flex-direction:column;gap:32px">
+<h2 style="font-family:'Creepster', 'Brush Script MT', cursive;font-size:96px;font-weight:400;line-height:1;color:#FF7A1A">The magic formula</h2>
+<div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:28px">
+<div style="display:flex;flex-direction:column;gap:16px;background:#2B1B3D;border-top:12px solid #FF7A1A;border-radius:24px;padding:32px 36px">
+<p style="font-size:30px;font-weight:900;color:#FF7A1A;letter-spacing:3px">1 · WHO?</p><p style="font-size:26px;color:#8F84A3">¿Quién es?</p>
+<p style="font-size:36px;line-height:1.45">This is my <b>___</b>, <b>___</b>.<br>He’s / She’s a <b>___</b>.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:16px;background:#2B1B3D;border-top:12px solid #9BE35A;border-radius:24px;padding:32px 36px">
+<p style="font-size:30px;font-weight:900;color:#9BE35A;letter-spacing:3px">2 · WHAT IS HE / SHE LIKE?</p><p style="font-size:26px;color:#8F84A3">¿Cómo es?</p>
+<p style="font-size:36px;line-height:1.45">He’s / She’s <b>___</b> and <b>___</b>.<br>He / She has got <b>___</b>.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:16px;background:#2B1B3D;border-top:12px solid #C9BFD9;border-radius:24px;padding:32px 36px">
+<p style="font-size:30px;font-weight:900;color:#C9BFD9;letter-spacing:3px">3 · WHERE?</p><p style="font-size:26px;color:#8F84A3">¿Dónde vive?</p>
+<p style="font-size:36px;line-height:1.45">He / She lives in the <b>___</b>.</p>
+</div>
+</div>
+<div style="display:flex;gap:24px;align-items:center;background:#F2EBDD;color:#1B1229;border-radius:24px;padding:28px 40px">
+<p style="font-size:30px;font-weight:900;background:#FF7A1A;color:#1B1229;border-radius:16px;padding:8px 20px;white-space:nowrap">BONUS ’s</p>
+<p style="font-size:38px;line-height:1.3">Granny Bandage is <b>Count Fang’s</b> wife. <span style="color:#5A4E6E">· La abuela Bandage es la mujer del Conde Fang.</span></p>
+</div>
+
+</section>
+<section id="checklist" data-transition="fade" style="background:#140D20;color:#F2EBDD;font-family:'Nunito', Verdana, sans-serif;padding:88px 128px 104px;display:flex;flex-direction:column;gap:32px">
+<h2 style="font-family:'Creepster', 'Brush Script MT', cursive;font-size:96px;font-weight:400;line-height:1;color:#9BE35A">Your spooky poster: checklist</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:22px 36px">
+<div style="display:flex;gap:22px;align-items:center;background:#2B1B3D;border-radius:20px;padding:20px 28px"><p style="font-size:36px;font-weight:900;background:#9BE35A;color:#140D20;border-radius:14px;padding:2px 18px">1</p><div style="display:flex;flex-direction:column"><p style="font-size:32px;font-weight:800">Title + your monster name</p><p style="font-size:26px;color:#8F84A3">“My Spooky Family” y tu nombre de monstruo</p></div></div>
+<div style="display:flex;gap:22px;align-items:center;background:#2B1B3D;border-radius:20px;padding:20px 28px"><p style="font-size:36px;font-weight:900;background:#9BE35A;color:#140D20;border-radius:14px;padding:2px 18px">2</p><div style="display:flex;flex-direction:column"><p style="font-size:32px;font-weight:800">Family tree: 5 members + you</p><p style="font-size:26px;color:#8F84A3">Dibujo, nombre, parentesco y monstruo</p></div></div>
+<div style="display:flex;gap:22px;align-items:center;background:#2B1B3D;border-radius:20px;padding:20px 28px"><p style="font-size:36px;font-weight:900;background:#9BE35A;color:#140D20;border-radius:14px;padding:2px 18px">3</p><div style="display:flex;flex-direction:column"><p style="font-size:32px;font-weight:800">A card with 4 sentences for each</p><p style="font-size:26px;color:#8F84A3">Quién es · is… · has got… · dónde vive o cómo es</p></div></div>
+<div style="display:flex;gap:22px;align-items:center;background:#2B1B3D;border-radius:20px;padding:20px 28px"><p style="font-size:36px;font-weight:900;background:#9BE35A;color:#140D20;border-radius:14px;padding:2px 18px">4</p><div style="display:flex;flex-direction:column"><p style="font-size:32px;font-weight:800">At least two ’s</p><p style="font-size:26px;color:#8F84A3">She’s Count Fang’s daughter.</p></div></div>
+<div style="display:flex;gap:22px;align-items:center;background:#2B1B3D;border-radius:20px;padding:20px 28px"><p style="font-size:36px;font-weight:900;background:#9BE35A;color:#140D20;border-radius:14px;padding:2px 18px">5</p><div style="display:flex;flex-direction:column"><p style="font-size:32px;font-weight:800">Two “new” family words</p><p style="font-size:26px;color:#8F84A3">husband, wife, son, daughter, nephew, niece…</p></div></div>
+<div style="display:flex;gap:22px;align-items:center;background:#2B1B3D;border-radius:20px;padding:20px 28px"><p style="font-size:36px;font-weight:900;background:#9BE35A;color:#140D20;border-radius:14px;padding:2px 18px">6</p><div style="display:flex;flex-direction:column"><p style="font-size:32px;font-weight:800">One hair sentence in order</p><p style="font-size:26px;color:#8F84A3">long → wavy → purple hair</p></div></div>
+<div style="display:flex;gap:22px;align-items:center;background:#2B1B3D;border-radius:20px;padding:20px 28px"><p style="font-size:36px;font-weight:900;background:#9BE35A;color:#140D20;border-radius:14px;padding:2px 18px">7</p><div style="display:flex;flex-direction:column"><p style="font-size:32px;font-weight:800">Three rooms of the house</p><p style="font-size:26px;color:#8F84A3">attic, basement, kitchen…</p></div></div>
+<div style="display:flex;gap:22px;align-items:center;background:#FF7A1A;color:#140D20;border-radius:20px;padding:20px 28px"><p style="font-size:36px;font-weight:900;background:#140D20;color:#FF7A1A;border-radius:14px;padding:2px 18px">+</p><div style="display:flex;flex-direction:column"><p style="font-size:32px;font-weight:900">Colours and creepy details!</p><p style="font-size:26px;color:#3A1A05">Murciélagos, telarañas, calabazas…</p></div></div>
+</div>
+
+</section>
+<section id="poster" data-transition="fade" style="background:#140d20">
+  <div id="pa88f3764421dr0-d13d9d35" style="position:absolute; top:190px; left:96px; width:1380px; height:701px; display:flex; flex-direction:column; gap:14px; padding:24px 28px; background:#f3e9d2; border-radius:14px; box-shadow:0 16px 48px #000000">
+    <div style="display:flex; flex-direction:row; gap:20px; align-items:center; justify-content:space-between">
+      <div style="display:flex; flex-direction:row; gap:16px; align-items:center">
+        <p style="padding:2px 16px; font-family:Nunito, Verdana, sans-serif; font-size:28px; font-weight:900; color:#1b1229; background:#ff7a1a; border-radius:256px">1</p>
+        <p style="font-family:Creepster, 'Brush Script MT', serif; font-size:76px; line-height:1; color:#3a2358">My Spooky Family</p>
+      </div>
+      <p style="padding:6px 16px; font-family:Nunito, Verdana, sans-serif; font-size:24px; font-weight:800; color:#1b1229; border:3px dashed #3a2358; border-radius:12px">by Lobito, the werewolf</p>
+    </div>
+    <div style="display:grid; gap:18px; align-items:start; grid-template-columns:380px 1fr 380px">
+      <div style="display:flex; flex-direction:column; gap:14px">
+        <div style="display:flex; flex-direction:column; gap:4px; padding:12px 16px; background:#ffffff; border:3px solid #1b1229; border-radius:12px">
+          <p style="font-family:Nunito, Verdana, sans-serif; font-size:24px; font-weight:900; color:#b3202e">3 · Count Fang</p>
+          <p style="font-family:Nunito, Verdana, sans-serif; font-size:24px; line-height:1.3; color:#1b1229">This is my grandad, Count Fang. He’s a vampire. He’s old and tall. He has got short black hair. He lives in the basement.</p>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:4px; padding:12px 16px; background:#ffffff; border:3px solid #1b1229; border-radius:12px">
+          <p style="font-family:Nunito, Verdana, sans-serif; font-size:24px; font-weight:900; color:#4e8a1e">3 · Brujilda</p>
+          <p style="font-family:Nunito, Verdana, sans-serif; font-size:24px; line-height:1.3; color:#1b1229">This is my mum, Brujilda. She’s a witch. She’s tall and thin. She has got long wavy purple hair. She’s Count Fang’s daughter.</p>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:10px; align-items:center; padding:12px; border:3px dashed #8f84a3; border-radius:16px">
+        <p style="padding:2px 14px; font-family:Nunito, Verdana, sans-serif; font-size:24px; font-weight:900; color:#1b1229; background:#ff7a1a; border-radius:256px">2</p>
+        <div style="display:flex; flex-direction:row; gap:28px; justify-content:center">
+          <div style="display:flex; flex-direction:column; align-items:center">
+            <svg xmlns="http://www.w3.org/2000/svg" aria-label="Vampire" viewBox="0 0 120 120" style="width:72px; height:72px"><circle cx="60" cy="60" r="40" fill="#E9E4F0" stroke="#1B1229" stroke-width="4"/><path d="M22 54 C24 26 40 18 60 18 C80 18 96 26 98 54 C86 42 72 38 60 50 C48 38 34 42 22 54 Z" fill="#120B1C"/><circle cx="46" cy="62" r="6" fill="#B3202E"/><circle cx="74" cy="62" r="6" fill="#B3202E"/><polygon points="49,80 55,81 52,92" fill="#1B1229"/><polygon points="65,81 71,80 68,92" fill="#1B1229"/></svg>
+            <p style="font-family:Nunito, Verdana, sans-serif; font-size:24px; font-weight:900; color:#1b1229">Count Fang</p>
+            <p style="font-family:Nunito, Verdana, sans-serif; font-size:24px; color:#1b1229">grandad</p>
+          </div>
+          <div style="display:flex; flex-direction:column; align-items:center">
+            <svg xmlns="http://www.w3.org/2000/svg" aria-label="Mummy" viewBox="0 0 120 120" style="width:72px; height:72px"><rect x="24" y="12" width="72" height="98" rx="30" fill="#E8DCC0" stroke="#1B1229" stroke-width="4"/><path d="M24 30 L96 38 M24 46 L96 40 M24 78 L96 70 M24 94 L96 88" stroke="#B8A57E" stroke-width="5"/><rect x="24" y="52" width="72" height="16" fill="#1B1229"/><circle cx="46" cy="60" r="5" fill="#FFD27A"/><circle cx="74" cy="60" r="5" fill="#FFD27A"/></svg>
+            <p style="font-family:Nunito, Verdana, sans-serif; font-size:24px; font-weight:900; color:#1b1229">Granny B.</p>
+            <p style="font-family:Nunito, Verdana, sans-serif; font-size:24px; color:#1b1229">grandma</p>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:row; gap:22px; justify-content:center">
+          <div style="display:flex; flex-direction:column; align-items:center">
+            <svg xmlns="http://www.w3.org/2000/svg" aria-label="Witch" viewBox="0 0 120 120" style="width:72px; height:72px"><circle cx="60" cy="74" r="34" fill="#9BE35A" stroke="#1B1229" stroke-width="4"/><polygon points="60,2 34,52 86,52" fill="#120B1C"/><rect x="18" y="48" width="84" height="10" rx="5" fill="#120B1C"/><circle cx="48" cy="72" r="5" fill="#120B1C"/><circle cx="72" cy="72" r="5" fill="#120B1C"/><path d="M48 96 Q60 102 72 96" stroke="#120B1C" stroke-width="4" fill="none"/></svg>
+            <p style="font-family:Nunito, Verdana, sans-serif; font-size:24px; font-weight:900; color:#1b1229">Brujilda</p>
+            <p style="font-family:Nunito, Verdana, sans-serif; font-size:24px; color:#1b1229">mum</p>
+          </div>
+          <div style="display:flex; flex-direction:column; align-items:center">
+            <svg xmlns="http://www.w3.org/2000/svg" aria-label="Zombie" viewBox="0 0 120 120" style="width:72px; height:72px"><rect x="22" y="14" width="76" height="96" rx="26" fill="#8FB07A" stroke="#1B1229" stroke-width="4"/><path d="M22 40 L98 40 L98 30 C90 14 30 14 22 30 Z" fill="#3D2A1E"/><circle cx="44" cy="58" r="9" fill="#F2EBDD"/><circle cx="44" cy="58" r="4" fill="#120B1C"/><circle cx="76" cy="60" r="6" fill="#F2EBDD"/><path d="M40 90 L80 88" stroke="#120B1C" stroke-width="4"/></svg>
+            <p style="font-family:Nunito, Verdana, sans-serif; font-size:24px; font-weight:900; color:#1b1229">Pepe</p>
+            <p style="font-family:Nunito, Verdana, sans-serif; font-size:24px; color:#1b1229">dad</p>
+          </div>
+          <div style="display:flex; flex-direction:column; align-items:center">
+            <svg xmlns="http://www.w3.org/2000/svg" aria-label="One-eyed monster" viewBox="0 0 120 120" style="width:72px; height:72px"><path d="M14 110 C10 60 26 20 60 20 C94 20 110 60 106 110 Z" fill="#7A3FC2" stroke="#1B1229" stroke-width="4"/><circle cx="60" cy="56" r="22" fill="#F2EBDD"/><circle cx="60" cy="58" r="11" fill="#1B1229"/><path d="M36 88 Q60 104 84 88" stroke="#1B1229" stroke-width="5" fill="none"/></svg>
+            <p style="font-family:Nunito, Verdana, sans-serif; font-size:24px; font-weight:900; color:#1b1229">Cyclops</p>
+            <p style="font-family:Nunito, Verdana, sans-serif; font-size:24px; color:#1b1229">uncle</p>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:row; gap:22px; justify-content:center">
+          <div style="display:flex; flex-direction:column; align-items:center">
+            <svg xmlns="http://www.w3.org/2000/svg" aria-label="Werewolf" viewBox="0 0 120 120" style="width:72px; height:72px"><polygon points="20,10 46,40 24,52" fill="#6B4229"/><polygon points="100,10 74,40 96,52" fill="#6B4229"/><circle cx="60" cy="62" r="40" fill="#8A5A3B" stroke="#1B1229" stroke-width="4"/><ellipse cx="60" cy="84" rx="24" ry="18" fill="#C79A6E"/><ellipse cx="60" cy="74" rx="9" ry="6" fill="#120B1C"/><circle cx="44" cy="54" r="6" fill="#FFD23F"/><circle cx="76" cy="54" r="6" fill="#FFD23F"/></svg>
+            <p style="font-family:Nunito, Verdana, sans-serif; font-size:24px; font-weight:900; color:#1b1229">ME!</p>
+            <p style="font-family:Nunito, Verdana, sans-serif; font-size:24px; color:#1b1229">Lobito</p>
+          </div>
+          <div style="display:flex; flex-direction:column; align-items:center">
+            <svg xmlns="http://www.w3.org/2000/svg" aria-label="Ghost" viewBox="0 0 120 120" style="width:72px; height:72px"><path d="M20 112 L20 52 C20 24 38 8 60 8 C82 8 100 24 100 52 L100 112 L86 100 L73 112 L60 100 L47 112 L34 100 Z" fill="#FFFFFF" stroke="#1B1229" stroke-width="4"/><ellipse cx="46" cy="50" rx="8" ry="11" fill="#1B1229"/><ellipse cx="74" cy="50" rx="8" ry="11" fill="#1B1229"/><ellipse cx="60" cy="78" rx="9" ry="12" fill="#1B1229"/></svg>
+            <p style="font-family:Nunito, Verdana, sans-serif; font-size:24px; font-weight:900; color:#1b1229">Boo</p>
+            <p style="font-family:Nunito, Verdana, sans-serif; font-size:24px; color:#1b1229">sister</p>
+          </div>
+          <div style="display:flex; flex-direction:column; align-items:center">
+            <svg xmlns="http://www.w3.org/2000/svg" aria-label="Skeleton" viewBox="0 0 120 120" style="width:72px; height:72px"><path d="M60 8 C30 8 16 30 18 56 C19 70 28 78 34 82 L34 104 L86 104 L86 82 C92 78 101 70 102 56 C104 30 90 8 60 8 Z" fill="#FFFFFF" stroke="#1B1229" stroke-width="4"/><ellipse cx="42" cy="56" rx="12" ry="14" fill="#1B1229"/><ellipse cx="78" cy="56" rx="12" ry="14" fill="#1B1229"/><polygon points="60,70 53,84 67,84" fill="#1B1229"/></svg>
+            <p style="font-family:Nunito, Verdana, sans-serif; font-size:24px; font-weight:900; color:#1b1229">Skelly</p>
+            <p style="font-family:Nunito, Verdana, sans-serif; font-size:24px; color:#1b1229">cousin</p>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:14px">
+        <div style="display:flex; flex-direction:column; gap:4px; padding:12px 16px; background:#ffffff; border:3px solid #1b1229; border-radius:12px">
+          <p style="font-family:Nunito, Verdana, sans-serif; font-size:24px; font-weight:900; color:#7a3fc2">3 · Uncle Cyclops</p>
+          <p style="font-family:Nunito, Verdana, sans-serif; font-size:24px; line-height:1.3; color:#1b1229">This is my uncle, Cyclops. He’s a monster. He’s tall and strong. He has got short spiky orange hair. He’s Brujilda’s brother.</p>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:4px; padding:12px 16px; background:#ffffff; border:3px solid #1b1229; border-radius:12px">
+          <p style="font-family:Nunito, Verdana, sans-serif; font-size:24px; font-weight:900; color:#3a2358">3 · Little Boo</p>
+          <p style="font-family:Nunito, Verdana, sans-serif; font-size:24px; line-height:1.3; color:#1b1229">This is my sister, Little Boo. She’s a ghost. She’s short and naughty. She has got big black eyes. She lives in the attic.</p>
+        </div>
+      </div>
+    </div>
+    <p style="font-family:Nunito, Verdana, sans-serif; font-size:24px; font-weight:800; text-align:center; color:#5a4e6e">+ cards for Zombie Pepe, Granny Bandage and Skelly on the back or around the poster · 4 · bats, spiders, cobwebs…</p>
+  </div>
+  <div id="pa88f3764421dr1-d13d9d35" style="position:absolute; top:244px; left:1516px; width:308px; height:592px; display:flex; flex-direction:column; gap:22px">
+    <p style="font-family:Creepster, 'Brush Script MT', serif; font-size:64px; line-height:1; color:#9be35a">Like this!</p>
+    <div style="display:flex; flex-direction:row; gap:14px; align-items:start">
+      <p style="padding:2px 14px; font-family:Nunito, Verdana, sans-serif; font-size:26px; font-weight:900; color:#1b1229; background:#ff7a1a; border-radius:256px">1</p>
+      <p style="font-family:Nunito, Verdana, sans-serif; font-size:26px; line-height:1.3; color:#f2ebdd">Title + your monster name<br><span style="color:#8f84a3">Título y tu nombre</span></p>
+    </div>
+    <div style="display:flex; flex-direction:row; gap:14px; align-items:start">
+      <p style="padding:2px 14px; font-family:Nunito, Verdana, sans-serif; font-size:26px; font-weight:900; color:#1b1229; background:#ff7a1a; border-radius:256px">2</p>
+      <p style="font-family:Nunito, Verdana, sans-serif; font-size:26px; line-height:1.3; color:#f2ebdd">Family tree: drawing, name, family word<br><span style="color:#8f84a3">Árbol con dibujos y etiquetas</span></p>
+    </div>
+    <div style="display:flex; flex-direction:row; gap:14px; align-items:start">
+      <p style="padding:2px 14px; font-family:Nunito, Verdana, sans-serif; font-size:26px; font-weight:900; color:#1b1229; background:#ff7a1a; border-radius:256px">3</p>
+      <p style="font-family:Nunito, Verdana, sans-serif; font-size:26px; line-height:1.3; color:#f2ebdd">A card for each member<br><span style="color:#8f84a3">Una tarjeta por miembro</span></p>
+    </div>
+    <div style="display:flex; flex-direction:row; gap:14px; align-items:start">
+      <p style="padding:2px 14px; font-family:Nunito, Verdana, sans-serif; font-size:26px; font-weight:900; color:#1b1229; background:#ff7a1a; border-radius:256px">4</p>
+      <p style="font-family:Nunito, Verdana, sans-serif; font-size:26px; line-height:1.3; color:#f2ebdd">Creepy details!<br><span style="color:#8f84a3">Detalles terroríficos</span></p>
+    </div>
+  </div>
+  
+</section>
+<section id="steps" data-transition="fade" style="background:#1B1229;color:#F2EBDD;font-family:'Nunito', Verdana, sans-serif;padding:96px 128px 112px;display:flex;flex-direction:column;gap:40px">
+<h2 style="font-family:'Creepster', 'Brush Script MT', cursive;font-size:96px;font-weight:400;line-height:1;color:#FF7A1A">The spooky plan</h2>
+<div style="display:grid;grid-template-columns:repeat(4, 1fr);gap:28px;flex:1">
+<div style="display:flex;flex-direction:column;gap:16px;background:#2B1B3D;border-radius:24px;padding:36px 32px"><p style="font-family:'Creepster', 'Brush Script MT', cursive;font-size:96px;line-height:1;color:#9BE35A">1</p><h3 style="font-size:40px;font-weight:900">Meet the monsters</h3><p style="font-size:28px;line-height:1.4;color:#C9BFD9">Aprendemos las palabras: monstruos, familia, descripciones y la casa.</p></div>
+<div style="display:flex;flex-direction:column;gap:16px;background:#2B1B3D;border-radius:24px;padding:36px 32px"><p style="font-family:'Creepster', 'Brush Script MT', cursive;font-size:96px;line-height:1;color:#9BE35A">2</p><h3 style="font-size:40px;font-weight:900">Practise</h3><p style="font-size:28px;line-height:1.4;color:#C9BFD9">Practicamos la fórmula mágica de las 3 frases.</p></div>
+<div style="display:flex;flex-direction:column;gap:16px;background:#2B1B3D;border-radius:24px;padding:36px 32px"><p style="font-family:'Creepster', 'Brush Script MT', cursive;font-size:96px;line-height:1;color:#9BE35A">3</p><h3 style="font-size:40px;font-weight:900">Create</h3><p style="font-size:28px;line-height:1.4;color:#C9BFD9">Borrador, corrección y lámina final con tu dibujo.</p></div>
+<div style="display:flex;flex-direction:column;gap:16px;background:#FF7A1A;color:#140D20;border-radius:24px;padding:36px 32px"><p style="font-family:'Creepster', 'Brush Script MT', cursive;font-size:96px;line-height:1;color:#140D20">4</p><h3 style="font-size:40px;font-weight:900">Present!</h3><p style="font-size:28px;line-height:1.4;color:#3A1A05">La semana de Halloween jugamos a Guess who!</p></div>
+</div>
+
+</section>
+<section id="guesswho" data-transition="fade" style="background:radial-gradient(ellipse at 80% 50%, #3A2358 0%, #140D20 70%);color:#F2EBDD;font-family:'Nunito', Verdana, sans-serif;padding:96px 128px 112px;display:grid;grid-template-columns:1fr 420px;gap:64px;align-items:center">
+<div style="display:flex;flex-direction:column;gap:32px">
+<h2 style="font-family:'Creepster', 'Brush Script MT', cursive;font-size:120px;font-weight:400;line-height:1;color:#9BE35A">Guess who!</h2>
+<p style="font-size:38px;line-height:1.4">Read one member’s card. <b style="color:#FF7A1A">Don’t say the name!</b> The class guesses.<br><span style="font-size:30px;color:#8F84A3">Lee la tarjeta de un miembro sin decir su nombre. La clase adivina quién es.</span></p>
+<div style="display:flex;flex-direction:column;gap:12px;background:#F2EBDD;color:#1B1229;border-radius:24px;padding:32px 40px">
+<p style="font-size:38px;line-height:1.4">“She’s tall and thin. She has got long purple hair. She lives in the attic. <b>Who is she?</b>”</p>
+<p style="font-size:38px;font-weight:900;color:#7A3FC2">“It’s Brujilda!”</p>
+</div>
+</div>
+<svg aria-label="A big question mark" viewBox="0 0 200 300" width="200" height="300" style="width:400px;height:600px"><path d="M60 90 C60 40 140 30 150 80 C158 120 100 130 100 180 L100 200" stroke="#FF7A1A" stroke-width="34" fill="none" stroke-linecap="round"/><circle cx="100" cy="262" r="22" fill="#FF7A1A"/></svg>
+
+</section>
+<section id="rubric" data-transition="fade" style="background:#140D20;color:#F2EBDD;font-family:'Nunito', Verdana, sans-serif;padding:96px 128px 112px;display:flex;flex-direction:column;gap:40px">
+<h2 style="font-family:'Creepster', 'Brush Script MT', cursive;font-size:96px;font-weight:400;line-height:1;color:#FF7A1A">How I mark it</h2>
+<div style="display:grid;grid-template-columns:repeat(4, 1fr);gap:28px">
+<div style="display:flex;flex-direction:column;gap:12px;background:#2B1B3D;border-top:10px solid #FF7A1A;border-radius:24px;padding:32px"><p style="font-size:64px;font-weight:900;color:#FF7A1A">2.5</p><h3 style="font-size:36px;font-weight:900">Content</h3><p style="font-size:28px;line-height:1.4;color:#C9BFD9">Todos los miembros, con sus 3 frases.</p></div>
+<div style="display:flex;flex-direction:column;gap:12px;background:#2B1B3D;border-top:10px solid #9BE35A;border-radius:24px;padding:32px"><p style="font-size:64px;font-weight:900;color:#9BE35A">2.5</p><h3 style="font-size:36px;font-weight:900">Grammar</h3><p style="font-size:28px;line-height:1.4;color:#C9BFD9">to be, have got y el posesivo ’s bien usados.</p></div>
+<div style="display:flex;flex-direction:column;gap:12px;background:#2B1B3D;border-top:10px solid #C9BFD9;border-radius:24px;padding:32px"><p style="font-size:64px;font-weight:900;color:#C9BFD9">2.5</p><h3 style="font-size:36px;font-weight:900">Vocabulary</h3><p style="font-size:28px;line-height:1.4;color:#C9BFD9">Familia, descripciones y partes de la casa.</p></div>
+<div style="display:flex;flex-direction:column;gap:12px;background:#2B1B3D;border-top:10px solid #FFB347;border-radius:24px;padding:32px"><p style="font-size:64px;font-weight:900;color:#FFB347">2.5</p><h3 style="font-size:36px;font-weight:900">Creativity</h3><p style="font-size:28px;line-height:1.4;color:#C9BFD9">Dibujo, detalles y presentación.</p></div>
+</div>
+<p style="font-size:34px;line-height:1.4;color:#C9BFD9">Total: <b style="color:#F2EBDD">10 points</b> · Escribe bien, sé original y… ¡asústanos!</p>
+
+</section>
+<section id="ready" data-transition="fade" style="background:radial-gradient(ellipse at 50% 60%, #3A2358 0%, #1B1229 50%, #0F0A18 100%);color:#F2EBDD;font-family:'Nunito', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px">
+<svg aria-label="A grinning pumpkin" viewBox="0 0 120 110" width="120" height="110" style="width:300px;height:275px"><rect x="54" y="2" width="12" height="22" rx="4" fill="#4E8A1E"/><ellipse cx="38" cy="64" rx="32" ry="40" fill="#D9580B"/><ellipse cx="82" cy="64" rx="32" ry="40" fill="#D9580B"/><ellipse cx="60" cy="64" rx="34" ry="44" fill="#FF7A1A"/><polygon points="36,52 50,52 43,38" fill="#FFD27A"/><polygon points="70,52 84,52 77,38" fill="#FFD27A"/><path d="M34 74 L44 82 L52 74 L60 82 L68 74 L76 82 L86 74 Q60 100 34 74 Z" fill="#FFD27A"/></svg>
+<h1 style="font-family:'Creepster', 'Brush Script MT', cursive;font-size:150px;font-weight:400;line-height:1;color:#9BE35A;text-align:center;text-shadow:0px 0px 40px #4E8A1E">Let’s get spooky!</h1>
+<p style="font-size:40px;color:#C9BFD9;text-align:center">Are you ready? · ¿Estáis preparados?</p>
+
+</section>
+</div>
+<div class="ui">
+  <a class="btn" href="../../">← <span class="lbl">English Hub</span></a>
+  <div class="mid">
+    <button class="btn" id="prev" aria-label="Previous slide">‹</button>
+    <span class="count" id="count"></span>
+    <button class="btn" id="next" aria-label="Next slide">›</button>
+  </div>
+  <button class="btn" id="fs">⛶ <span class="lbl">Pantalla completa</span></button>
+</div>
+<script>
+(function(){
+  var stage=document.getElementById('stage'), slides=[].slice.call(stage.children), i=0;
+  var start=parseInt(location.hash.slice(1),10); if(start>0&&start<=slides.length) i=start-1;
+  function fit(){var s=Math.min(innerWidth/1920,(innerHeight-56)/1080);stage.style.transform='translate(-50%,calc(-50% - 22px)) scale('+s+')';stage.style.transformOrigin='center center';}
+  function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach(function(s,k){s.classList.toggle('on',k===i)});
+    document.getElementById('count').textContent=(i+1)+' / '+slides.length;document.getElementById('prog').style.width=((i+1)/slides.length*100)+'%';
+    history.replaceState(null,'','#'+(i+1));}
+  document.getElementById('prev').onclick=function(){show(i-1)};
+  document.getElementById('next').onclick=function(){show(i+1)};
+  document.getElementById('fs').onclick=function(){var d=document.documentElement;if(document.fullscreenElement)document.exitFullscreen();else if(d.requestFullscreen)d.requestFullscreen().catch(function(){});};
+  addEventListener('keydown',function(e){if(['ArrowRight','PageDown',' '].indexOf(e.key)>=0){e.preventDefault();show(i+1)}else if(['ArrowLeft','PageUp'].indexOf(e.key)>=0){e.preventDefault();show(i-1)}else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1);});
+  var x0=null;addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+  addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(i+(dx<0?1:-1));x0=null});
+  stage.addEventListener('click',function(e){if(e.target.closest('a'))return;show(i+(e.clientX>innerWidth/2?1:-1))});
+  addEventListener('resize',fit);fit();show(i);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ghost Tour Guides · English Hub</title>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Creepster&family=Rubik:wght@400;500;700&display=swap">
+<style>
+html,body{margin:0;height:100%;background:#0d0b18;overflow:hidden;font-family:Arial,Helvetica,sans-serif}
+.stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;box-shadow:0 20px 80px #000a;border-radius:6px;overflow:hidden;background:#fff}
+.stage *{box-sizing:border-box}
+.stage section{position:relative;width:1920px;height:1080px;overflow:hidden;box-sizing:border-box}
+.stage p,.stage h1,.stage h2,.stage h3,.stage ul,.stage ol{margin:0}
+.stage table{border-collapse:collapse;width:100%}
+.stage th,.stage td{padding:18px 24px;text-align:left;vertical-align:top;border-bottom:2px solid rgba(0,0,0,.12)}
+.stage th{font-weight:700}
+.stage img{max-width:none}
+</style>
+<style></style>
+<style>
+.stage > section:not(.on){display:none !important}
+.ui{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px max(14px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));font:700 15px/1 system-ui,sans-serif;color:#fff;z-index:5;pointer-events:none}
+.ui > *{pointer-events:auto}
+.btn{appearance:none;border:2px solid #ffffff55;background:#ffffff1a;color:#fff;border-radius:999px;padding:9px 16px;font:inherit;cursor:pointer;text-decoration:none;backdrop-filter:blur(6px)}
+.btn:hover{background:#ffffff33}
+.btn:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+.mid{display:flex;align-items:center;gap:10px}
+.count{min-width:70px;text-align:center;font-variant-numeric:tabular-nums;opacity:.85}
+.prog{position:fixed;left:0;top:0;height:4px;background:#ffd23f;z-index:6;transition:width .25s}
+@media (max-width:600px){.btn .lbl{display:none}}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<div class="stage" id="stage">
+<section id="cover" data-transition="fade" style="background:radial-gradient(ellipse at 75% 30%, #1d3442, #0f1a24 70%);color:#efe8da;font-family:'Rubik', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:36px">
+<img src="img/127ff58d286da5d44aebf3e1e321f70c.jpg" alt="Example tour poster: Jack the Ripper Night Walk" style="position:absolute;left:1150px;top:300px;width:640px;height:452px;object-fit:cover;border-radius:10px;border:8px solid #efe8da;transform:rotate(5deg);box-shadow:0px 24px 60px rgba(0,0,0,0.6)">
+<img src="img/507523437026e8843f806344155fb03a.jpg" alt="Example tour poster: Escape from the Rock" style="position:absolute;left:1080px;top:110px;width:600px;height:424px;object-fit:cover;border-radius:10px;border:8px solid #efe8da;transform:rotate(-4deg);box-shadow:0px 24px 60px rgba(0,0,0,0.6)">
+<p style="font-size:32px;font-weight:700;letter-spacing:6px;text-transform:uppercase;color:#f0a23a">3º ESO · Dark tourism project</p>
+<h1 style="font-family:'Creepster', Georgia, cursive;font-size:170px;font-weight:400;line-height:0.95;color:#f0a23a;width:900px">Ghost Tour Guides</h1>
+<p style="font-size:44px;line-height:1.3;width:880px">Create your own dark tour. Make a <b>poster</b> and record a <b>video</b> as tour guides.</p>
+<p style="position:absolute;left:128px;bottom:64px;font-size:40px;color:#9fc6d4;width:800px;font-family:'Caveat', cursive">Are you brave enough?</p>
+
+</section>
+<section id="mission" data-transition="fade" style="background:#f3ecdf;color:#0f1a24;font-family:'Rubik', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;gap:56px">
+<h2 style="font-family:'Creepster', Georgia, cursive;font-size:96px;font-weight:400;line-height:1.05;color:#b5541c">Your mission</h2>
+<p style="font-size:48px;line-height:1.35;width:1500px">Work <b>in your group</b>. Choose a real place with a dark history and create a <b>dark tour</b> for tourists.</p>
+<div style="display:flex;gap:40px">
+<div style="flex:1;background:#0f1a24;color:#efe8da;border-radius:20px;padding:48px;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:32px;font-weight:700;color:#f0a23a;letter-spacing:4px">TEACH</p>
+<p style="font-size:34px;line-height:1.4">Your tour teaches visitors about an important event, tragedy or part of history.</p>
+</div>
+<div style="flex:1;background:#0f1a24;color:#efe8da;border-radius:20px;padding:48px;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:32px;font-weight:700;color:#f0a23a;letter-spacing:4px">RESPECT</p>
+<p style="font-size:34px;line-height:1.4">Spooky and interesting, yes. But always <b>respectful</b> with the people who suffered there.</p>
+</div>
+</div>
+
+</section>
+<section id="products" data-transition="fade" style="background:#0f1a24;color:#efe8da;font-family:'Rubik', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;gap:56px">
+<h2 style="font-family:'Creepster', Georgia, cursive;font-size:96px;font-weight:400;line-height:1.05;color:#f0a23a">What you hand in</h2>
+<div style="display:flex;gap:48px">
+<div style="flex:1;background:#1c2b38;border-radius:24px;padding:56px;display:flex;flex-direction:column;gap:24px;border-top:12px solid #f0a23a">
+<p style="font-family:'Creepster', Georgia, cursive;font-size:120px;line-height:1;color:#f0a23a">1</p>
+<h3 style="font-size:56px;font-weight:700">The poster</h3>
+<p style="font-size:34px;line-height:1.4;color:#c9d6de">An infographic of your tour on a big <b>cartulina</b>: texts, photos, drawings and a QR code.</p>
+</div>
+<div style="flex:1;background:#1c2b38;border-radius:24px;padding:56px;display:flex;flex-direction:column;gap:24px;border-top:12px solid #6fb1c7">
+<p style="font-family:'Creepster', Georgia, cursive;font-size:120px;line-height:1;color:#6fb1c7">2</p>
+<h3 style="font-size:56px;font-weight:700">The video</h3>
+<p style="font-size:34px;line-height:1.4;color:#c9d6de">You are the tour guides! Explain your tour in English in <b>1 to 2 minutes</b>.</p>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;font-size:28px;color:#9fc6d4;width:1664px">Deadline: [__ / __ / ____]</p>
+
+</section>
+<section id="ex1" data-transition="fade" style="background:#0f1a24">
+  <img src="img/507523437026e8843f806344155fb03a.jpg" alt="Example poster: Escape from the Rock, a dark tour of Alcatraz" style="position:absolute; bottom:155.44px; left:112.07px; width:1166px; height:824px; border:6px solid #efe8da; border-radius:12px">
+  <p style="position:absolute; top:184px; left:254px; width:52px; height:52px; font-family:Rubik, Arial, sans-serif; font-size:30px; font-weight:700; line-height:1.7; text-align:center; color:#0f1a24; background:#f0a23a; border:4px solid #0f1a24; border-radius:256px">1</p>
+  <p style="position:absolute; top:333px; left:324px; width:52px; height:52px; font-family:Rubik, Arial, sans-serif; font-size:30px; font-weight:700; line-height:1.7; text-align:center; color:#0f1a24; background:#f0a23a; border:4px solid #0f1a24; border-radius:256px">2</p>
+  <p style="position:absolute; top:324px; left:1000px; width:52px; height:52px; font-family:Rubik, Arial, sans-serif; font-size:30px; font-weight:700; line-height:1.7; text-align:center; color:#0f1a24; background:#f0a23a; border:4px solid #0f1a24; border-radius:256px">3</p>
+  <p style="position:absolute; top:448px; left:347px; width:52px; height:52px; font-family:Rubik, Arial, sans-serif; font-size:30px; font-weight:700; line-height:1.7; text-align:center; color:#0f1a24; background:#f0a23a; border:4px solid #0f1a24; border-radius:256px">4</p>
+  <p style="position:absolute; top:613px; left:720px; width:52px; height:52px; font-family:Rubik, Arial, sans-serif; font-size:30px; font-weight:700; line-height:1.7; text-align:center; color:#0f1a24; background:#f0a23a; border:4px solid #0f1a24; border-radius:256px">5</p>
+  <p style="position:absolute; top:728px; left:347px; width:52px; height:52px; font-family:Rubik, Arial, sans-serif; font-size:30px; font-weight:700; line-height:1.7; text-align:center; color:#0f1a24; background:#f0a23a; border:4px solid #0f1a24; border-radius:256px">6</p>
+  <p style="position:absolute; top:629px; left:1046px; width:52px; height:52px; font-family:Rubik, Arial, sans-serif; font-size:30px; font-weight:700; line-height:1.7; text-align:center; color:#0f1a24; background:#f0a23a; border:4px solid #0f1a24; border-radius:256px">7</p>
+  <p style="position:absolute; top:810px; left:1011px; width:52px; height:52px; font-family:Rubik, Arial, sans-serif; font-size:30px; font-weight:700; line-height:1.7; text-align:center; color:#0f1a24; background:#f0a23a; border:4px solid #0f1a24; border-radius:256px">8</p>
+  <h2 style="position:absolute; top:120px; left:1340px; width:460px; font-family:Creepster, Georgia, serif; font-size:64px; font-weight:400; line-height:1.05; color:#f0a23a">Example 1</h2>
+  <div style="position:absolute; top:204.99px; left:1399.49px; width:460px; display:flex; flex-direction:column; gap:16px">
+    <p style="font-family:Rubik, Arial, sans-serif; font-size:30px; line-height:1.3; color:#efe8da"><span style="color:#f0a23a"><b>1</b></span> &nbsp;Tour <b>name</b></p>
+    <p style="font-family:Rubik, Arial, sans-serif; font-size:30px; line-height:1.3; color:#efe8da"><span style="color:#f0a23a"><b>2</b></span> &nbsp;<b>Place</b>: city, country</p>
+    <p style="font-family:Rubik, Arial, sans-serif; font-size:30px; line-height:1.3; color:#efe8da"><span style="color:#f0a23a"><b>3</b></span> &nbsp;A <b>photo</b> or drawing</p>
+    <p style="font-family:Rubik, Arial, sans-serif; font-size:30px; line-height:1.3; color:#efe8da"><span style="color:#f0a23a"><b>4</b></span> &nbsp;<b>What happened?</b></p>
+    <p style="font-family:Rubik, Arial, sans-serif; font-size:30px; line-height:1.3; color:#efe8da"><span style="color:#f0a23a"><b>5</b></span> &nbsp;<b>Why is it dark?</b></p>
+    <p style="font-family:Rubik, Arial, sans-serif; font-size:30px; line-height:1.3; color:#efe8da"><span style="color:#f0a23a"><b>6</b></span> &nbsp;<b>Rules</b> for visitors</p>
+    <p style="font-family:Rubik, Arial, sans-serif; font-size:30px; line-height:1.3; color:#efe8da"><span style="color:#f0a23a"><b>7</b></span> &nbsp;<b>Tour info</b>: day, time, price</p>
+    <p style="font-family:Rubik, Arial, sans-serif; font-size:30px; line-height:1.3; color:#efe8da"><span style="color:#f0a23a"><b>8</b></span> &nbsp;<b>QR code</b> to your video</p>
+  </div>
+  
+</section>
+<section id="ex2" data-transition="fade" style="background:#0f1a24;color:#efe8da;font-family:'Rubik', Arial, sans-serif;padding:96px 128px">
+<img src="img/127ff58d286da5d44aebf3e1e321f70c.jpg" alt="Example poster: Jack the Ripper Night Walk, a dark tour of Whitechapel" style="position:absolute;left:128px;top:128px;width:1166px;height:824px;object-fit:cover;border-radius:12px;border:6px solid #efe8da">
+<p style="position:absolute;left:1340px;top:128px;width:460px;font-size:28px;font-weight:700;letter-spacing:4px;color:#9fc6d4">EXAMPLE 2</p>
+<h2 style="position:absolute;left:1340px;top:180px;width:460px;font-family:'Creepster', Georgia, cursive;font-size:64px;font-weight:400;line-height:1.05;color:#f0a23a">Jack the Ripper Night Walk</h2>
+<div style="position:absolute;left:1340px;top:420px;width:460px;display:flex;flex-direction:column;gap:18px">
+<p style="font-size:30px;line-height:1.35;background:#1c2b38;border-radius:14px;padding:18px 22px;border-left:8px solid #f0a23a">A dark red cartulina for a crime story</p>
+<p style="font-size:30px;line-height:1.35;background:#1c2b38;border-radius:14px;padding:18px 22px;border-left:8px solid #f0a23a">Texts on paper notes, glued at an angle</p>
+<p style="font-size:30px;line-height:1.35;background:#1c2b38;border-radius:14px;padding:18px 22px;border-left:8px solid #f0a23a">A rule that shows respect for the victims</p>
+</div>
+
+</section>
+<section id="ex3" data-transition="fade" style="background:#0f1a24;color:#efe8da;font-family:'Rubik', Arial, sans-serif;padding:96px 128px">
+<img src="img/ab7387c49971aed6453fddb765af4f6f.jpg" alt="Example poster: Pompeii, the City under the Ash" style="position:absolute;left:128px;top:128px;width:1166px;height:824px;object-fit:cover;border-radius:12px;border:6px solid #efe8da">
+<p style="position:absolute;left:1340px;top:128px;width:460px;font-size:28px;font-weight:700;letter-spacing:4px;color:#9fc6d4">EXAMPLE 3</p>
+<h2 style="position:absolute;left:1340px;top:180px;width:460px;font-family:'Creepster', Georgia, cursive;font-size:64px;font-weight:400;line-height:1.05;color:#f0a23a">Pompeii: the City under the Ash</h2>
+<div style="position:absolute;left:1340px;top:420px;width:460px;display:flex;flex-direction:column;gap:18px">
+<p style="font-size:30px;line-height:1.35;background:#1c2b38;border-radius:14px;padding:18px 22px;border-left:8px solid #f0a23a">Not only ghosts: a natural disaster</p>
+<p style="font-size:30px;line-height:1.35;background:#1c2b38;border-radius:14px;padding:18px 22px;border-left:8px solid #f0a23a">The past simple tells the story: erupted, covered</p>
+<p style="font-size:30px;line-height:1.35;background:#1c2b38;border-radius:14px;padding:18px 22px;border-left:8px solid #f0a23a">Stickers and drawings make it fun</p>
+</div>
+
+</section>
+<section id="poster" data-section="What the poster and the video need" data-transition="fade" style="background:#0f1a24;color:#efe8da;font-family:'Rubik', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;gap:48px">
+<h2 style="font-family:'Creepster', Georgia, cursive;font-size:96px;font-weight:400;line-height:1.05;color:#f0a23a">Your poster must have…</h2>
+<div style="display:grid;grid-template-columns:repeat(4, 1fr);gap:28px">
+<div style="background:#1c2b38;border-radius:18px;padding:32px;display:flex;flex-direction:column;gap:10px;border-left:8px solid #f0a23a"><h3 style="font-size:34px;font-weight:700;color:#f0a23a">Tour name</h3><p style="font-size:28px;line-height:1.35;color:#c9d6de">Interesting but respectful</p></div>
+<div style="background:#1c2b38;border-radius:18px;padding:32px;display:flex;flex-direction:column;gap:10px;border-left:8px solid #f0a23a"><h3 style="font-size:34px;font-weight:700;color:#f0a23a">Place</h3><p style="font-size:28px;line-height:1.35;color:#c9d6de">City and country</p></div>
+<div style="background:#1c2b38;border-radius:18px;padding:32px;display:flex;flex-direction:column;gap:10px;border-left:8px solid #f0a23a"><h3 style="font-size:34px;font-weight:700;color:#f0a23a">What happened?</h3><p style="font-size:28px;line-height:1.35;color:#c9d6de">When + 2–3 sentences in the past</p></div>
+<div style="background:#1c2b38;border-radius:18px;padding:32px;display:flex;flex-direction:column;gap:10px;border-left:8px solid #f0a23a"><h3 style="font-size:34px;font-weight:700;color:#f0a23a">Why is it dark?</h3><p style="font-size:28px;line-height:1.35;color:#c9d6de">War, crime, prison, disaster…</p></div>
+<div style="background:#1c2b38;border-radius:18px;padding:32px;display:flex;flex-direction:column;gap:10px;border-left:8px solid #6fb1c7"><h3 style="font-size:34px;font-weight:700;color:#6fb1c7">3 rules</h3><p style="font-size:28px;line-height:1.35;color:#c9d6de">should, shouldn’t, must</p></div>
+<div style="background:#1c2b38;border-radius:18px;padding:32px;display:flex;flex-direction:column;gap:10px;border-left:8px solid #6fb1c7"><h3 style="font-size:34px;font-weight:700;color:#6fb1c7">Pictures</h3><p style="font-size:28px;line-height:1.35;color:#c9d6de">Photos, drawings or a map</p></div>
+<div style="background:#1c2b38;border-radius:18px;padding:32px;display:flex;flex-direction:column;gap:10px;border-left:8px solid #6fb1c7"><h3 style="font-size:34px;font-weight:700;color:#6fb1c7">Tour info</h3><p style="font-size:28px;line-height:1.35;color:#c9d6de">Day, time, meeting point, price</p></div>
+<div style="background:#1c2b38;border-radius:18px;padding:32px;display:flex;flex-direction:column;gap:10px;border-left:8px solid #6fb1c7"><h3 style="font-size:34px;font-weight:700;color:#6fb1c7">QR code</h3><p style="font-size:28px;line-height:1.35;color:#c9d6de">It opens your video</p></div>
+</div>
+
+</section>
+<section id="places" data-transition="fade" style="background:#0f1a24;color:#efe8da;font-family:'Rubik', Arial, sans-serif;padding:96px 128px;display:flex;flex-direction:column;gap:24px">
+<h2 style="font-family:'Creepster', Georgia, cursive;font-size:80px;font-weight:400;line-height:1.05;color:#f0a23a">Ideas for your tour</h2>
+<p style="font-size:28px;line-height:1.35;color:#c9d6de">Choose a place that is <b style="color:#f0a23a">not</b> in our Dark Tourism slides. Here are some ideas:</p>
+<div style="display:grid;grid-template-columns:repeat(4, 1fr);gap:18px">
+<div style="background:#1c2b38;border-radius:14px;padding:18px 22px;display:flex;flex-direction:column;gap:4px;border-left:8px solid #b5541c"><h3 style="font-size:28px;font-weight:700;color:#f0a23a">Mauthausen</h3><p style="font-size:24px;line-height:1.3;color:#c9d6de">Austria · Nazi camp with thousands of Spanish prisoners</p></div>
+<div style="background:#1c2b38;border-radius:14px;padding:18px 22px;display:flex;flex-direction:column;gap:4px;border-left:8px solid #b5541c"><h3 style="font-size:28px;font-weight:700;color:#f0a23a">Dachau</h3><p style="font-size:24px;line-height:1.3;color:#c9d6de">Germany · the first Nazi concentration camp, 1933</p></div>
+<div style="background:#1c2b38;border-radius:14px;padding:18px 22px;display:flex;flex-direction:column;gap:4px;border-left:8px solid #b5541c"><h3 style="font-size:28px;font-weight:700;color:#f0a23a">Anne Frank House</h3><p style="font-size:24px;line-height:1.3;color:#c9d6de">Amsterdam · a family hid here from 1942 to 1944</p></div>
+<div style="background:#1c2b38;border-radius:14px;padding:18px 22px;display:flex;flex-direction:column;gap:4px;border-left:8px solid #b5541c"><h3 style="font-size:28px;font-weight:700;color:#f0a23a">Pearl Harbor</h3><p style="font-size:24px;line-height:1.3;color:#c9d6de">Hawaii, USA · the attack of 7 December 1941</p></div>
+<div style="background:#1c2b38;border-radius:14px;padding:18px 22px;display:flex;flex-direction:column;gap:4px;border-left:8px solid #6fb1c7"><h3 style="font-size:28px;font-weight:700;color:#6fb1c7">Salem</h3><p style="font-size:24px;line-height:1.3;color:#c9d6de">USA · the witch trials of 1692</p></div>
+<div style="background:#1c2b38;border-radius:14px;padding:18px 22px;display:flex;flex-direction:column;gap:4px;border-left:8px solid #6fb1c7"><h3 style="font-size:28px;font-weight:700;color:#6fb1c7">Bran Castle</h3><p style="font-size:24px;line-height:1.3;color:#c9d6de">Romania · known as “Dracula’s Castle”</p></div>
+<div style="background:#1c2b38;border-radius:14px;padding:18px 22px;display:flex;flex-direction:column;gap:4px;border-left:8px solid #6fb1c7"><h3 style="font-size:28px;font-weight:700;color:#6fb1c7">Sedlec Ossuary</h3><p style="font-size:24px;line-height:1.3;color:#c9d6de">Czech Republic · a chapel decorated with human bones</p></div>
+<div style="background:#1c2b38;border-radius:14px;padding:18px 22px;display:flex;flex-direction:column;gap:4px;border-left:8px solid #6fb1c7"><h3 style="font-size:28px;font-weight:700;color:#6fb1c7">Edinburgh’s vaults</h3><p style="font-size:24px;line-height:1.3;color:#c9d6de">Scotland · dark rooms under the city, full of ghost stories</p></div>
+<div style="background:#1c2b38;border-radius:14px;padding:18px 22px;display:flex;flex-direction:column;gap:4px;border-left:8px solid #efe8da"><h3 style="font-size:28px;font-weight:700;color:#efe8da">Eastern State Penitentiary</h3><p style="font-size:24px;line-height:1.3;color:#c9d6de">USA · prison from 1829 to 1971</p></div>
+<div style="background:#1c2b38;border-radius:14px;padding:18px 22px;display:flex;flex-direction:column;gap:4px;border-left:8px solid #efe8da"><h3 style="font-size:28px;font-weight:700;color:#efe8da">Robben Island</h3><p style="font-size:24px;line-height:1.3;color:#c9d6de">South Africa · Nelson Mandela was a prisoner here for 18 years</p></div>
+<div style="background:#1c2b38;border-radius:14px;padding:18px 22px;display:flex;flex-direction:column;gap:4px;border-left:8px solid #efe8da"><h3 style="font-size:28px;font-weight:700;color:#efe8da">Belchite</h3><p style="font-size:24px;line-height:1.3;color:#c9d6de">Spain · a village destroyed in the Civil War, 1937</p></div>
+<div style="background:#1c2b38;border-radius:14px;padding:18px 22px;display:flex;flex-direction:column;gap:4px;border-left:8px solid #efe8da"><h3 style="font-size:28px;font-weight:700;color:#efe8da">Hashima Island</h3><p style="font-size:24px;line-height:1.3;color:#c9d6de">Japan · a mining island, empty since 1974</p></div>
+</div>
+<p style="font-size:26px;line-height:1.35;color:#f0a23a">Camps and memorials: no spooky decorations. Only respect. &nbsp;<span style="color:#9fc6d4">Every place is in your dossier.</span></p>
+
+</section>
+<section id="dossier" data-transition="fade" style="background:#f3ecdf;color:#0f1a24;font-family:'Rubik', Arial, sans-serif;padding:110px 128px;display:flex;flex-direction:column;gap:40px">
+<h2 style="font-family:'Creepster', Georgia, cursive;font-weight:400;font-size:96px;line-height:1.05;color:#b5541c">Read about your place</h2>
+<p style="font-size:40px;line-height:1.35;width:1600px">All the information is in the <b>Dark Places dossier</b>. One page for each place. <b>You don’t need the internet.</b></p>
+<div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:26px">
+<div style="background:#ffffff;border:3px solid #0f1a24;border-radius:18px;padding:32px;display:flex;flex-direction:column;gap:10px"><p style="font-size:30px;font-weight:700;color:#b5541c">The story</p><p style="font-size:28px;line-height:1.4">What happened, in the <b>past simple</b>. The verbs in orange are in the past.</p></div>
+<div style="background:#ffffff;border:3px solid #0f1a24;border-radius:18px;padding:32px;display:flex;flex-direction:column;gap:10px"><p style="font-size:30px;font-weight:700;color:#b5541c">The place today</p><p style="font-size:28px;line-height:1.4">What it is now and what visitors can see, in the <b>present</b>.</p></div>
+<div style="background:#ffffff;border:3px solid #0f1a24;border-radius:18px;padding:32px;display:flex;flex-direction:column;gap:10px"><p style="font-size:30px;font-weight:700;color:#b5541c">Key words + questions</p><p style="font-size:28px;line-height:1.4">Words in English and Spanish, interesting facts and 4 questions.</p></div>
+</div>
+<p style="font-size:34px;line-height:1.35;color:#2c6a80">Read it <b>twice</b>. Answer the questions. Then take notes.</p>
+
+</section>
+<section id="notes" data-transition="fade" style="background:#0f1a24;color:#efe8da;font-family:'Rubik', Arial, sans-serif;padding:110px 128px;display:flex;flex-direction:column;gap:44px">
+<h2 style="font-family:'Creepster', Georgia, cursive;font-weight:400;font-size:96px;line-height:1.05;color:#f0a23a">Take notes, not sentences</h2>
+<div style="display:flex;gap:44px">
+<div style="flex:1;background:#1c2b38;border-radius:20px;padding:44px;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:30px;font-weight:700;color:#6fb1c7;letter-spacing:3px">YES ✔</p>
+<p style="font-size:34px;line-height:1.4">Key words, names and dates</p>
+<p style="font-size:30px;line-height:1.4;color:#c9d6de;font-family:'Caveat', cursive;font-size:46px">1938 · Austria · quarry · 186 steps · Spanish prisoners</p>
+<p style="font-size:30px;line-height:1.4">Write your own sentences later, in class</p>
+</div>
+<div style="flex:1;background:#1c2b38;border-radius:20px;padding:44px;display:flex;flex-direction:column;gap:16px;border:3px solid #b5541c">
+<p style="font-size:30px;font-weight:700;color:#e07a4a;letter-spacing:3px">NO ✘</p>
+<p style="font-size:34px;line-height:1.4">Copy full sentences from the text</p>
+<p style="font-size:34px;line-height:1.4">Copy and paste from the internet</p>
+<p style="font-size:34px;line-height:1.4">Ask an AI to write it for you</p>
+</div>
+</div>
+<p style="font-size:32px;line-height:1.4">Use the <b style="color:#f0a23a">group worksheet</b>: notes → draft → poster. I check each step. ✔</p>
+
+</section>
+<section id="language" data-transition="fade" style="background:#f3ecdf;color:#0f1a24;font-family:'Rubik', Arial, sans-serif;padding:96px 128px;display:flex;flex-direction:column;gap:22px">
+<h2 style="font-family:'Creepster', Georgia, cursive;font-weight:400;font-size:96px;line-height:1.05;color:#b5541c">Language for your tour</h2>
+<div style="display:flex;gap:28px;align-items:center;background:#ffffff;border:3px solid #0f1a24;border-radius:16px;padding:22px 30px"><p style="flex:none;width:330px;font-size:32px;font-weight:700">The place today</p><p style="flex:none;width:250px;font-size:26px;font-weight:700;color:#ffffff;background:#2c6a80;border-radius:30px;padding:8px 18px;text-align:center">present</p><p style="font-size:29px;line-height:1.35;font-style:italic">Our tour is in… It is a museum. Visitors can see…</p></div>
+<div style="display:flex;gap:28px;align-items:center;background:#ffffff;border:3px solid #0f1a24;border-radius:16px;padding:22px 30px"><p style="flex:none;width:330px;font-size:32px;font-weight:700">What happened?</p><p style="flex:none;width:250px;font-size:26px;font-weight:700;color:#ffffff;background:#b5541c;border-radius:30px;padding:8px 18px;text-align:center">past simple</p><p style="font-size:29px;line-height:1.35;font-style:italic">In 1942, the family hid… There were… Many people died…</p></div>
+<div style="display:flex;gap:28px;align-items:center;background:#ffffff;border:3px solid #0f1a24;border-radius:16px;padding:22px 30px"><p style="flex:none;width:330px;font-size:32px;font-weight:700">Why visit it?</p><p style="flex:none;width:250px;font-size:26px;font-weight:700;color:#ffffff;background:#2c6a80;border-radius:30px;padding:8px 18px;text-align:center">superlatives</p><p style="font-size:29px;line-height:1.35;font-style:italic">It is one of the most famous… the oldest… the darkest…</p></div>
+<div style="display:flex;gap:28px;align-items:center;background:#ffffff;border:3px solid #0f1a24;border-radius:16px;padding:22px 30px"><p style="flex:none;width:330px;font-size:32px;font-weight:700">Rules</p><p style="flex:none;width:250px;font-size:26px;font-weight:700;color:#ffffff;background:#0f1a24;border-radius:30px;padding:8px 18px;text-align:center">should / must</p><p style="font-size:29px;line-height:1.35;font-style:italic">Visitors should… shouldn’t… must… Please… Don’t…</p></div>
+<div style="display:flex;gap:28px;align-items:center;background:#ffffff;border:3px solid #0f1a24;border-radius:16px;padding:22px 30px"><p style="flex:none;width:330px;font-size:32px;font-weight:700">Tour info</p><p style="flex:none;width:250px;font-size:26px;font-weight:700;color:#ffffff;background:#2c6a80;border-radius:30px;padding:8px 18px;text-align:center">present</p><p style="font-size:29px;line-height:1.35;font-style:italic">The tour starts at 8 pm. It costs €10. We meet at…</p></div>
+
+</section>
+<section id="pastsimple" data-transition="fade" style="background:#0f1a24;color:#efe8da;font-family:'Rubik', Arial, sans-serif;padding:96px 128px;display:flex;flex-direction:column;gap:34px">
+<div style="display:flex;align-items:baseline;gap:30px"><h2 style="font-family:'Creepster', Georgia, cursive;font-weight:400;font-size:96px;line-height:1.05;color:#f0a23a">Past simple toolbox</h2><p style="font-size:30px;color:#9fc6d4">for “What happened?” · Unit 1</p></div>
+<div style="display:flex;gap:30px">
+<div style="flex:1;background:#1c2b38;border-radius:18px;padding:34px;display:flex;flex-direction:column;gap:12px">
+<p style="font-size:28px;font-weight:700;color:#6fb1c7;letter-spacing:3px">REGULAR: -ED</p>
+<p style="font-size:32px;line-height:1.5">open → open<b style="color:#f0a23a">ed</b><br>live → live<b style="color:#f0a23a">d</b><br>die → die<b style="color:#f0a23a">d</b><br>attack → attack<b style="color:#f0a23a">ed</b><br>escape → escape<b style="color:#f0a23a">d</b><br>close → close<b style="color:#f0a23a">d</b></p>
+</div>
+<div style="flex:1;background:#1c2b38;border-radius:18px;padding:34px;display:flex;flex-direction:column;gap:12px">
+<p style="font-size:28px;font-weight:700;color:#6fb1c7;letter-spacing:3px">IRREGULAR</p>
+<p style="font-size:32px;line-height:1.5">be → <b style="color:#f0a23a">was / were</b><br>build → <b style="color:#f0a23a">built</b><br>become → <b style="color:#f0a23a">became</b><br>send → <b style="color:#f0a23a">sent</b><br>hide → <b style="color:#f0a23a">hid</b><br>find → <b style="color:#f0a23a">found</b></p>
+</div>
+<div style="flex:1.25;background:#efe8da;color:#0f1a24;border-radius:18px;padding:34px;display:flex;flex-direction:column;gap:14px">
+<p style="font-size:28px;font-weight:700;color:#b5541c;letter-spacing:3px">TELL THE STORY</p>
+<p style="font-size:30px;line-height:1.45"><b>In</b> 1937… <b>First</b>… <b>Then</b>… <b>After that</b>… <b>Finally</b>…</p>
+<p style="font-size:30px;line-height:1.45"><b>There was</b> a battle. <b>There were</b> many prisoners.</p>
+<p style="font-size:30px;line-height:1.45">They <b>didn’t</b> have food. People <b>couldn’t</b> escape.</p>
+</div>
+</div>
+
+</section>
+<section id="video" data-transition="fade" style="display:flex; flex-direction:column; gap:44px; padding:128px; background:radial-gradient(ellipse at 30% 40%, #1d3442 0%, #0f1a24 70%)">
+  <h2 style="font-family:Creepster, Georgia, serif; font-size:96px; font-weight:400; line-height:1.05; color:#f0a23a">Your video: be the guides!</h2>
+  <div style="display:flex; flex-direction:row; gap:40px">
+    <div style="display:flex; flex-direction:column; gap:14px; flex:1">
+      <p style="font-family:Creepster, Georgia, serif; font-size:96px; line-height:1; color:#6fb1c7">1–2 min</p>
+      <p style="font-family:Rubik, Arial, sans-serif; font-size:32px; line-height:1.4; color:#efe8da">Everybody in the group speaks. Say what is on your poster, but <b>speak</b>, don’t just read.</p>
+      <p style="font-family:Rubik, Arial, sans-serif; font-size:30px; line-height:1.45; color:#c9d6de">Look at the camera · speak slowly · film in a quiet place · spooky music is a bonus!</p>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:10px; flex:1; padding:40px; background:#1c2b38; border-radius:20px">
+      <p style="font-family:Rubik, Arial, sans-serif; font-size:28px; font-weight:700; letter-spacing:3px; color:#f0a23a">YOUR SCRIPT</p>
+      <p style="font-family:Rubik, Arial, sans-serif; font-size:28px; line-height:1.4; color:#efe8da"><b>Welcome</b> to… We’re… and we’re your guides.</p>
+      <p style="font-family:Rubik, Arial, sans-serif; font-size:28px; line-height:1.4; color:#efe8da"><b>We are in</b>… (city, country).</p>
+      <p style="font-family:Rubik, Arial, sans-serif; font-size:28px; line-height:1.4; color:#efe8da"><b>In</b> 1888, … happened here.</p>
+      <p style="font-family:Rubik, Arial, sans-serif; font-size:28px; line-height:1.4; color:#efe8da"><b>It is dark</b> because…</p>
+      <p style="font-family:Rubik, Arial, sans-serif; font-size:28px; line-height:1.4; color:#efe8da"><b>Rules:</b> please… you mustn’t…</p>
+      <p style="font-family:Rubik, Arial, sans-serif; font-size:28px; line-height:1.4; color:#efe8da"><b>Thank you!</b> Enjoy the tour… if you dare!</p>
+    </div>
+  </div>
+  
+</section>
+<section id="qr" data-transition="fade" style="background:#f3ecdf;color:#0f1a24;font-family:'Rubik', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;gap:48px">
+<h2 style="font-family:'Creepster', Georgia, cursive;font-size:96px;font-weight:400;line-height:1.05;color:#b5541c">Put your video on the poster</h2>
+<div style="display:flex;gap:24px">
+<div style="flex:1;background:#ffffff;border:3px solid #0f1a24;border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:8px"><p style="font-family:'Creepster', Georgia, cursive;font-size:64px;line-height:1;color:#b5541c">1</p><h3 style="font-size:32px;font-weight:700">Record</h3><p style="font-size:26px;line-height:1.35;color:#4d5b66">With a phone or a tablet</p></div>
+<div style="flex:1;background:#ffffff;border:3px solid #0f1a24;border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:8px"><p style="font-family:'Creepster', Georgia, cursive;font-size:64px;line-height:1;color:#b5541c">2</p><h3 style="font-size:32px;font-weight:700">Upload</h3><p style="font-size:26px;line-height:1.35;color:#4d5b66">To your school Google Drive</p></div>
+<div style="flex:1;background:#ffffff;border:3px solid #0f1a24;border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:8px"><p style="font-family:'Creepster', Georgia, cursive;font-size:64px;line-height:1;color:#b5541c">3</p><h3 style="font-size:32px;font-weight:700">Share</h3><p style="font-size:26px;line-height:1.35;color:#4d5b66">Copy the link (anyone with the link)</p></div>
+<div style="flex:1;background:#ffffff;border:3px solid #0f1a24;border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:8px"><p style="font-family:'Creepster', Georgia, cursive;font-size:64px;line-height:1;color:#b5541c">4</p><h3 style="font-size:32px;font-weight:700">Make a QR</h3><p style="font-size:26px;line-height:1.35;color:#4d5b66">Paste the link in a free QR generator</p></div>
+<div style="flex:1;background:#0f1a24;color:#efe8da;border:3px solid #0f1a24;border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:8px"><p style="font-family:'Creepster', Georgia, cursive;font-size:64px;line-height:1;color:#f0a23a">5</p><h3 style="font-size:32px;font-weight:700">Glue it</h3><p style="font-size:26px;line-height:1.35;color:#c9d6de">Print it and stick it on the poster</p></div>
+</div>
+<p style="font-size:34px;line-height:1.4;width:1500px">Also hand in your video on <b>Google Classroom</b>. Before printing, scan the QR to check that it works!</p>
+
+</section>
+<section id="steps" data-section="How to do it and how it is marked" data-transition="fade" style="background:#f3ecdf;color:#0f1a24;font-family:'Rubik', Arial, sans-serif;padding:100px 128px;display:flex;flex-direction:column;gap:36px">
+<h2 style="font-family:'Creepster', Georgia, cursive;font-weight:400;font-size:96px;line-height:1.05;color:#b5541c">Step by step</h2>
+<div style="display:grid;grid-template-columns:repeat(4, 1fr);gap:24px">
+<div style="background:#ffffff;color:#0f1a24;border:3px solid #0f1a24;border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:6px"><p style="font-family:'Creepster', Georgia, cursive;font-weight:400;font-size:56px;line-height:1;color:#b5541c">1</p><h3 style="font-size:30px;font-weight:700">Choose a place</h3><p style="font-size:24px;line-height:1.3;color:#4d5b66">One per group</p></div>
+<div style="background:#ffffff;color:#0f1a24;border:3px solid #0f1a24;border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:6px"><p style="font-family:'Creepster', Georgia, cursive;font-weight:400;font-size:56px;line-height:1;color:#b5541c">2</p><h3 style="font-size:30px;font-weight:700">Read and take notes</h3><p style="font-size:24px;line-height:1.3;color:#4d5b66">Dossier + worksheet page 1</p><p style="font-size:24px;font-weight:700;color:#2c6a80">✔ Teacher check</p></div>
+<div style="background:#ffffff;color:#0f1a24;border:3px solid #0f1a24;border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:6px"><p style="font-family:'Creepster', Georgia, cursive;font-weight:400;font-size:56px;line-height:1;color:#b5541c">3</p><h3 style="font-size:30px;font-weight:700">Write the present parts</h3><p style="font-size:24px;line-height:1.3;color:#4d5b66">Today, why visit, rules, tour info</p></div>
+<div style="background:#0f1a24;color:#efe8da;border:3px solid #0f1a24;border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:6px"><p style="font-family:'Creepster', Georgia, cursive;font-weight:400;font-size:56px;line-height:1;color:#f0a23a">4</p><h3 style="font-size:30px;font-weight:700">Write “What happened?”</h3><p style="font-size:24px;line-height:1.3;color:#c9d6de">In the past, after Unit 1</p><p style="font-size:24px;font-weight:700;color:#6fb1c7">✔ Teacher check</p></div>
+<div style="background:#ffffff;color:#0f1a24;border:3px solid #0f1a24;border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:6px"><p style="font-family:'Creepster', Georgia, cursive;font-weight:400;font-size:56px;line-height:1;color:#b5541c">5</p><h3 style="font-size:30px;font-weight:700">Make the poster</h3><p style="font-size:24px;line-height:1.3;color:#4d5b66">Cartulina, photos, colours</p></div>
+<div style="background:#ffffff;color:#0f1a24;border:3px solid #0f1a24;border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:6px"><p style="font-family:'Creepster', Georgia, cursive;font-weight:400;font-size:56px;line-height:1;color:#b5541c">6</p><h3 style="font-size:30px;font-weight:700">Write the video script</h3><p style="font-size:24px;line-height:1.3;color:#4d5b66">Worksheet page 3</p><p style="font-size:24px;font-weight:700;color:#2c6a80">✔ Teacher check</p></div>
+<div style="background:#ffffff;color:#0f1a24;border:3px solid #0f1a24;border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:6px"><p style="font-family:'Creepster', Georgia, cursive;font-weight:400;font-size:56px;line-height:1;color:#b5541c">7</p><h3 style="font-size:30px;font-weight:700">Record + QR</h3><p style="font-size:24px;line-height:1.3;color:#4d5b66">Speak, don’t read</p></div>
+<div style="background:#ffffff;color:#0f1a24;border:3px solid #0f1a24;border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:6px"><p style="font-family:'Creepster', Georgia, cursive;font-weight:400;font-size:56px;line-height:1;color:#b5541c">8</p><h3 style="font-size:30px;font-weight:700">Present your tour</h3><p style="font-size:24px;line-height:1.3;color:#4d5b66">Be ready for my question!</p></div>
+</div>
+
+</section>
+<section id="marks" data-transition="fade" style="background:#0f1a24;color:#efe8da;font-family:'Rubik', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:48px">
+<h2 style="font-family:'Creepster', Georgia, cursive;font-size:96px;font-weight:400;line-height:1.05;color:#f0a23a">How you are marked</h2>
+<div style="display:grid;grid-template-columns:repeat(5, 1fr);gap:24px">
+<div style="background:#1c2b38;border-radius:18px;padding:30px;display:flex;flex-direction:column;gap:8px"><p style="font-size:28px;font-weight:700;color:#f0a23a">A</p><p style="font-size:30px;line-height:1.3">Content</p><p style="font-size:24px;line-height:1.35;color:#c9d6de">All the parts</p></div>
+<div style="background:#1c2b38;border-radius:18px;padding:30px;display:flex;flex-direction:column;gap:8px"><p style="font-size:28px;font-weight:700;color:#f0a23a">B</p><p style="font-size:30px;line-height:1.3">Writing</p><p style="font-size:24px;line-height:1.35;color:#c9d6de">Grammar and vocabulary</p></div>
+<div style="background:#1c2b38;border-radius:18px;padding:30px;display:flex;flex-direction:column;gap:8px"><p style="font-size:28px;font-weight:700;color:#f0a23a">C</p><p style="font-size:30px;line-height:1.3">Poster</p><p style="font-size:24px;line-height:1.35;color:#c9d6de">Creative and clear</p></div>
+<div style="background:#1c2b38;border-radius:18px;padding:30px;display:flex;flex-direction:column;gap:8px"><p style="font-size:28px;font-weight:700;color:#6fb1c7">D</p><p style="font-size:30px;line-height:1.3">Video</p><p style="font-size:24px;line-height:1.35;color:#c9d6de">Speaking</p></div>
+<div style="background:#1c2b38;border-radius:18px;padding:30px;display:flex;flex-direction:column;gap:8px"><p style="font-size:28px;font-weight:700;color:#6fb1c7">E</p><p style="font-size:30px;line-height:1.3">Teamwork</p><p style="font-size:24px;line-height:1.35;color:#c9d6de">Everyone works</p></div>
+</div>
+<p style="font-size:40px;line-height:1.35">Each part: <b style="color:#f0a23a">1 to 10</b>. Your final mark is the <b style="color:#f0a23a">average</b>.</p>
+<p style="position:absolute;left:128px;bottom:64px;font-size:28px;color:#9fc6d4;width:1664px">Be creative, be respectful… and enjoy the tour!</p>
+
+</section>
+</div>
+<div class="ui">
+  <a class="btn" href="../../">← <span class="lbl">English Hub</span></a>
+  <div class="mid">
+    <button class="btn" id="prev" aria-label="Previous slide">‹</button>
+    <span class="count" id="count"></span>
+    <button class="btn" id="next" aria-label="Next slide">›</button>
+  </div>
+  <button class="btn" id="fs">⛶ <span class="lbl">Pantalla completa</span></button>
+</div>
+<script>
+(function(){
+  var stage=document.getElementById('stage'), slides=[].slice.call(stage.children), i=0;
+  var start=parseInt(location.hash.slice(1),10); if(start>0&&start<=slides.length) i=start-1;
+  function fit(){var s=Math.min(innerWidth/1920,(innerHeight-56)/1080);stage.style.transform='translate(-50%,calc(-50% - 22px)) scale('+s+')';stage.style.transformOrigin='center center';}
+  function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach(function(s,k){s.classList.toggle('on',k===i)});
+    document.getElementById('count').textContent=(i+1)+' / '+slides.length;document.getElementById('prog').style.width=((i+1)/slides.length*100)+'%';
+    history.replaceState(null,'','#'+(i+1));}
+  document.getElementById('prev').onclick=function(){show(i-1)};
+  document.getElementById('next').onclick=function(){show(i+1)};
+  document.getElementById('fs').onclick=function(){var d=document.documentElement;if(document.fullscreenElement)document.exitFullscreen();else if(d.requestFullscreen)d.requestFullscreen().catch(function(){});};
+  addEventListener('keydown',function(e){if(['ArrowRight','PageDown',' '].indexOf(e.key)>=0){e.preventDefault();show(i+1)}else if(['ArrowLeft','PageUp'].indexOf(e.key)>=0){e.preventDefault();show(i-1)}else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1);});
+  var x0=null;addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+  addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(i+(dx<0?1:-1));x0=null});
+  stage.addEventListener('click',function(e){if(e.target.closest('a'))return;show(i+(e.clientX>innerWidth/2?1:-1))});
+  addEventListener('resize',fit);fit();show(i);
+})();
+</script>
+</body>
+</html>
