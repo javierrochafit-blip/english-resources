@@ -180,3 +180,12 @@ p { margin: 0; }
 .foot-in { max-width: 1160px; margin: 0 auto; padding: 22px max(18px, env(safe-area-inset-right)) calc(22px + env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left)); display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; color: var(--muted); font-weight: 600; font-size: .9rem; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+
+/* Nombre largo en la cabecera */
+.logo span:last-child, .topnav a { white-space: nowrap; }
+@media (max-width: 560px) {
+  .logo { font-size: 1.05rem; gap: 8px; }
+  .logo-mark { width: 30px; height: 30px; font-size: 1.05rem; }
+  .topnav a { padding: 6px 8px; font-size: .85rem; }
+}
+@media (max-width: 360px) { .topnav { display: none; } }

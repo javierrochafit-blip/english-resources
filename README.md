@@ -1,4 +1,4 @@
-# English Hub
+# Claudia's Resource Room
 
 Web estática con los juegos y recursos de inglés, organizados por curso.
 

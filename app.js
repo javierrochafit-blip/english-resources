@@ -65,7 +65,7 @@
     var games = students.filter(function (r) { return r.type === "game"; }).length;
     app.innerHTML =
       '<section class="hero"><div class="wrap hero-grid"><div>' +
-      '<span class="kicker">English · ESO · Bachillerato · FP</span>' +
+      '<span class="kicker">English · ESO · FP</span>' +
       '<h1>Play it. Learn it. <span class="hl">Say it!</span></h1>' +
       '<p class="lede">Todos los juegos, fichas, listenings y proyectos de clase en un solo sitio. Elige tu curso y a jugar.</p>' +
       '<label class="search" for="q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>' +
