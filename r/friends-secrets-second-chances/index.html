@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Friends, Secrets & Second Chances — 4º ESO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F6F3EC;
+    --paper-2:#EFEADD;
+    --ink:#211B33;
+    --ink-soft:#4A4460;
+    --plum:#453B78;
+    --plum-deep:#2E2650;
+    --gold:#DE9F2E;
+    --gold-deep:#B87D19;
+    --teal:#2C8F80;
+    --teal-deep:#1E6A5F;
+    --coral:#D8604D;
+    --coral-deep:#A9402F;
+    --card:#FFFFFF;
+    --border:rgba(33,27,51,0.14);
+    --shadow: 0 1px 0 rgba(33,27,51,0.06);
+    --correct:#2C8F5B;
+    --wrong:#C24B3F;
+  }
+  :root:not([data-theme="light"]){
+    @media (prefers-color-scheme: dark){
+      --paper:#191527;
+      --paper-2:#211C35;
+      --ink:#F1EEF9;
+      --ink-soft:#C6C0DA;
+      --card:#241F3B;
+      --border:rgba(241,238,249,0.14);
+      --shadow: 0 1px 0 rgba(0,0,0,0.3);
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#191527;
+    --paper-2:#211C35;
+    --ink:#F1EEF9;
+    --ink-soft:#C6C0DA;
+    --card:#241F3B;
+    --border:rgba(241,238,249,0.14);
+    --shadow: 0 1px 0 rgba(0,0,0,0.3);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Bricolage Grotesque','Inter',system-ui,sans-serif;
+    font-weight:700;
+    letter-spacing:-0.01em;
+    margin:0;
+  }
+  .wrap{max-width:980px;margin:0 auto;padding:0 28px;}
+  section{padding:72px 0;}
+  section + section{border-top:1px solid var(--border);}
+
+  /* ---------- nav ---------- */
+  nav.jump{
+    position:sticky;top:0;z-index:50;
+    background:color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  nav.jump .wrap{display:flex;gap:6px;padding:12px 28px;overflow-x:auto;align-items:center;}
+  nav.jump a{
+    flex:0 0 auto;
+    font-size:0.92rem;font-weight:600;color:var(--ink-soft);
+    text-decoration:none;padding:8px 16px;border-radius:100px;
+    border:1px solid transparent;white-space:nowrap;
+    transition:background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  nav.jump a:hover{background:var(--paper-2);color:var(--ink);border-color:var(--border);}
+
+  /* ---------- hero ---------- */
+  .hero{padding:88px 0 64px;}
+  .hero .eyebrow{
+    color:var(--coral-deep);font-weight:600;font-size:1.05rem;margin-bottom:14px;
+  }
+  .hero h1{font-size:clamp(2.4rem,5.2vw,3.6rem);line-height:1.04;max-width:16ch;}
+  .hero .sub{margin-top:22px;font-size:1.18rem;color:var(--ink-soft);max-width:56ch;}
+  .hero .sub em{color:var(--ink);font-style:normal;border-bottom:2px solid var(--gold);}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px;}
+  .chip{
+    background:var(--card);border:1px solid var(--border);border-radius:12px;
+    padding:12px 18px;font-weight:600;font-size:0.95rem;box-shadow:var(--shadow);
+  }
+
+  /* ---------- section headers ---------- */
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:8px;flex-wrap:wrap;}
+  .sec-head h2{font-size:clamp(1.7rem,3.2vw,2.3rem);}
+  .sec-head .es{color:var(--ink-soft);font-size:1rem;font-weight:500;}
+  .sec-note{color:var(--ink-soft);max-width:64ch;margin:14px 0 40px;font-size:1.02rem;}
+
+  /* ---------- vocab groups ---------- */
+  .vocab-group{margin-bottom:44px;border-radius:20px;padding:30px 30px 28px;position:relative;overflow:hidden;}
+  .vocab-group.friendship{background:color-mix(in srgb, var(--plum) 10%, var(--paper));}
+  .vocab-group.actions{background:color-mix(in srgb, var(--teal) 10%, var(--paper));}
+  .vocab-group.truth{background:color-mix(in srgb, var(--coral) 12%, var(--paper));}
+  .vocab-group h3{font-size:1.3rem;display:flex;align-items:center;gap:10px;}
+  .dot{width:12px;height:12px;border-radius:50%;display:inline-block;}
+  .friendship .dot{background:var(--plum);}
+  .actions .dot{background:var(--teal-deep);}
+  .truth .dot{background:var(--coral-deep);}
+  .vocab-group .group-note{color:var(--ink-soft);font-size:0.95rem;margin:6px 0 20px;}
+
+  .card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;}
+  .flip{
+    perspective:1200px;height:118px;cursor:pointer;
+  }
+  .flip-inner{
+    position:relative;width:100%;height:100%;transition:transform .5s cubic-bezier(.4,.2,.2,1);
+    transform-style:preserve-3d;
+  }
+  .flip.flipped .flip-inner{transform:rotateY(180deg);}
+  .flip-face{
+    position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;
+    display:flex;flex-direction:column;justify-content:center;padding:16px 18px;
+    border:1px solid var(--border);background:var(--card);box-shadow:var(--shadow);
+  }
+  .flip-front .en{font-weight:700;font-size:1.08rem;}
+  .flip-front .hint{color:var(--ink-soft);font-size:0.82rem;margin-top:6px;}
+  .flip-back{transform:rotateY(180deg);}
+  .friendship .flip-back{background:var(--plum);color:#fff;}
+  .actions .flip-back{background:var(--teal-deep);color:#fff;}
+  .truth .flip-back{background:var(--coral-deep);color:#fff;}
+  .flip-back .es{font-weight:700;font-size:1.05rem;color:#fff;}
+  .flip-back .ex{font-size:0.85rem;margin-top:8px;opacity:0.92;}
+
+  /* ---------- grammar ---------- */
+  .tense-cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:46px;}
+  @media (max-width:720px){.tense-cols{grid-template-columns:1fr;}}
+  .tense-box{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:26px 26px 22px;box-shadow:var(--shadow);}
+  .tense-box h3{font-size:1.25rem;margin-bottom:4px;}
+  .tense-box .formula{
+    font-family:'Bricolage Grotesque';font-weight:600;color:var(--plum);
+    background:var(--paper-2);border-radius:10px;padding:10px 14px;margin:14px 0;display:inline-block;
+  }
+  .tense-box.cont .formula{color:var(--teal-deep);}
+  .tense-box ul{margin:14px 0 0;padding-left:20px;color:var(--ink-soft);}
+  .tense-box li{margin-bottom:6px;}
+  .tense-box li b{color:var(--ink);}
+
+  .timeline-wrap{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:30px;margin-bottom:46px;box-shadow:var(--shadow);}
+  .timeline-wrap h3{font-size:1.2rem;margin-bottom:18px;}
+  svg{display:block;max-width:100%;height:auto;}
+
+  .choose-ex{display:flex;flex-direction:column;gap:14px;}
+  .choose-item{
+    background:var(--card);border:1px solid var(--border);border-radius:14px;
+    padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
+    box-shadow:var(--shadow);
+  }
+  .choose-item .sentence{font-size:1.05rem;flex:1;min-width:240px;}
+  .choose-item .sentence .missing{border-bottom:2px dashed var(--ink-soft);padding:0 4px;}
+  .choose-btns{display:flex;gap:8px;flex:0 0 auto;}
+  .choose-btns button{
+    font-family:'Inter';font-size:0.92rem;font-weight:600;padding:9px 14px;border-radius:9px;
+    border:1.5px solid var(--border);background:var(--paper);color:var(--ink);cursor:pointer;
+    transition:all .15s ease;
+  }
+  .choose-btns button:hover{border-color:var(--plum);}
+  .choose-btns button.correct{background:var(--correct);border-color:var(--correct);color:#fff;}
+  .choose-btns button.wrong{background:var(--wrong);border-color:var(--wrong);color:#fff;}
+
+  /* ---------- reading ---------- */
+  .reading-card{
+    background:var(--card);border:1px solid var(--border);border-radius:22px;
+    padding:38px 40px;box-shadow:var(--shadow);margin-bottom:34px;
+  }
+  .reading-card .title-row{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;margin-bottom:18px;}
+  .reading-card h3{font-size:1.5rem;}
+  .reading-card .meta{color:var(--ink-soft);font-size:0.9rem;}
+  .story{font-size:1.12rem;max-width:70ch;}
+  .story p{margin:0 0 16px;}
+  .ps{background:color-mix(in srgb, var(--gold) 30%, transparent);border-radius:5px;padding:0 3px;}
+  .pc{background:color-mix(in srgb, var(--teal) 26%, transparent);border-radius:5px;padding:0 3px;}
+  .voc-hl{font-weight:700;text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:2px;text-underline-offset:3px;}
+  .legend{display:flex;gap:22px;flex-wrap:wrap;margin-top:20px;font-size:0.88rem;color:var(--ink-soft);}
+  .legend span{display:inline-flex;align-items:center;gap:7px;}
+  .legend i{width:14px;height:14px;border-radius:4px;display:inline-block;}
+
+  .qa-list{display:flex;flex-direction:column;gap:12px;}
+  .qa-item{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 20px;box-shadow:var(--shadow);}
+  .qa-item .q{display:flex;justify-content:space-between;align-items:center;gap:14px;cursor:pointer;font-weight:600;}
+  .qa-item .q .n{color:var(--coral-deep);margin-right:8px;}
+  .qa-item .toggle{color:var(--ink-soft);font-size:0.85rem;font-weight:600;flex:0 0 auto;}
+  .qa-item .a{max-height:0;overflow:hidden;transition:max-height .3s ease, margin .3s ease;color:var(--ink-soft);font-size:0.98rem;}
+  .qa-item.open .a{max-height:200px;margin-top:12px;}
+  .qa-item.open .toggle{color:var(--teal-deep);}
+
+  /* ---------- practice ---------- */
+  .practice-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  @media (max-width:720px){.practice-grid{grid-template-columns:1fr;}}
+  .practice-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:26px;box-shadow:var(--shadow);}
+  .practice-card h3{font-size:1.15rem;margin-bottom:6px;}
+  .practice-card .es{color:var(--ink-soft);font-size:0.88rem;margin-bottom:16px;}
+  .prompt-list{display:flex;flex-direction:column;gap:10px;}
+  .prompt{
+    background:var(--paper-2);border-radius:10px;padding:12px 14px;font-size:0.98rem;
+    display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;
+  }
+  .prompt .reveal{display:none;color:var(--teal-deep);font-weight:600;font-size:0.88rem;}
+  .prompt.open .reveal{display:inline;}
+  .prompt .hint-icon{color:var(--ink-soft);font-size:0.8rem;flex:0 0 auto;}
+
+  footer{padding:40px 0 60px;color:var(--ink-soft);font-size:0.9rem;text-align:center;}
+
+  .kicker{
+    display:inline-block;background:var(--plum);color:#fff;border-radius:100px;
+    padding:5px 14px;font-size:0.82rem;font-weight:600;margin-bottom:16px;
+  }
+</style>
+</head>
+<body>
+
+<nav class="jump">
+  <div class="wrap">
+    <a href="#vocab">Vocabulary</a>
+    <a href="#grammar">Grammar</a>
+    <a href="#reading">Reading</a>
+    <a href="#practice">Speaking</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">4º ESO · Starter Unit</div>
+    <h1>Friends, Secrets &amp; Second Chances</h1>
+    <p class="sub">Today we're working on friendship and positive-action vocabulary, and reviewing <em>past simple</em> vs <em>past continuous</em> — with a brand new story to discover together.</p>
+    <div class="chips">
+      <div class="chip">🗣️ Group vocabulary</div>
+      <div class="chip">⏳ Past simple / continuous</div>
+      <div class="chip">📖 Reading + questions</div>
+      <div class="chip">💬 Pair speaking</div>
+    </div>
+  </div>
+</header>
+
+<section id="vocab">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>1. Vocabulary warm-up</h2>
+      <span class="es">Before we start</span>
+    </div>
+    <p class="sec-note">We work as one big group: read the phrase out loud, try to say the meaning together, and only then tap the card to check. <b>We're a team — if someone doesn't know it, we help.</b></p>
+
+    <div class="vocab-group friendship">
+      <h3><span class="dot"></span>Friendship: verbs</h3>
+      <p class="group-note">Friendship — ups and downs with friends and family</p>
+      <div class="card-grid">
+        <div class="flip" data-group="friendship"><div class="flip-inner">
+          <div class="flip-face flip-front"><div class="en">fall out (with sb)</div><div class="hint">tap the card →</div></div>
+          <div class="flip-face flip-back"><div class="es">pelearse / enemistarse</div><div class="ex">We fell out over something silly.</div></div>
+        </div></div>
+        <div class="flip" data-group="friendship"><div class="flip-inner">
+          <div class="flip-face flip-front"><div class="en">get along (with sb)</div><div class="hint">tap the card →</div></div>
+          <div class="flip-face flip-back"><div class="es">llevarse bien</div><div class="ex">I get along with my sister.</div></div>
+        </div></div>
+        <div class="flip" data-group="friendship"><div class="flip-inner">
+          <div class="flip-face flip-front"><div class="en">have arguments</div><div class="hint">tap the card →</div></div>
+          <div class="flip-face flip-back"><div class="es">tener discusiones</div><div class="ex">We have arguments sometimes.</div></div>
+        </div></div>
+        <div class="flip" data-group="friendship"><div class="flip-inner">
+          <div class="flip-face flip-front"><div class="en">make up</div><div class="hint">tap the card →</div></div>
+          <div class="flip-face flip-back"><div class="es">reconciliarse</div><div class="ex">We made up the next day.</div></div>
+        </div></div>
+        <div class="flip" data-group="friendship"><div class="flip-inner">
+          <div class="flip-face flip-front"><div class="en">get to know (sb)</div><div class="hint">tap the card →</div></div>
+          <div class="flip-face flip-back"><div class="es">llegar a conocer</div><div class="ex">I got to know her at camp.</div></div>
+        </div></div>
+        <div class="flip" data-group="friendship"><div class="flip-inner">
+          <div class="flip-face flip-front"><div class="en">meet up</div><div class="hint">tap the card →</div></div>
+          <div class="flip-face flip-back"><div class="es">quedar (verse)</div><div class="ex">Let's meet up on Saturday.</div></div>
+        </div></div>
+        <div class="flip" data-group="friendship"><div class="flip-inner">
+          <div class="flip-face flip-front"><div class="en">miss (sb)</div><div class="hint">tap the card →</div></div>
+          <div class="flip-face flip-back"><div class="es">echar de menos</div><div class="ex">I missed my friends over summer.</div></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="vocab-group actions">
+      <h3><span class="dot"></span>Positive actions: verbs</h3>
+      <p class="group-note">When we help others or the community</p>
+      <div class="card-grid">
+        <div class="flip" data-group="actions"><div class="flip-inner">
+          <div class="flip-face flip-front"><div class="en">donate</div><div class="hint">tap the card →</div></div>
+          <div class="flip-face flip-back"><div class="es">donar</div><div class="ex">They donated old clothes.</div></div>
+        </div></div>
+        <div class="flip" data-group="actions"><div class="flip-inner">
+          <div class="flip-face flip-front"><div class="en">get involved in</div><div class="hint">tap the card →</div></div>
+          <div class="flip-face flip-back"><div class="es">involucrarse en</div><div class="ex">She got involved in the project.</div></div>
+        </div></div>
+        <div class="flip" data-group="actions"><div class="flip-inner">
+          <div class="flip-face flip-front"><div class="en">give sb a hand</div><div class="hint">tap the card →</div></div>
+          <div class="flip-face flip-back"><div class="es">echar una mano</div><div class="ex">I gave my parents a hand.</div></div>
+        </div></div>
+        <div class="flip" data-group="actions"><div class="flip-inner">
+          <div class="flip-face flip-front"><div class="en">pick up litter</div><div class="hint">tap the card →</div></div>
+          <div class="flip-face flip-back"><div class="es">recoger basura</div><div class="ex">We picked up litter for an hour.</div></div>
+        </div></div>
+        <div class="flip" data-group="actions"><div class="flip-inner">
+          <div class="flip-face flip-front"><div class="en">raise money</div><div class="hint">tap the card →</div></div>
+          <div class="flip-face flip-back"><div class="es">recaudar dinero</div><div class="ex">We raised money for charity.</div></div>
+        </div></div>
+        <div class="flip" data-group="actions"><div class="flip-inner">
+          <div class="flip-face flip-front"><div class="en">volunteer to look after</div><div class="hint">tap the card →</div></div>
+          <div class="flip-face flip-back"><div class="es">ofrecerse a cuidar de</div><div class="ex">He volunteered to look after his brother.</div></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="vocab-group truth">
+      <h3><span class="dot"></span>Truth and lies: verbs</h3>
+      <p class="group-note">Secrets, lies and promises</p>
+      <div class="card-grid">
+        <div class="flip" data-group="truth"><div class="flip-inner">
+          <div class="flip-face flip-front"><div class="en">keep a secret</div><div class="hint">tap the card →</div></div>
+          <div class="flip-face flip-back"><div class="es">guardar un secreto</div><div class="ex">Can you keep a secret?</div></div>
+        </div></div>
+        <div class="flip" data-group="truth"><div class="flip-inner">
+          <div class="flip-face flip-front"><div class="en">pretend</div><div class="hint">tap the card →</div></div>
+          <div class="flip-face flip-back"><div class="es">fingir</div><div class="ex">She pretended to be happy.</div></div>
+        </div></div>
+        <div class="flip" data-group="truth"><div class="flip-inner">
+          <div class="flip-face flip-front"><div class="en">trust</div><div class="hint">tap the card →</div></div>
+          <div class="flip-face flip-back"><div class="es">confiar</div><div class="ex">I trust my best friend.</div></div>
+        </div></div>
+        <div class="flip" data-group="truth"><div class="flip-inner">
+          <div class="flip-face flip-front"><div class="en">lie</div><div class="hint">tap the card →</div></div>
+          <div class="flip-face flip-back"><div class="es">mentir</div><div class="ex">He lied about his homework.</div></div>
+        </div></div>
+        <div class="flip" data-group="truth"><div class="flip-inner">
+          <div class="flip-face flip-front"><div class="en">make up an excuse</div><div class="hint">tap the card →</div></div>
+          <div class="flip-face flip-back"><div class="es">inventarse una excusa</div><div class="ex">I made up an excuse.</div></div>
+        </div></div>
+        <div class="flip" data-group="truth"><div class="flip-inner">
+          <div class="flip-face flip-front"><div class="en">promise</div><div class="hint">tap the card →</div></div>
+          <div class="flip-face flip-back"><div class="es">prometer</div><div class="ex">I promise I won't tell anyone.</div></div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="grammar">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>2. Past simple vs past continuous</h2>
+      <span class="es">Visual review</span>
+    </div>
+    <p class="sec-note">Past simple tells <b>what happened</b>. Past continuous describes <b>what was happening</b> — usually something long that gets interrupted by something short.</p>
+
+    <div class="tense-cols">
+      <div class="tense-box">
+        <h3>Past simple</h3>
+        <div class="formula">verb + -ed / irregular</div>
+        <ul>
+          <li><b>Affirmative:</b> I fell out with my friend.</li>
+          <li><b>Negative:</b> We didn't have an argument.</li>
+          <li><b>Questions:</b> Did you meet up on Friday?</li>
+        </ul>
+      </div>
+      <div class="tense-box cont">
+        <h3>Past continuous</h3>
+        <div class="formula">was / were + -ing</div>
+        <ul>
+          <li><b>Affirmative:</b> I was volunteering all weekend.</li>
+          <li><b>Negative:</b> They weren't listening.</li>
+          <li><b>Questions:</b> What were you doing at 10 p.m.?</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-wrap">
+      <h3>One long action, interrupted by a short one</h3>
+      <svg viewBox="0 0 900 180" xmlns="http://www.w3.org/2000/svg">
+        <line x1="40" y1="140" x2="860" y2="140" stroke="var(--ink-soft)" stroke-width="2"/>
+        <path d="M 100 140 Q 220 60 340 140 T 580 140" fill="none" stroke="var(--teal-deep)" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="440" cy="100" r="9" fill="var(--coral-deep)"/>
+        <line x1="440" y1="100" x2="440" y2="140" stroke="var(--coral-deep)" stroke-width="2" stroke-dasharray="4 4"/>
+        <text x="100" y="172" font-family="Inter" font-size="14" fill="var(--ink-soft)">I was walking home</text>
+        <text x="380" y="70" font-family="Inter" font-size="14" font-weight="700" fill="var(--coral-deep)">it started to rain</text>
+        <text x="470" y="172" font-family="Inter" font-size="14" fill="var(--ink-soft)">→ continued walking</text>
+      </svg>
+      <p style="margin-top:10px;color:var(--ink-soft);font-size:0.98rem;">
+        <b>I was walking</b> home <b>when</b> it started to rain. — The long action (past continuous) was already happening when the short action (past simple) occurred.
+      </p>
+    </div>
+
+    <h3 style="font-size:1.2rem;margin-bottom:16px;">Choose the correct answer — <span style="color:var(--ink-soft);font-weight:500;font-size:0.95rem;">decide as a group before clicking</span></h3>
+    <div class="choose-ex" id="choose-ex">
+      <div class="choose-item">
+        <div class="sentence">1. I <span class="missing">___</span> TV when my sister called me.</div>
+        <div class="choose-btns">
+          <button data-correct="false">was watch</button>
+          <button data-correct="true">was watching</button>
+        </div>
+      </div>
+      <div class="choose-item">
+        <div class="sentence">2. We <span class="missing">___</span> an argument last week, but we made up.</div>
+        <div class="choose-btns">
+          <button data-correct="true">had</button>
+          <button data-correct="false">were having</button>
+        </div>
+      </div>
+      <div class="choose-item">
+        <div class="sentence">3. While they <span class="missing">___</span> up litter, it started to rain.</div>
+        <div class="choose-btns">
+          <button data-correct="true">were picking</button>
+          <button data-correct="false">picked</button>
+        </div>
+      </div>
+      <div class="choose-item">
+        <div class="sentence">4. She <span class="missing">___</span> she was ill, but it wasn't true.</div>
+        <div class="choose-btns">
+          <button data-correct="true">pretended</button>
+          <button data-correct="false">was pretending</button>
+        </div>
+      </div>
+      <div class="choose-item">
+        <div class="sentence">5. What <span class="missing">___</span> you doing at 8 p.m. yesterday?</div>
+        <div class="choose-btns">
+          <button data-correct="true">were</button>
+          <button data-correct="false">did</button>
+        </div>
+      </div>
+      <div class="choose-item">
+        <div class="sentence">6. He <span class="missing">___</span> to look after his neighbour's dog.</div>
+        <div class="choose-btns">
+          <button data-correct="true">volunteered</button>
+          <button data-correct="false">was volunteering</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reading">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>3. Reading</h2>
+      <span class="es">A brand new story</span>
+    </div>
+    <p class="sec-note">A short original scene starring Red and Chloe from <i>Descendants</i>. We read it aloud together — the teacher can stop on any word in <span class="ps" style="padding:1px 4px;">yellow</span> (past simple) or <span class="pc" style="padding:1px 4px;">green</span> (past continuous) and ask why that tense is used.</p>
+
+    <div class="reading-card">
+      <div class="title-row">
+        <h3>New at School</h3>
+        <div class="meta">Original reading · 4º ESO</div>
+      </div>
+      <div class="story">
+        <p>Red <span class="pc">was sitting</span> alone at lunch when Chloe <span class="ps">sat</span> down next to her. They didn't really know each other — their mothers <span class="ps">were</span> old enemies, so most students <span class="pc">weren't talking</span> to Red. But Chloe didn't care about that. Over the next few weeks, they <span class="voc-hl">got to know</span> each other, and they <span class="voc-hl">got along</span> surprisingly well.</p>
+        <p>One day, they <span class="voc-hl">had an argument</span>. Chloe <span class="ps">found</span> out that Red <span class="voc-hl">lied</span> about something small, and she felt she couldn't <span class="voc-hl">trust</span> her. They didn't speak for three days. Then Red <span class="voc-hl">made up an excuse</span> to talk to her — she asked Chloe to <span class="voc-hl">give her a hand</span> with a school project.</p>
+        <p>While they <span class="pc">were working</span> on the project, Red finally told her the truth: she had <span class="voc-hl">volunteered to look after</span> her little cousin instead of meeting Chloe, and she was too embarrassed to admit it. Chloe laughed. "That's not a big secret!" They <span class="voc-hl">made up</span>, and the next weekend they <span class="voc-hl">got involved in</span> a charity event together — they <span class="ps">picked up</span> litter in the park and <span class="voc-hl">raised money</span> for the local animal shelter. Red <span class="voc-hl">promised</span> never to lie to her again, and this time, she meant it.</p>
+      </div>
+      <div class="legend">
+        <span><i style="background:color-mix(in srgb, var(--gold) 60%, transparent);"></i>past simple</span>
+        <span><i style="background:color-mix(in srgb, var(--teal) 55%, transparent);"></i>past continuous</span>
+        <span><i style="background:var(--card);border:2px solid var(--coral);"></i>unit vocabulary</span>
+      </div>
+    </div>
+
+    <h3 style="font-size:1.15rem;margin-bottom:14px;">Comprehension check — <span style="color:var(--ink-soft);font-weight:500;font-size:0.9rem;">one student reads the question, the class answers, then we click</span></h3>
+    <div class="qa-list" id="qa-list">
+      <div class="qa-item">
+        <div class="q"><span><span class="n">1.</span>Why weren't other students talking to Red at first?</span><span class="toggle">show answer</span></div>
+        <div class="a">Because her mother and Chloe's mother were old enemies.</div>
+      </div>
+      <div class="qa-item">
+        <div class="q"><span><span class="n">2.</span>What was Chloe doing when she first spoke to Red?</span><span class="toggle">show answer</span></div>
+        <div class="a">She wasn't doing anything special — she just sat down next to her at lunch and introduced herself.</div>
+      </div>
+      <div class="qa-item">
+        <div class="q"><span><span class="n">3.</span>Why did Red and Chloe fall out?</span><span class="toggle">show answer</span></div>
+        <div class="a">Because Red lied about something small and Chloe felt she couldn't trust her.</div>
+      </div>
+      <div class="qa-item">
+        <div class="q"><span><span class="n">4.</span>What was Red really doing instead of meeting Chloe?</span><span class="toggle">show answer</span></div>
+        <div class="a">She was volunteering to look after her little cousin.</div>
+      </div>
+      <div class="qa-item">
+        <div class="q"><span><span class="n">5.</span>How did they get involved in their community afterwards?</span><span class="toggle">show answer</span></div>
+        <div class="a">They picked up litter in the park and raised money for the local animal shelter.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="practice">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>4. Your turn — speaking</h2>
+      <span class="es">In pairs or in a circle, like a family</span>
+    </div>
+    <p class="sec-note">Since we're a small group, work in pairs and then share one answer with the rest of the class.</p>
+
+    <div class="practice-grid">
+      <div class="practice-card">
+        <h3>Friendship check-in</h3>
+        <div class="es">Ask your partner — use the past simple.</div>
+        <div class="prompt-list">
+          <div class="prompt"><span>Have you ever fallen out with a friend? What happened?</span><span class="hint-icon">👆</span><span class="reveal">— tell the story with past simple</span></div>
+          <div class="prompt"><span>Did you meet up with friends last weekend? What did you do?</span><span class="hint-icon">👆</span><span class="reveal">— remember: Did you...?</span></div>
+          <div class="prompt"><span>Have you ever kept a secret for someone?</span><span class="hint-icon">👆</span><span class="reveal">— without giving the secret away!</span></div>
+        </div>
+      </div>
+      <div class="practice-card">
+        <h3>What were you doing...?</h3>
+        <div class="es">Use the past continuous in your answers.</div>
+        <div class="prompt-list">
+          <div class="prompt"><span>...last night at 10 p.m.?</span><span class="hint-icon">👆</span><span class="reveal">— I was... -ing</span></div>
+          <div class="prompt"><span>...this morning at 7 a.m.?</span><span class="hint-icon">👆</span><span class="reveal">— I was... -ing</span></div>
+          <div class="prompt"><span>...two hours ago?</span><span class="hint-icon">👆</span><span class="reveal">— I was... -ing</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Friends, Secrets &amp; Second Chances · 4º ESO · Starter Unit
+</footer>
+
+<script>
+document.querySelectorAll('.flip').forEach(card=>{
+  card.addEventListener('click',()=> card.classList.toggle('flipped'));
+});
+
+document.querySelectorAll('#choose-ex .choose-btns').forEach(group=>{
+  group.querySelectorAll('button').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      if(group.dataset.answered) return;
+      group.dataset.answered = "1";
+      group.querySelectorAll('button').forEach(b=>{
+        b.classList.add(b.dataset.correct === "true" ? 'correct' : 'wrong');
+      });
+    });
+  });
+});
+
+document.querySelectorAll('#qa-list .qa-item').forEach(item=>{
+  const q = item.querySelector('.q');
+  const toggle = item.querySelector('.toggle');
+  q.addEventListener('click',()=>{
+    item.classList.toggle('open');
+    toggle.textContent = item.classList.contains('open') ? 'hide' : 'show answer';
+  });
+});
+
+document.querySelectorAll('.prompt').forEach(p=>{
+  p.addEventListener('click',()=> p.classList.toggle('open'));
+});
+</script>
+
+</body>
+</html>

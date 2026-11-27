@@ -1,0 +1,233 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>The Book of New Endings</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Courier+Prime&display=swap">
+<style>
+/* Layout: una mesa de trabajo (fondo) sobre la que se ven páginas de libro reales, de mapa general → capítulo → progresión */
+:root{
+  --desk:#e9edf2; --paper:#ffffff; --ink:#1d2a44; --muted:#5a6680; --line:#cdd5e1;
+  --eraser:#d9577b; --eraser-soft:#fbe3ea; --gold:#b98a2e; --chip:#f2f5f9;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --book:"Literata", Georgia, "Times New Roman", serif;
+  --type:"Courier Prime", "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --desk:#131a26; --paper:#1e2737; --ink:#e6ebf4; --muted:#9ba7bd; --line:#34415a;
+  --eraser:#f07d9c; --eraser-soft:#3a2130; --gold:#d9ad55; --chip:#253046; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --desk:#131a26; --paper:#1e2737; --ink:#e6ebf4; --muted:#9ba7bd; --line:#34415a;
+  --eraser:#f07d9c; --eraser-soft:#3a2130; --gold:#d9ad55; --chip:#253046; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--desk);color:var(--ink);font-family:var(--book);font-size:16px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 64px}
+.wrap{max-width:1100px;margin:0 auto;display:grid;gap:56px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:700;letter-spacing:-.01em}
+h2{font-size:1.6rem;font-weight:700}
+h3{font-size:1.05rem;font-weight:700}
+p{margin:0}
+.lede{max-width:65ch;color:var(--muted);margin-top:12px;font-size:1.05rem}
+.eyebrow{font-family:var(--display);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--eraser);font-weight:700}
+section{display:grid;gap:20px}
+section>header{display:grid;gap:6px;max-width:70ch}
+section>header p{color:var(--muted)}
+
+/* MAPA DEL LIBRO */
+.strip{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.thumb{width:74px;aspect-ratio:3/4;max-width:100%;background:var(--paper);border:1px solid var(--line);border-radius:3px;
+  display:grid;place-items:center;text-align:center;font-family:var(--display);font-size:.66rem;line-height:1.2;color:var(--muted);padding:4px}
+.thumb.special{border-color:var(--eraser);color:var(--eraser);font-weight:700}
+.chap{display:grid;gap:4px;justify-items:center}
+.chap .pages{display:flex;gap:2px}
+.chap .pages .thumb{width:30px;font-size:.6rem;padding:0}
+.chap .pages .thumb:nth-child(1){background:var(--eraser-soft)}
+.chap span{font-family:var(--display);font-size:.7rem;color:var(--muted)}
+.chap.bk .pages .thumb{border-color:var(--gold)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-family:var(--display);font-size:.8rem;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border:1px solid var(--line);vertical-align:-2px;margin-right:6px;background:var(--paper)}
+.legend i.p1{background:var(--eraser-soft)} .legend i.bk{border-color:var(--gold);border-width:2px}
+
+/* PÁGINAS DEL CAPÍTULO */
+.spread{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media (max-width:880px){.spread{grid-template-columns:1fr}}
+.pagecol{display:grid;gap:10px;align-content:start;min-width:0}
+.pagelabel{font-family:var(--display);font-size:.8rem;font-weight:700;display:flex;gap:8px;align-items:baseline}
+.pagelabel b{color:var(--eraser)}
+.page{background:var(--paper);border:1px solid var(--line);border-radius:4px;aspect-ratio:3/4;max-width:100%;
+  padding:22px 22px 18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 10px 24px -18px rgba(20,30,60,.45);overflow:hidden;font-size:.82rem;line-height:1.5}
+.page .run{font-family:var(--display);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between}
+.chapno{font-family:var(--display);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--eraser);font-weight:700}
+.worldname{font-family:var(--display);font-size:2.1rem;font-weight:700;line-height:1;letter-spacing:-.01em}
+.erased{border-top:1px solid var(--line);padding-top:10px;display:grid;gap:4px}
+.erased small,.files small{font-family:var(--display);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.struck{text-decoration:line-through;text-decoration-color:var(--eraser);text-decoration-thickness:2px;color:var(--muted)}
+.fact{background:var(--chip);border-radius:3px;padding:8px 10px;font-family:var(--display);font-size:.72rem;color:var(--muted)}
+.note{font-family:var(--type);font-size:.74rem;background:var(--eraser-soft);padding:10px 12px;transform:rotate(-1.2deg);border-left:3px solid var(--eraser);margin-top:auto}
+.stamp{align-self:flex-end;width:62px;height:62px;border:2px dashed var(--gold);border-radius:50%;display:grid;place-items:center;
+  font-family:var(--display);font-size:.55rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);text-align:center;transform:rotate(8deg);font-weight:700}
+.story h4{font-family:var(--book);font-style:italic;font-weight:400;font-size:1.15rem;margin:0}
+.story p{text-indent:1.2em} .story p:first-of-type{text-indent:0}
+.story p:first-of-type::first-letter{font-family:var(--display);font-weight:700;font-size:2.2em;float:left;line-height:.9;margin:2px 6px 0 0;color:var(--eraser)}
+.byline{margin-top:auto;font-family:var(--display);font-size:.66rem;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
+.files{display:grid;gap:10px}
+.file{border:1px solid var(--line);border-radius:3px;padding:8px 10px;display:grid;gap:3px}
+.file em{font-size:.78rem}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ph{aspect-ratio:4/3;max-width:100%;border:1px dashed var(--line);border-radius:3px;display:grid;place-items:center;font-family:var(--display);font-size:.62rem;color:var(--muted);text-align:center;padding:4px}
+.qr{display:flex;gap:10px;align-items:center;font-family:var(--display);font-size:.66rem;color:var(--muted)}
+.qr svg{width:48px;height:48px;flex:none}
+.postcredit{margin-top:auto;background:var(--ink);color:var(--paper);border-radius:3px;padding:10px 12px;display:grid;gap:2px}
+.postcredit small{font-family:var(--display);font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.postcredit p{font-style:italic}
+.who{font-size:.86rem;color:var(--muted);font-family:var(--display);line-height:1.45}
+.who b{color:var(--ink)}
+
+/* TABLA QUIÉN / CUÁNDO */
+.tablewrap{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:4px}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:.9rem}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--display);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-family:var(--display);font-weight:700;white-space:nowrap}
+
+/* PROGRESIÓN */
+.prog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:880px){.prog{grid-template-columns:1fr}}
+.opening{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:16px 18px;display:grid;gap:8px;min-width:0}
+.opening .g{font-family:var(--display);font-size:.72rem;color:var(--eraser);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.opening p{font-style:italic}
+.opening mark{background:var(--eraser-soft);color:inherit;padding:0 2px}
+footer{font-family:var(--display);font-size:.8rem;color:var(--muted)}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Boceto · 1º Bachillerato · Happily Never After</div>
+    <h1>The Book of New Endings</h1>
+    <p class="lede">Así quedaría el libro del curso: primero el libro entero de un vistazo, después las tres páginas de un capítulo (el de Agrabah, LS 1) tal y como saldrían en Book Creator, y al final cómo cambia el inglés de un capítulo a otro.</p>
+  </header>
+
+  <section>
+    <header>
+      <div class="eyebrow">1 · El libro entero</div>
+      <h2>Unas 40 páginas: portada, 12 capítulos de 3 páginas y un final</h2>
+      <p>Cada capítulo es siempre igual: portadilla, relato y archivos. Los capítulos 4, 8 y 12 cierran trimestre con un breakout.</p>
+    </header>
+    <div class="strip" aria-label="Mapa del libro">
+      <div class="chap"><div class="thumb special">Cover</div><span>Portada</span></div>
+      <div class="chap"><div class="thumb">Mission briefing</div><span>Intro</span></div>
+      <div class="chap"><div class="pages"><div class="thumb">1</div><div class="thumb">2</div><div class="thumb">3</div></div><span>Cap. 1</span></div>
+      <div class="chap"><div class="pages"><div class="thumb">1</div><div class="thumb">2</div><div class="thumb">3</div></div><span>Cap. 2</span></div>
+      <div class="chap"><div class="pages"><div class="thumb">1</div><div class="thumb">2</div><div class="thumb">3</div></div><span>Cap. 3</span></div>
+      <div class="chap bk"><div class="pages"><div class="thumb">1</div><div class="thumb">2</div><div class="thumb">3</div></div><span>Cap. 4 · BK</span></div>
+      <div class="chap"><div class="pages"><div class="thumb">1</div><div class="thumb">2</div><div class="thumb">3</div></div><span>Cap. 5</span></div>
+      <div class="chap"><div class="pages"><div class="thumb">1</div><div class="thumb">2</div><div class="thumb">3</div></div><span>Cap. 6</span></div>
+      <div class="chap"><div class="pages"><div class="thumb">1</div><div class="thumb">2</div><div class="thumb">3</div></div><span>Cap. 7</span></div>
+      <div class="chap bk"><div class="pages"><div class="thumb">1</div><div class="thumb">2</div><div class="thumb">3</div></div><span>Cap. 8 · BK</span></div>
+      <div class="chap"><div class="pages"><div class="thumb">1</div><div class="thumb">2</div><div class="thumb">3</div></div><span>Cap. 9</span></div>
+      <div class="chap"><div class="pages"><div class="thumb">1</div><div class="thumb">2</div><div class="thumb">3</div></div><span>Cap. 10</span></div>
+      <div class="chap"><div class="pages"><div class="thumb">1</div><div class="thumb">2</div><div class="thumb">3</div></div><span>Cap. 11</span></div>
+      <div class="chap bk"><div class="pages"><div class="thumb">1</div><div class="thumb">2</div><div class="thumb">3</div></div><span>Cap. 12 · BK</span></div>
+      <div class="chap"><div class="thumb special">THE END IS OURS</div><span>Final</span></div>
+    </div>
+    <div class="legend">
+      <span><i class="p1"></i>Página 1 · Portadilla</span>
+      <span><i></i>Páginas 2 y 3 · Relato y archivos</span>
+      <span><i class="bk"></i>Capítulo con breakout de fin de trimestre</span>
+    </div>
+    <p class="who"><b>Portada e intro</b>: las haces tú en septiembre (la intro es la primera nota de The Eraser y la lista de agentes de la clase). <b>Final</b>: la nota de rendición de The Eraser, la contraseña y las firmas de todos los agentes.</p>
+  </section>
+
+  <section>
+    <header>
+      <div class="eyebrow">2 · Un capítulo por dentro</div>
+      <h2>Capítulo 1: Agrabah, página a página</h2>
+      <p>Esto es exactamente lo que pone en la línea “Capítulo 1” al final de la LS 1 del documento: Página 1, Página 2 y Página 3.</p>
+    </header>
+    <div class="spread">
+      <div class="pagecol">
+        <div class="pagelabel"><b>Página 1</b> Portadilla</div>
+        <div class="page">
+          <div class="run"><span>The Book of New Endings</span><span>1</span></div>
+          <div class="chapno">Chapter 1</div>
+          <div class="worldname">Agrabah</div>
+          <div class="erased">
+            <small>What The Eraser erased</small>
+            <p><span class="struck">Opportunities for everyone.</span> In Agrabah, some people live in a palace and other people live in the streets.</p>
+          </div>
+          <div class="fact">Aquí va el titular o el dato real con el que empezó la LS (por ejemplo, una cifra de UNICEF sobre pobreza infantil) · SDG 1</div>
+          <div class="note">Agents,<br>I erased Agrabah's happy ending. Some people have everything. Some people have nothing. Can you change it?<br>— The Eraser</div>
+          <div class="stamp">Agrabah rescued</div>
+        </div>
+        <p class="who"><b>Lo hace</b> el equipo editorial con una plantilla fija: nombre del mundo, una frase sobre lo que se borró, el dato del inicio y una foto de la nota del sobre.</p>
+      </div>
+
+      <div class="pagecol">
+        <div class="pagelabel"><b>Página 2</b> The new ending</div>
+        <div class="page story">
+          <div class="run"><span>Chapter 1 · Agrabah</span><span>2</span></div>
+          <h4>Mission diary: two lives</h4>
+          <p>This is Agrabah. Aladdin lives in the streets and he doesn't have enough food. Jasmine lives in the palace. Her life is easier than his, but it isn't as free.</p>
+          <p>Today the agents are working in groups. Every group is making a Reel about two teenagers. Amina gets up at 5 and walks to the well. Lucas goes to school by car. Their days are very different, but they are the same age.</p>
+          <p>The agents want a better ending. Now they are writing proposals: they donate, they volunteer, they buy less and better. Agrabah is changing.</p>
+          <div class="byline">Equipo editorial: grupo 3 · ~200 palabras · solo present simple / continuous y comparativos</div>
+        </div>
+        <p class="who"><b>Lo escribe</b> el equipo editorial en la última sesión (200-250 palabras). Cuenta qué hicieron los agentes en la LS, es decir, el producto final, como parte de la historia. Aquí está acortado para el boceto.</p>
+      </div>
+
+      <div class="pagecol">
+        <div class="pagelabel"><b>Página 3</b> The agents' files</div>
+        <div class="page files">
+          <div class="run"><span>Chapter 1 · Agrabah</span><span>3</span></div>
+          <div class="file"><small>File 1 · Article</small><em>“Two lives, one world”: “Amina's day is much longer than Lucas's, but her dreams are as big as his…”</em></div>
+          <div class="photos">
+            <div class="ph">Foto: fotograma de un Reel</div>
+            <div class="ph">Foto: storyboard en papel</div>
+          </div>
+          <div class="qr">
+            <svg viewBox="0 0 7 7" aria-hidden="true"><rect width="7" height="7" fill="var(--paper)"/><g fill="var(--ink)"><rect x="0" y="0" width="3" height="3"/><rect x="4" y="0" width="3" height="3"/><rect x="0" y="4" width="3" height="3"/><rect x="4" y="4" width="1" height="1"/><rect x="6" y="5" width="1" height="2"/><rect x="5" y="6" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/></g><g fill="var(--paper)"><rect x="1" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="1" y="5" width="1" height="1"/></g></svg>
+            <span>QR → columna “Agrabah” del Padlet: todos los Reels y artículos</span>
+          </div>
+          <div class="postcredit"><small>Post-credit scene</small><p>In Paris, a bell is ringing. Someone is hiding in the tower…</p></div>
+        </div>
+        <p class="who"><b>Los trabajos</b> los eliges tú (2-3). <b>La post-credit scene</b> se la das tú al equipo, porque ellos aún no saben cuál es el siguiente mundo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <header>
+      <div class="eyebrow">3 · Quién hace qué</div>
+      <h2>Una sesión por capítulo</h2>
+    </header>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Página</th><th>Qué lleva</th><th>Quién</th><th>De dónde sale</th></tr></thead>
+        <tbody>
+          <tr><td>1 · Portadilla</td><td>Nombre del mundo, qué borró The Eraser, dato real, foto de la nota</td><td>Equipo editorial</td><td>El inicio de la LS: escena, titular y sobre</td></tr>
+          <tr><td>2 · The new ending</td><td>Relato de 200-250 palabras con la gramática vista hasta ese momento</td><td>Equipo editorial</td><td>Lo que ha hecho la clase en la LS (el producto final)</td></tr>
+          <tr><td>3 · The agents' files</td><td>2-3 trabajos, fotos, QR al Padlet y la post-credit scene</td><td>Tú eliges; el equipo maqueta</td><td>Los trabajos de la clase y el siguiente mundo</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="who">Mientras el equipo editorial monta el capítulo en Book Creator, el resto de la clase rellena el pasaporte (sello, letra de la contraseña y diana).</p>
+  </section>
+
+  <section>
+    <header>
+      <div class="eyebrow">4 · El libro crece con ellos</div>
+      <h2>La misma página 2, en tres momentos del curso</h2>
+      <p>Como cada capítulo solo usa la gramática que ya han visto, al leer el libro seguido se nota cómo ha mejorado su inglés.</p>
+    </header>
+    <div class="prog">
+      <div class="opening"><div class="g">Cap. 1 · septiembre</div><p>“This is Agrabah. Aladdin <mark>lives</mark> in the streets and he <mark>doesn't have</mark> enough food. Today the agents <mark>are making</mark> Reels…”</p></div>
+      <div class="opening"><div class="g">Cap. 6 · enero</div><p>“The ants, <mark>who had never seen</mark> a contract, worked for the grasshoppers. The agents wrote a guide <mark>that every young worker will need</mark>…”</p></div>
+      <div class="opening"><div class="g">Cap. 12 · junio</div><p>“My grandmother <mark>told me she had never been allowed</mark> to study. <mark>If she had been born</mark> today, she <mark>would have become</mark> a doctor…”</p></div>
+    </div>
+  </section>
+
+  <footer>Boceto de trabajo para la programación de Claudia Nogales García. Las frases en inglés son ejemplos de lo que escribirían los alumnos.</footer>
+</div>
+
+</body></html>

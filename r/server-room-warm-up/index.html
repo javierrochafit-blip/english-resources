@@ -1,0 +1,400 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Server Room Warm-up</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: one shared screen for the whole class. Scoreboard on top, one big question card in the middle, a row of "ports" at the bottom showing progress. */
+:root{
+  --bg:#eef1f6; --surface:#ffffff; --surface2:#e4e9f1; --ink:#13203a; --ink2:#4b5870; --line:#cfd7e4;
+  --team-a:#1c5fd1; --team-b:#d0560a; --good:#16793a; --bad:#bf2a2a; --cta:#13203a; --cta-ink:#ffffff;
+  --c1:#1c5fd1; --c2:#b86b00; --c3:#0a7f70; --c4:#7a3fd1; --c5:#c2255c; --c6:#2b8a3e;
+  --font-display:'Bricolage Grotesque','Trebuchet MS',sans-serif;
+  --font-body:'Atkinson Hyperlegible','Segoe UI',Arial,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0d1523; --surface:#152136; --surface2:#1d2c45; --ink:#e8eef9; --ink2:#a4b1c9; --line:#2a3b58;
+    --team-a:#6ea2ff; --team-b:#ff9a57; --good:#5fd484; --bad:#ff7b7b; --cta:#e8eef9; --cta-ink:#0d1523;
+    --c1:#6ea2ff; --c2:#f0b04a; --c3:#4fd1be; --c4:#b79bff; --c5:#ff86ad; --c6:#74d98a; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0d1523; --surface:#152136; --surface2:#1d2c45; --ink:#e8eef9; --ink2:#a4b1c9; --line:#2a3b58;
+  --team-a:#6ea2ff; --team-b:#ff9a57; --good:#5fd484; --bad:#ff7b7b; --cta:#e8eef9; --cta-ink:#0d1523;
+  --c1:#6ea2ff; --c2:#f0b04a; --c3:#4fd1be; --c4:#b79bff; --c5:#ff86ad; --c6:#74d98a; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:20px;line-height:1.45;
+  padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));}
+.wrap{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+
+/* header + class score */
+.top{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.brand{min-width:0}
+.brand h1{font-family:var(--font-display);font-weight:800;font-size:clamp(1.6rem,4vw,2.4rem);margin:0;letter-spacing:-.01em;text-wrap:balance}
+.brand p{margin:2px 0 0;color:var(--ink2);font-size:.9rem}
+.cls{background:var(--surface);border:2px solid var(--line);border-top:6px solid var(--ink);border-radius:12px;padding:8px 16px;display:flex;align-items:baseline;gap:10px}
+.cls .lbl{font-weight:700}
+.cls .score{font-family:var(--font-mono);font-weight:700;font-size:2rem;font-variant-numeric:tabular-nums}
+.cls .of{color:var(--ink2);font-family:var(--font-mono)}
+.pick{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pick label{color:var(--ink2);font-size:.95rem}
+.pick input{width:4em;font:inherit;font-weight:700;background:var(--surface2);color:var(--ink);border:2px solid var(--line);border-radius:8px;padding:6px 8px}
+.chip{font-family:var(--font-mono);font-weight:700;font-size:1.6rem;background:var(--rc);color:var(--surface);padding:2px 16px;border-radius:10px;font-variant-numeric:tabular-nums}
+.whobox{background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:10px 16px}
+.whobox summary{cursor:pointer;font-weight:700}
+.whobox .instr{margin:8px 0}
+.who{display:flex;flex-wrap:wrap;gap:8px}
+.who-chip{border:2px solid var(--line);background:var(--surface2);color:var(--ink2);border-radius:999px;padding:4px 14px;text-decoration:line-through}
+.who-chip.on{border-color:var(--ink);color:var(--ink);background:transparent;text-decoration:none;font-weight:700}
+.review{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.review li{border:2px solid var(--bad);border-radius:999px;padding:4px 14px;font-weight:700}
+
+/* stage */
+.stage{background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,36px);display:flex;flex-direction:column;gap:22px;min-height:420px;border-top:10px solid var(--rc,var(--ink))}
+.tagrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px}
+.tag{font-family:var(--font-mono);font-weight:700;font-size:.85rem;letter-spacing:.06em;background:var(--rc);color:var(--surface);padding:4px 12px;border-radius:999px}
+.instr{color:var(--ink2);font-size:1rem}
+.prompt{font-family:var(--font-display);font-weight:600;font-size:clamp(1.7rem,4.6vw,2.8rem);line-height:1.2;margin:0;text-wrap:balance}
+.scramble{font-family:var(--font-mono);font-weight:700;font-size:clamp(2rem,7vw,4rem);letter-spacing:.18em;word-break:break-all}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.opt{border:2px solid var(--line);background:var(--surface2);border-radius:12px;padding:14px 16px;font-size:1.35rem;font-weight:700;display:flex;gap:12px;align-items:baseline;min-width:0}
+.opt b{font-family:var(--font-mono);color:var(--rc)}
+.opt.win{border-color:var(--good);background:transparent;box-shadow:inset 0 0 0 2px var(--good)}
+.hint{color:var(--ink2);border-left:6px solid var(--rc);padding:6px 14px;font-size:1.1rem}
+.answer{border:3px solid var(--good);border-radius:12px;padding:12px 18px}
+.answer .lbl{font-family:var(--font-mono);font-size:.8rem;font-weight:700;letter-spacing:.06em;color:var(--good)}
+.answer .big{font-family:var(--font-display);font-weight:800;font-size:clamp(1.8rem,5vw,3rem);line-height:1.15}
+.answer .why{color:var(--ink2);font-size:1.05rem}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:auto;align-items:center}
+.btn{border:2px solid var(--ink);background:transparent;border-radius:12px;padding:12px 20px;font-weight:700}
+.btn.main{background:var(--cta);color:var(--cta-ink)}
+.btn.ok{border-color:var(--good);color:var(--good)} .btn.no{border-color:var(--bad);color:var(--bad)}
+.btn.ghost{border-color:var(--line);color:var(--ink2)}
+.btn:hover{filter:brightness(1.12)}
+.timer{flex:1;min-width:160px;display:flex;align-items:center;gap:12px}
+.bar{flex:1;height:14px;border-radius:7px;background:var(--surface2);overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;width:100%;background:var(--rc)}
+.time{font-family:var(--font-mono);font-weight:700;font-size:1.2rem;min-width:2.2em;text-align:right;font-variant-numeric:tabular-nums}
+
+/* ports */
+.ports{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.port{width:30px;height:24px;border-radius:5px 5px 3px 3px;border:2px solid var(--line);background:var(--surface2);position:relative}
+.port::after{content:"";position:absolute;left:5px;right:5px;bottom:3px;height:5px;background:var(--line);border-radius:2px}
+.port.done{border-color:var(--pc);background:var(--pc)} .port.done::after{background:var(--surface)}
+.port.now{border-color:var(--ink);box-shadow:0 0 0 3px var(--ink)}
+.ports small{color:var(--ink2);font-size:.9rem;margin-left:6px}
+
+/* start + vocab + end */
+.hello h2{font-family:var(--font-display);font-weight:800;font-size:clamp(1.8rem,5vw,3rem);margin:0;text-wrap:balance}
+.rounds{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;padding:0;margin:0;list-style:none}
+.rounds li{border:2px solid var(--line);border-left:8px solid var(--rc);border-radius:10px;padding:8px 12px;font-size:1rem}
+.rounds li b{display:block;font-family:var(--font-display);font-size:1.15rem}
+.rounds li span{color:var(--ink2)}
+.vocab{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.vocab h3{font-family:var(--font-display);margin:0 0 8px;font-size:1.3rem}
+.vocab table{width:100%;border-collapse:collapse;font-size:1rem}
+.vocab td{padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.vocab td:first-child{font-weight:700}
+.vocab td:last-child{color:var(--ink2)}
+@media (max-width:520px){ body{font-size:18px}  }
+@media (prefers-reduced-motion:no-preference){ .stage{animation:fade .25s ease-out} @keyframes fade{from{opacity:.4}to{opacity:1}} }
+</style>
+
+<div class="wrap">
+  <div class="top">
+    <div class="brand">
+      <h1>Server Room Warm-up</h1>
+      
+    </div>
+    <div class="cls" aria-live="polite"><span class="lbl">Class score</span><span class="score" id="score">0</span><span class="of" id="of">/ 12</span></div>
+  </div>
+
+  <main class="stage" id="stage"></main>
+  <div class="ports" id="ports" aria-label="Progress"></div>
+  <details class="whobox"><summary>Who is here today? (<span id="whoCount">24</span> students)</summary>
+    <p class="instr">Tap a name to remove it if the student is absent. Each student is picked once before anyone repeats.</p>
+    <div class="who" id="who"></div>
+  </details>
+</div>
+
+<script>
+(function(){
+  var ROUNDS=[
+    {id:1,name:"DEFINE IT",en:"Which word is it?",es:"¿Qué palabra es?",c:"var(--c1)"},
+    {id:2,name:"ODD ONE OUT",en:"Which word is different?",es:"¿Cuál sobra?",c:"var(--c2)"},
+    {id:3,name:"FILL THE GAP",en:"Choose the correct word.",es:"Elige la palabra correcta.",c:"var(--c3)"},
+    {id:4,name:"SAY IT IN ENGLISH",en:"Translate it into English.",es:"Tradúcelo al inglés.",c:"var(--c4)"},
+    {id:5,name:"UNSCRAMBLE",en:"Put the letters in order.",es:"Ordena las letras.",c:"var(--c5)"},
+    {id:6,name:"TRUE OR FALSE?",en:"Is it true or false?",es:"¿Verdadero o falso?",c:"var(--c6)"}
+  ];
+  var POOL={
+    1:[
+      {p:"A very small and light laptop.",a:"notebook",h:"portátil ligero"},
+      {p:"A computer that stores websites and data for many users on a network.",a:"server",h:"servidor"},
+      {p:"The fastest and most powerful type of computer.",a:"supercomputer",h:"superordenador"},
+      {p:"A group of computers that work together.",a:"computer cluster",h:"clúster de ordenadores"},
+      {p:"A small computer inside a car, a TV or a washing machine.",a:"embedded computer",h:"ordenador integrado"},
+      {p:"A computer that stays on your desk. It isn't easy to carry.",a:"desktop",h:"ordenador de sobremesa"},
+      {p:"A person who buys a product.",a:"customer",h:"cliente"},
+      {p:"A mistake or problem in a program.",a:"bug",h:"virus / error"},
+      {p:"A set of steps to solve a problem.",a:"algorithm",h:"algoritmo"},
+      {p:"A person who designs, builds and tests computer systems.",a:"computer engineer",h:"ingeniero informático"},
+      {p:"The programs and apps that run on a computer.",a:"software",h:"software"},
+      {p:"The physical parts of a computer.",a:"hardware",h:"hardware"}
+    ],
+    2:[
+      {o:["laptop","tablet","notebook","desktop"],a:"desktop",w:"The other three are easy to carry. A desktop stays on your desk."},
+      {o:["design","develop","test","customer"],a:"customer",w:"The other three are things an engineer does. A customer is a person."},
+      {o:["manufacture","install","process","reliable"],a:"reliable",w:"The other three are verbs. Reliable is an adjective."},
+      {o:["reliable","secure","portable","customer"],a:"customer",w:"The other three are adjectives. A customer is a person."},
+      {o:["server","supercomputer","computer cluster","tablet"],a:"tablet",w:"The other three are used mainly by businesses. A tablet is for individuals."},
+      {o:["investigate","evaluate","test","algorithm"],a:"algorithm",w:"The other three are verbs. An algorithm is a thing."}
+    ],
+    3:[
+      {p:"Seacrest Computers ____ computers in its own factory.",o:["manufactures","installs","evaluates"],a:"manufactures",h:"fabrica"},
+      {p:"Our technicians ____ the software on your new PC.",o:["install","process","design"],a:"install",h:"instalan"},
+      {p:"Supercomputers ____ huge amounts of data very fast.",o:["process","install","design"],a:"process",h:"procesan"},
+      {p:"A ____ is a person who buys a product.",o:["customer","algorithm","tablet"],a:"customer",h:"cliente"},
+      {p:"This server never stops working. It's very ____.",o:["reliable","custom","portable"],a:"reliable",h:"fiable"},
+      {p:"Nobody can steal our data. The system is ____.",o:["secure","portable","custom"],a:"secure",h:"seguro"},
+      {p:"We build a ____ computer for each customer.",o:["custom","reliable","secure"],a:"custom",h:"a medida"},
+      {p:"My laptop is very ____. I take it everywhere.",o:["portable","secure","custom"],a:"portable",h:"fácil de llevar"},
+      {p:"Engineers ____ the shape and the parts of a new computer.",o:["design","install","manufacture"],a:"design",h:"diseñan"},
+      {p:"A ____ in the program makes the app crash.",o:["bug","customer","tablet"],a:"bug",h:"error"}
+    ],
+    4:[
+      {p:"ordenador integrado",a:"embedded computer"},{p:"servidor",a:"server"},{p:"cliente",a:"customer"},
+      {p:"gama de productos",a:"product lineup"},{p:"fabricar",a:"manufacture"},{p:"instalar",a:"install"},
+      {p:"procesar (datos)",a:"process (data)"},{p:"personalizado, a medida",a:"custom"},{p:"fiable",a:"reliable"},
+      {p:"seguro",a:"secure"},{p:"fácil de llevar",a:"portable"},{p:"superordenador",a:"supercomputer"},
+      {p:"clúster de ordenadores",a:"computer cluster"},{p:"estación de trabajo",a:"workstation"},{p:"portátil ligero",a:"notebook"},
+      {p:"ingeniero informático",a:"computer engineer"},{p:"informática",a:"computer science"},{p:"análisis matemático",a:"mathematical analysis"},
+      {p:"diseñar",a:"design"},{p:"desarrollar",a:"develop"},{p:"probar",a:"test"},{p:"investigar",a:"investigate"},
+      {p:"evaluar",a:"evaluate"},{p:"resolver problemas",a:"troubleshoot"},{p:"algoritmo",a:"algorithm"},
+      {p:"actualizar / mejorar",a:"upgrade"},{p:"actualización",a:"update"}
+    ],
+    5:[
+      {w:"server",h:"servidor",k:"Unit 1 and 2"},{w:"tablet",h:"tableta",k:"Unit 2"},{w:"laptop",h:"portátil",k:"Unit 2"},
+      {w:"desktop",h:"ordenador de sobremesa",k:"Unit 2"},{w:"hardware",h:"hardware",k:"Unit 1"},{w:"software",h:"software",k:"Unit 1"},
+      {w:"algorithm",h:"algoritmo",k:"Unit 1"},{w:"customer",h:"cliente",k:"Unit 2"},{w:"install",h:"instalar",k:"Unit 2"},
+      {w:"manufacture",h:"fabricar",k:"Unit 2"},{w:"reliable",h:"fiable",k:"Unit 2"},{w:"secure",h:"seguro",k:"Unit 2"},
+      {w:"portable",h:"fácil de llevar",k:"Unit 2"},{w:"troubleshoot",h:"resolver problemas",k:"Unit 1"},{w:"upgrade",h:"actualizar / mejorar",k:"Unit 1"},
+      {w:"update",h:"actualización",k:"Unit 1"},{w:"design",h:"diseñar",k:"Unit 1"},{w:"develop",h:"desarrollar",k:"Unit 1"},
+      {w:"notebook",h:"portátil ligero",k:"Unit 2"},{w:"workstation",h:"estación de trabajo",k:"Unit 2"}
+    ],
+    6:[
+      {p:"A server stores websites and data for many users.",a:true,w:"Yes: a server stores websites and data on a network."},
+      {p:"A desktop is easy to carry.",a:false,w:"No: a desktop stays on your desk. It isn't easy to carry."},
+      {p:"A supercomputer is the fastest and most powerful type of computer.",a:true,w:"Yes."},
+      {p:"An embedded computer is inside a car, a TV or a washing machine.",a:true,w:"Yes."},
+      {p:"A tablet has a keyboard and no touchscreen.",a:false,w:"No: a tablet has a touchscreen and no keyboard."},
+      {p:"Hardware means the programs of a computer.",a:false,w:"No: hardware is the physical part. The programs are software."},
+      {p:"To troubleshoot means to solve problems.",a:true,w:"Yes."},
+      {p:"A bug is a mistake or problem in a program.",a:true,w:"Yes."},
+      {p:"A computer cluster is one very small computer.",a:false,w:"No: it is a group of computers that work together."},
+      {p:"A custom computer is built for one customer.",a:true,w:"Yes: custom means made for a person or a need."},
+      {p:"To upgrade a computer means to make it better.",a:true,w:"Yes."},
+      {p:"A reliable server stops working all the time.",a:false,w:"No: a reliable server works well without problems."}
+    ]
+  };
+  var VOCAB=[
+    ["Unit 1: the computer engineer",[
+      ["computer engineer","ingeniero informático"],["computer science","informática"],["mathematical analysis","análisis matemático"],
+      ["design","diseñar"],["develop","desarrollar"],["test","probar"],["investigate","investigar"],["evaluate","evaluar"],
+      ["bug","virus / error"],["server","servidor"],["update","actualización"],["troubleshoot","resolver problemas"],
+      ["algorithm","algoritmo"],["upgrade","actualizar / mejorar"],["hardware","hardware"],["software","software"]
+    ]],
+    ["Unit 2: types of computers",[
+      ["computer","ordenador"],["PC","ordenador personal"],["desktop","ordenador de sobremesa"],["laptop","portátil"],
+      ["notebook","portátil ligero"],["tablet","tableta"],["workstation","estación de trabajo"],["supercomputer","superordenador"],
+      ["computer cluster","clúster de ordenadores"],["embedded computer","ordenador integrado"],["customer","cliente"],
+      ["product lineup","gama de productos"],["manufacture","fabricar"],["install","instalar"],["process (data)","procesar (datos)"],
+      ["custom","personalizado, a medida"],["reliable","fiable"],["secure","seguro"],["portable","fácil de llevar"]
+    ]]
+  ];
+
+  var TOTAL=12;
+  var NAMES=["Joselu","Edu","Rubén","Pablo","Paula","Iván","Juan Espino","Miguel Espino","Ángel","Raúl","Miguel Galán","Yassine","Adrián","Alejandro","Daniel","Mateo","David","Juan Rodríguez","Guille","Carlos","Andrés","Alfonso","Juan Trinidad","Diego"];
+  var S={screen:"start",deck:[],i:0,revealed:false,hint:false,score:0,missed:[],timer:null,left:0,picked:null,here:NAMES.map(function(){return true}),used:[]};
+  var $=function(id){return document.getElementById(id)};
+  var stage=$("stage"), portsEl=$("ports");
+
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+  function scramble(w){var l=w.toUpperCase().split(""),s,n=0;do{s=shuffle(l);n++}while(s.join("")===w.toUpperCase()&&n<20);return s.join(" ")}
+  function buildDeck(){
+    var d=[];
+    ROUNDS.forEach(function(r){
+      shuffle(POOL[r.id]).slice(0,2).forEach(function(q){var c=Object.assign({r:r},q);if(r.id===2)c.o=shuffle(q.o);if(r.id===5)c.s=scramble(q.w);d.push(c)});
+    });
+    return d;
+  }
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+  function stopTimer(){if(S.timer){clearInterval(S.timer);S.timer=null}}
+  function drawScore(){$("score").textContent=S.score;$("of").textContent="/ "+TOTAL}
+  function drawPorts(){
+    portsEl.textContent="";
+    if(S.screen==="start"||S.screen==="vocab")return;
+    S.deck.forEach(function(q,i){
+      var p=el("span","port"+(i<S.i||S.screen==="end"?" done":"")+(i===S.i&&S.screen==="play"?" now":""));
+      p.style.setProperty("--pc",q.r.c);portsEl.appendChild(p);
+    });
+    portsEl.appendChild(el("small","",S.screen==="end"?"Finished":"Question "+(S.i+1)+" of "+S.deck.length));
+  }
+
+  function renderStart(){
+    stage.style.setProperty("--rc","var(--ink)");stage.textContent="";
+    var h=el("div","hello");h.appendChild(el("h2","","Ready to review? 12 questions, 6 rounds."));
+    h.appendChild(el("p","instr","The whole class plays together. Read the question aloud, pick a student to answer, then show the answer. / Toda la clase juega junta: lee la pregunta, elige a un alumno y revela la respuesta."));
+    stage.appendChild(h);
+    var ul=el("ul","rounds");
+    ROUNDS.forEach(function(r){var li=el("li");li.style.setProperty("--rc",r.c);li.appendChild(el("b","",r.name));li.appendChild(el("span","",r.es));ul.appendChild(li)});
+    stage.appendChild(ul);
+    var a=el("div","actions");
+    var go=el("button","btn main","Start warm-up");go.onclick=start;
+    var v=el("button","btn ghost","See the vocabulary first");v.onclick=function(){S.screen="vocab";render()};
+    a.appendChild(go);a.appendChild(v);stage.appendChild(a);
+  }
+  function renderVocab(){
+    stage.style.setProperty("--rc","var(--c3)");stage.textContent="";
+    stage.appendChild(el("div","tagrow")).appendChild(el("span","tag","VOCABULARY"));
+    var g=el("div","vocab");
+    VOCAB.forEach(function(sec){
+      var box=el("div");box.appendChild(el("h3","",sec[0]));
+      var t=el("table"),tb=el("tbody");
+      sec[1].forEach(function(r){var tr=el("tr");tr.appendChild(el("td","",r[0]));tr.appendChild(el("td","",r[1]));tb.appendChild(tr)});
+      t.appendChild(tb);box.appendChild(t);g.appendChild(box);
+    });
+    stage.appendChild(g);
+    var a=el("div","actions");
+    var go=el("button","btn main","Start warm-up");go.onclick=start;
+    var b=el("button","btn ghost","Back");b.onclick=function(){S.screen="start";render()};
+    a.appendChild(go);a.appendChild(b);stage.appendChild(a);
+  }
+  function start(){S.deck=buildDeck();S.i=0;S.revealed=false;S.hint=false;S.score=0;S.missed=[];S.picked=null;S.used=[];S.screen="play";render()}
+
+  function optBox(list,q,boolMode){
+    var og=el("div","opts");
+    list.forEach(function(w,i){
+      var win=boolMode?(w[1]===q.a):(w===q.a);
+      var d=el("div","opt"+(S.revealed&&win?" win":""));
+      if(boolMode){d.appendChild(el("span","",w[0]))}else{d.appendChild(el("b","",String.fromCharCode(65+i)));d.appendChild(el("span","",w))}
+      og.appendChild(d);
+    });
+    return og;
+  }
+  function renderPlay(){
+    var q=S.deck[S.i],r=q.r;stopTimer();
+    stage.style.setProperty("--rc",r.c);stage.textContent="";
+    var tr=el("div","tagrow");tr.appendChild(el("span","tag",r.name));tr.appendChild(el("span","instr",r.en+" / "+r.es));stage.appendChild(tr);
+
+    if(r.id===2){ stage.appendChild(el("p","prompt","Which word does not belong?")); stage.appendChild(optBox(q.o,q,false)); }
+    else if(r.id===5){ stage.appendChild(el("p","scramble",q.s)); stage.appendChild(el("p","instr","Category: "+q.k)); }
+    else{
+      stage.appendChild(el("p","prompt",q.p));
+      if(r.id===3) stage.appendChild(optBox(q.o,q,false));
+      if(r.id===6) stage.appendChild(optBox([["True",true],["False",false]],q,true));
+    }
+    var hintText=q.h||null;
+    if(S.hint&&hintText) stage.appendChild(el("div","hint","Pista: "+hintText));
+
+    if(S.revealed){
+      var an=el("div","answer");an.appendChild(el("div","lbl","ANSWER"));
+      an.appendChild(el("div","big",r.id===6?(q.a?"True":"False"):q.a));
+      if(q.w) an.appendChild(el("div","why",q.w));
+      if((r.id===1||r.id===3||r.id===5)&&q.h) an.appendChild(el("div","why","= "+q.h));
+      stage.appendChild(an);
+    }
+    var ac=el("div","actions");
+    if(!S.revealed){
+      var pk=el("div","pick");
+      var pb=el("button","btn ghost","Pick a student");
+      var cb=el("span");cb.id="chipbox";cb.style.setProperty("--rc",r.c);
+      if(S.picked){cb.appendChild(el("span","chip",S.picked))}
+      pb.onclick=function(){var n=pickStudent();var c=$("chipbox");c.textContent="";if(n)c.appendChild(el("span","chip",n))};
+      pk.appendChild(pb);pk.appendChild(cb);
+      ac.appendChild(pk);
+      var rv=el("button","btn main","Show answer");rv.onclick=function(){S.revealed=true;stopTimer();render()};
+      ac.appendChild(rv);
+      if(hintText&&!S.hint){var hb=el("button","btn ghost","Pista en español");hb.onclick=function(){S.hint=true;render()};ac.appendChild(hb)}
+      var tm=el("div","timer");var bar=el("div","bar");var fill=el("i");fill.id="fill";bar.appendChild(fill);
+      var tt=el("span","time","20");tt.id="tt";var tb=el("button","btn ghost","Start 20 s");tb.onclick=runTimer;
+      tm.appendChild(tb);tm.appendChild(bar);tm.appendChild(tt);ac.appendChild(tm);
+    }else{
+      var ok=el("button","btn ok","Got it");ok.onclick=function(){next(true)};
+      var no=el("button","btn no","Review it later");no.onclick=function(){next(false)};
+      ac.appendChild(ok);ac.appendChild(no);
+    }
+    stage.appendChild(ac);
+  }
+  function pickStudent(){
+    var on=NAMES.filter(function(n,i){return S.here[i]});
+    if(!on.length){S.picked=null;return null}
+    var left=on.filter(function(n){return S.used.indexOf(n)<0});
+    if(!left.length){S.used=[];left=on}
+    var n=left[Math.floor(Math.random()*left.length)];
+    S.used.push(n);S.picked=n;return n;
+  }
+  function drawWho(){
+    var box=$("who");box.textContent="";
+    NAMES.forEach(function(n,i){
+      var b=el("button","who-chip"+(S.here[i]?" on":""),n);b.setAttribute("aria-pressed",S.here[i]?"true":"false");
+      b.onclick=function(){S.here[i]=!S.here[i];S.used=S.used.filter(function(x){return x!==n});drawWho()};
+      box.appendChild(b);
+    });
+    $("whoCount").textContent=S.here.filter(Boolean).length;
+  }
+  function runTimer(){
+    stopTimer();S.left=20;
+    var f=$("fill"),t=$("tt");if(!f)return;
+    f.style.width="100%";t.textContent="20";
+    S.timer=setInterval(function(){
+      S.left=Math.max(0,S.left-0.1);
+      f.style.width=(S.left/20*100)+"%";t.textContent=String(Math.ceil(S.left));
+      if(S.left<=0)stopTimer();
+    },100);
+  }
+  function wordOf(q){
+    if(q.r.id===6)return q.p;
+    if(q.r.id===2||q.r.id===3||q.r.id===4||q.r.id===1)return q.a+(q.h&&q.r.id!==3&&q.r.id!==1?"":"");
+    return q.w;
+  }
+  function next(ok){
+    var q=S.deck[S.i];
+    if(ok)S.score++;
+    else{var w=q.r.id===5?q.w:(q.r.id===6?q.p:q.a);if(S.missed.indexOf(w)<0)S.missed.push(w)}
+    S.i++;S.revealed=false;S.hint=false;S.picked=null;
+    if(S.i>=S.deck.length)S.screen="end";
+    render();
+  }
+  function renderEnd(){
+    stopTimer();stage.style.setProperty("--rc","var(--ink)");stage.textContent="";
+    var s=S.score,msg=s>=10?"Excellent! The class got "+s+" out of "+TOTAL+".":(s>=7?"Good job! The class got "+s+" out of "+TOTAL+".":"The class got "+s+" out of "+TOTAL+". Let's review and play again!");
+    stage.appendChild(el("div","hello")).appendChild(el("h2","",msg));
+    if(S.missed.length){
+      stage.appendChild(el("p","instr","Review these answers. / Repasad estas respuestas:"));
+      var ul=el("ul","review");S.missed.forEach(function(w){ul.appendChild(el("li","",w))});stage.appendChild(ul);
+    }else stage.appendChild(el("p","instr","No mistakes today. / Ningún fallo hoy."));
+    var ac=el("div","actions");
+    var again=el("button","btn main","Play again with new questions");again.onclick=start;
+    var v=el("button","btn ghost","Vocabulary list");v.onclick=function(){S.screen="vocab";render()};
+    ac.appendChild(again);ac.appendChild(v);stage.appendChild(ac);
+  }
+  function render(){
+    drawScore();drawPorts();
+    if(S.screen==="start")renderStart();
+    else if(S.screen==="vocab")renderVocab();
+    else if(S.screen==="play")renderPlay();
+    else renderEnd();
+  }
+  drawWho();
+  render();
+})();
+</script>
+
+</body></html>

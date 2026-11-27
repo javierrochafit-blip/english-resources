@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Midnight Escape · Unit 1 Review</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Nunito+Sans:wght@400;600;700;800&display=swap">
+<style>
+  :root{
+    --bg:#14162b;
+    --panel:#1f2244;
+    --panel2:#2b2f5e;
+    --text:#f4f5ff;
+    --muted:#b9bde3;
+    --cyan:#3ee6c4;
+    --pink:#ff5c8a;
+    --yellow:#ffd23f;
+    --good:#2ecc8f;
+    --bad:#ff6b6b;
+    --radius:20px;
+    color-scheme: dark;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0; min-height:100%;}
+  body{
+    background:var(--bg);
+    background-image:radial-gradient(circle at 15% 10%, #2a2e6a 0, transparent 40%), radial-gradient(circle at 90% 90%, #4a1f55 0, transparent 40%);
+    background-attachment:fixed;
+    color:var(--text);
+    font-family:'Nunito Sans', Arial, sans-serif;
+    padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:'Fredoka', Arial, sans-serif; margin:0;}
+  p{margin:0;}
+  button{font-family:inherit; cursor:pointer; color:inherit;}
+  button:focus-visible{outline:3px solid var(--yellow); outline-offset:3px;}
+  #app{max-width:920px; margin:0 auto; padding:18px 16px 40px;}
+  .screen[hidden]{display:none;}
+
+  .btn{
+    border:none; border-radius:100px; padding:14px 30px;
+    font-size:18px; font-weight:800;
+    background:var(--cyan); color:#0c2a24;
+    box-shadow:0 6px 0 #1d9c84;
+    transition:transform .1s ease, box-shadow .1s ease;
+  }
+  .btn:active{transform:translateY(4px); box-shadow:0 2px 0 #1d9c84;}
+  .btn.pink{background:var(--pink); color:#3a0a1a; box-shadow:0 6px 0 #b83059;}
+  .btn.pink:active{box-shadow:0 2px 0 #b83059;}
+  .btn.ghost{background:transparent; color:var(--muted); box-shadow:none; border:2px solid var(--panel2); padding:10px 20px; font-size:15px;}
+
+  /* start */
+  .hero{text-align:center; padding:40px 8px 10px; display:flex; flex-direction:column; align-items:center; gap:18px;}
+  .hero .big{font-size:84px; line-height:1;}
+  .hero h1{font-size:clamp(40px,9vw,72px); font-weight:700; line-height:1.05;}
+  .hero h1 span{color:var(--cyan);}
+  .hero p.lead{font-size:clamp(17px,2.4vw,21px); color:var(--muted); max-width:560px; line-height:1.5;}
+  .how{display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin:6px 0 10px;}
+  .how div{background:var(--panel); border-radius:14px; padding:12px 16px; font-size:15px; font-weight:700;}
+
+  /* map */
+  .topline{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:16px;}
+  .keys{font-family:'Fredoka',Arial,sans-serif; font-size:24px; font-weight:600;}
+  .doors{display:grid; grid-template-columns:repeat(auto-fit, minmax(240px,1fr)); gap:16px;}
+  .door{
+    background:var(--panel); border:3px solid var(--panel2); border-radius:var(--radius);
+    padding:22px; text-align:left; display:flex; flex-direction:column; gap:8px;
+    transition:transform .15s ease, border-color .15s ease;
+  }
+  .door:hover:not(:disabled){transform:translateY(-4px); border-color:var(--cyan);}
+  .door .em{font-size:44px;}
+  .door h3{font-size:22px;}
+  .door .topic{font-size:14px; color:var(--muted); line-height:1.4;}
+  .door .st{font-size:16px; font-weight:800; margin-top:4px;}
+  .door.done{border-color:var(--good);}
+  .door.boss{background:linear-gradient(135deg,#3b1f6b,#6b1f4a); border-color:var(--pink);}
+  .door:disabled{opacity:.55; cursor:not-allowed;}
+
+  /* room */
+  .bar{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px; flex-wrap:wrap;}
+  .hearts{font-size:24px; letter-spacing:2px;}
+  .prog{height:10px; background:var(--panel); border-radius:10px; overflow:hidden; margin-bottom:18px;}
+  .prog i{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--cyan),var(--yellow)); transition:width .3s ease;}
+  .card{background:var(--panel); border-radius:var(--radius); padding:26px 24px; display:flex; flex-direction:column; gap:20px;}
+  .roomtitle{display:flex; align-items:center; gap:12px;}
+  .roomtitle .em{font-size:34px;}
+  .roomtitle h2{font-size:24px;}
+  .qnum{font-size:14px; font-weight:800; color:var(--muted); letter-spacing:1px; text-transform:uppercase;}
+  .qtext{font-size:clamp(20px,3.2vw,28px); font-weight:700; line-height:1.4;}
+  .blank{display:inline-block; min-width:90px; border-bottom:4px dashed var(--yellow); text-align:center; color:var(--yellow);}
+  .blank.ok{border-bottom-style:solid; color:var(--good);}
+  .blank.no{border-bottom-style:solid; color:var(--bad);}
+  .opts{display:grid; grid-template-columns:repeat(auto-fit, minmax(200px,1fr)); gap:12px;}
+  .opt{
+    background:var(--panel2); border:3px solid transparent; border-radius:16px;
+    padding:16px; font-size:19px; font-weight:800; text-align:center;
+    transition:transform .1s ease, border-color .1s ease, background .1s ease;
+  }
+  .opt:hover:not(:disabled){transform:translateY(-3px); border-color:var(--cyan);}
+  .opt.good{background:rgba(46,204,143,.22); border-color:var(--good);}
+  .opt.bad{background:rgba(255,107,107,.2); border-color:var(--bad);}
+  .opt:disabled{cursor:default;}
+  .fb{border-radius:16px; padding:14px 18px; font-size:17px; line-height:1.45; display:none;}
+  .fb.show{display:block;}
+  .fb.good{background:rgba(46,204,143,.18); border-left:6px solid var(--good);}
+  .fb.bad{background:rgba(255,107,107,.16); border-left:6px solid var(--bad);}
+  .fb b{font-weight:800;}
+  .next{align-self:flex-end;}
+
+  /* detective scene */
+  .scene{
+    display:grid; grid-template-columns:repeat(5, 1fr); gap:6px;
+    background:#0e1030; border:3px solid var(--panel2); border-radius:18px; padding:10px;
+    max-width:460px; margin:0 auto; width:100%;
+  }
+  .scene div{
+    aspect-ratio:1/1; display:flex; align-items:center; justify-content:center;
+    font-size:clamp(26px,7vw,44px); background:#171a40; border-radius:10px;
+  }
+  .scene div.floor{background:#1d2150;}
+
+  /* end panels */
+  .panel{text-align:center; display:flex; flex-direction:column; align-items:center; gap:16px; padding:10px 0;}
+  .panel .em{font-size:72px;}
+  .panel h2{font-size:34px;}
+  .panel p{color:var(--muted); font-size:18px; max-width:480px; line-height:1.5;}
+  .row{display:flex; gap:12px; flex-wrap:wrap; justify-content:center;}
+
+  .confetti{position:fixed; top:-40px; font-size:28px; pointer-events:none; z-index:50; animation:fall linear forwards;}
+  @keyframes fall{to{transform:translateY(110vh) rotate(360deg); opacity:.9;}}
+  @media (prefers-reduced-motion: reduce){
+    .confetti{display:none;}
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- START -->
+  <section class="screen" id="s-start">
+    <div class="hero">
+      <div class="big">🚪🌙🔑</div>
+      <h1>Midnight <span>Escape</span></h1>
+      <p class="lead">Te has quedado encerrado/a en la mansión de un streamer a medianoche. Para salir tienes que abrir 5 puertas respondiendo bien en inglés. ¿Podrás escapar?</p>
+      <div class="how">
+        <div>❤️ 3 vidas por sala</div>
+        <div>🔑 1 llave por sala</div>
+        <div>⭐ Menos fallos = más estrellas</div>
+      </div>
+      <button class="btn" id="btn-start">¡Empezar!</button>
+    </div>
+  </section>
+
+  <!-- MAP -->
+  <section class="screen" id="s-map" hidden>
+    <div class="topline">
+      <h2 style="font-size:30px;">Elige una puerta</h2>
+      <div class="keys" id="keys">🔑 0 / 5</div>
+    </div>
+    <div class="doors" id="doors"></div>
+  </section>
+
+  <!-- ROOM -->
+  <section class="screen" id="s-room" hidden>
+    <div class="bar">
+      <button class="btn ghost" id="btn-back">← Mapa</button>
+      <div class="hearts" id="hearts" aria-label="Vidas"></div>
+    </div>
+    <div class="prog"><i id="prog"></i></div>
+    <div class="card" id="card"></div>
+  </section>
+
+  <!-- WIN -->
+  <section class="screen" id="s-win" hidden>
+    <div class="card panel">
+      <div class="em">🎉</div>
+      <h2>¡HAS ESCAPADO!</h2>
+      <p id="win-text"></p>
+      <div class="row">
+        <button class="btn pink" id="btn-again">Jugar otra vez</button>
+        <button class="btn ghost" id="btn-map2">Volver al mapa</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(s){ return document.querySelector(s); };
+  function shuffle(a){
+    a = a.slice();
+    for (var i = a.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  /* ---------- Detective room scene (3 rows x 5 columns) ---------- */
+  var SCENE = [
+    ["",   "🖼️", "",   "🕐", ""],
+    ["🪴", "🛋️", "🐈", "📺", "🎮"],
+    ["",   "🧸", "",   "🎒", ""]
+  ];
+  function sceneHTML(){
+    var h = '<div class="scene" role="img" aria-label="Room: a picture and a clock on the wall; a plant, a sofa, a cat, a TV and a game console in a row; a teddy bear under the sofa and a backpack under the TV">';
+    SCENE.forEach(function(r){
+      r.forEach(function(c){ h += '<div class="' + (c ? '' : 'floor') + '">' + c + '</div>'; });
+    });
+    return h + '</div>';
+  }
+
+  /* ---------- Rooms and questions ---------- */
+  var TF = ["True", "False"];
+  var ROOMS = [
+    {
+      id:"kitchen", em:"🍳", name:"The Kitchen", topic:"a / an / some / any",
+      qs:[
+        {t:"There is ___ egg in the fridge.", o:["a","an","some","any"], a:"an", tip:"egg empieza por sonido de vocal → an egg."},
+        {t:"We haven't got ___ bread.", o:["a","an","some","any"], a:"any", tip:"bread es incontable y la frase es negativa → any."},
+        {t:"I need ___ sandwich for lunch.", o:["a","an","some","any"], a:"a", tip:"sandwich empieza por sonido de consonante → a sandwich."},
+        {t:"There are ___ strawberries on the table.", o:["a","an","some","any"], a:"some", tip:"plural y frase afirmativa → some."},
+        {t:"Is there ___ cheese in the fridge?", o:["a","an","some","any"], a:"any", tip:"cheese es incontable y es una pregunta → any."},
+        {t:"There is ___ juice in the glass.", o:["a","an","some","any"], a:"some", tip:"juice es incontable y la frase es afirmativa → some."}
+      ]
+    },
+    {
+      id:"detective", em:"🕵️", name:"The Detective Room", topic:"there is / there are + prepositions",
+      scene:true,
+      qs:[
+        {t:"There is a picture above the sofa.", o:TF, a:"True", tip:"La imagen 🖼️ está en la fila de arriba, justo encima del sofá → above."},
+        {t:"The sofa is between the plant and the cat.", o:TF, a:"True", tip:"Mira la fila del medio: 🪴 🛋️ 🐈 → between."},
+        {t:"There are two clocks in the room.", o:TF, a:"False", tip:"Solo hay un reloj 🕐, así que sería There is a clock."},
+        {t:"The teddy bear is under the TV.", o:TF, a:"False", tip:"El osito 🧸 está debajo del sofá, no de la tele."},
+        {t:"There is a backpack under the TV.", o:TF, a:"True", tip:"La mochila 🎒 está justo debajo de la tele → under."},
+        {t:"There aren't any pictures in the room.", o:TF, a:"False", tip:"Sí hay un cuadro 🖼️, así que la frase es falsa."},
+        {t:"The game console is next to the TV.", o:TF, a:"True", tip:"🎮 está pegado a 📺 → next to."},
+        {t:"The clock is above the plant.", o:TF, a:"False", tip:"El reloj está encima de la tele, no de la planta."}
+      ]
+    },
+    {
+      id:"chat", em:"💬", name:"The Chat Room", topic:"like + noun / like + verb-ing",
+      qs:[
+        {t:"My brother likes ___ chess.", o:["play","playing"], a:"playing", tip:"Después de like + verbo, usamos -ing."},
+        {t:"My sister likes ___ .", o:["dance","dancing"], a:"dancing", tip:"like + verbo → verbo + -ing."},
+        {t:"Do you like ___ to music?", o:["listen","listening"], a:"listening", tip:"like + listening to (verbo con -ing)."},
+        {t:"He doesn't like ___ up early.", o:["get","getting"], a:"getting", tip:"Aunque sea negativa, después de like va -ing."},
+        {t:"My brother likes ___ .", o:["football","footballs"], a:"football", tip:"like + sustantivo. football es incontable, no lleva -s."},
+        {t:"They like ___ photos of their pets.", o:["take","taking"], a:"taking", tip:"like + verbo con -ing → taking."}
+      ]
+    },
+    {
+      id:"market", em:"🛒", name:"The Supermarket", topic:"much / many / a lot of / lots of",
+      qs:[
+        {t:"How ___ people are in the queue?", o:["much","many"], a:"many", tip:"people es contable en plural → many."},
+        {t:"There isn't ___ space in the trolley.", o:["much","many"], a:"much", tip:"space es incontable → much."},
+        {t:"She buys ___ snacks every Friday.", o:["much","a lot of"], a:"a lot of", tip:"En frases afirmativas usamos a lot of / lots of."},
+        {t:"I don't have ___ coins.", o:["much","many"], a:"many", tip:"coins es contable en plural → many."},
+        {t:"How ___ does this jacket cost?", o:["much","many"], a:"much", tip:"Preguntamos por el precio (dinero, incontable) → How much."},
+        {t:"We eat ___ ice cream in summer!", o:["many","lots of"], a:"lots of", tip:"Frase afirmativa e incontable → lots of."}
+      ]
+    },
+    {
+      id:"jobs", em:"🎭", name:"The Jobs Room", topic:"jobs (¿quién soy?)",
+      qs:[
+        {t:"I fly planes around the world. Who am I?", o:["pilot","chef","vet","DJ"], a:"pilot", tip:"pilot = piloto."},
+        {t:"I cook delicious food in a restaurant. Who am I?", o:["lawyer","chef","mechanic","artist"], a:"chef", tip:"chef = cocinero/a."},
+        {t:"I help sick animals. Who am I?", o:["vet","teacher","hairdresser","manager"], a:"vet", tip:"vet = veterinario/a."},
+        {t:"I show tourists around a city. Who am I?", o:["paramedic","tour guide","designer","pilot"], a:"tour guide", tip:"tour guide = guía turístico/a."},
+        {t:"I cut and style people's hair. Who am I?", o:["hairdresser","police officer","chef","lawyer"], a:"hairdresser", tip:"hairdresser = peluquero/a."},
+        {t:"I mix songs at music festivals. Who am I?", o:["teacher","footballer","DJ","vet"], a:"DJ", tip:"DJ = pinchadiscos."}
+      ]
+    }
+  ];
+  var BOSS = {id:"boss", em:"👑", name:"The Final Door", topic:"mix de todo", boss:true};
+
+  /* ---------- State ---------- */
+  var done = {};   // roomId -> stars
+  var run = null;
+
+  var screens = ["start","map","room","win"];
+  function show(name){
+    screens.forEach(function(s){ $("#s-" + s).hidden = (s !== name); });
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- Map ---------- */
+  function renderMap(){
+    var n = Object.keys(done).filter(function(k){ return k !== "boss"; }).length;
+    $("#keys").textContent = "🔑 " + n + " / 5";
+    var h = "";
+    ROOMS.forEach(function(r){
+      var st = done[r.id];
+      h += '<button class="door' + (st ? ' done' : '') + '" data-id="' + r.id + '">' +
+        '<span class="em">' + r.em + '</span><h3>' + r.name + '</h3>' +
+        '<span class="topic">' + r.topic + '</span>' +
+        '<span class="st">' + (st ? '🔓 ' + "⭐".repeat(st) : '🔒 Cerrada') + '</span></button>';
+    });
+    var all = n === 5;
+    h += '<button class="door boss" data-id="boss"' + (all ? '' : ' disabled') + '>' +
+      '<span class="em">' + BOSS.em + '</span><h3>' + BOSS.name + '</h3>' +
+      '<span class="topic">' + (all ? 'Preguntas mezcladas de todas las salas' : 'Abre las 5 puertas para desbloquearla') + '</span>' +
+      '<span class="st">' + (done.boss ? '🔓 ' + "⭐".repeat(done.boss) : (all ? '🔑 ¡Abierta!' : '🔒 Bloqueada')) + '</span></button>';
+    $("#doors").innerHTML = h;
+    Array.prototype.forEach.call(document.querySelectorAll(".door"), function(b){
+      b.addEventListener("click", function(){ startRun(b.getAttribute("data-id")); });
+    });
+  }
+
+  /* ---------- Run ---------- */
+  function bossQuestions(){
+    var pool = [];
+    ROOMS.forEach(function(r){
+      if (r.scene) return;
+      shuffle(r.qs).slice(0, 2).forEach(function(q){ pool.push(q); });
+    });
+    return shuffle(pool);
+  }
+  function startRun(id){
+    var room = id === "boss" ? BOSS : ROOMS.filter(function(r){ return r.id === id; })[0];
+    var qs = id === "boss" ? bossQuestions() : shuffle(room.qs);
+    run = {room:room, qs:qs, i:0, hearts:3, mistakes:0};
+    show("room");
+    renderQ();
+  }
+  function renderHearts(){
+    var h = "";
+    for (var i = 0; i < 3; i++) h += i < run.hearts ? "❤️" : "🖤";
+    $("#hearts").textContent = h;
+  }
+  function renderQ(){
+    var q = run.qs[run.i];
+    renderHearts();
+    $("#prog").style.width = ((run.i / run.qs.length) * 100) + "%";
+    var isTF = q.o === TF;
+    var opts = isTF ? q.o : shuffle(q.o);
+    var text = q.t.replace("___", '<span class="blank" id="blank">&nbsp;&nbsp;&nbsp;&nbsp;</span>');
+    var h = '<div class="roomtitle"><span class="em">' + run.room.em + '</span><h2>' + run.room.name + '</h2></div>' +
+      '<div class="qnum">Pregunta ' + (run.i + 1) + ' / ' + run.qs.length + '</div>' +
+      (run.room.scene ? sceneHTML() : '') +
+      '<p class="qtext">' + text + '</p>' +
+      '<div class="opts">' + opts.map(function(o){ return '<button class="opt" data-v="' + o + '">' + o + '</button>'; }).join("") + '</div>' +
+      '<div class="fb" id="fb" role="status" aria-live="polite"></div>' +
+      '<div id="nextwrap"></div>';
+    $("#card").innerHTML = h;
+    Array.prototype.forEach.call(document.querySelectorAll(".opt"), function(b){
+      b.addEventListener("click", function(){ answer(b, q); });
+    });
+  }
+  function answer(btn, q){
+    var v = btn.getAttribute("data-v");
+    var ok = v === q.a;
+    var blank = $("#blank");
+    Array.prototype.forEach.call(document.querySelectorAll(".opt"), function(b){
+      b.disabled = true;
+      if (b.getAttribute("data-v") === q.a) b.classList.add("good");
+    });
+    if (blank){ blank.textContent = q.a; blank.classList.add(ok ? "ok" : "no"); }
+    var fb = $("#fb");
+    fb.className = "fb show " + (ok ? "good" : "bad");
+    if (ok){
+      fb.innerHTML = "<b>✅ ¡Correcto!</b> " + q.tip;
+    } else {
+      btn.classList.add("bad");
+      run.hearts--; run.mistakes++;
+      renderHearts();
+      fb.innerHTML = "<b>❌ Casi.</b> La respuesta era <b>" + q.a + "</b>. " + q.tip;
+    }
+    var last = run.i === run.qs.length - 1;
+    if (!ok && run.hearts === 0){ setTimeout(lose, 900); return; }
+    var label = last ? "Abrir la puerta 🔑" : "Siguiente →";
+    $("#nextwrap").innerHTML = '<button class="btn next" id="btn-next" style="float:right;">' + label + '</button>';
+    $("#btn-next").addEventListener("click", function(){
+      if (last) finish(); else { run.i++; renderQ(); }
+    });
+    $("#btn-next").focus();
+  }
+  function lose(){
+    $("#card").innerHTML = '<div class="panel"><div class="em">💔</div><h2>¡Te has quedado sin vidas!</h2>' +
+      '<p>La puerta sigue cerrada. Inténtalo otra vez: las preguntas vienen en otro orden.</p>' +
+      '<div class="row"><button class="btn pink" id="btn-retry">Reintentar</button><button class="btn ghost" id="btn-map3">Volver al mapa</button></div></div>';
+    $("#btn-retry").addEventListener("click", function(){ startRun(run.room.id); });
+    $("#btn-map3").addEventListener("click", goMap);
+  }
+  function finish(){
+    var stars = run.mistakes === 0 ? 3 : (run.mistakes === 1 ? 2 : 1);
+    var wasBoss = run.room.boss;
+    if (!done[run.room.id] || done[run.room.id] < stars) done[run.room.id] = stars;
+    $("#prog").style.width = "100%";
+    if (wasBoss){ win(); return; }
+    $("#card").innerHTML = '<div class="panel"><div class="em">🔑</div><h2>¡Puerta abierta!</h2>' +
+      '<p>' + "⭐".repeat(stars) + '<br>' + (stars === 3 ? "¡Sin fallos!" : "¡Bien hecho!") + '</p>' +
+      '<div class="row"><button class="btn" id="btn-map4">Volver al mapa</button></div></div>';
+    $("#btn-map4").addEventListener("click", goMap);
+    confetti(18);
+  }
+  function goMap(){ renderMap(); show("map"); }
+  function win(){
+    var total = 0;
+    ROOMS.forEach(function(r){ total += done[r.id] || 0; });
+    total += done.boss || 0;
+    $("#win-text").textContent = "Has abierto las 6 puertas y has conseguido " + total + " de 18 estrellas. ¡Ya puedes salir de la mansión!";
+    show("win");
+    confetti(60);
+  }
+  function confetti(n){
+    var icons = ["🎉","⭐","🔑","✨","🎊"];
+    for (var i = 0; i < n; i++){
+      var s = document.createElement("span");
+      s.className = "confetti";
+      s.textContent = icons[i % icons.length];
+      s.style.left = (Math.random() * 100) + "vw";
+      s.style.animationDuration = (2 + Math.random() * 2.5) + "s";
+      s.style.animationDelay = (Math.random() * 0.8) + "s";
+      document.body.appendChild(s);
+      (function(el){ setTimeout(function(){ el.remove(); }, 5200); })(s);
+    }
+  }
+
+  /* ---------- Wire up ---------- */
+  $("#btn-start").addEventListener("click", goMap);
+  $("#btn-back").addEventListener("click", goMap);
+  $("#btn-again").addEventListener("click", function(){ done = {}; goMap(); });
+  $("#btn-map2").addEventListener("click", goMap);
+  show("start");
+})();
+</script>
+</body>
+</html>

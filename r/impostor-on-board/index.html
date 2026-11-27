@@ -1,0 +1,338 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Impostor on Board</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap">
+<style>
+/* Layout: projector-first command deck. Top = team scoreboard, middle = mission map or one question at a time. Single dark look by choice. */
+:root{
+  --bg:#0c1020; --panel:#161c36; --panel2:#1f2748; --line:#2c3562;
+  --fg:#eef1ff; --mute:#9aa4d6;
+  --hot:#ff4d4d; --go:#35e0a1; --warn:#ffc94d;
+  --t1:#ff6b6b; --t2:#4dc3ff; --t3:#ffd54d; --t4:#b58cff; --t5:#4de0a8; --t6:#ff9f4d;
+  --display:'Bungee','Impact',sans-serif; --body:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:18px;
+  padding-block:14px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  background-image:radial-gradient(1px 1px at 20px 30px,#fff6,transparent),radial-gradient(1px 1px at 90px 120px,#fff4,transparent),radial-gradient(2px 2px at 160px 60px,#fff5,transparent);background-size:200px 160px}
+.wrap{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1,h2{font-family:var(--display);font-weight:400;margin:0;letter-spacing:.02em;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+header .hdr-r{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.lbl{color:var(--mute);font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:14px}.seg{display:flex;gap:4px}.seg button{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-weight:700}.seg button.on{background:var(--warn);color:#0c1020;border-color:var(--warn)}
+header h1{font-size:clamp(22px,4vw,34px)}
+header h1 span{color:var(--hot)}
+.home-btn{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-weight:700}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.team{background:var(--panel);border:2px solid var(--c);border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:10px;min-width:0}
+.team input{background:transparent;border:0;border-bottom:1px dashed var(--line);color:var(--c);font:700 18px var(--body);width:100%;min-width:0;padding:2px 0}
+.team .sc{font:400 34px var(--display);min-width:2ch;text-align:center;font-variant-numeric:tabular-nums}
+.team .pm{display:flex;flex-direction:column;gap:4px}
+.pm button{width:32px;height:26px;border-radius:7px;border:1px solid var(--line);background:var(--panel2);line-height:1;font-weight:700}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,30px);min-height:420px;display:flex;flex-direction:column;gap:18px}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.room{background:var(--panel2);border:2px solid var(--line);border-radius:16px;padding:18px;text-align:left;display:flex;flex-direction:column;gap:6px;transition:transform .12s,border-color .12s}
+.room:hover{transform:translateY(-3px);border-color:var(--warn)}
+.room b{font:400 22px var(--display);letter-spacing:.02em}
+.room small{color:var(--mute);font-size:16px;font-weight:600}
+.room .tag{font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:var(--warn);font-weight:700}
+.room.done{border-color:var(--go)}.room.done .tag{color:var(--go)}
+.crumb{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--mute);font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:14px}
+.q{font:600 clamp(24px,4.2vw,40px)/1.2 var(--body);text-wrap:balance}
+.q em{font-style:normal;color:var(--warn)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.opt{background:var(--panel2);border:2px solid var(--line);border-radius:14px;padding:16px;font:700 clamp(20px,3vw,28px) var(--body);text-align:left;min-width:0}
+.opt:hover:not(:disabled){border-color:var(--warn)}
+.opt.ok{border-color:var(--go);background:#10382d}
+.opt.no{border-color:var(--hot);background:#3a1620}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:auto}
+.big{background:var(--hot);border:0;border-radius:12px;padding:12px 22px;font:400 20px var(--display);letter-spacing:.03em;color:#fff}
+.big.alt{background:var(--panel2);border:1px solid var(--line)}
+.award{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.award span{color:var(--mute);font-weight:700}
+.award button{border:2px solid var(--c);background:transparent;color:var(--c);border-radius:10px;padding:8px 14px;font-weight:700}
+.award button:hover{background:var(--c);color:#0c1020}
+.note{background:var(--panel2);border-left:5px solid var(--go);border-radius:8px;padding:12px 16px;font-size:20px;font-weight:600}
+.shipgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:520px;width:100%}
+.cellb{aspect-ratio:1.15;background:var(--panel2);border:2px solid var(--line);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:700;min-width:0}
+.cellb .e{font-size:clamp(28px,6vw,52px);line-height:1}
+.cellb:hover:not(:disabled){border-color:var(--warn)}
+.cellb.ok{border-color:var(--go);background:#10382d}.cellb.no{border-color:var(--hot);background:#3a1620}
+.mime{align-items:center;text-align:center;justify-content:center;flex:1}
+.reveal{background:var(--panel2);border:3px dashed var(--warn);border-radius:18px;padding:30px 24px;min-width:min(100%,420px);font:400 clamp(34px,8vw,72px) var(--display);color:var(--warn);user-select:none;touch-action:none}
+.log{font:500 clamp(19px,2.6vw,26px)/1.45 var(--body);display:flex;flex-direction:column;gap:10px;max-width:70ch}.log p{margin:0}.log b{color:var(--warn)}.rsplit{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start}.rq{display:flex;flex-direction:column;gap:14px;min-width:0}.opts.one{grid-template-columns:1fr}.log.sm{font-size:clamp(16px,1.7vw,20px);background:var(--panel2);border-radius:14px;padding:16px 18px}@media(max-width:820px){.rsplit{grid-template-columns:1fr}}
+.logd{color:var(--mute)}.logd summary{cursor:pointer;font-weight:700}.logd .log{color:var(--fg);margin-top:10px}
+.timer{font:400 clamp(48px,10vw,96px) var(--display);font-variant-numeric:tabular-nums}
+.timer.low{color:var(--hot)}
+.win{text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center;padding:20px 0}
+.win .crown{font:400 clamp(30px,7vw,64px) var(--display);color:var(--c)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>IMPOSTOR <span>ON BOARD</span></h1>
+    <div class="hdr-r"><span class="lbl">Teams</span><div class="seg" id="seg"></div><button class="home-btn" id="homeBtn" type="button">Mission map</button></div>
+  </header>
+  <div class="board" id="board"></div>
+  <main class="stage" id="stage"></main>
+</div>
+
+<script>
+const ALL=[['Crew Red','--t1'],['Crew Blue','--t2'],['Crew Gold','--t3'],['Crew Violet','--t4'],['Crew Green','--t5'],['Crew Orange','--t6']];
+let N=2; let TEAMS=ALL.slice(0,N);
+const score=[0,0,0,0,0,0], names=ALL.map(t=>t[0]);
+const done=new Set();
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- DATA ---------- */
+const JOBS=['vet','lawyer','DJ','tour guide','artist','manager','chef','firefighter','nurse','pilot','journalist','photographer','mechanic','architect','waiter','farmer','footballer','singer','programmer','dentist','engineer','electrician'];
+const WIRES=[
+ ['He fixes cars in a garage.',['mechanic','pilot','waiter','vet'],0],
+ ['She designs houses and buildings.',['lawyer','architect','farmer','DJ'],1],
+ ['He brings food to the tables in a restaurant.',['chef','manager','waiter','mechanic'],2],
+ ['She flies planes to different countries.',['firefighter','tour guide','artist','pilot'],3],
+ ['He writes news stories for TV and newspapers.',['singer','dentist','journalist','nurse'],2],
+ ['She looks after your teeth.',['vet','lawyer','nurse','dentist'],3],
+ ['He grows vegetables and has animals.',['farmer','mechanic','architect','DJ'],0],
+ ['She takes photos at weddings and events.',['journalist','photographer','artist','manager'],1]];
+const GRID=[['💡','lamp'],['🕐','clock'],['🪟','window'],['🛋️','sofa'],['🖥️','computer'],['🪴','plant'],['🎒','bag'],['🐕','dog'],['👟','shoes']];
+const MAP=[
+ ["I'm <em>under</em> the computer.",7],
+ ["I'm <em>between</em> the sofa and the plant.",4],
+ ["I'm <em>above</em> the sofa.",0],
+ ["I'm <em>above</em> the plant.",2],
+ ["I'm <em>opposite</em> the bag.",8],
+ ["I'm <em>next to</em> the computer and <em>under</em> the lamp.",3],
+ ["I'm <em>between</em> the lamp and the window.",1],
+ ["I'm <em>opposite</em> the sofa.",5]];
+const CARGO=[
+ ['Odd one out: which one is NOT countable?',['apple','egg','rice','banana'],2,'Rice is uncountable.'],
+ ['Odd one out: which one is NOT uncountable?',['music','homework','advice','phone'],3,'Phone is countable: a phone, two phones.'],
+ ['Odd one out: which one is NOT uncountable?',['water','juice','pizza','milk'],2,'A pizza, two pizzas: countable.'],
+ ['Odd one out: which one is countable?',['selfie','money','traffic','noise'],0,'A selfie, two selfies.'],
+ ['Odd one out: which one is NOT uncountable?',['bread','sneaker','coffee','sugar'],1,'A sneaker, two sneakers.'],
+ ['I have ___ umbrella.',['a','an','some','any'],1,'Umbrella starts with a vowel sound: an.'],
+ ["There aren't ___ tickets left.",['a','an','some','any'],3,'Negative plural: any.'],
+ ['I need ___ advice.',['a','an','some','any'],2,'Advice is uncountable: some.'],
+ ['Do you have ___ brothers or sisters?',['a','an','some','any'],3,'Question plural: any.']];
+const SUS=[
+ [["I'm an artist.","She is a vet.","He is a engineer.","They are DJs."],2,'He is AN engineer.'],
+ [["I like swimming.","I like pizza.","I like play football.","I like music."],2,'I like PLAYING football.'],
+ [["There is a dog under the table.","There are three cats on the sofa.","There is two bags next to the door.","There are some books on the shelf."],2,'There ARE two bags.'],
+ [["The phone is between the lamp and the laptop.","The bag is in front the door.","The clock is above the window.","The shoes are under the bed."],1,'In front OF the door.'],
+ [["Do you have any homework?","I have some questions.","There aren't some tickets.","We have an idea."],2,"There aren't ANY tickets."],
+ [["How many followers do you have?","How much money do you have?","There isn't many traffic.","She has a lot of friends."],2,"There isn't MUCH traffic."],
+ [["I don't have many apps.","He has lots of energy.","There are much students.","We have a lot of homework."],2,'There are MANY students.'],
+ [["He works in a hospital.","I'm a tour guide.","She is lawyer.","We are firefighters."],2,'She is A lawyer.']];
+const REACTOR=[
+ ['How ___ followers does she have?',0,'followers = countable: many.'],
+ ["There isn't ___ traffic today.",1,'traffic = uncountable: much.'],
+ ['How ___ water do you drink?',1,'water = uncountable: much.'],
+ ["I don't have ___ emails.",0,'emails = countable: many.'],
+ ['She has ___ energy!',2,'In positive sentences with uncountables we use a lot of.'],
+ ["We don't have ___ time.",1,'time = uncountable: much.'],
+ ['How ___ apps are on your phone?',0,'apps = countable: many.'],
+ ['He earns ___ money.',2,'Positive sentence: a lot of / lots of.']];
+const LOG=`<p><b>Captain's log, 06:00.</b> Someone broke the main computer in the control room. There are four crew members on the ship: Lena, Marco, Yuki and Omar. One of them is the impostor.</p>
+<p><b>Lena</b> is a vet. She likes reading and drawing animals. At 11 pm she was in the library, between the shelf and the window. She has a photo of the library with the time on it.</p>
+<p><b>Marco</b> is a mechanic. He likes fixing engines. He says he was in the engine room, but there is a lot of noise there and nobody saw him.</p>
+<p><b>Yuki</b> is a DJ. She likes dancing. At 11 pm she was in the cafeteria, in front of the speakers. There were a lot of people there and they all saw her.</p>
+<p><b>Omar</b> is a chef. He likes cooking. At 11 pm he was in the kitchen, behind the big table. There is a camera in the kitchen and it shows him with the food.</p>
+<p><b>Clues in the control room:</b> there is some oil on the keyboard, there isn't any food on the desk and there aren't any books or posters in the room.</p>`;
+const READQ=[
+ ['How many crew members are on the ship?',['two','three','four','five'],2,'There are four: Lena, Marco, Yuki and Omar.'],
+ ["What is Lena's job?",['chef','vet','DJ','mechanic'],1,'Lena is a vet.'],
+ ['Where was Lena at 11 pm?',['in the library','in the kitchen','in the cafeteria','in the engine room'],0,'She was in the library, between the shelf and the window.'],
+ ['What does Yuki like?',['cooking','reading','dancing','fixing engines'],2,'Yuki likes dancing.'],
+ ['What is on the keyboard?',['some food','some oil','some books','some posters'],1,'There is some oil on the keyboard.'],
+ ['Who has NO proof of where he was?',['Lena','Yuki','Omar','Marco'],3,'Lena has a photo, Yuki has a lot of people, Omar has a camera. Nobody saw Marco.'],
+ ['Who is the impostor?',['Lena','Marco','Yuki','Omar'],1,'Marco: a mechanic, oil on the keyboard and no proof.']];
+const ROUNDS=[
+ {id:'mime',name:'MIME TASK',sub:'One crewmate acts. Job is hidden: use your phone.',tag:'Moving · jobs'},
+ {id:'wires',name:'FIX THE WIRES',sub:'Read the clue and pick the job.',tag:'Jobs'},
+ {id:'map',name:'SHIP MAP',sub:'Where am I? Click the right object.',tag:'Prepositions'},
+ {id:'cargo',name:'CARGO BAY',sub:'Countable, uncountable, a / an / some / any.',tag:'Nouns'},
+ {id:'sus',name:'EMERGENCY MEETING',sub:'One sentence is the impostor. Find it.',tag:'Mixed grammar'},
+ {id:'read',name:'CAPTAIN\'S LOG',sub:'Read the report and find the impostor.',tag:'Reading'},
+ {id:'reactor',name:'REACTOR',sub:'much, many or a lot of?',tag:'Quantity'}];
+
+/* ---------- SCOREBOARD ---------- */
+function drawSeg(){
+  $('#seg').innerHTML=[[2,'2 teams'],[3,'3 pairs'],[6,'Solo']].map(x=>`<button type="button" class="${N===x[0]?'on':''}" data-n="${x[0]}">${x[1]}</button>`).join('');
+}
+$('#seg').addEventListener('click',e=>{const n=+e.target.dataset.n;if(!n)return;N=n;TEAMS=ALL.slice(0,N);drawSeg();drawBoard();});
+function drawBoard(){
+  $('#board').innerHTML=TEAMS.map((t,i)=>`<div class="team" style="--c:var(${t[1]})">
+    <input aria-label="Team ${i+1} name" value="${esc(names[i])}" data-i="${i}">
+    <div class="sc" id="sc${i}">${score[i]}</div>
+    <div class="pm"><button type="button" data-p="${i}" aria-label="Add point">+</button><button type="button" data-m="${i}" aria-label="Remove point">−</button></div></div>`).join('');
+}
+$('#board').addEventListener('input',e=>{if(e.target.dataset.i!==undefined)names[e.target.dataset.i]=e.target.value;});
+$('#board').addEventListener('click',e=>{
+  const p=e.target.dataset.p,m=e.target.dataset.m;
+  if(p!==undefined){score[p]++;$('#sc'+p).textContent=score[p];}
+  if(m!==undefined){score[m]=Math.max(0,score[m]-1);$('#sc'+m).textContent=score[m];}
+});
+function addPoint(i){score[i]++;$('#sc'+i).textContent=score[i];}
+function awardHTML(){return `<div class="award"><span>Point to:</span>${TEAMS.map((t,i)=>`<button type="button" style="--c:var(${t[1]})" data-aw="${i}">${esc(names[i])}</button>`).join('')}</div>`;}
+function bindAward(root){root.querySelectorAll('[data-aw]').forEach(b=>b.onclick=()=>{addPoint(+b.dataset.aw);b.disabled=true;b.style.opacity=.5;});}
+
+/* ---------- HOME ---------- */
+function home(){
+  $('#stage').innerHTML=`<div class="crumb"><span>Pick a room. Any order.</span><span>${done.size} / ${ROUNDS.length} rooms cleared</span></div>
+  <div class="map">${ROUNDS.map(r=>`<button type="button" class="room ${done.has(r.id)?'done':''}" data-r="${r.id}">
+    <span class="tag">${done.has(r.id)?'Cleared':r.tag}</span><b>${r.name}</b><small>${r.sub}</small></button>`).join('')}</div>
+  <div class="actions"><button type="button" class="big alt" id="finish">Final result</button></div>`;
+  $('#stage').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>start(b.dataset.r));
+  $('#finish').onclick=finish;
+}
+$('#homeBtn').onclick=()=>{clearInterval(tmr);home();};
+function finish(){
+  const sc=score.slice(0,N);const max=Math.max(...sc);const w=sc.map((s,i)=>s===max?i:-1).filter(i=>i>=0);
+  $('#stage').innerHTML=`<div class="win"><div class="crumb"><span>Mission complete</span></div>
+   ${max===0?'<div class="crumb">No points yet. Play a room first.</div>':w.map(i=>`<div class="crown" style="--c:var(${TEAMS[i][1]})">${esc(names[i])}</div>`).join('')}
+   <h2>${max===0?'':w.length>1?'Tie! Best crews of the day':'Best crew of the day'} ${max?'· '+max+' pts':''}</h2>
+   <button type="button" class="big alt" id="back">Back to map</button></div>`;
+  $('#back').onclick=home;
+}
+function start(id){
+  const fn={read:()=>mc(READQ.map(c=>({q:c[0],o:c[1],a:c[2],n:c[3]})),'read',true,true),mime,wires:()=>mc(WIRES.map(w=>({q:w[0],o:w[1],a:w[2]})),'wires'),map:gridRound,
+   cargo:()=>mc(CARGO.map(c=>({q:c[0],o:c[1],a:c[2],n:c[3]})),'cargo'),sus,
+   reactor:()=>mc(REACTOR.map(c=>({q:c[0],o:['many','much','a lot of'],a:c[1],n:c[2]})),'reactor')}[id];
+  fn();
+}
+
+/* ---------- generic multiple choice ---------- */
+function shuffle(a){const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+function nav(i,n,label){return `<div class="crumb"><span>${label}</span><span>${i+1} / ${n}</span></div>`;}
+function mc(items,id,logPanel,fixed){
+  if(logPanel&&!fixed){}
+  if(fixed){return readFlow(items,id);}
+  const order=shuffle(items.map((_,i)=>i));let k=0;
+  const label=ROUNDS.find(r=>r.id===id).name;
+  function show(){
+    if(k>=order.length){done.add(id);return home();}
+    const it=items[order[k]];let answered=false;
+    $('#stage').innerHTML=nav(k,order.length,label)+`<div class="q">${esc(it.q)}</div>
+     <div class="opts">${it.o.map((o,i)=>`<button type="button" class="opt" data-i="${i}">${esc(o)}</button>`).join('')}</div>
+     <div id="fb"></div><div class="actions"><button type="button" class="big" id="nx">Next</button></div>`;
+    $('#stage').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      if(answered)return;answered=true;
+      const i=+b.dataset.i;
+      $('#stage').querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.i===it.a)x.classList.add('ok');});
+      if(i!==it.a)b.classList.add('no');
+      $('#fb').innerHTML=(it.n?`<div class="note">${esc(it.n)}</div>`:'')+(i===it.a?'':'')+awardHTML();
+      bindAward($('#fb'));
+    });
+    $('#nx').onclick=()=>{k++;show();};
+  }
+  show();
+}
+
+/* ---------- Reading: text first, then questions in fixed order ---------- */
+function readFlow(items,id){
+  $('#stage').innerHTML=`<div class="crumb"><span>CAPTAIN'S LOG</span><span>Read in pairs. 3 minutes.</span></div>
+   <div class="log">${LOG}</div><div class="actions"><button type="button" class="big" id="go">Questions</button></div>`;
+  $('#go').onclick=()=>{
+    let k=0;
+    function show(){
+      if(k>=items.length){done.add(id);return home();}
+      const it=items[k];let answered=false;
+      $('#stage').innerHTML=nav(k,items.length,"CAPTAIN'S LOG")+`<div class="q">${esc(it.q)}</div>
+       <div class="rsplit"><div class="log sm">${LOG}</div><div class="rq"><div class="opts one">${it.o.map((o,i)=>`<button type="button" class="opt" data-i="${i}">${esc(o)}</button>`).join('')}</div>
+       <div id="fb"></div><div class="actions"><button type="button" class="big" id="nx">Next</button></div></div></div>`;
+      $('#stage').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+        if(answered)return;answered=true;const i=+b.dataset.i;
+        $('#stage').querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.i===it.a)x.classList.add('ok');});
+        if(i!==it.a)b.classList.add('no');
+        $('#fb').innerHTML=`<div class="note">${esc(it.n)}</div>`+awardHTML();bindAward($('#fb'));
+      });
+      $('#nx').onclick=()=>{k++;show();};
+    }
+    show();
+  };
+}
+
+/* ---------- Emergency meeting ---------- */
+function sus(){
+  const order=shuffle(SUS.map((_,i)=>i));let k=0;
+  function show(){
+    if(k>=order.length){done.add('sus');return home();}
+    const [list,imp,fix]=SUS[order[k]];let answered=false;
+    $('#stage').innerHTML=nav(k,order.length,'EMERGENCY MEETING')+`<div class="q">Who is the impostor? Find the sentence with a mistake.</div>
+     <div class="opts sus" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">${list.map((o,i)=>`<button type="button" class="opt ${i===imp?'imp':''}" data-i="${i}">${esc(o)}</button>`).join('')}</div>
+     <div id="fb"></div><div class="actions"><button type="button" class="big" id="nx">Next</button></div>`;
+    $('#stage').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      if(answered)return;answered=true;
+      $('#stage').querySelectorAll('.opt').forEach(x=>{x.disabled=true;});
+      $('#stage .opts').classList.add('reveal-on');
+      $('#stage .opts').classList.add('sus');
+      $('#fb').innerHTML=`<div class="note">${+b.dataset.i===imp?'Ejected! ':'Wrong vote. '}Impostor: ${esc(list[imp])} → ${esc(fix)}</div>`+awardHTML();
+      bindAward($('#fb'));
+    });
+    $('#nx').onclick=()=>{k++;show();};
+  }
+  show();
+}
+/* sus: the impostor is only highlighted after voting */
+document.head.insertAdjacentHTML('beforeend','<style>.sus .opt.imp{border-color:var(--line);background:var(--panel2)}.sus.reveal-on .opt.imp{border-color:var(--hot);background:#3a1620}</style>');
+
+/* ---------- Ship map ---------- */
+function gridRound(){
+  const order=shuffle(MAP.map((_,i)=>i));let k=0;
+  function show(){
+    if(k>=order.length){done.add('map');return home();}
+    const [q,a]=MAP[order[k]];let answered=false;
+    $('#stage').innerHTML=nav(k,order.length,'SHIP MAP')+`<div class="q">${q}</div>
+     <div class="shipgrid">${GRID.map((g,i)=>`<button type="button" class="cellb" data-i="${i}"><span class="e">${g[0]}</span><span>${g[1]}</span></button>`).join('')}</div>
+     <div id="fb"></div><div class="actions"><button type="button" class="big" id="nx">Next</button></div>`;
+    $('#stage').querySelectorAll('.cellb').forEach(b=>b.onclick=()=>{
+      if(answered)return;answered=true;const i=+b.dataset.i;
+      $('#stage').querySelectorAll('.cellb').forEach(x=>{x.disabled=true;if(+x.dataset.i===a)x.classList.add('ok');});
+      if(i!==a)b.classList.add('no');
+      $('#fb').innerHTML=awardHTML();bindAward($('#fb'));
+    });
+    $('#nx').onclick=()=>{k++;show();};
+  }
+  show();
+}
+
+/* ---------- Mime task ---------- */
+let tmr=null;
+function mime(solo){
+  const pool=shuffle(JOBS);let k=0,left=45,hideT=null;
+  function show(){
+    clearInterval(tmr);clearTimeout(hideT);left=45;
+    const job=pool[k%pool.length];
+    const art=/^[aeiou]/i.test(job)?'an':'a';
+    $('#stage').innerHTML=`<div class="crumb"><span>MIME TASK · job ${k+1}</span><span>${solo?'Phone mode: only the actor looks':'Class: close your eyes or turn around'}</span></div>
+    <div class="mime" style="display:flex;flex-direction:column;gap:18px;flex:1">
+      <div class="q">The crew asks:  <em>Are you a / an …?</em></div>
+      <button type="button" class="reveal" id="rv">TAP: ACTOR SEES THE JOB (4 s)</button>
+      <div class="timer" id="tm">45</div>
+      <div class="actions" style="justify-content:center">
+        <button type="button" class="big alt" id="go">Start timer</button>
+        <button type="button" class="big alt" id="ans">Show answer</button>
+        <button type="button" class="big" id="nx">Next job</button></div>
+      <div id="fb"></div></div>`;
+    const rv=$('#rv');
+    rv.onclick=()=>{rv.textContent=job.toUpperCase();clearTimeout(hideT);hideT=setTimeout(()=>{rv.textContent='TAP: ACTOR SEES THE JOB (4 s)';},4000);};
+    $('#go').onclick=()=>{clearInterval(tmr);left=45;$('#tm').textContent=left;$('#tm').classList.remove('low');
+      tmr=setInterval(()=>{left--;$('#tm').textContent=Math.max(left,0);if(left<=10)$('#tm').classList.add('low');if(left<=0)clearInterval(tmr);},1000);};
+    $('#ans').onclick=()=>{clearInterval(tmr);$('#fb').innerHTML=`<div class="note">${esc(art)} ${esc(job)}</div>`+(solo?'':awardHTML());if(!solo)bindAward($('#fb'));};
+    $('#nx').onclick=()=>{k++;if(!solo&&k>=8){clearInterval(tmr);done.add('mime');return home();}show();};
+  }
+  show();
+}
+
+
+drawSeg();drawBoard();
+if(location.hash==='#mime'){$('#board').hidden=true;$('header .hdr-r').hidden=true;mime(true);}else home();
+</script>
+
+</body></html>

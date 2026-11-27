@@ -1,0 +1,374 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Seacrest Showdown</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+/* Layout: a Windows-95 desktop for the projector. One big app window in the middle, the team scoreboard as the taskbar at the bottom. Deliberately single-theme. */
+:root{
+  color-scheme:light;
+  --desk:#0b7a78; --win:#c3c3c3; --hi:#ffffff; --sh:#7b7b7b; --dk:#0a0a0a;
+  --title:#0a1f8f; --title2:#2a7fd4; --paper:#ffffff; --ink:#141414; --muted:#4a4a4a;
+  --ok:#17803d; --okbg:#d6f2df; --bad:#b3261e; --badbg:#f9d6d3; --gold:#ffd84a; --sel:#0a1f8f;
+  --t1:#d9480f; --t2:#1971c2; --t3:#2b8a3e; --t4:#9c36b5;
+  --display:"VT323","Courier New",monospace;
+  --body:"Atkinson Hyperlegible","Segoe UI",Tahoma,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--desk);color:var(--ink);font-family:var(--body);font-size:clamp(15px,1.25vw,20px);
+  padding-block:14px 92px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button{font-family:inherit}
+:focus-visible{outline:3px dashed var(--gold);outline-offset:2px}
+.bevel{border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);box-shadow:inset -1px -1px var(--sh),inset 1px 1px #e6e6e6}
+.sunk{border:2px solid;border-color:var(--sh) var(--hi) var(--hi) var(--sh)}
+.win{max-width:1180px;margin:0 auto;background:var(--win)}
+.bar{background:linear-gradient(90deg,var(--title),var(--title2));color:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:3px 6px 3px 10px}
+.bar h1{margin:0;font:400 clamp(24px,2.4vw,34px)/1 var(--display);letter-spacing:.02em}
+.bar .ctl{display:flex;gap:3px}
+.bar .ctl i{width:22px;height:20px;background:var(--win);color:#000;font:700 13px/16px monospace;text-align:center;font-style:normal}
+.tabs{display:flex;gap:4px;padding:10px 10px 0;flex-wrap:wrap}
+.tab{background:var(--win);border:2px solid;border-bottom:0;border-color:var(--hi) var(--dk) var(--dk) var(--hi);padding:6px 14px;cursor:pointer;font-weight:700;font-size:.95em;color:#000}
+.tab[aria-selected="true"]{background:var(--paper);position:relative;top:2px}
+.stage{margin:0 10px 10px;background:var(--paper);padding:clamp(14px,2vw,28px);min-height:430px}
+.kicker{font:400 clamp(20px,1.8vw,28px)/1 var(--display);color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin:0 0 6px}
+.prompt{font-size:clamp(24px,2.6vw,42px);font-weight:700;margin:0 0 18px;text-wrap:balance;line-height:1.2}
+.adj{display:inline-block;background:var(--gold);padding:0 .3em;border:2px solid var(--dk);font-family:var(--display);font-weight:400;font-size:1.15em;line-height:1.1}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:stretch}
+.vs{align-self:center;font:400 clamp(40px,5vw,80px)/1 var(--display);color:var(--bad)}
+.card{flex:1 1 200px;min-width:0;background:var(--win);padding:6px;max-width:330px}
+.card .ct{background:linear-gradient(90deg,var(--title),var(--title2));color:#fff;font-weight:700;padding:3px 8px;font-size:.85em}
+.card .cb{background:var(--paper);padding:12px}
+.card .ty{font:400 clamp(30px,3vw,48px)/1 var(--display);margin:2px 0 2px}
+.card.sm .ty{font-size:clamp(24px,2.2vw,36px)}
+.card .ty{overflow-wrap:anywhere}
+.card .mo{color:var(--muted);font-size:.85em;margin-bottom:8px}
+.card .ico{height:64px;display:flex;align-items:center;justify-content:center;margin:4px 0 8px}
+.card .ico svg{height:60px;width:auto}
+.stat{display:flex;justify-content:space-between;gap:8px;padding:5px 6px;border-top:1px dotted #999;font-variant-numeric:tabular-nums}
+.stat b{font-weight:700}
+.stat.hot{background:var(--gold);font-weight:700}
+.stat .hid{letter-spacing:.2em;color:var(--muted)}
+.card.win-card{outline:5px solid var(--ok)}
+.answer{margin-top:20px;padding:14px 18px;font-size:clamp(22px,2.4vw,38px);font-weight:700;background:var(--okbg);color:var(--ink);border-left:10px solid var(--ok)}
+.answer em{font-style:normal;background:var(--gold);padding:0 .2em}
+.answer small{display:block;font-size:.55em;font-weight:400;color:var(--muted);margin-top:4px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:20px}
+.btn{background:var(--win);color:#000;cursor:pointer;padding:9px 18px;font-weight:700;font-size:1em}
+.btn:active{border-color:var(--dk) var(--hi) var(--hi) var(--dk)}
+.btn.primary{background:var(--gold)}
+.btn:disabled{color:var(--sh);cursor:default}
+.timer{flex:1 1 180px;height:26px;background:var(--paper);position:relative;min-width:140px}
+.timer span{position:absolute;inset:0 auto 0 0;background:repeating-linear-gradient(90deg,var(--title) 0 14px,transparent 14px 17px);transition:width .25s linear}
+.timer.low span{background:repeating-linear-gradient(90deg,var(--bad) 0 14px,transparent 14px 17px)}
+.tnum{font:400 30px/1 var(--display);min-width:2.2em;text-align:right;font-variant-numeric:tabular-nums}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:6px}
+.opt{background:var(--win);color:#000;cursor:pointer;padding:16px;font-size:clamp(22px,2.2vw,34px);font-weight:700;text-align:center}
+.opt.right{background:var(--okbg);outline:4px solid var(--ok)}
+.opt.wrong{background:var(--badbg);outline:4px solid var(--bad);text-decoration:line-through}
+.turn{display:inline-flex;align-items:center;gap:8px;font-weight:700;padding:4px 12px;background:var(--paper)}
+.dot{width:16px;height:16px;border:2px solid var(--dk);display:inline-block}
+.award{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.award .lbl{font-weight:700}
+.chip{color:#fff;cursor:pointer;padding:8px 14px;font-weight:700;font-size:1em}
+.help{color:var(--muted);font-size:.85em;margin-top:14px}
+.intro{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.intro .box{background:var(--win);padding:6px}
+.intro .box > div{background:var(--paper);padding:12px 14px}
+.intro h2{font:400 32px/1 var(--display);margin:0 0 6px}
+.intro p{margin:0 0 6px}
+.setup{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.setup input{font:inherit;font-weight:700;padding:6px 8px;width:150px;background:#fff;color:var(--ink)}
+.formula{font-family:var(--display);font-size:1.35em;line-height:1.25;margin:4px 0}
+/* Taskbar scoreboard */
+.taskbar{position:fixed;left:0;right:0;bottom:0;background:var(--win);border-top:2px solid var(--hi);display:flex;gap:6px;align-items:stretch;z-index:5;
+  padding:6px max(10px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));overflow-x:auto}
+.start{display:flex;align-items:center;gap:6px;font-weight:700;padding:4px 12px;background:var(--win);flex:none}
+.start svg{width:20px;height:20px}
+.team{display:flex;align-items:center;gap:8px;padding:4px 8px;background:var(--win);flex:1 1 0;min-width:170px}
+.team.now{background:#fff;border-color:var(--dk) var(--hi) var(--hi) var(--dk);box-shadow:none}
+.team .nm{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.team .sc{font:400 36px/1 var(--display);min-width:1.6em;text-align:right;font-variant-numeric:tabular-nums}
+.team .pm{background:var(--win);color:#000;cursor:pointer;width:28px;height:28px;padding:0;font-weight:700}
+.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.5);color:var(--ok)}}
+@media (prefers-reduced-motion:reduce){.bump{animation:none}.timer span{transition:none}}
+@media (max-width:600px){body{padding-block:10px 150px}.taskbar{flex-wrap:wrap}.team{min-width:45%}.start{display:none}.vs{width:100%;text-align:center}.card{max-width:none}}
+</style>
+
+<div class="win bevel">
+  <div class="bar"><h1>SEACREST SHOWDOWN.EXE</h1><span class="ctl"><i class="bevel">_</i><i class="bevel">□</i><i class="bevel">×</i></span></div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="stage sunk" id="stage"></div>
+</div>
+<div class="taskbar" id="taskbar"></div>
+
+<script>
+/* ---------- Data: the Seacrest Computers product lineup (fictional) ---------- */
+var PCS = [
+  {k:'embedded', type:'embedded computer', model:'Seacrest Chip', price:25, weight:0.05, speed:10, screen:null},
+  {k:'tablet', type:'tablet', model:'Seacrest Pad', price:299, weight:0.5, speed:40, screen:10},
+  {k:'notebook', type:'notebook', model:'Seacrest Air', price:699, weight:1.1, speed:55, screen:13},
+  {k:'laptop', type:'laptop', model:'Seacrest Go', price:899, weight:2.2, speed:65, screen:15},
+  {k:'desktop', type:'desktop', model:'Seacrest Home', price:1099, weight:8, speed:78, screen:24},
+  {k:'workstation', type:'workstation', model:'Seacrest Pro', price:2999, weight:14, speed:90, screen:27},
+  {k:'server', type:'server', model:'Seacrest Vault', price:6500, weight:25, speed:94, screen:null},
+  {k:'super', type:'supercomputer', model:'Seacrest Titan', price:50000000, weight:200000, speed:100, screen:null}
+];
+var PROPS = {
+  price:{label:'Price', fmt:function(v){ return '€' + v.toLocaleString('en-GB'); }},
+  weight:{label:'Weight', fmt:function(v){ return v >= 1000 ? (v/1000).toLocaleString('en-GB') + ' tonnes' : v + ' kg'; }},
+  speed:{label:'Speed', fmt:function(v){ return v + ' / 100'; }},
+  screen:{label:'Screen', fmt:function(v){ return v == null ? '—' : v + '"'; }}
+};
+// adjective, property, direction (+1 = bigger number wins), comparative, superlative, rule note
+var ADJ = [
+  ['expensive','price',1,'more expensive','the most expensive','long adjective → more / the most'],
+  ['cheap','price',-1,'cheaper','the cheapest','short adjective → -er / the -est'],
+  ['heavy','weight',1,'heavier','the heaviest','-y → -ier / the -iest'],
+  ['light','weight',-1,'lighter','the lightest','short adjective → -er / the -est'],
+  ['portable','weight',-1,'more portable','the most portable','long adjective → more / the most'],
+  ['fast','speed',1,'faster','the fastest','short adjective → -er / the -est'],
+  ['powerful','speed',1,'more powerful','the most powerful','long adjective → more / the most'],
+  ['slow','speed',-1,'slower','the slowest','short adjective → -er / the -est'],
+  ['big','screen',1,'bigger','the biggest','consonant + vowel + consonant → double it: big → bigger'],
+  ['small','screen',-1,'smaller','the smallest','short adjective → -er / the -est']
+];
+var QUICK = [
+  ['A laptop is ___ than a desktop.','light',['lighter','more light','the lightest']],
+  ['A supercomputer is ___ than a server.','fast',['faster','more fast','the fastest']],
+  ['A workstation is ___ than a notebook.','expensive',['more expensive','expensiver','the most expensive']],
+  ['The embedded computer is ___ computer in the shop.','small',['the smallest','the smaller','smallest than']],
+  ['My new PC is ___ than my old PC.','good',['better','gooder','more good']],
+  ['A desktop screen is ___ than a tablet screen.','big',['bigger','biger','more big']],
+  ['Servers are ___ than laptops.','reliable',['more reliable','reliabler','the most reliable']],
+  ['That was ___ computer in the shop!','bad',['the worst','the baddest','the worse']],
+  ['A tablet is ___ than a desktop.','portable',['more portable','portabler','most portable']],
+  ['The Titan is ___ computer in the world.','powerful',['the most powerful','the powerfullest','more powerful']],
+  ['A notebook is ___ than a laptop.','thin',['thinner','thiner','more thin']],
+  ['Our servers are ___ than their servers.','secure',['more secure','securer','the most secure']],
+  ['Which is ___: a tablet or a desktop?','cheap',['cheaper','more cheap','cheapest']],
+  ['Seacrest has ___ customers in Spain!','happy',['the happiest','the happyest','the most happy']],
+  ['A server is ___ than a tablet.','heavy',['heavier','heavyer','more heavy']],
+  ['Is a laptop ___ than a workstation?','slow',['slower','more slow','the slowest']]
+];
+
+/* ---------- Icons (simple pixel-ish SVG) ---------- */
+function icon(k){
+  var s = '<svg viewBox="0 0 64 48" aria-hidden="true" fill="none" stroke="#141414" stroke-width="3">';
+  var m = {
+    embedded:'<rect x="20" y="12" width="24" height="24" fill="#ffd84a"/><path d="M24 12V6M32 12V6M40 12V6M24 36v6M32 36v6M40 36v6M20 18h-6M20 30h-6M44 18h6M44 30h6"/>',
+    tablet:'<rect x="18" y="4" width="28" height="40" rx="3" fill="#cfe3ff"/><circle cx="32" cy="39" r="1.5" fill="#141414"/>',
+    notebook:'<rect x="14" y="10" width="36" height="22" fill="#cfe3ff"/><path d="M8 38h48l-4-6H12z" fill="#c3c3c3"/>',
+    laptop:'<rect x="12" y="6" width="40" height="26" fill="#cfe3ff"/><path d="M4 40h56l-6-8H10z" fill="#c3c3c3"/>',
+    desktop:'<rect x="10" y="4" width="44" height="30" fill="#cfe3ff"/><path d="M26 34v6M38 34v6M20 42h24"/>',
+    workstation:'<rect x="2" y="6" width="28" height="22" fill="#cfe3ff"/><rect x="34" y="6" width="28" height="22" fill="#cfe3ff"/><path d="M16 28v8M48 28v8M8 40h48"/>',
+    server:'<rect x="16" y="2" width="32" height="12" fill="#c3c3c3"/><rect x="16" y="18" width="32" height="12" fill="#c3c3c3"/><rect x="16" y="34" width="32" height="12" fill="#c3c3c3"/><path d="M22 8h4M22 24h4M22 40h4"/>',
+    super:'<rect x="4" y="6" width="14" height="38" fill="#c3c3c3"/><rect x="25" y="6" width="14" height="38" fill="#c3c3c3"/><rect x="46" y="6" width="14" height="38" fill="#c3c3c3"/><path d="M8 14h6M29 14h6M50 14h6M8 22h6M29 22h6M50 22h6"/>'
+  };
+  return s + m[k] + '</svg>';
+}
+
+/* ---------- State ---------- */
+var TEAM_COLORS = ['--t1','--t2','--t3','--t4'];
+var S = { teams:[{n:'Team A',s:0},{n:'Team B',s:0},{n:'Team C',s:0},{n:'Team D',s:0}], nTeams:2, turn:0, tab:'start' };
+var tick = null, tleft = 0, TIME = 30;
+
+function $(id){ return document.getElementById(id); }
+function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+function shuffle(a){ a = a.slice(); for (var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function cap(t){ return t.charAt(0).toUpperCase() + t.slice(1); }
+function art(t){ return /^[aeiou]/.test(t) ? 'an' : 'a'; }
+
+/* ---------- Scoreboard ---------- */
+function drawBar(){
+  var h = '<div class="start bevel"><svg viewBox="0 0 20 20"><rect x="1" y="1" width="8" height="8" fill="#d9480f"/><rect x="11" y="1" width="8" height="8" fill="#2b8a3e"/><rect x="1" y="11" width="8" height="8" fill="#1971c2"/><rect x="11" y="11" width="8" height="8" fill="#ffd84a"/></svg>Score</div>';
+  for (var i=0;i<S.nTeams;i++){
+    var t = S.teams[i];
+    h += '<div class="team bevel' + (i===S.turn?' now':'') + '"><span class="dot" style="background:var(' + TEAM_COLORS[i] + ')"></span>'
+      + '<span class="nm">' + esc(t.n) + '</span>'
+      + '<button class="pm bevel" data-t="' + i + '" data-d="-1" aria-label="Take one point from ' + esc(t.n) + '">−</button>'
+      + '<span class="sc" id="sc' + i + '">' + t.s + '</span>'
+      + '<button class="pm bevel" data-t="' + i + '" data-d="1" aria-label="Give one point to ' + esc(t.n) + '">+</button></div>';
+  }
+  $('taskbar').innerHTML = h;
+}
+function addPoint(i, d){
+  S.teams[i].s = Math.max(0, S.teams[i].s + d);
+  drawBar();
+  if (d > 0){ var e = $('sc' + i); e.classList.add('bump'); }
+}
+$('taskbar').addEventListener('click', function(e){
+  var b = e.target.closest('.pm'); if (!b) return;
+  addPoint(+b.dataset.t, +b.dataset.d);
+});
+
+/* ---------- Tabs ---------- */
+var TABS = [['start','Start'],['duel','Round 1 · Duel'],['quick','Round 2 · Quick fire'],['champ','Round 3 · Champion']];
+function drawTabs(){
+  $('tabs').innerHTML = TABS.map(function(t){ return '<button class="tab" role="tab" aria-selected="' + (S.tab===t[0]) + '" data-tab="' + t[0] + '">' + t[1] + '</button>'; }).join('');
+}
+$('tabs').addEventListener('click', function(e){ var b = e.target.closest('.tab'); if (b) go(b.dataset.tab); });
+function go(tab){ stopTimer(); S.tab = tab; drawTabs(); ({start:drawStart, duel:newDuel, quick:newQuick, champ:newChamp})[tab](); }
+
+/* ---------- Timer & turn ---------- */
+function timerHTML(){ return '<div class="timer sunk" id="tbar"><span style="width:100%"></span></div><span class="tnum" id="tnum">' + TIME + '</span><button class="btn bevel" id="tgo">▶ Timer</button>'; }
+function startTimer(){
+  stopTimer(); tleft = TIME; paintTimer();
+  tick = setInterval(function(){ tleft--; paintTimer(); if (tleft <= 0) stopTimer(); }, 1000);
+}
+function stopTimer(){ if (tick){ clearInterval(tick); tick = null; } }
+function paintTimer(){
+  var b = $('tbar'), n = $('tnum'); if (!b) return;
+  b.firstChild.style.width = (tleft / TIME * 100) + '%'; b.classList.toggle('low', tleft <= 10); n.textContent = tleft;
+}
+function turnHTML(){
+  var i = S.turn;
+  return '<span class="turn sunk"><span class="dot" style="background:var(' + TEAM_COLORS[i] + ')"></span>Turn: ' + esc(S.teams[i].n) + '</span>';
+}
+function awardHTML(){
+  var h = '<div class="award"><span class="lbl">Point for:</span>';
+  for (var i=0;i<S.nTeams;i++) h += '<button class="chip bevel" data-award="' + i + '" style="background:var(' + TEAM_COLORS[i] + ')">' + esc(S.teams[i].n) + ' +1</button>';
+  return h + '</div>';
+}
+function nextTurn(){ S.turn = (S.turn + 1) % S.nTeams; drawBar(); }
+document.addEventListener('click', function(e){
+  var a = e.target.closest('[data-award]');
+  if (a){ addPoint(+a.dataset.award, 1); a.disabled = true; }
+  if (e.target.closest('#tgo')) startTimer();
+});
+
+/* ---------- Start screen ---------- */
+function drawStart(){
+  var h = '<p class="kicker">Unit 2 · Types of Computers</p>'
+    + '<p class="prompt">Welcome to Seacrest Computers! Compare our computers and win points for your team.</p>'
+    + '<div class="intro">'
+    + box('Round 1 · Duel','Two computers and an adjective. Make a sentence with a <b>comparative</b>.','<div class="formula">The laptop is light<b>er</b> than the desktop.</div>')
+    + box('Round 2 · Quick fire','Choose the correct form. Fast answers win!','<div class="formula">good → better → the best</div>')
+    + box('Round 3 · Champion','Four computers. Which one is the champion? Use a <b>superlative</b>.','<div class="formula">The tablet is <b>the</b> light<b>est</b>.</div>')
+    + '</div>'
+    + '<div class="setup"><b>Teams:</b>';
+  [2,3,4].forEach(function(n){ h += '<button class="btn bevel' + (S.nTeams===n?' primary':'') + '" data-n="' + n + '">' + n + '</button>'; });
+  h += '</div><div class="setup" id="names">';
+  for (var i=0;i<S.nTeams;i++) h += '<span class="dot" style="background:var(' + TEAM_COLORS[i] + ')"></span><input class="sunk" id="tn' + i + '" value="' + esc(S.teams[i].n) + '" maxlength="18" aria-label="Team ' + (i+1) + ' name">';
+  h += '</div><div class="controls"><button class="btn primary bevel" id="play">▶ Start Round 1</button><button class="btn bevel" id="reset">Reset scores</button></div>'
+    + '<p class="help">Keyboard: <b>Space</b> = show answer · <b>N</b> = next question · <b>T</b> = timer.</p>';
+  $('stage').innerHTML = h;
+  $('stage').querySelectorAll('[data-n]').forEach(function(b){ b.onclick = function(){ saveNames(); S.nTeams = +b.dataset.n; if (S.turn >= S.nTeams) S.turn = 0; drawBar(); drawStart(); }; });
+  $('names').addEventListener('input', function(){ saveNames(); drawBar(); });
+  $('play').onclick = function(){ go('duel'); };
+  $('reset').onclick = function(){ S.teams.forEach(function(t){ t.s = 0; }); S.turn = 0; drawBar(); };
+}
+function box(t, p, f){ return '<div class="box bevel"><div><h2>' + t + '</h2><p>' + p + '</p>' + f + '</div></div>'; }
+function saveNames(){ for (var i=0;i<S.nTeams;i++){ var e = $('tn' + i); if (e) S.teams[i].n = e.value.trim() || ('Team ' + 'ABCD'[i]); } }
+
+/* ---------- Cards ---------- */
+function cardHTML(pc, hot, hide, id, sm){
+  var h = '<div class="card bevel' + (sm ? ' sm' : '') + '" id="' + id + '"><div class="ct">' + esc(pc.model) + '</div><div class="cb">'
+    + '<div class="ico">' + icon(pc.k) + '</div><div class="ty">' + esc(pc.type) + '</div>';
+  ['price','weight','speed','screen'].forEach(function(p){
+    var v = hide && p === hot ? '<span class="hid">???</span>' : '<b>' + PROPS[p].fmt(pc[p]) + '</b>';
+    h += '<div class="stat' + (p===hot?' hot':'') + '" data-p="' + p + '"><span>' + PROPS[p].label + '</span>' + v + '</div>';
+  });
+  return h + '</div></div>';
+}
+
+/* ---------- Round 1: Duel ---------- */
+var duel = null, lastDuel = '';
+function newDuel(){
+  var a, pcs, key, tries = 0;
+  do {
+    a = pick(ADJ);
+    pcs = shuffle(PCS.filter(function(p){ return p[a[1]] != null && !(a[0] === 'portable' && p.k === 'embedded'); })).slice(0,2);
+    key = a[0] + pcs[0].k + pcs[1].k; tries++;
+  } while (key === lastDuel && tries < 20);
+  lastDuel = key;
+  var w = (pcs[0][a[1]] - pcs[1][a[1]]) * a[2] > 0 ? 0 : 1;
+  duel = {a:a, pcs:pcs, w:w, shown:false};
+  var h = '<p class="kicker">Round 1 · Duel · Comparatives</p>'
+    + '<p class="prompt">Compare them! Use <span class="adj">' + a[0] + '</span></p>'
+    + '<div class="row">' + cardHTML(pcs[0], a[1], false, 'c0') + '<div class="vs">VS</div>' + cardHTML(pcs[1], a[1], false, 'c1') + '</div>'
+    + '<div id="ans"></div>'
+    + '<div class="controls">' + turnHTML() + timerHTML() + '</div>'
+    + '<div class="controls"><button class="btn primary bevel" id="show">Show answer</button><button class="btn bevel" id="next">Next duel ▶</button></div>';
+  $('stage').innerHTML = h;
+  $('show').onclick = showDuel; $('next').onclick = function(){ nextTurn(); newDuel(); };
+}
+function showDuel(){
+  if (!duel || duel.shown) return; duel.shown = true; stopTimer();
+  var a = duel.a, win = duel.pcs[duel.w], lose = duel.pcs[1 - duel.w];
+  $('c' + duel.w).classList.add('win-card');
+  $('ans').innerHTML = '<div class="answer">' + cap('the ' + win.type) + ' is <em>' + a[3] + '</em> than the ' + lose.type + '.<small>' + a[0] + ' → ' + a[3] + ' · ' + a[5] + '</small></div>'
+    + '<div class="controls">' + awardHTML() + '</div>';
+}
+
+/* ---------- Round 2: Quick fire ---------- */
+var qOrder = [], qi = -1, quick = null;
+function newQuick(){
+  if (!qOrder.length || qi >= qOrder.length - 1){ qOrder = shuffle(QUICK.map(function(_, i){ return i; })); qi = -1; }
+  qi++;
+  var q = QUICK[qOrder[qi]];
+  quick = {q:q, done:false};
+  var h = '<p class="kicker">Round 2 · Quick fire · ' + (qi + 1) + ' / ' + QUICK.length + '</p>'
+    + '<p class="prompt">' + esc(q[0]).replace('___', '<span class="adj">' + q[1] + '</span>') + '</p>'
+    + '<div class="opts" id="opts">' + shuffle(q[2]).map(function(o){ return '<button class="opt bevel" data-o="' + esc(o) + '">' + esc(o) + '</button>'; }).join('') + '</div>'
+    + '<div id="ans"></div>'
+    + '<div class="controls">' + turnHTML() + timerHTML() + '</div>'
+    + '<div class="controls"><button class="btn primary bevel" id="show">Show answer</button><button class="btn bevel" id="next">Next question ▶</button></div>';
+  $('stage').innerHTML = h;
+  $('opts').onclick = function(e){
+    var b = e.target.closest('.opt'); if (!b || quick.done) return;
+    if (b.dataset.o === q[2][0]) { revealQuick(); } else { b.classList.add('wrong'); b.disabled = true; }
+  };
+  $('show').onclick = revealQuick; $('next').onclick = function(){ nextTurn(); newQuick(); };
+}
+function revealQuick(){
+  if (!quick || quick.done) return; quick.done = true; stopTimer();
+  var q = quick.q;
+  $('opts').querySelectorAll('.opt').forEach(function(b){ b.disabled = true; if (b.dataset.o === q[2][0]) b.classList.add('right'); });
+  $('ans').innerHTML = '<div class="answer">' + esc(q[0]).replace('___', '<em>' + esc(q[2][0]) + '</em>') + '</div><div class="controls">' + awardHTML() + '</div>';
+}
+
+/* ---------- Round 3: Champion ---------- */
+var champ = null;
+function newChamp(){
+  var a = pick(ADJ);
+  var pool = shuffle(PCS.filter(function(p){ return p[a[1]] != null && !(a[0] === 'portable' && p.k === 'embedded'); })).slice(0, 4);
+  var best = 0;
+  pool.forEach(function(p, i){ if ((p[a[1]] - pool[best][a[1]]) * a[2] > 0) best = i; });
+  champ = {a:a, pool:pool, best:best, shown:false};
+  var h = '<p class="kicker">Round 3 · Champion · Superlatives</p>'
+    + '<p class="prompt">Who is the champion? Use <span class="adj">' + a[0] + '</span> and say it!</p>'
+    + '<div class="row">' + pool.map(function(p, i){ return cardHTML(p, a[1], true, 'k' + i, true); }).join('') + '</div>'
+    + '<div id="ans"></div>'
+    + '<div class="controls">' + turnHTML() + timerHTML() + '</div>'
+    + '<div class="controls"><button class="btn primary bevel" id="show">Reveal the champion</button><button class="btn bevel" id="next">Next round ▶</button></div>';
+  $('stage').innerHTML = h;
+  $('show').onclick = showChamp; $('next').onclick = function(){ nextTurn(); newChamp(); };
+}
+function showChamp(){
+  if (!champ || champ.shown) return; champ.shown = true; stopTimer();
+  var a = champ.a, w = champ.pool[champ.best];
+  champ.pool.forEach(function(p, i){
+    var s = $('k' + i).querySelector('[data-p="' + a[1] + '"]');
+    s.lastChild.outerHTML = '<b>' + PROPS[a[1]].fmt(p[a[1]]) + '</b>';
+  });
+  $('k' + champ.best).classList.add('win-card');
+  $('ans').innerHTML = '<div class="answer">' + cap('the ' + w.type) + ' is <em>' + a[4] + '</em>.<small>' + a[0] + ' → ' + a[3] + ' → ' + a[4] + '</small></div>'
+    + '<div class="controls">' + awardHTML() + '</div>';
+}
+
+/* ---------- Keyboard ---------- */
+document.addEventListener('keydown', function(e){
+  if (/INPUT|TEXTAREA/.test(e.target.tagName)) return;
+  var k = e.key.toLowerCase();
+  if (k === ' ' && $('show')){ e.preventDefault(); $('show').click(); }
+  else if (k === 'n' && $('next')) $('next').click();
+  else if (k === 't' && $('tgo')) startTimer();
+});
+
+drawBar(); go('start');
+</script>
+
+</body></html>

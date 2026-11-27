@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Starter Unit — Práctica Interactiva 1º ESO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --board:#1f4b3f;
+    --board-dark:#173a30;
+    --chalk:#f7f4ec;
+    --coral:#ff6b6b;
+    --yellow:#ffd166;
+    --teal:#4ecdc4;
+    --mint:#06d6a0;
+    --purple:#a78bfa;
+    --pink:#ff8fab;
+    --orange:#f4a261;
+    --blue:#457b9d;
+    --card-bg:rgba(255,255,255,0.06);
+    box-sizing:border-box;
+    padding-top:env(safe-area-inset-top,0px);
+    padding-bottom:env(safe-area-inset-bottom,0px);
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    margin:0;
+    font-family:'Nunito',sans-serif;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(255,255,255,0.05) 0%, transparent 40%),
+      radial-gradient(circle at 85% 75%, rgba(255,255,255,0.04) 0%, transparent 45%),
+      var(--board);
+    color:var(--chalk);
+    min-height:100%;
+    display:flex;
+    flex-direction:column;
+  }
+  .chalk-font{font-family:'Kalam',cursive;}
+
+  header{
+    padding:22px 20px 14px;
+    text-align:center;
+    position:sticky;
+    top:0;
+    background:linear-gradient(var(--board), var(--board) 85%, transparent);
+    z-index:20;
+    padding-top:calc(22px + env(safe-area-inset-top,0px));
+  }
+  header h1{
+    font-family:'Kalam',cursive;
+    font-size:clamp(1.5rem,5vw,2.3rem);
+    margin:0 0 4px;
+    color:var(--yellow);
+    text-shadow:2px 2px 0 rgba(0,0,0,0.25);
+  }
+  header p{
+    margin:0;
+    opacity:0.85;
+    font-size:0.95rem;
+  }
+
+  main{
+    flex:1;
+    max-width:980px;
+    width:100%;
+    margin:0 auto;
+    padding:10px 16px 40px;
+  }
+
+  /* ---- MENU ---- */
+  #quickfire-btn{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    width:100%;
+    border:2px dashed var(--yellow);
+    background:rgba(255,209,102,0.08);
+    color:var(--chalk);
+    border-radius:16px;
+    padding:14px 18px;
+    font-family:'Kalam',cursive;
+    font-size:1.15rem;
+    cursor:pointer;
+    margin-bottom:18px;
+    transition:transform .15s ease, background .15s ease;
+  }
+  #quickfire-btn:hover{transform:scale(1.01); background:rgba(255,209,102,0.15);}
+  #quickfire-btn .emoji{font-size:1.8rem;}
+  #quickfire-btn small{display:block; font-family:'Nunito',sans-serif; font-weight:600; opacity:0.8; font-size:0.8rem;}
+
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+    gap:14px;
+  }
+  .card{
+    position:relative;
+    border-radius:16px;
+    padding:16px 14px 14px;
+    background:var(--card-bg);
+    border:2px solid var(--card-color,var(--teal));
+    cursor:pointer;
+    text-align:left;
+    color:var(--chalk);
+    transition:transform .15s ease, box-shadow .15s ease;
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    min-height:118px;
+  }
+  .card:hover{transform:translateY(-3px); box-shadow:0 8px 18px rgba(0,0,0,0.25);}
+  .card .emoji{font-size:1.7rem;}
+  .card h3{
+    font-family:'Kalam',cursive;
+    margin:0;
+    font-size:1.05rem;
+    line-height:1.25;
+  }
+  .card .status{
+    margin-top:auto;
+    font-size:0.78rem;
+    font-weight:700;
+    opacity:0.9;
+  }
+  .card .status.done{color:var(--mint);}
+  .card .status.progress{color:var(--yellow);}
+  .card .badge-check{
+    position:absolute;
+    top:10px;
+    right:10px;
+    font-size:1.3rem;
+    display:none;
+  }
+  .card.completed .badge-check{display:block;}
+
+  /* ---- EXERCISE VIEW ---- */
+  #exercise-view{display:none;}
+  .topbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin-bottom:14px;
+    flex-wrap:wrap;
+  }
+  .back-btn{
+    background:none;
+    border:2px solid var(--chalk);
+    color:var(--chalk);
+    border-radius:10px;
+    padding:8px 14px;
+    font-family:'Nunito',sans-serif;
+    font-weight:700;
+    cursor:pointer;
+  }
+  .back-btn:hover{background:rgba(255,255,255,0.08);}
+  #ex-title{
+    font-family:'Kalam',cursive;
+    font-size:1.4rem;
+    margin:0;
+    color:var(--topic-color,var(--yellow));
+  }
+  .progress-wrap{
+    background:rgba(255,255,255,0.12);
+    border-radius:20px;
+    height:10px;
+    overflow:hidden;
+    margin-bottom:20px;
+  }
+  .progress-bar{
+    height:100%;
+    background:var(--topic-color,var(--yellow));
+    width:0%;
+    transition:width .3s ease;
+  }
+  .score-pill{
+    font-family:'Kalam',cursive;
+    font-size:0.95rem;
+    background:rgba(255,255,255,0.08);
+    border-radius:20px;
+    padding:6px 14px;
+  }
+
+  .panel{
+    background:rgba(255,255,255,0.05);
+    border-radius:18px;
+    padding:20px;
+    min-height:260px;
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+  }
+
+  /* MC */
+  .q-text{font-family:'Kalam',cursive; font-size:1.3rem; line-height:1.4;}
+  .options{display:grid; gap:10px;}
+  .option-btn{
+    text-align:left;
+    padding:12px 16px;
+    border-radius:12px;
+    border:2px solid rgba(255,255,255,0.25);
+    background:rgba(255,255,255,0.04);
+    color:var(--chalk);
+    font-family:'Nunito',sans-serif;
+    font-size:1rem;
+    font-weight:600;
+    cursor:pointer;
+    transition:all .15s ease;
+  }
+  .option-btn:hover:not(:disabled){border-color:var(--topic-color,var(--yellow));}
+  .option-btn.correct{background:rgba(6,214,160,0.25); border-color:var(--mint);}
+  .option-btn.incorrect{background:rgba(255,107,107,0.25); border-color:var(--coral);}
+  .option-btn:disabled{cursor:default; opacity:0.85;}
+
+  /* FILL */
+  .fill-row{display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
+  .fill-row input{
+    flex:1;
+    min-width:160px;
+    padding:12px 14px;
+    border-radius:10px;
+    border:2px solid rgba(255,255,255,0.3);
+    background:rgba(255,255,255,0.06);
+    color:var(--chalk);
+    font-size:1.05rem;
+    font-family:'Nunito',sans-serif;
+  }
+  .fill-row input:focus{outline:none; border-color:var(--topic-color,var(--yellow));}
+  .check-btn{
+    padding:12px 20px;
+    border-radius:10px;
+    border:none;
+    background:var(--topic-color,var(--yellow));
+    color:#1a1a1a;
+    font-weight:800;
+    cursor:pointer;
+    font-family:'Nunito',sans-serif;
+  }
+  .check-btn:disabled{opacity:0.5; cursor:default;}
+  .feedback{
+    font-weight:700;
+    font-size:0.95rem;
+    min-height:1.3em;
+  }
+  .feedback.ok{color:var(--mint);}
+  .feedback.bad{color:var(--coral);}
+
+  /* MATCH */
+  .match-cols{display:flex; gap:18px; flex-wrap:wrap;}
+  .match-col{flex:1; min-width:150px; display:flex; flex-direction:column; gap:8px;}
+  .match-item{
+    padding:11px 14px;
+    border-radius:10px;
+    border:2px solid rgba(255,255,255,0.25);
+    background:rgba(255,255,255,0.04);
+    cursor:pointer;
+    font-weight:700;
+    font-family:'Nunito',sans-serif;
+    transition:all .15s ease;
+    user-select:none;
+  }
+  .match-item:hover:not(.locked){border-color:var(--topic-color,var(--yellow));}
+  .match-item.selected{border-color:var(--topic-color,var(--yellow)); background:rgba(255,209,102,0.15);}
+  .match-item.locked{background:rgba(6,214,160,0.2); border-color:var(--mint); cursor:default; opacity:0.75;}
+  .match-item.shake{border-color:var(--coral); background:rgba(255,107,107,0.2);}
+  .round-label{font-size:0.85rem; opacity:0.75; font-weight:700;}
+
+  .next-btn{
+    align-self:flex-start;
+    padding:11px 20px;
+    border-radius:10px;
+    border:none;
+    background:var(--mint);
+    color:#0b2b23;
+    font-weight:800;
+    cursor:pointer;
+    font-family:'Nunito',sans-serif;
+    display:none;
+  }
+  .next-btn.show{display:inline-block;}
+
+  .done-screen{
+    text-align:center;
+    padding:30px 10px;
+    display:none;
+    flex-direction:column;
+    gap:10px;
+    align-items:center;
+  }
+  .done-screen.show{display:flex;}
+  .done-screen .big-emoji{font-size:3rem;}
+  .done-screen h2{font-family:'Kalam',cursive; color:var(--yellow); margin:0;}
+  .redo-btn{
+    margin-top:8px;
+    padding:10px 20px;
+    border-radius:10px;
+    border:2px solid var(--chalk);
+    background:none;
+    color:var(--chalk);
+    font-weight:700;
+    cursor:pointer;
+  }
+
+  /* QUICKFIRE */
+  #quickfire-view{display:none;}
+  .qf-timer{
+    font-family:'Kalam',cursive;
+    font-size:2.2rem;
+    text-align:center;
+    color:var(--yellow);
+  }
+  .qf-setup{text-align:center; display:flex; flex-direction:column; gap:16px; align-items:center; padding:20px 0;}
+  .qf-setup select{
+    padding:10px 16px; border-radius:10px; font-size:1rem; font-family:'Nunito',sans-serif;
+    background:rgba(255,255,255,0.08); color:var(--chalk); border:2px solid rgba(255,255,255,0.3);
+  }
+  .qf-start-btn{
+    padding:14px 28px; border-radius:12px; border:none; background:var(--coral);
+    color:#fff; font-weight:800; font-size:1.05rem; cursor:pointer; font-family:'Nunito',sans-serif;
+  }
+
+  footer{
+    text-align:center;
+    padding:14px;
+    font-size:0.75rem;
+    opacity:0.5;
+  }
+
+  @media (prefers-color-scheme: light){
+    /* Keep the chalkboard look regardless of system theme — this is a themed page, not a UI surface */
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🖍️ Starter Unit — Repaso Interactivo</h1>
+  <p>1º ESO · practica hasta dominarlo, ¡tú controlas el ritmo!</p>
+</header>
+
+<main>
+
+  <!-- MENU -->
+  <section id="menu-view">
+    <button id="quickfire-btn">
+      <span class="emoji">⚡</span>
+      <span>
+        Modo Repaso Rápido
+        <small>Preguntas al azar de toda la unidad, a contrarreloj — ideal para empezar o cerrar la clase</small>
+      </span>
+    </button>
+    <div class="grid" id="topic-grid"></div>
+  </section>
+
+  <!-- EXERCISE -->
+  <section id="exercise-view">
+    <div class="topbar">
+      <button class="back-btn" onclick="goToMenu()">← Menú</button>
+      <h2 id="ex-title"></h2>
+      <span class="score-pill" id="score-pill">0 / 0</span>
+    </div>
+    <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+    <div class="panel" id="panel-content"></div>
+    <div class="done-screen" id="done-screen">
+      <div class="big-emoji">🎉</div>
+      <h2>¡Tema completado!</h2>
+      <p id="done-summary"></p>
+      <div>
+        <button class="redo-btn" onclick="restartTopic()">Repetir</button>
+        <button class="redo-btn" onclick="goToMenu()">Volver al menú</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUICKFIRE -->
+  <section id="quickfire-view">
+    <div class="topbar">
+      <button class="back-btn" onclick="goToMenu()">← Menú</button>
+      <h2 class="chalk-font" style="margin:0;color:var(--coral);">⚡ Repaso Rápido</h2>
+      <span class="score-pill" id="qf-score-pill">0 / 0</span>
+    </div>
+    <div class="panel" id="qf-panel"></div>
+  </section>
+
+</main>
+
+<footer>Recurso de repaso — no sustituye al libro, lo complementa 🙂</footer>
+
+<script>
+/* ============ DATA ============ */
+const TOPICS = [
+{id:'days', title:'Días de la Semana', emoji:'📅', color:'#ff6b6b', type:'match',
+ pairs:[["Monday","Lunes"],["Tuesday","Martes"],["Wednesday","Miércoles"],["Thursday","Jueves"],["Friday","Viernes"],["Saturday","Sábado"],["Sunday","Domingo"]]},
+
+{id:'months', title:'Meses del Año', emoji:'🗓️', color:'#f4a261', type:'match',
+ pairs:[["January","Enero"],["February","Febrero"],["March","Marzo"],["April","Abril"],["May","Mayo"],["June","Junio"],
+        ["July","Julio"],["August","Agosto"],["September","Septiembre"],["October","Octubre"],["November","Noviembre"],["December","Diciembre"]]},
+
+{id:'colors', title:'Colores', emoji:'🎨', color:'#ffd166', type:'match',
+ pairs:[["Pink","Rosa"],["Yellow","Amarillo"],["Red","Rojo"],["Purple","Morado"],["White","Blanco"],["Brown","Marrón"],["Green","Verde"],["Black","Negro"],["Grey","Gris"]]},
+
+{id:'numbers', title:'Números', emoji:'🔢', color:'#06d6a0', type:'mc',
+ items:[
+  {q:"7", options:["six","seven","eight","seventeen"], correct:"seven"},
+  {q:"13", options:["thirty","three","thirteen","thirty-one"], correct:"thirteen"},
+  {q:"20", options:["twelve","twenty","two","twenty-one"], correct:"twenty"},
+  {q:"15", options:["fifty","fifteen","five","fifteenth"], correct:"fifteen"},
+  {q:"9", options:["nine","ninety","nineteen","ten"], correct:"nine"},
+  {q:"11", options:["one","eleven","eleventh","elevenety"], correct:"eleven"},
+  {q:"18", options:["eight","eighty","eighteen","eightteen"], correct:"eighteen"},
+  {q:"4", options:["four","fourteen","forty","fourth"], correct:"four"},
+  {q:"16", options:["sixty","sixteen","six","sixteenth"], correct:"sixteen"},
+  {q:"12", options:["twenty","two","twelve","twelfth"], correct:"twelve"},
+  {q:"19", options:["ninety","nine","nineteen","ninth"], correct:"nineteen"},
+  {q:"5", options:["five","fifty","fifteen","fifth"], correct:"five"}
+ ]},
+
+{id:'countries', title:'Países y Nacionalidades', emoji:'🌍', color:'#4ecdc4', type:'match',
+ pairs:[["Spain","Spanish"],["China","Chinese"],["Mexico","Mexican"],["Canada","Canadian"],["Argentina","Argentinian"],
+        ["Germany","German"],["Brazil","Brazilian"],["Poland","Polish"],["USA","American"],["UK","British"],
+        ["Australia","Australian"],["Colombia","Colombian"],["Japan","Japanese"],["India","Indian"],["Italy","Italian"]]},
+
+{id:'subj-poss', title:'Subject Pronouns & Possessive Adjectives', emoji:'👤', color:'#a78bfa', type:'fill',
+ items:[
+  {prompt:"__________ am from Spain. (Yo)", answers:["i"]},
+  {prompt:"This is __________ book. (mi)", answers:["my"]},
+  {prompt:"__________ is a footballer. (Él)", answers:["he"]},
+  {prompt:"Where is __________ dog? (su, de ella)", answers:["her"]},
+  {prompt:"__________ are my friends. (Vosotros/Ustedes)", answers:["you"]},
+  {prompt:"This is __________ house. (nuestra)", answers:["our"]},
+  {prompt:"__________ are singers. (Ellos/Ellas)", answers:["they"]},
+  {prompt:"The dog is eating __________ food. (su, de él)", answers:["its"]}
+ ]},
+
+{id:'demonstratives', title:'This / That / These / Those', emoji:'👉', color:'#ff8fab', type:'mc',
+ items:[
+  {q:"__________ book (this one, right here — singular)", options:["This","That","These","Those"], correct:"This"},
+  {q:"__________ pencils (right here — plural)", options:["This","That","These","Those"], correct:"These"},
+  {q:"__________ car, over there (singular)", options:["This","That","These","Those"], correct:"That"},
+  {q:"__________ shoes, over there (plural)", options:["This","That","These","Those"], correct:"Those"},
+  {q:"Look at __________ poster on the wall behind you.", options:["this","that","these","those"], correct:"that"},
+  {q:"__________ pen in my hand is blue.", options:["This","That","These","Those"], correct:"This"}
+ ]},
+
+{id:'obj-pronouns', title:'Subject & Object Pronouns', emoji:'🎯', color:'#e9c46a', type:'fill',
+ items:[
+  {prompt:"I like music. Music is important to __________. (mí)", answers:["me"]},
+  {prompt:"She is my friend. I always help __________. (a ella)", answers:["her"]},
+  {prompt:"They are funny. I like __________. (a ellos)", answers:["them"]},
+  {prompt:"We are ready. Please wait for __________. (a nosotros)", answers:["us"]},
+  {prompt:"He is tall. I saw __________ yesterday. (a él)", answers:["him"]},
+  {prompt:"It is a good film. I watched __________ twice. (a eso)", answers:["it"]},
+  {prompt:"You are kind. I trust __________. (a ti/vosotros)", answers:["you"]},
+  {prompt:"I am here. Can you see __________? (a mí)", answers:["me"]}
+ ]},
+
+{id:'poss-s', title:"Possessive 's", emoji:'✏️', color:'#2a9d8f', type:'fill',
+ items:[
+  {prompt:"the book of Maria → Maria__________ book", answers:["'s"]},
+  {prompt:"the dog of my brother → my brother__________ dog", answers:["'s"]},
+  {prompt:"the car of the teacher → the teacher__________ car", answers:["'s"]},
+  {prompt:"the toys of the children → the children__________ toys", answers:["'"]},
+  {prompt:"the house of my parents → my parents__________ house", answers:["'"]},
+  {prompt:"the bag of James → James__________ bag", answers:["'","'s"]}
+ ]},
+
+{id:'to-be', title:'Verb To Be', emoji:'💬', color:'#e76f51', type:'mc',
+ items:[
+  {q:"I __________ from Spain. (afirmativa)", options:["am","is","are","be"], correct:"am"},
+  {q:"She __________ a singer. (afirmativa)", options:["am","is","are","be"], correct:"is"},
+  {q:"They __________ my sisters. (afirmativa)", options:["am","is","are","be"], correct:"are"},
+  {q:"He __________ a footballer. (negativa)", options:["isn't","aren't","amn't","not is"], correct:"isn't"},
+  {q:"You __________ famous. (negativa)", options:["isn't","aren't","amn't","not are"], correct:"aren't"},
+  {q:"__________ you my friends? (interrogativa)", options:["Is","Are","Am","Do"], correct:"Are"},
+  {q:"__________ it very big? (interrogativa)", options:["Is","Are","Am","Do"], correct:"Is"},
+  {q:"We __________ amazing. (afirmativa)", options:["am","is","are","be"], correct:"are"},
+  {q:"__________ I from Spain? (interrogativa)", options:["Am","Is","Are","Do"], correct:"Am"}
+ ]},
+
+{id:'wh-words', title:'Wh-Words', emoji:'❓', color:'#457b9d', type:'match',
+ pairs:[["Who","Personas (quién)"],["When","Tiempo y fechas (cuándo)"],["What","Cosas (qué)"],["Where","Lugares (dónde)"],["Why","Razones (por qué)"],["How","Cantidad o manera (cómo)"]]},
+
+{id:'classroom', title:'Classroom Objects', emoji:'🏫', color:'#f4a261', type:'match',
+ pairs:[["Board","Pizarra"],["Pen","Bolígrafo"],["Pencil","Lápiz"],["Ruler","Regla"],["Calculator","Calculadora"],["Chair","Silla"],
+        ["Table","Mesa"],["Door","Puerta"],["Dictionary","Diccionario"],["Notebook","Cuaderno"],["Window","Ventana"],["Poster","Póster"]]},
+
+{id:'poss-pronouns', title:'Possessive Pronouns', emoji:'🔑', color:'#9b5de5', type:'fill',
+ items:[
+  {prompt:"This book is __________. (mío)", answers:["mine"]},
+  {prompt:"Is this pen __________? (tuyo)", answers:["yours"]},
+  {prompt:"That bag is __________. (suyo, de él)", answers:["his"]},
+  {prompt:"This house is __________. (suya, de ella)", answers:["hers"]},
+  {prompt:"These seats are __________. (nuestros)", answers:["ours"]},
+  {prompt:"That car is __________. (vuestro/suyo, de ustedes)", answers:["yours"]},
+  {prompt:"Those toys are __________. (suyos, de ellos)", answers:["theirs"]}
+ ]}
+];
+
+/* ============ STATE ============ */
+let currentTopic = null;
+let currentIndex = 0;
+let currentScore = 0;
+let currentRound = 0;
+let matchState = null;
+
+const STORAGE_KEY = 'starterUnitProgress';
+function loadProgress(){
+  try{ return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; }catch(e){ return {}; }
+}
+function saveProgress(p){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); }catch(e){}
+}
+function markComplete(topicId){
+  const p = loadProgress();
+  p[topicId] = 'done';
+  saveProgress(p);
+}
+
+/* ============ MENU ============ */
+function renderMenu(){
+  const grid = document.getElementById('topic-grid');
+  const progress = loadProgress();
+  grid.innerHTML = '';
+  TOPICS.forEach(t=>{
+    const card = document.createElement('button');
+    card.className = 'card' + (progress[t.id]==='done' ? ' completed' : '');
+    card.style.setProperty('--card-color', t.color);
+    const count = t.type==='match' ? t.pairs.length : t.items.length;
+    card.innerHTML = `
+      <span class="badge-check">✅</span>
+      <span class="emoji">${t.emoji}</span>
+      <h3>${t.title}</h3>
+      <span class="status ${progress[t.id]==='done' ? 'done' : ''}">${progress[t.id]==='done' ? '¡Completado!' : count + ' elementos'}</span>
+    `;
+    card.onclick = ()=> openTopic(t.id);
+    grid.appendChild(card);
+  });
+}
+
+function goToMenu(){
+  document.getElementById('menu-view').style.display = 'block';
+  document.getElementById('exercise-view').style.display = 'none';
+  document.getElementById('quickfire-view').style.display = 'none';
+  renderMenu();
+}
+
+/* ============ OPEN TOPIC ============ */
+function openTopic(id){
+  currentTopic = TOPICS.find(t=>t.id===id);
+  currentIndex = 0;
+  currentScore = 0;
+  currentRound = 0;
+  document.getElementById('menu-view').style.display = 'none';
+  document.getElementById('quickfire-view').style.display = 'none';
+  document.getElementById('exercise-view').style.display = 'block';
+  document.getElementById('done-screen').classList.remove('show');
+  document.getElementById('ex-title').textContent = currentTopic.emoji + ' ' + currentTopic.title;
+  document.documentElement.style.setProperty('--topic-color', currentTopic.color);
+  document.getElementById('panel-content').style.display = 'flex';
+  document.querySelector('.progress-wrap').style.display = 'block';
+
+  if(currentTopic.type === 'mc') renderMC();
+  else if(currentTopic.type === 'fill') renderFill();
+  else if(currentTopic.type === 'match') renderMatchRound();
+}
+
+function restartTopic(){ openTopic(currentTopic.id); }
+
+function updateProgressBar(current, total){
+  document.getElementById('progress-bar').style.width = Math.round((current/total)*100) + '%';
+  document.getElementById('score-pill').textContent = currentScore + ' / ' + total;
+}
+
+function finishTopic(){
+  markComplete(currentTopic.id);
+  document.getElementById('panel-content').style.display = 'none';
+  document.querySelector('.progress-wrap').style.display = 'none';
+  document.getElementById('done-screen').classList.add('show');
+  const total = currentTopic.type==='match' ? currentTopic.pairs.length : currentTopic.items.length;
+  document.getElementById('done-summary').textContent = `Aciertos: ${currentScore} / ${total}`;
+}
+
+/* ---- MULTIPLE CHOICE ---- */
+function renderMC(){
+  const items = currentTopic.items;
+  if(currentIndex >= items.length){ finishTopic(); return; }
+  updateProgressBar(currentIndex, items.length);
+  const item = items[currentIndex];
+  const opts = [...item.options].sort(()=>Math.random()-0.5);
+  const panel = document.getElementById('panel-content');
+  panel.innerHTML = `
+    <div class="q-text">${item.q}</div>
+    <div class="options" id="mc-options"></div>
+  `;
+  const optionsDiv = document.getElementById('mc-options');
+  opts.forEach(opt=>{
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.textContent = opt;
+    btn.onclick = ()=> checkMC(opt, item.correct, btn, optionsDiv);
+    optionsDiv.appendChild(btn);
+  });
+}
+function checkMC(selected, correct, btn, container){
+  [...container.children].forEach(b=>b.disabled = true);
+  if(selected === correct){
+    btn.classList.add('correct');
+    currentScore++;
+  } else {
+    btn.classList.add('incorrect');
+    [...container.children].forEach(b=>{ if(b.textContent===correct) b.classList.add('correct'); });
+  }
+  setTimeout(()=>{ currentIndex++; renderMC(); }, 900);
+}
+
+/* ---- FILL IN THE BLANK ---- */
+function renderFill(){
+  const items = currentTopic.items;
+  if(currentIndex >= items.length){ finishTopic(); return; }
+  updateProgressBar(currentIndex, items.length);
+  const item = items[currentIndex];
+  const panel = document.getElementById('panel-content');
+  panel.innerHTML = `
+    <div class="q-text">${item.prompt}</div>
+    <div class="fill-row">
+      <input type="text" id="fill-input" autocomplete="off" placeholder="Escribe tu respuesta...">
+      <button class="check-btn" id="fill-check">Comprobar</button>
+    </div>
+    <div class="feedback" id="fill-feedback"></div>
+  `;
+  const input = document.getElementById('fill-input');
+  const btn = document.getElementById('fill-check');
+  const fb = document.getElementById('fill-feedback');
+  function doCheck(){
+    btn.disabled = true; input.disabled = true;
+    const val = input.value.trim().toLowerCase();
+    const ok = item.answers.some(a=> a.toLowerCase() === val);
+    if(ok){ fb.textContent = '¡Correcto! ✅'; fb.className = 'feedback ok'; currentScore++; }
+    else{ fb.textContent = 'Casi — la respuesta correcta era: ' + item.answers[0]; fb.className = 'feedback bad'; }
+    setTimeout(()=>{ currentIndex++; renderFill(); }, 1300);
+  }
+  btn.onclick = doCheck;
+  input.addEventListener('keydown', e=>{ if(e.key==='Enter' && !btn.disabled) doCheck(); });
+  input.focus();
+}
+
+/* ---- MATCHING ---- */
+function renderMatchRound(){
+  const CHUNK = 6;
+  const allPairs = currentTopic.pairs;
+  const start = currentRound * CHUNK;
+  const chunk = allPairs.slice(start, start + CHUNK);
+  if(chunk.length === 0){ finishTopic(); return; }
+
+  updateProgressBar(start, allPairs.length);
+  const left = chunk.map((p,i)=>({text:p[0], idx:i}));
+  const right = chunk.map((p,i)=>({text:p[1], idx:i})).sort(()=>Math.random()-0.5);
+
+  matchState = { chunk, matched:0, selectedLeft:null, selectedRight:null };
+
+  const panel = document.getElementById('panel-content');
+  const totalRounds = Math.ceil(allPairs.length / CHUNK);
+  panel.innerHTML = `
+    ${totalRounds>1 ? `<div class="round-label">Ronda ${currentRound+1} de ${totalRounds}</div>` : ''}
+    <div class="match-cols">
+      <div class="match-col" id="match-left"></div>
+      <div class="match-col" id="match-right"></div>
+    </div>
+    <button class="next-btn" id="match-next">Siguiente ronda →</button>
+  `;
+  const leftCol = document.getElementById('match-left');
+  const rightCol = document.getElementById('match-right');
+  left.forEach(l=>{
+    const el = document.createElement('div');
+    el.className = 'match-item';
+    el.textContent = l.text;
+    el.dataset.idx = l.idx;
+    el.onclick = ()=> selectMatch('left', el, l.idx);
+    leftCol.appendChild(el);
+  });
+  right.forEach(r=>{
+    const el = document.createElement('div');
+    el.className = 'match-item';
+    el.textContent = r.text;
+    el.dataset.idx = r.idx;
+    el.onclick = ()=> selectMatch('right', el, r.idx);
+    rightCol.appendChild(el);
+  });
+}
+function selectMatch(side, el, idx){
+  if(el.classList.contains('locked')) return;
+  if(side==='left'){
+    if(matchState.selectedLeftEl) matchState.selectedLeftEl.classList.remove('selected');
+    matchState.selectedLeft = idx; matchState.selectedLeftEl = el;
+    el.classList.add('selected');
+  } else {
+    if(matchState.selectedRightEl) matchState.selectedRightEl.classList.remove('selected');
+    matchState.selectedRight = idx; matchState.selectedRightEl = el;
+    el.classList.add('selected');
+  }
+  if(matchState.selectedLeft !== null && matchState.selectedRight !== null){
+    if(matchState.selectedLeft === matchState.selectedRight){
+      matchState.selectedLeftEl.classList.remove('selected');
+      matchState.selectedRightEl.classList.remove('selected');
+      matchState.selectedLeftEl.classList.add('locked');
+      matchState.selectedRightEl.classList.add('locked');
+      matchState.matched++;
+      currentScore++;
+      matchState.selectedLeft = null; matchState.selectedRight = null;
+      matchState.selectedLeftEl = null; matchState.selectedRightEl = null;
+      if(matchState.matched === matchState.chunk.length){
+        const nextBtn = document.getElementById('match-next');
+        nextBtn.classList.add('show');
+        nextBtn.onclick = ()=>{ currentRound++; renderMatchRound(); };
+        updateProgressBar((currentRound+1)*6, currentTopic.pairs.length);
+      }
+    } else {
+      const le = matchState.selectedLeftEl, re = matchState.selectedRightEl;
+      le.classList.add('shake'); re.classList.add('shake');
+      setTimeout(()=>{
+        le.classList.remove('shake','selected'); re.classList.remove('shake','selected');
+      }, 500);
+      matchState.selectedLeft = null; matchState.selectedRight = null;
+      matchState.selectedLeftEl = null; matchState.selectedRightEl = null;
+    }
+  }
+}
+
+/* ============ QUICKFIRE MODE ============ */
+let qfPool = [];
+let qfIndex = 0;
+let qfScore = 0;
+let qfTimer = null;
+let qfTimeLeft = 0;
+
+document.getElementById('quickfire-btn').onclick = openQuickfireSetup;
+
+function buildQfPool(){
+  let pool = [];
+  TOPICS.forEach(t=>{
+    if(t.type==='mc') t.items.forEach(it=> pool.push({q:it.q, options:it.options, correct:it.correct, topic:t.title}));
+    else if(t.type==='fill') t.items.forEach(it=> pool.push({q:it.prompt.replace('__________','...'), options:null, answers:it.answers, topic:t.title}));
+    else if(t.type==='match') t.pairs.forEach(p=>{
+      const distractors = t.pairs.filter(x=>x[1]!==p[1]).sort(()=>Math.random()-0.5).slice(0,3).map(x=>x[1]);
+      pool.push({q:'¿Qué significa "'+p[0]+'"?', options:[p[1],...distractors].sort(()=>Math.random()-0.5), correct:p[1], topic:t.title});
+    });
+  });
+  return pool.sort(()=>Math.random()-0.5);
+}
+
+function openQuickfireSetup(){
+  document.getElementById('menu-view').style.display = 'none';
+  document.getElementById('quickfire-view').style.display = 'block';
+  const panel = document.getElementById('qf-panel');
+  document.getElementById('qf-score-pill').textContent = '';
+  panel.innerHTML = `
+    <div class="qf-setup">
+      <div class="q-text">¿Cuántas preguntas?</div>
+      <select id="qf-count">
+        <option value="10">10 preguntas</option>
+        <option value="15" selected>15 preguntas</option>
+        <option value="25">25 preguntas</option>
+      </select>
+      <button class="qf-start-btn" onclick="startQuickfire()">¡Empezar! ⚡</button>
+    </div>
+  `;
+}
+
+function startQuickfire(){
+  const count = parseInt(document.getElementById('qf-count').value, 10);
+  qfPool = buildQfPool().slice(0, count);
+  qfIndex = 0; qfScore = 0;
+  renderQfQuestion();
+}
+
+function renderQfQuestion(){
+  if(qfIndex >= qfPool.length){
+    document.getElementById('qf-panel').innerHTML = `
+      <div class="done-screen show">
+        <div class="big-emoji">🏁</div>
+        <h2>¡Repaso completado!</h2>
+        <p>Puntuación final: ${qfScore} / ${qfPool.length}</p>
+        <div>
+          <button class="redo-btn" onclick="openQuickfireSetup()">Repetir</button>
+          <button class="redo-btn" onclick="goToMenu()">Menú</button>
+        </div>
+      </div>`;
+    return;
+  }
+  document.getElementById('qf-score-pill').textContent = qfScore + ' / ' + qfPool.length;
+  const item = qfPool[qfIndex];
+  const panel = document.getElementById('qf-panel');
+  if(item.options){
+    const opts = [...item.options].sort(()=>Math.random()-0.5);
+    panel.innerHTML = `
+      <div class="round-label">${item.topic}</div>
+      <div class="q-text">${item.q}</div>
+      <div class="options" id="qf-options"></div>
+    `;
+    const optionsDiv = document.getElementById('qf-options');
+    opts.forEach(opt=>{
+      const btn = document.createElement('button');
+      btn.className = 'option-btn';
+      btn.textContent = opt;
+      btn.onclick = ()=>{
+        [...optionsDiv.children].forEach(b=>b.disabled=true);
+        if(opt === item.correct){ btn.classList.add('correct'); qfScore++; }
+        else{ btn.classList.add('incorrect'); [...optionsDiv.children].forEach(b=>{ if(b.textContent===item.correct) b.classList.add('correct'); }); }
+        setTimeout(()=>{ qfIndex++; renderQfQuestion(); }, 700);
+      };
+      optionsDiv.appendChild(btn);
+    });
+  } else {
+    panel.innerHTML = `
+      <div class="round-label">${item.topic}</div>
+      <div class="q-text">${item.q}</div>
+      <div class="fill-row">
+        <input type="text" id="qf-input" autocomplete="off" placeholder="Escribe tu respuesta...">
+        <button class="check-btn" id="qf-check">Comprobar</button>
+      </div>
+      <div class="feedback" id="qf-feedback"></div>
+    `;
+    const input = document.getElementById('qf-input');
+    const btn = document.getElementById('qf-check');
+    const fb = document.getElementById('qf-feedback');
+    function doCheck(){
+      btn.disabled = true; input.disabled = true;
+      const val = input.value.trim().toLowerCase();
+      const ok = item.answers.some(a=> a.toLowerCase() === val);
+      if(ok){ fb.textContent = '¡Correcto! ✅'; fb.className='feedback ok'; qfScore++; }
+      else{ fb.textContent = 'Respuesta: ' + item.answers[0]; fb.className='feedback bad'; }
+      setTimeout(()=>{ qfIndex++; renderQfQuestion(); }, 1000);
+    }
+    btn.onclick = doCheck;
+    input.addEventListener('keydown', e=>{ if(e.key==='Enter' && !btn.disabled) doCheck(); });
+    input.focus();
+  }
+}
+
+/* ============ INIT ============ */
+renderMenu();
+</script>
+</body>
+</html>

@@ -1,0 +1,373 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Verbos Irregulares Arcade</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@500;700;800&display=swap">
+<style>
+/* Layout: one centered column. Header (title, points, streak) > mode tabs > group filter chips > game stage.
+   Palette: lilac-tinted neutrals + six group colors lifted from the printed verb sheet. Type: Fredoka for display and verb forms, Nunito for text. */
+:root{
+  --bg:#f6f2fc; --surface:#ffffff; --fg:#1f1633; --muted:#6a6183; --line:#e2daf1;
+  --accent:#6a3fd1; --on-accent:#ffffff; --ok:#16864a; --ok-bg:#dff5e8; --bad:#c42b43; --bad-bg:#fde3e7;
+  --g-same:#ffb9c2; --g-ght:#ffd84d; --g-iau:#66e0e6; --g-pp:#e1a9ee; --g-en:#c1ff72; --g-otros:#ff914d; --on-g:#1f1633;
+  --display:'Fredoka','Trebuchet MS',system-ui,sans-serif; --body:'Nunito','Segoe UI',system-ui,sans-serif;
+  --shadow:0 2px 0 rgba(31,22,51,.12);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#16111e; --surface:#231b31; --fg:#f2edfb; --muted:#a99fc2; --line:#3a3050;
+  --accent:#b99dff; --on-accent:#1b1230; --ok:#6fdc9c; --ok-bg:#1d3a2b; --bad:#ff8397; --bad-bg:#401f29;
+  --shadow:0 2px 0 rgba(0,0,0,.35); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#16111e; --surface:#231b31; --fg:#f2edfb; --muted:#a99fc2; --line:#3a3050;
+  --accent:#b99dff; --on-accent:#1b1230; --ok:#6fdc9c; --ok-bg:#1d3a2b; --bad:#ff8397; --bad-bg:#401f29;
+  --shadow:0 2px 0 rgba(0,0,0,.35); color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.45;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px}
+.app{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-family:var(--display);font-size:clamp(1.5rem,5vw,2.1rem);font-weight:700;margin:0;letter-spacing:.02em;text-wrap:balance}
+.pills{display:flex;gap:8px}
+.pill{font-family:var(--display);font-weight:600;background:var(--surface);border:2px solid var(--line);border-radius:999px;padding:4px 14px;font-variant-numeric:tabular-nums}
+.pill b{color:var(--accent)}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+nav button{font-family:var(--display);font-weight:600;font-size:1rem;background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:10px 4px;box-shadow:var(--shadow);min-width:0}
+nav button[aria-selected="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.filters .lbl{font-size:.85rem;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.06em;width:100%}
+.chip{font-weight:800;font-size:.85rem;border:2px solid var(--fg);border-radius:999px;padding:4px 12px;color:var(--on-g);opacity:.35;background:var(--c)}
+.chip[aria-pressed="true"]{opacity:1}
+.chip.all{background:var(--surface);color:var(--fg);border-color:var(--line);opacity:1}
+.stage{background:var(--surface);border:2px solid var(--line);border-radius:22px;padding:clamp(16px,4vw,28px);min-height:380px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.meta{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-weight:800;font-size:.9rem;font-variant-numeric:tabular-nums}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--accent);transition:width .25s}
+.btn{font-family:var(--display);font-weight:600;font-size:1.05rem;border-radius:14px;border:2px solid var(--fg);padding:10px 20px;background:var(--surface);box-shadow:var(--shadow)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.btn.bad{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.hint{color:var(--muted);text-align:center;font-size:.9rem}
+/* flashcards */
+.card{perspective:1000px;background:none;border:0;padding:0;width:100%;max-width:420px;margin:0 auto;height:250px}
+.card .in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.card.flipped .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:3px solid var(--fg);border-radius:22px;background:var(--c);color:var(--on-g);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px;text-align:center;box-shadow:var(--shadow)}
+.face.back{transform:rotateY(180deg)}
+.big{font-family:var(--display);font-weight:700;font-size:clamp(2rem,9vw,2.8rem);line-height:1.1}
+.es{font-size:1.15rem;font-weight:700}
+.forms{font-family:var(--display);font-weight:600;font-size:clamp(1.4rem,6vw,1.9rem);line-height:1.25}
+.tag{font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;opacity:.7}
+/* write */
+.q{text-align:center;display:flex;flex-direction:column;gap:2px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field label{font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.field input{font-family:var(--display);font-size:1.3rem;font-weight:500;border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);color:var(--fg);width:100%;min-width:0}
+.field input.ok{border-color:var(--ok);background:var(--ok-bg)}.field input.bad{border-color:var(--bad);background:var(--bad-bg)}
+.fix{font-family:var(--display);font-weight:600;color:var(--ok);min-height:1.4em;font-size:1rem}
+/* choose */
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{font-family:var(--display);font-weight:600;font-size:1.2rem;border:2px solid var(--line);border-radius:14px;padding:14px 8px;background:var(--bg);box-shadow:var(--shadow);min-width:0;overflow-wrap:anywhere}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg);color:var(--ok)}.opt.bad{border-color:var(--bad);background:var(--bad-bg);color:var(--bad)}
+/* match */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{font-family:var(--display);font-weight:600;font-size:1.05rem;border:2px solid var(--line);border-radius:14px;padding:10px 6px;min-height:64px;background:var(--bg);box-shadow:var(--shadow);min-width:0;overflow-wrap:anywhere}
+.tile.sel{border-color:var(--accent);background:var(--accent);color:var(--on-accent)}
+.tile.done{border-color:var(--ok);background:var(--ok-bg);color:var(--ok);opacity:.75}
+.tile.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.sum{text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center}
+.sum .score{font-family:var(--display);font-weight:700;font-size:3rem;color:var(--accent)}
+.fails{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.fails span{background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:4px 10px;font-weight:700;font-size:.9rem}
+@media (max-width:520px){.fields,.opts{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}nav button{font-size:.88rem}.card{height:230px}}
+@media (prefers-reduced-motion:reduce){.card .in,.bar i{transition:none}}
+</style>
+
+<div class="app">
+  <header>
+    <h1>Verbos irregulares</h1>
+    <div class="pills"><div class="pill">Puntos <b id="pts">0</b></div><div class="pill">Racha <b id="streak">0</b></div></div>
+  </header>
+  <nav role="tablist" aria-label="Modo de juego">
+    <button role="tab" data-m="cartas">Cartas</button>
+    <button role="tab" data-m="escribe">Escribe</button>
+    <button role="tab" data-m="elige">Elige</button>
+    <button role="tab" data-m="parejas">Parejas</button>
+  </nav>
+  <div class="filters" id="filters"></div>
+  <main class="stage" id="stage" aria-live="polite"></main>
+</div>
+
+<script>
+const GROUPS={same:'3 formas iguales',ght:'-ght',iau:'I–A–U',pp:'Pasado = participio',en:'Participio en -en',otros:'Otros'};
+const RAW=`cost|cost|cost|costar|same
+cut|cut|cut|cortar|same
+hit|hit|hit|golpear|same
+hurt|hurt|hurt|herir / hacer daño|same
+let|let|let|permitir / dejar|same
+put|put|put|poner|same
+read|read|read|leer|same
+set|set|set|colocar / establecer|same
+shut|shut|shut|cerrar|same
+bring|brought|brought|traer|ght
+buy|bought|bought|comprar|ght
+catch|caught|caught|coger / atrapar|ght
+fight|fought|fought|pelear / luchar|ght
+teach|taught|taught|enseñar|ght
+think|thought|thought|pensar|ght
+begin|began|begun|empezar|iau
+drink|drank|drunk|beber|iau
+ring|rang|rung|sonar / llamar|iau
+sing|sang|sung|cantar|iau
+swim|swam|swum|nadar|iau
+build|built|built|construir|pp
+burn|burnt/burned|burnt/burned|quemar|pp
+dream|dreamt/dreamed|dreamt/dreamed|soñar|pp
+feed|fed|fed|alimentar|pp
+feel|felt|felt|sentir|pp
+find|found|found|encontrar|pp
+get|got|got|conseguir / obtener|pp
+hang|hung|hung|colgar|pp
+have|had|had|tener / haber|pp
+hear|heard|heard|oír|pp
+hold|held|held|sujetar / mantener|pp
+keep|kept|kept|guardar / mantener|pp
+lead|led|led|liderar / guiar|pp
+learn|learnt/learned|learnt/learned|aprender|pp
+leave|left|left|irse / dejar|pp
+lend|lent|lent|prestar|pp
+lose|lost|lost|perder|pp
+make|made|made|hacer / fabricar|pp
+meet|met|met|conocer / quedar con|pp
+pay|paid|paid|pagar|pp
+say|said|said|decir|pp
+sell|sold|sold|vender|pp
+send|sent|sent|enviar|pp
+shine|shone|shone|brillar|pp
+sit|sat|sat|sentarse|pp
+sleep|slept|slept|dormir|pp
+spell|spelt/spelled|spelt/spelled|deletrear|pp
+spend|spent|spent|gastar / pasar tiempo|pp
+stand|stood|stood|estar de pie / soportar|pp
+tell|told|told|contar / decir|pp
+understand|understood|understood|entender|pp
+win|won|won|ganar|pp
+be|was/were|been|ser / estar|en
+beat|beat|beaten|golpear / ganar a|en
+bite|bit|bitten|morder|en
+break|broke|broken|romper|en
+choose|chose|chosen|elegir|en
+do|did|done|hacer|en
+drive|drove|driven|conducir|en
+eat|ate|eaten|comer|en
+fall|fell|fallen|caer(se)|en
+forget|forgot|forgotten|olvidar|en
+forgive|forgave|forgiven|perdonar|en
+freeze|froze|frozen|congelar|en
+give|gave|given|dar|en
+hide|hid|hidden|esconder|en
+ride|rode|ridden|montar (bici, moto, caballo)|en
+see|saw|seen|ver|en
+shake|shook|shaken|sacudir / agitar|en
+speak|spoke|spoken|hablar|en
+steal|stole|stolen|robar|en
+take|took|taken|coger / tomar|en
+wake|woke|woken|despertar(se)|en
+write|wrote|written|escribir|en
+become|became|become|convertirse en / llegar a ser|otros
+blow|blew|blown|soplar|otros
+can|could||poder (no tiene participio)|otros
+come|came|come|venir|otros
+draw|drew|drawn|dibujar|otros
+fly|flew|flown|volar|otros
+go|went|gone|ir|otros
+grow|grew|grown|crecer / cultivar|otros
+know|knew|known|saber / conocer|otros
+lie|lay|lain|tumbarse|otros
+run|ran|run|correr|otros
+show|showed|shown|mostrar|otros
+throw|threw|thrown|lanzar / tirar|otros
+wear|wore|worn|llevar puesto|otros`;
+const V=RAW.split('\n').map(l=>{const [i,p,pp,es,g]=l.split('|');return{i,p,pp,es,g}});
+const $=s=>document.querySelector(s), stage=$('#stage');
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const alts=s=>s.split('/').map(x=>x.trim().toLowerCase());
+const show=s=>s.replace('/',' / ');
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+let store={known:[],best:{}};
+try{const s=JSON.parse(localStorage.getItem('irr-v1')||'null');if(s)store=Object.assign(store,s)}catch(e){}
+const save=()=>{try{localStorage.setItem('irr-v1',JSON.stringify(store))}catch(e){}};
+let sel=new Set(Object.keys(GROUPS)), mode='cartas', points=0, streak=0;
+const pool=()=>V.filter(v=>sel.has(v.g));
+const setScore=()=>{$('#pts').textContent=points;$('#streak').textContent=streak};
+const gcol=g=>`var(--g-${g})`;
+
+/* filters */
+function drawFilters(){
+  const f=$('#filters');
+  f.innerHTML='<div class="lbl">Qué verbos quieres practicar</div>'+
+   Object.entries(GROUPS).map(([k,n])=>`<button class="chip" style="--c:${gcol(k)}" data-g="${k}" aria-pressed="${sel.has(k)}">${n}</button>`).join('')+
+   `<button class="chip all" data-g="*">Todos</button>`;
+}
+$('#filters').addEventListener('click',e=>{
+  const b=e.target.closest('.chip');if(!b)return;const g=b.dataset.g;
+  if(g==='*'){sel=sel.size===6?new Set(['pp']):new Set(Object.keys(GROUPS))}
+  else{sel.has(g)?sel.delete(g):sel.add(g);if(!sel.size)sel.add(g)}
+  drawFilters();start();
+});
+document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b){location.hash=b.dataset.m}});
+function route(){const h=location.hash.slice(1);mode=['cartas','escribe','elige','parejas'].includes(h)?h:'cartas';
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===mode));start()}
+window.addEventListener('hashchange',route);
+function start(){({cartas:fcStart,escribe:wrStart,elige:chStart,parejas:mtStart})[mode]()}
+const best=(k,v,low)=>{const o=store.best[k];if(o===undefined||(low?v<o:v>o)){store.best[k]=v;save();return true}return false};
+
+/* summary screen shared */
+function summary(title,scoreTxt,sub,fails,again){
+  stage.innerHTML=`<div class="sum"><div class="tag">${title}</div><div class="score">${scoreTxt}</div><p>${sub}</p>
+   ${fails&&fails.length?`<div class="hint">Para repasar:</div><div class="fails">${fails.map(v=>`<span>${v.i} – ${show(v.p)} – ${v.pp?show(v.pp):'—'}</span>`).join('')}</div>`:''}
+   <div class="row"><button class="btn primary" id="again">Jugar otra vez</button>${fails&&fails.length?'<button class="btn" id="redo">Repetir los fallados</button>':''}</div></div>`;
+  $('#again').onclick=again;
+  const r=$('#redo');if(r)r.onclick=()=>again(fails);
+}
+
+/* ---- CARTAS ---- */
+let fc;
+function fcStart(){fc={q:shuffle(pool()),flip:false,total:pool().length};fcDraw()}
+function fcDraw(){
+  if(!fc.q.length){summary('Cartas completadas',fc.total,'verbos repasados. Vuelve a barajar cuando quieras.',[],fcStart);return}
+  const v=fc.q[0],done=fc.total-fc.q.length;
+  stage.innerHTML=`<div class="meta"><span>Quedan ${fc.q.length}</span><span>${store.known.length} de ${V.length} dominados</span></div>
+  <div class="bar"><i style="width:${done/fc.total*100}%"></i></div>
+  <button class="card ${fc.flip?'flipped':''}" id="card" aria-label="Girar la carta"><div class="in">
+    <div class="face front" style="--c:${gcol(v.g)}"><div class="tag">${GROUPS[v.g]}</div><div class="big">${v.i}</div><div class="es">${v.es}</div><div class="tag">Toca para girar</div></div>
+    <div class="face back" style="--c:${gcol(v.g)}"><div class="tag">pasado · participio</div><div class="forms">${show(v.p)}</div><div class="forms">${v.pp?show(v.pp):'—'}</div></div>
+  </div></button>
+  <div class="row"><button class="btn bad" id="again">Otra vez</button><button class="btn ok" id="know">Me lo sé</button></div>
+  <div class="hint">Atajos: espacio gira · ← otra vez · → me lo sé</div>`;
+  $('#card').onclick=()=>{fc.flip=!fc.flip;$('#card').classList.toggle('flipped',fc.flip)};
+  $('#again').onclick=()=>{fc.q.push(fc.q.shift());fc.flip=false;streak=0;setScore();fcDraw()};
+  $('#know').onclick=()=>{const v=fc.q.shift();if(!store.known.includes(v.i)){store.known.push(v.i);save()}points+=5;streak++;setScore();fc.flip=false;fcDraw()};
+}
+
+/* ---- ESCRIBE ---- */
+let wr;
+function wrStart(list){
+  const base=Array.isArray(list)?list:pool();
+  wr={q:shuffle(base).slice(0,10),i:0,score:0,fails:[],checked:false,hint:false};wrDraw();
+}
+function wrDraw(){
+  const v=wr.q[wr.i],hasPP=!!v.pp;
+  stage.innerHTML=`<div class="meta"><span>Verbo ${wr.i+1} de ${wr.q.length}</span><span>${wr.score} pts en esta ronda</span></div>
+  <div class="bar"><i style="width:${wr.i/wr.q.length*100}%"></i></div>
+  <div class="q"><div class="tag">${GROUPS[v.g]}</div><div class="big">${v.i}</div><div class="es">${v.es}</div></div>
+  <div class="fields"><div class="field"><label for="in-p">Pasado simple</label><input id="in-p" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
+  ${hasPP?`<div class="field"><label for="in-pp">Participio</label><input id="in-pp" autocomplete="off" autocapitalize="none" spellcheck="false"></div>`:`<div class="field"><label>Participio</label><div class="hint" style="padding-top:12px">Este verbo no tiene</div></div>`}</div>
+  <div class="fix" id="fix" role="status"></div>
+  <div class="row"><button class="btn" id="hint">Pista</button><button class="btn primary" id="go">Comprobar</button></div>`;
+  wr.checked=false;wr.hint=false;
+  $('#in-p').focus();
+  $('#hint').onclick=()=>{wr.hint=true;$('#in-p').placeholder=v.p[0]+'…';const x=$('#in-pp');if(x)x.placeholder=v.pp[0]+'…'};
+  $('#go').onclick=wrAct;
+}
+function wrAct(){
+  const v=wr.q[wr.i];
+  if(wr.checked){wr.i++;if(wr.i>=wr.q.length)return wrEnd();return wrDraw()}
+  const fields=[['in-p',v.p]].concat(v.pp?[['in-pp',v.pp]]:[]);let okN=0;
+  fields.forEach(([id,ans])=>{const el=$('#'+id),val=el.value.trim().toLowerCase().replace(/\s*\/\s*/g,'/'),good=alts(ans).includes(val)||ans.toLowerCase()===val;
+    el.classList.add(good?'ok':'bad');el.readOnly=true;if(good)okN++});
+  const all=okN===fields.length;
+  const gain=Math.round(okN*10/(wr.hint?2:1));wr.score+=gain;points+=gain;
+  if(all){streak++}else{streak=0;wr.fails.push(v)}
+  setScore();
+  $('#fix').style.color=all?'var(--ok)':'var(--bad)';
+  $('#fix').textContent=all?'¡Perfecto! +'+gain:`Era: ${v.i} – ${show(v.p)} – ${v.pp?show(v.pp):'—'}`;
+  wr.checked=true;$('#go').textContent=wr.i+1>=wr.q.length?'Ver resultado':'Siguiente';$('#hint').disabled=true;
+}
+function wrEnd(){
+  const nb=best('escribe',wr.score);
+  summary('Ronda terminada',wr.score+' pts',`${wr.q.length-wr.fails.length} de ${wr.q.length} verbos perfectos.${nb?' ¡Nuevo récord!':' Tu récord: '+store.best.escribe+' pts.'}`,wr.fails,wrStart);
+}
+
+/* ---- ELIGE ---- */
+let ch;
+function chStart(list){
+  const base=Array.isArray(list)?list:pool();
+  ch={q:shuffle(base).slice(0,10).map(v=>({v,t:(v.pp&&Math.random()<.5)?'pp':'p'})),i:0,ok:0,fails:[],lock:false};chDraw();
+}
+function distract(v,t){
+  const right=v[t],set=new Set([right.toLowerCase()]),out=[];
+  const add=s=>{if(s&&!set.has(s.toLowerCase())&&out.length<3){set.add(s.toLowerCase());out.push(s)}};
+  add(v.i.endsWith('e')?v.i+'d':v.i+'ed');
+  add(t==='p'?v.pp:v.p);
+  shuffle(V).forEach(o=>{if(out.length<3&&o[t]&&o.i!==v.i)add(o[t])});
+  return out;
+}
+function chDraw(){
+  const {v,t}=ch.q[ch.i];ch.lock=false;
+  const opts=shuffle([v[t]].concat(distract(v,t)));
+  stage.innerHTML=`<div class="meta"><span>Pregunta ${ch.i+1} de ${ch.q.length}</span><span>${ch.ok} aciertos</span></div>
+  <div class="bar"><i style="width:${ch.i/ch.q.length*100}%"></i></div>
+  <div class="q"><div class="tag">${t==='p'?'¿Cuál es el pasado simple?':'¿Cuál es el participio?'}</div><div class="big">${v.i}</div><div class="es">${v.es}</div></div>
+  <div class="opts">${opts.map(o=>`<button class="opt" data-o="${o}">${show(o)}</button>`).join('')}</div>
+  <div class="row"><button class="btn primary" id="next" hidden>Siguiente</button></div>`;
+  stage.querySelectorAll('.opt').forEach(b=>b.onclick=()=>chPick(b,v,t));
+}
+function chPick(b,v,t){
+  if(ch.lock)return;ch.lock=true;
+  const good=b.dataset.o===v[t];
+  stage.querySelectorAll('.opt').forEach(o=>{if(o.dataset.o===v[t])o.classList.add('ok')});
+  if(good){ch.ok++;streak++;points+=10}else{b.classList.add('bad');streak=0;ch.fails.push(v)}
+  setScore();
+  const n=$('#next');n.hidden=false;n.textContent=ch.i+1>=ch.q.length?'Ver resultado':'Siguiente';n.focus();
+  n.onclick=()=>{ch.i++;ch.i>=ch.q.length?chEnd():chDraw()};
+}
+function chEnd(){
+  const nb=best('elige',ch.ok);
+  summary('Ronda terminada',`${ch.ok}/${ch.q.length}`,nb?'¡Nuevo récord!':'Tu récord: '+store.best.elige+' aciertos.',ch.fails.filter((v,i,a)=>a.indexOf(v)===i),chStart);
+}
+
+/* ---- PAREJAS ---- */
+let mt,timer;
+function mtStart(){
+  clearInterval(timer);
+  const vs=shuffle(pool().filter(v=>v.pp)).slice(0,6);
+  const tiles=[];vs.forEach(v=>{tiles.push({k:v.i,t:v.i,kind:'i'});tiles.push({k:v.i,t:show(v.p)+' · '+show(v.pp),kind:'f'})});
+  mt={tiles:shuffle(tiles),first:null,done:new Set(),moves:0,t0:null,secs:0,n:vs.length,busy:false};mtDraw();
+}
+function mtDraw(){
+  stage.innerHTML=`<div class="meta"><span>Movimientos ${mt.moves}</span><span id="clock">${mt.secs}s</span><span>${mt.done.size} de ${mt.n} parejas</span></div>
+  <div class="hint">Une cada verbo con su pasado y su participio.</div>
+  <div class="grid">${mt.tiles.map((x,i)=>`<button class="tile ${mt.done.has(x.k)?'done':''} ${mt.first===i?'sel':''}" data-i="${i}">${x.t}</button>`).join('')}</div>`;
+  stage.querySelectorAll('.tile').forEach(b=>b.onclick=()=>mtTap(+b.dataset.i));
+}
+function mtTap(i){
+  if(mt.busy)return;const x=mt.tiles[i];if(mt.done.has(x.k))return;
+  if(!mt.t0){mt.t0=Date.now();timer=setInterval(()=>{mt.secs=Math.round((Date.now()-mt.t0)/1000);const c=$('#clock');if(c)c.textContent=mt.secs+'s'},500)}
+  if(mt.first===null){mt.first=i;return mtDraw()}
+  if(mt.first===i){mt.first=null;return mtDraw()}
+  const a=mt.tiles[mt.first];mt.moves++;
+  if(a.k===x.k&&a.kind!==x.kind){mt.done.add(x.k);mt.first=null;points+=10;streak++;setScore();
+    if(mt.done.size===mt.n){clearInterval(timer);mt.secs=Math.round((Date.now()-mt.t0)/1000);const nb=best('parejas',mt.secs,true);
+      return summary('¡Todas unidas!',mt.secs+' s',`${mt.moves} movimientos.${nb?' ¡Nuevo récord!':' Tu récord: '+store.best.parejas+' s.'}`,[],mtStart)}
+    return mtDraw()}
+  streak=0;setScore();mt.busy=true;
+  const tiles=stage.querySelectorAll('.tile');tiles[i].classList.add('wrong');tiles[mt.first].classList.add('wrong');
+  setTimeout(()=>{mt.first=null;mt.busy=false;mtDraw()},650);
+}
+
+/* keyboard */
+document.addEventListener('keydown',e=>{
+  if(mode==='cartas'&&fc&&fc.q.length&&!e.target.closest('input')){
+    if(e.key===' '||e.code==='Space'){e.preventDefault();$('#card').click()}
+    if(e.key==='ArrowLeft')$('#again').click();if(e.key==='ArrowRight')$('#know').click();
+  }
+  if(mode==='escribe'&&e.key==='Enter'&&$('#go')){e.preventDefault();wrAct()}
+});
+drawFilters();setScore();route();
+</script>
+
+</body></html>

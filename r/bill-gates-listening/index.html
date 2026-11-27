@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bill Gates — Listening</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#EEF1F4; --paper:#FFFFFF; --ink:#16202A; --ink-soft:#5B6672;
+    --accent:#2FA39A; --accent-dark:#1E7A73; --accent-soft:#DCF1EE;
+    --line:#DEE4E9; --wrong:#C1452F; --right:#2E9E5B; --warn:#B5791A;
+    box-sizing:border-box;
+    padding-top:env(safe-area-inset-top,0px);
+    padding-bottom:env(safe-area-inset-bottom,0px);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#10151B; --paper:#1B222A; --ink:#EDF1F4; --ink-soft:#9AA6B1;
+      --accent:#4FC5BB; --accent-dark:#7AD8CF; --accent-soft:#1E3532;
+      --line:#2B343D; --wrong:#E17A63; --right:#5FC98A; --warn:#E0AE55;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#10151B; --paper:#1B222A; --ink:#EDF1F4; --ink-soft:#9AA6B1;
+    --accent:#4FC5BB; --accent-dark:#7AD8CF; --accent-soft:#1E3532;
+    --line:#2B343D; --wrong:#E17A63; --right:#5FC98A; --warn:#E0AE55;
+  }
+  html{scroll-padding-top:env(safe-area-inset-top,0px);}
+  *{box-sizing:border-box;}
+  body{
+    margin:0; min-height:100%; background:var(--bg); color:var(--ink);
+    font-family:'Source Serif 4', Georgia, serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .display{font-family:'Space Grotesk',sans-serif;}
+  .wrap{max-width:920px; margin:0 auto; padding:28px 20px 60px;}
+
+  header.top{margin-bottom:24px;}
+  header.top h1{font-family:'Space Grotesk',sans-serif; font-size:1.4rem; font-weight:700; margin:0; letter-spacing:-0.01em;}
+  header.top p{margin:4px 0 0; color:var(--ink-soft); font-size:0.95rem;}
+
+  .tabbar{display:flex; gap:6px; align-items:flex-end; margin-bottom:0;}
+  .tab{
+    font-family:'Space Grotesk',sans-serif; font-size:0.85rem; font-weight:600;
+    background:transparent; color:var(--ink-soft); border:none; cursor:pointer;
+    padding:10px 16px; border-radius:10px 10px 0 0; white-space:nowrap;
+    position:relative; top:1px;
+  }
+  .tab.active{background:var(--paper); color:var(--ink); box-shadow:0 -1px 0 var(--line) inset;}
+
+  .panel{
+    background:var(--paper); border-radius:0 12px 12px 12px;
+    box-shadow:0 1px 3px rgba(0,0,0,0.06), 0 8px 24px rgba(0,0,0,0.05);
+    padding:0; overflow:hidden;
+  }
+  .panel-inner{padding:28px 28px 32px;}
+  @media (max-width:640px){ .panel-inner{padding:20px 18px 26px;} }
+
+  .rcard{border:1px solid var(--line); border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:10px; max-width:420px;}
+  .rcard .icon{font-size:1.8rem;}
+  .rcard h3{font-family:'Space Grotesk',sans-serif; font-size:1.05rem; margin:0;}
+  .rcard p{margin:0; color:var(--ink-soft); font-size:0.9rem; line-height:1.5;}
+
+  .cta{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:0.95rem;
+    padding:13px 22px; border-radius:10px; border:none; cursor:pointer;
+    background:var(--accent-dark); color:#fff; text-decoration:none; margin-top:6px;
+  }
+  .cta:hover{background:var(--accent);}
+
+  .note{font-size:0.85rem; color:var(--ink-soft); margin-top:18px; line-height:1.5;}
+
+  .reading-head{display:flex; align-items:center; gap:12px; margin-bottom:6px;}
+  .reading-head .icon{font-size:1.6rem;}
+  .reading-head h2{font-family:'Space Grotesk',sans-serif; font-size:1.25rem; margin:0;}
+
+  .admin-summary{display:flex; gap:18px; flex-wrap:wrap; margin-bottom:18px;}
+  .stat{background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:10px 16px;}
+  .stat b{font-family:'Space Grotesk',sans-serif; font-size:1.3rem; display:block;}
+  .stat span{font-size:0.78rem; color:var(--ink-soft);}
+  .response-card{border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin-bottom:12px;}
+  .response-card header{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px; gap:10px; flex-wrap:wrap;}
+  .response-card header b{font-family:'Space Grotesk',sans-serif; font-size:0.95rem;}
+  .response-card header time{font-size:0.75rem; color:var(--ink-soft);}
+  .tf-result{display:flex; flex-wrap:wrap; gap:6px;}
+  .chip{font-size:0.72rem; font-family:'Space Grotesk',sans-serif; font-weight:600; padding:3px 9px; border-radius:999px;}
+  .chip.right{background:var(--accent-soft); color:var(--right);}
+  .chip.wrong{background:#F7DFDA; color:var(--wrong);}
+  .empty-state{color:var(--ink-soft); font-size:0.9rem; padding:20px 0;}
+  .refresh-note{font-size:0.75rem; color:var(--ink-soft); margin-bottom:14px;}
+  .err-box{background:#F7DFDA; color:var(--wrong); border-radius:8px; padding:10px 14px; font-size:0.85rem; margin-bottom:14px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1 class="display">Bill Gates — Listening</h1>
+    <p>10 multiple-choice questions, in order.</p>
+  </header>
+
+  <nav class="tabbar" id="tabbar"></nav>
+  <div class="panel"><div class="panel-inner" id="panel"></div></div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var FORM_URL = "https://www.cognitoforms.com/IESTierrablanca/BillGatesListening";
+  var COGNITO_SERVER = "Cognito Forms";
+  var ENTRY_VIEW_ID = "2-1";
+
+  var QUESTIONS = [
+    { key: "WhereDidBillGrowUp", q: "1. Where did Bill grow up?", correct: "Seattle" },
+    { key: "WhatDidYoungBillEnjoyDoing", q: "2. What did young Bill enjoy doing?", correct: "Reading encyclopedias and solving math problems" },
+    { key: "HowOldWasBillWhenHeDiscoveredAComputerTerminal", q: "3. How old was Bill when he discovered a computer terminal?", correct: "13" },
+    { key: "In1968WhatWereComputersLike", q: "4. In 1968, what were computers like?", correct: "Huge machines in corporations and universities" },
+    { key: "WhatDidBillAndPaulDoToGetMoreComputerTime", q: "5. What did Bill and Paul do to get more computer time?", correct: "Broke the rules" },
+    { key: "WhatDidBillsParentsWantHimToBecome", q: "6. What did Bill's parents want him to become?", correct: "A lawyer" },
+    { key: "In1975WhatDidPaulAllenShowBill", q: "7. In 1975, what did Paul Allen show Bill?", correct: "A magazine featuring the Altair 8800" },
+    { key: "WhatDidBillDoWhenHeCalledTheAltairMakers", q: "8. What did Bill do when he called the Altair makers?", correct: "Claimed he already had software ready" },
+    { key: "WhatDidBillAndPaulNameTheirNewCompany", q: "9. What did Bill and Paul name their new company?", correct: "Microsoft" },
+    { key: "WhatDidMicrosoftDeliverToIBM", q: "10. What did Microsoft deliver to IBM?", correct: "An operating system called MS-DOS" }
+  ];
+
+  var activeTab = "home";
+  var isOwner = false;
+  var mcpNS = null;
+  var unwatch = null;
+
+  function escapeHtml(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+
+  function renderTabs(){
+    var bar = document.getElementById("tabbar");
+    bar.innerHTML = "";
+    var homeBtn = document.createElement("button");
+    homeBtn.className = "tab" + (activeTab === "home" ? " active" : "");
+    homeBtn.textContent = "🎧 Listening";
+    homeBtn.onclick = function(){ activeTab = "home"; render(); };
+    bar.appendChild(homeBtn);
+    if(isOwner){
+      var abtn = document.createElement("button");
+      abtn.className = "tab" + (activeTab === "admin" ? " active" : "");
+      abtn.textContent = "📋 Responses";
+      abtn.onclick = function(){ activeTab = "admin"; render(); };
+      bar.appendChild(abtn);
+    }
+  }
+
+  function renderHome(){
+    var panel = document.getElementById("panel");
+    var html = '<div class="rcard"><span class="icon">🎧</span><h3 class="display">Bill Gates — Listening</h3><p>Watch the video, then answer 10 multiple-choice questions in the same order the information appears.</p></div>';
+    html += '<a class="cta" href="' + FORM_URL + '" target="_blank" rel="noopener">Open the listening & questions</a>';
+    html += '<p class="note">Opens in a new tab. No account or sign-in needed — just write your name and answer.</p>';
+    panel.innerHTML = html;
+  }
+
+  function formatDate(iso){
+    try{
+      var d = new Date(iso);
+      return d.toLocaleDateString() + " " + d.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+    }catch(e){ return ""; }
+  }
+
+  function renderEntries(entries){
+    var body = document.getElementById("adminBody");
+    if(!body) return;
+    if(!entries || entries.length === 0){
+      body.innerHTML = '<div class="empty-state">No responses yet. They will appear here automatically as students submit the form.</div>';
+      return;
+    }
+    var html = '<div class="admin-summary"><div class="stat"><b>' + entries.length + '</b><span>Total responses</span></div></div>';
+    entries.slice().reverse().forEach(function(rec){
+      html += '<div class="response-card"><header><b>' + escapeHtml(rec.YourName || "Unnamed") + '</b><time>#' + escapeHtml(rec.Id) + ' · ' + formatDate(rec.Entry_DateSubmitted) + '</time></header>';
+      html += '<div class="tf-result">';
+      QUESTIONS.forEach(function(item, i){
+        var given = rec[item.key];
+        if(given === undefined) return;
+        var ok = given === item.correct;
+        html += '<span class="chip ' + (ok ? 'right' : 'wrong') + '" title="' + escapeHtml(item.q) + '">' + (i+1) + ': ' + escapeHtml(given) + '</span>';
+      });
+      html += '</div></div>';
+    });
+    body.innerHTML = html;
+  }
+
+  function renderAdminPanel(){
+    var panel = document.getElementById("panel");
+    panel.innerHTML =
+      '<div class="reading-head"><span class="icon">📋</span><h2 class="display">Responses</h2></div>' +
+      '<div class="refresh-note">Live — updates automatically as students submit.</div>' +
+      '<div id="errBox"></div>' +
+      '<div id="adminBody" class="empty-state">Connecting to Cognito Forms…</div>';
+
+    if(!mcpNS){
+      document.getElementById("adminBody").textContent = "Could not connect to Cognito Forms from this view.";
+      return;
+    }
+    if(unwatch){ unwatch(); unwatch = null; }
+    unwatch = mcpNS.watchTool(COGNITO_SERVER, "get_entries_in_view", { entryViewId: ENTRY_VIEW_ID, take: 200 }, function(ev){
+      var errBox = document.getElementById("errBox");
+      if(!errBox) return;
+      if(ev.type === "error"){
+        errBox.innerHTML = '<div class="err-box">Could not load responses (' + escapeHtml(ev.error.code) + '). ' + escapeHtml(ev.error.message || "") + '</div>';
+        return;
+      }
+      errBox.innerHTML = "";
+      var payload = ev.result && ev.result.payload;
+      var entries = (payload && payload.entries) || [];
+      renderEntries(entries);
+    }, { refetchInterval: 15000 });
+  }
+
+  function render(){
+    renderTabs();
+    if(activeTab === "admin" && isOwner){
+      renderAdminPanel();
+    } else {
+      renderHome();
+    }
+  }
+
+  render();
+
+  if(window.claude && window.claude.use){
+    Promise.all([window.claude.use("mcp"), window.claude.use("user")]).then(function(res){
+      mcpNS = res[0];
+      var userNS = res[1];
+      if(userNS){
+        Promise.resolve(userNS.isOwner ? userNS.isOwner() : false).then(function(v){
+          isOwner = !!v;
+          render();
+        }).catch(function(){ render(); });
+      } else {
+        render();
+      }
+    }).catch(function(){ render(); });
+  }
+})();
+</script>
+</body>
+</html>

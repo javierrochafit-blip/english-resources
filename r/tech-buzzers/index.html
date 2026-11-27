@@ -1,0 +1,194 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tech Buzzers · Review Game</title>
+<style>
+:root{--bg:#0b1030;--card:#131a45;--line:#2b3480;--cy:#3df0ff;--pk:#ff4fa3;--yl:#ffd447;--gr:#4dff9a;--tx:#f4f6ff;--mu:#9aa3d9}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:radial-gradient(1200px 600px at 50% -10%,#232d7a 0,var(--bg) 60%) fixed;color:var(--tx);font-family:"Segoe UI",Roboto,Arial,sans-serif;overflow-x:hidden}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 20px 30px}
+h1{font-family:"Courier New",monospace;letter-spacing:4px;margin:0;font-size:clamp(30px,6vw,64px)}
+.mono{font-family:"Courier New",monospace}
+.center{text-align:center}
+.btn{font:700 18px "Segoe UI",Arial;border:0;border-radius:14px;padding:14px 22px;cursor:pointer;color:#06102a;background:var(--cy);box-shadow:0 5px 0 #168a96;transition:.08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #168a96}
+.btn.pk{background:var(--pk);box-shadow:0 5px 0 #a02a68}.btn.yl{background:var(--yl);box-shadow:0 5px 0 #9c7d12}.btn.gr{background:var(--gr);box-shadow:0 5px 0 #1d9a59}.btn.gh{background:#222b6b;color:var(--tx);box-shadow:0 5px 0 #141a45}
+.btn[disabled]{opacity:.35;cursor:not-allowed}
+.hide{display:none!important}
+/* start */
+#start{padding-top:6vh}
+.sub{color:var(--cy);letter-spacing:5px;font-size:14px;margin-bottom:10px}
+.opts{align-items:flex-start;display:flex;flex-wrap:wrap;gap:22px;justify-content:center;margin:28px 0}
+.opt{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px 20px;min-width:260px;max-width:480px;text-align:left}
+.opt b{display:block;margin-bottom:8px;color:var(--yl)}
+.opt input[type=text]{width:100%;background:#0b1030;border:2px solid var(--line);color:var(--tx);border-radius:10px;padding:8px 10px;font-size:16px;margin:3px 0}
+.seg{display:flex;gap:6px}.seg button{flex:1;padding:8px;border-radius:10px;border:2px solid var(--line);background:#0b1030;color:var(--tx);font-weight:700;font-size:16px;cursor:pointer}.seg button.on{background:var(--cy);color:#06102a;border-color:var(--cy)}
+.help{color:var(--mu);font-size:14px;margin-top:20px;line-height:1.7}
+kbd{background:#222b6b;border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-family:monospace;color:var(--tx)}
+/* game */
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.prog{height:8px;border-radius:8px;background:#1b2360;overflow:hidden;margin-bottom:14px}.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--cy),var(--pk));width:0;transition:.3s}
+.q{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:28px 34px;min-height:230px;position:relative}
+.chips{display:flex;gap:10px;margin-bottom:12px}.chip{font:700 13px "Courier New",monospace;letter-spacing:2px;padding:4px 12px;border-radius:20px;background:#222b6b;color:var(--cy)}
+.chip.star{background:var(--yl);color:#3b2d00}
+.qt{font-size:clamp(28px,4.4vw,52px);font-weight:800;line-height:1.18;margin:6px 0}
+.ans{margin-top:18px;border-left:6px solid var(--pk);background:#2a1650;border-radius:12px;padding:14px 20px;font-size:clamp(24px,3.4vw,40px);font-weight:800}
+.ans small{display:block;color:var(--pk);letter-spacing:3px;font:700 12px "Courier New",monospace;margin-bottom:4px}
+.timer{position:absolute;right:26px;top:22px;font:800 40px "Courier New",monospace;color:var(--yl)}
+.ctl{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
+.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.team{background:var(--card);border:3px solid var(--line);border-radius:18px;padding:12px 16px;cursor:pointer;transition:.1s;position:relative}
+.team .n{font-weight:800;font-size:19px;display:flex;justify-content:space-between}.team .k{color:var(--mu);font:700 13px monospace}
+.team .s{font:800 46px "Courier New",monospace;line-height:1.1}
+.team .pm{position:absolute;right:12px;bottom:12px;display:flex;gap:6px}.team .pm button{width:34px;height:34px;border-radius:9px;border:0;background:#222b6b;color:#fff;font-size:18px;font-weight:800;cursor:pointer}
+.team.buzz{border-color:var(--yl);box-shadow:0 0 30px #ffd44788;transform:scale(1.03)}
+.team.out{opacity:.35}
+.team .bz{position:absolute;left:0;right:0;top:-14px;text-align:center}.team .bz span{background:var(--yl);color:#3b2d00;font-weight:800;padding:2px 14px;border-radius:12px;font-size:14px}
+.flash{position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle,#ffd44755,transparent 60%);opacity:0}.flash.go{animation:fl .5s}@keyframes fl{0%{opacity:1}100%{opacity:0}}
+/* end */
+.rank{max-width:640px;margin:24px auto;text-align:left}
+.rk{display:flex;justify-content:space-between;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 20px;margin:10px 0;font-size:26px;font-weight:800}
+.rk.first{border-color:var(--yl);box-shadow:0 0 28px #ffd44766;font-size:34px}
+#cv{position:fixed;inset:0;pointer-events:none}
+</style></head><body>
+<div class="wrap">
+
+<div id="start" class="center">
+ <div class="sub">CLASSROOM ARCADE · UNIT 1 + UNIT 2 · FINAL REVIEW</div>
+ <h1>TECH BUZZERS</h1>
+ <p style="font-size:20px;color:var(--mu)">Get ready. Buzz in. Answer!</p>
+ <div class="opts">
+  <div class="opt"><b>HOW MANY TEAMS?</b><div class="seg" id="nt"><button data-n="2">2</button><button data-n="3">3</button><button data-n="4">4</button><button data-n="5">5</button><button data-n="6" class="on">6</button><button data-n="7">7</button><button data-n="8">8</button></div>
+   <div id="names" style="margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:4px 8px"></div></div>
+  <div class="opt"><b>OPTIONS</b>
+   <label style="display:block;margin:6px 0"><input type="checkbox" id="shuf" checked> Random order</label>
+   <label style="display:block;margin:6px 0"><input type="checkbox" id="tim" checked> 15-second answer timer</label>
+   <label style="display:block;margin:6px 0"><input type="checkbox" id="snd" checked> Sounds</label>
+   <label style="display:block;margin:6px 0">Questions: <select id="nq" style="font-size:16px;background:#0b1030;color:#fff;border:2px solid var(--line);border-radius:8px;padding:4px"><option value="99" id="allopt">All</option><option value="30">30</option><option value="20">20</option></select></label></div>
+ </div>
+ <button class="btn" style="font-size:26px;padding:18px 44px" id="go">START GAME</button>
+ <div class="help">Teacher keys: <kbd>1</kbd>…<kbd>8</kbd> = team buzzed &nbsp; <kbd>C</kbd> correct &nbsp; <kbd>X</kbd> wrong (other teams can steal) &nbsp; <kbd>Space</kbd> show answer &nbsp; <kbd>N</kbd> next<br>★ questions are worth 2 points.</div>
+</div>
+
+<div id="game" class="hide">
+ <div class="top"><div class="mono" style="font-weight:800;letter-spacing:3px">TECH BUZZERS</div><div class="mono" style="color:var(--cy);font-weight:800;letter-spacing:2px" id="qn"></div></div>
+ <div class="prog"><i id="pg"></i></div>
+ <div class="q"><div class="timer hide" id="tm">15</div>
+  <div class="chips"><span class="chip" id="cat"></span><span class="chip star hide" id="st">★ DOUBLE POINTS</span></div>
+  <div class="qt" id="qt"></div>
+  <div class="ans hide" id="an"><small>POSSIBLE ANSWER</small><span id="at"></span></div></div>
+ <div class="ctl">
+  <button class="btn pk" id="bShow">SHOW ANSWER <small>(Space)</small></button>
+  <button class="btn gr" id="bOk" disabled>✔ CORRECT <small>(C)</small></button>
+  <button class="btn yl" id="bNo" disabled>✘ WRONG <small>(X)</small></button>
+  <button class="btn" id="bNext">NEXT QUESTION <small>(N)</small></button>
+  <button class="btn gh" id="bEnd">FINISH</button>
+ </div>
+ <div class="teams" id="teams"></div>
+</div>
+
+<div id="end" class="hide center">
+ <div class="sub">FINAL SCORE</div><h1>GAME OVER</h1>
+ <div class="rank" id="rank"></div>
+ <button class="btn" id="again" style="font-size:22px;padding:16px 38px">PLAY AGAIN</button>
+</div>
+</div>
+<div class="flash" id="fl"></div><canvas id="cv"></canvas>
+
+<script>
+/* ===== QUESTIONS: edit freely. {c:category, q:question, a:answer, s:1 = double points} ===== */
+const QUESTIONS=[
+/* UNIT 1 · VOCABULARY */
+{c:"UNIT 1 · VOCAB",q:"Translate into English: “ingeniero informático”.",a:"computer engineer"},
+{c:"UNIT 1 · VOCAB",q:"Translate into English: “desarrollar”.",a:"develop"},
+{c:"UNIT 1 · VOCAB",q:"Translate into English: “evaluar”.",a:"evaluate"},
+{c:"UNIT 1 · VOCAB",q:"Translate into English: “resolver problemas”.",a:"troubleshoot"},
+{c:"UNIT 1 · VOCAB",q:"Translate into English: “algoritmo”.",a:"algorithm"},
+{c:"UNIT 1 · VOCAB",q:"What does “bug” mean in Spanish?",a:"virus / error (fallo en un programa)"},
+{c:"UNIT 1 · VOCAB",q:"What does “upgrade” mean in Spanish?",a:"actualizar / mejorar"},
+{c:"UNIT 1 · VOCAB",q:"Hardware or software? A keyboard… and an antivirus.",a:"Keyboard = hardware. Antivirus = software."},
+/* THERE IS / THERE ARE */
+{c:"THERE IS / THERE ARE",q:"Complete: “There ____ a keyboard on the desk.”",a:"is"},
+{c:"THERE IS / THERE ARE",q:"Complete: “There ____ three cables on the floor.”",a:"are"},
+{c:"THERE IS / THERE ARE",q:"Make it negative: “There is a screwdriver in this room.”",a:"There isn’t a screwdriver in this room."},
+{c:"THERE IS / THERE ARE",q:"Make it a question: “There are many students in this class.”",a:"Are there many students in this class?"},
+{c:"THERE IS / THERE ARE",q:"Correct the mistake: “There is two speakers on the table.”",a:"There are two speakers on the table."},
+{c:"THERE IS / THERE ARE",q:"Describe our classroom with two sentences (There is… / There are…).",a:"Open answer: “There are two windows. There is a computer on the teacher’s desk.”",s:1},
+/* IMPERATIVES */
+{c:"IMPERATIVES",q:"“My laptop doesn’t turn on.” Give an instruction.",a:"Open answer: “Check the battery.” / “Check the cable.” / “Don’t panic.”"},
+{c:"IMPERATIVES",q:"“The screen is frozen.” Give an instruction.",a:"Open answer: “Restart the computer.” / “Turn off the machine.” / “Don’t panic.”"},
+{c:"IMPERATIVES",q:"“The printer is out of paper.” Give an instruction.",a:"Open answer: “Put more paper in the printer.” / “Check the paper tray.”"},
+{c:"IMPERATIVES",q:"Tell me NOT to use my phone in class.",a:"Don’t use your phone in class."},
+{c:"IMPERATIVES",q:"Complete the security rule: “____ download programs from unknown websites.”",a:"Never (or Don’t)"},
+{c:"IMPERATIVES",q:"Complete the security rule: “Always ____ your antivirus.”",a:"update"},
+{c:"IMPERATIVES",q:"Translate into English: “No toques el ordenador.”",a:"Don’t touch the computer."},
+{c:"IMPERATIVES",q:"Translate into English: “Apaga la máquina.”",a:"Turn off the machine."},
+/* ROLE-PLAY LANGUAGE */
+{c:"TECHNICIAN LANGUAGE",q:"Complete: “We use updates to ____ bugs.”",a:"fix"},
+{c:"TECHNICIAN LANGUAGE",q:"You are the technician. Say what you are going to do (use “I’m going to…”).",a:"Open answer: “I’m going to update the software.” / “I’m going to upgrade the hardware.”",s:1},
+{c:"TECHNICIAN LANGUAGE",q:"Translate into English: “Tengo un problema con mi portátil.”",a:"I have a problem with my laptop."},
+/* UNIT 2 · VOCABULARY */
+{c:"UNIT 2 · VOCAB",q:"Translate into English: “ordenador de sobremesa”.",a:"desktop (computer)"},
+{c:"UNIT 2 · VOCAB",q:"Translate into English: “portátil”.",a:"laptop"},
+{c:"UNIT 2 · VOCAB",q:"Translate into English: “superordenador”.",a:"supercomputer"},
+{c:"UNIT 2 · VOCAB",q:"Translate into English: “ordenador integrado”.",a:"embedded computer"},
+{c:"UNIT 2 · VOCAB",q:"Translate into English: “fiable”.",a:"reliable"},
+{c:"UNIT 2 · VOCAB",q:"Translate into English: “seguro” (protegido).",a:"secure"},
+{c:"UNIT 2 · VOCAB",q:"Translate into English: “cliente”.",a:"customer"},
+{c:"UNIT 2 · VOCAB",q:"What does “portable” mean in Spanish?",a:"fácil de llevar"},
+/* COMPARATIVES */
+{c:"COMPARATIVES",q:"Comparative of “fast”.",a:"faster"},
+{c:"COMPARATIVES",q:"Comparative of “powerful”.",a:"more powerful"},
+{c:"COMPARATIVES",q:"Complete: “A laptop is ____ (light) than a desktop.”",a:"lighter"},
+{c:"COMPARATIVES",q:"Correct the mistake: “A server is more reliable that a PC.”",a:"…more reliable than a PC."},
+{c:"COMPARATIVES",q:"Compare a supercomputer and a PC (use fast and big).",a:"A supercomputer is faster and bigger than a PC.",s:1},
+/* SUPERLATIVES */
+{c:"SUPERLATIVES",q:"Superlative of “big”.",a:"the biggest"},
+{c:"SUPERLATIVES",q:"Superlative of “good”.",a:"the best"},
+{c:"SUPERLATIVES",q:"Correct the mistake: “This is the most big computer.”",a:"This is the biggest computer."},
+{c:"SUPERLATIVES",q:"Translate into English: “Es el ordenador más barato de la tienda.”",a:"It’s the cheapest computer in the shop."},
+{c:"SUPERLATIVES",q:"Which is the most reliable for a bank: a laptop, a server or a tablet? Why?",a:"The server, because it is reliable and secure.",s:1},
+/* SPEAKING / SURVEY */
+{c:"SPEAKING",q:"Which is the most useful for you: a laptop, a tablet or a smartphone? Why?",a:"Open answer: “For me, the … is the most useful because…”",s:1},
+{c:"CUSTOMER SURVEY",q:"Translate into English: “¿Cómo valorarías tu nuevo ordenador?”",a:"How would you rate your new computer?"}
+];
+
+/* ========================================================================================== */
+const $=id=>document.getElementById(id);
+const COLORS=["#3df0ff","#ff4fa3","#ffd447","#4dff9a","#ff8a3d","#b58cff","#7dd3fc","#f87171"];
+let nTeams=6,teams=[],order=[],idx=0,buzzed=null,out=new Set(),revealed=false,tInt=null,tLeft=15,answered=false;
+function sound(f,d=.18,type="square"){if(!$("snd").checked)return;try{const a=sound.a||(sound.a=new (window.AudioContext||window.webkitAudioContext)());const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;g.gain.value=.12;o.connect(g);g.connect(a.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+d);o.stop(a.currentTime+d)}catch(e){}}
+function names(){const d=$("names");d.innerHTML="";for(let i=0;i<nTeams;i++){d.insertAdjacentHTML("beforeend",`<input type="text" id="tn${i}" value="Team ${i+1}" maxlength="16" style="border-color:${COLORS[i]}">`)}}
+document.querySelectorAll("#nt button").forEach(b=>b.onclick=()=>{nTeams=+b.dataset.n;document.querySelectorAll("#nt button").forEach(x=>x.classList.toggle("on",x===b));names()});
+names();$('allopt').textContent='All ('+QUESTIONS.length+')';
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+$("go").onclick=()=>{
+ teams=[...Array(nTeams)].map((_,i)=>({n:($("tn"+i).value||"Team "+(i+1)),s:0}));
+ let ids=QUESTIONS.map((_,i)=>i); if($("shuf").checked)shuffle(ids); order=ids.slice(0,+$("nq").value); idx=0;
+ $("start").classList.add("hide");$("end").classList.add("hide");$("game").classList.remove("hide");drawTeams();showQ()};
+function drawTeams(){const t=$("teams");t.innerHTML="";teams.forEach((x,i)=>{
+ const d=document.createElement("div");d.className="team"+(buzzed===i?" buzz":"")+(out.has(i)?" out":"");d.style.borderColor=buzzed===i?"":COLORS[i]+"88";
+ d.innerHTML=(buzzed===i?`<div class="bz"><span>BUZZED!</span></div>`:"")+`<div class="n" style="color:${COLORS[i]}"><span>${x.n}</span><span class="k">key ${i+1}</span></div><div class="s">${x.s}</div><div class="pm"><button data-d="-1">−</button><button data-d="1">+</button></div>`;
+ d.onclick=e=>{if(e.target.dataset.d){x.s+=+e.target.dataset.d;drawTeams();return}buzz(i)};t.appendChild(d)})}
+function showQ(){
+ const q=QUESTIONS[order[idx]];buzzed=null;out=new Set();revealed=false;answered=false;stopT();
+ $("qn").textContent=`QUESTION ${idx+1} / ${order.length}`;$("pg").style.width=(idx/order.length*100)+"%";
+ $("cat").textContent=q.c;$("st").classList.toggle("hide",!q.s);$("qt").textContent=q.q;$("at").textContent=q.a;$("an").classList.add("hide");$("tm").classList.add("hide");
+ $("bShow").disabled=false;$("bOk").disabled=true;$("bNo").disabled=true;$("bNext").textContent=idx===order.length-1?"SEE RESULTS":"NEXT QUESTION (N)";drawTeams()}
+function reveal(){revealed=true;$("an").classList.remove("hide");$("bShow").disabled=true}
+function stopT(){clearInterval(tInt);tInt=null}
+function buzz(i){if(answered||buzzed!==null||out.has(i))return;buzzed=i;sound(880,.25);const f=$("fl");f.classList.remove("go");void f.offsetWidth;f.classList.add("go");
+ $("bOk").disabled=false;$("bNo").disabled=false;drawTeams();
+ if($("tim").checked){tLeft=15;$("tm").textContent=tLeft;$("tm").classList.remove("hide");stopT();tInt=setInterval(()=>{tLeft--;$("tm").textContent=Math.max(tLeft,0);if(tLeft<=3&&tLeft>0)sound(500,.08);if(tLeft<=0){stopT();sound(200,.5,"sawtooth")}},1000)}}
+function correct(){if(buzzed===null)return;const q=QUESTIONS[order[idx]];teams[buzzed].s+=q.s?2:1;answered=true;stopT();sound(660,.15);setTimeout(()=>sound(990,.25),150);reveal();$("bOk").disabled=true;$("bNo").disabled=true;buzzed=null;drawTeams()}
+function wrong(){if(buzzed===null)return;out.add(buzzed);buzzed=null;stopT();$("tm").classList.add("hide");sound(180,.4,"sawtooth");$("bOk").disabled=true;$("bNo").disabled=true;drawTeams();if(out.size>=teams.length){answered=true;reveal()}}
+function next(){stopT();if(idx>=order.length-1){finish();return}idx++;showQ()}
+function finish(){stopT();$("game").classList.add("hide");$("end").classList.remove("hide");
+ const r=teams.map((t,i)=>({...t,i})).sort((a,b)=>b.s-a.s);$("rank").innerHTML=r.map((t,k)=>`<div class="rk${k===0?" first":""}" style="color:${COLORS[t.i]}"><span>${k===0?"🏆 ":(k+1)+". "}${t.n}</span><span>${t.s}</span></div>`).join("");confetti()}
+$("bShow").onclick=reveal;$("bOk").onclick=correct;$("bNo").onclick=wrong;$("bNext").onclick=next;$("bEnd").onclick=finish;$("again").onclick=()=>{$("end").classList.add("hide");$("start").classList.remove("hide")};
+document.addEventListener("keydown",e=>{if($("game").classList.contains("hide")||e.target.tagName==="INPUT")return;const k=e.key.toLowerCase();
+ if(k>="1"&&k<="8"&&+k<=teams.length)buzz(+k-1);else if(k==="c")correct();else if(k==="x")wrong();else if(k===" "){e.preventDefault();if(!revealed)reveal()}else if(k==="n"||k==="enter")next()});
+function confetti(){const c=$("cv"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;const p=[...Array(160)].map(()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height,v:2+Math.random()*4,s:5+Math.random()*7,c:COLORS[Math.floor(Math.random()*8)],r:Math.random()*6}));let f=0;(function a(){x.clearRect(0,0,c.width,c.height);p.forEach(q=>{q.y+=q.v;q.r+=.1;x.fillStyle=q.c;x.fillRect(q.x,q.y,q.s,q.s*.6)});if(++f<260)requestAnimationFrame(a);else x.clearRect(0,0,c.width,c.height)})()}
+</script></body></html>
+
+</body></html>

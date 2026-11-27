@@ -1,0 +1,522 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Pop-Up Town</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titan+One&family=Nunito:wght@600;700;800;900&display=swap">
+<style>
+/* Layout: a sticker-book town. Five stations along a path at the top; the active station fills the board. Chunky outlines, flat bright color, hard offset shadows. Single light look by choice (made for a classroom whiteboard). */
+:root{
+  --paper:#fff6dc; --ink:#1c1b22; --card:#ffffff;
+  --yellow:#ffd23f; --pink:#ff5d8f; --teal:#27c4b0; --blue:#3a86ff; --orange:#ff8a3d;
+  --good:#1fae6b; --bad:#e5384f;
+  --display:'Titan One','Arial Black',Impact,sans-serif; --body:'Nunito','Trebuchet MS',Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-weight:700;font-size:clamp(18px,2.1vw,24px);
+  background-image:radial-gradient(#e9d9a6 1.5px,transparent 1.6px);background-size:22px 22px;
+  padding-block:14px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+.top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.logo{font:400 clamp(28px,5vw,48px) var(--display);background:var(--yellow);border:4px solid var(--ink);border-radius:14px;padding:4px 18px;box-shadow:6px 6px 0 var(--ink);transform:rotate(-1.5deg)}
+.path{display:flex;gap:10px;flex-wrap:wrap}
+.stop{border:4px solid var(--ink);background:var(--card);border-radius:14px;padding:8px 14px;box-shadow:4px 4px 0 var(--ink);font-weight:900;display:flex;gap:8px;align-items:center}
+.stop b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--c);border:3px solid var(--ink);font:400 16px var(--display)}
+.stop.on{background:var(--c)}.stop.done b::after{content:'★'}.stop.done b{font-size:0}.stop.done b::after{font-size:18px}
+.stop:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.board{background:var(--card);border:5px solid var(--ink);border-radius:22px;box-shadow:9px 9px 0 var(--ink);padding:clamp(16px,2.6vw,30px);display:flex;flex-direction:column;gap:18px;min-height:500px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.bar h2{font-size:clamp(26px,4vw,40px)}
+.say{background:var(--yellow);border:3px solid var(--ink);border-radius:12px;padding:8px 14px;font-weight:900}
+.say small{display:block;font-weight:700;opacity:.75}
+.btn{border:4px solid var(--ink);background:var(--blue);color:#fff;border-radius:14px;padding:10px 22px;font:400 clamp(18px,2.4vw,24px) var(--display);box-shadow:5px 5px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.btn.alt{background:var(--card);color:var(--ink)}
+.btn.pink{background:var(--pink)}
+.hint{background:#fff;border:3px dashed var(--ink);border-radius:12px;padding:10px 14px;font-size:.9em}
+.hint[hidden]{display:none}
+.drag{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.drag.sel{outline:5px solid var(--blue);outline-offset:3px}
+.ghost{position:fixed;z-index:50;pointer-events:none;transform:translate(-50%,-50%) rotate(-4deg);box-shadow:8px 8px 0 #0004}
+.sticker{display:inline-flex;flex-direction:column;align-items:center;gap:0;background:var(--c,var(--yellow));border:4px solid var(--ink);border-radius:14px;padding:8px 16px;box-shadow:4px 4px 0 var(--ink);font:400 1.1em var(--display);line-height:1.15}
+.sticker small{font:800 .6em var(--body);opacity:.8}
+.tray{display:flex;flex-wrap:wrap;gap:14px;padding:14px;background:#fff7;border:3px dashed var(--ink);border-radius:16px;min-height:76px;align-items:center}
+.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.place{border:4px solid var(--ink);border-radius:16px;padding:12px;background:var(--paper);min-height:108px;display:flex;flex-direction:column;gap:6px;justify-content:center}
+.place .pl{font:400 1.05em var(--display)}.place small{font-weight:800;opacity:.7}
+.place.over,.cell.over,.slot.over,.basket.over,.gap.over{background:#d9ecff}
+.place.ok{background:#d6f5e4;border-color:var(--good)}
+.shake{animation:shake .35s}
+@keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+.room{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(3,minmax(92px,1fr));gap:8px;background:#cdeefc;border:4px solid var(--ink);border-radius:16px;padding:10px}
+.cell{border:3px dashed #1c1b2255;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-direction:column;font-size:clamp(30px,5vw,52px);line-height:1;min-width:0}
+.cell.obj{border:4px solid var(--ink);background:var(--card);box-shadow:3px 3px 0 var(--ink)}
+.cell.obj span{font:800 .26em var(--body)}
+.cell.cat{background:#d6f5e4;border:4px solid var(--good)}
+.queue{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.slot{border:3px dashed #1c1b2255;border-radius:14px;min-height:120px;display:flex;align-items:center;justify-content:center;flex-direction:column;font-size:clamp(30px,5vw,50px);min-width:0}
+.slot.person{border:4px solid var(--ink);background:var(--card);box-shadow:3px 3px 0 var(--ink)}
+.slot span{font:800 .3em var(--body);text-align:center}
+.slot.kid{background:#d6f5e4;border:4px solid var(--good)}
+.stage-line{font:400 clamp(24px,4vw,40px)/1.2 var(--display);text-wrap:balance}
+.stage-line u{text-decoration:none;background:var(--yellow);border:3px solid var(--ink);border-radius:10px;padding:0 10px}
+.baskets{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.basket{border:4px solid var(--ink);border-radius:16px;padding:12px;min-height:150px;display:flex;flex-direction:column;gap:10px;background:var(--paper)}
+.basket h3{font-size:1.2em}.basket small{font-weight:800;opacity:.75}
+.basket .in{display:flex;flex-wrap:wrap;gap:8px}
+.mini{background:var(--card);border:3px solid var(--ink);border-radius:10px;padding:2px 10px;font-weight:900}
+.sent{display:flex;flex-direction:column;gap:12px}
+.sent p{margin:0;background:var(--paper);border:3px solid var(--ink);border-radius:12px;padding:10px 14px;line-height:1.9}
+.gap{display:inline-block;min-width:104px;border-bottom:5px solid var(--ink);text-align:center;border-radius:8px 8px 0 0;background:#fff;padding:0 8px}
+.gap.ok{border-color:var(--good);color:var(--good);background:#d6f5e4}
+.chip{border:4px solid var(--ink);background:var(--yellow);border-radius:12px;padding:6px 18px;box-shadow:4px 4px 0 var(--ink);font:400 1.1em var(--display)}
+.chip.stem{background:var(--pink)}.chip.obj{background:var(--teal)}
+.built{display:flex;flex-direction:column;gap:10px}
+.built div{background:var(--paper);border:3px solid var(--ink);border-radius:12px;padding:10px 16px;font:400 1.15em var(--display)}
+.win{text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px;padding:30px 0}
+.win h2{font-size:clamp(34px,7vw,72px)}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:14px;height:22px;border:2px solid var(--ink);animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media(max-width:700px){.baskets{grid-template-columns:1fr}.queue{grid-template-columns:repeat(3,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+.scene{display:grid;grid-template-columns:repeat(8,1fr);gap:0;border:5px solid var(--ink);border-radius:16px;overflow:hidden}
+.sc{min-height:clamp(84px,13vw,130px);display:flex;align-items:center;justify-content:center;flex-direction:column;font-size:clamp(30px,6vw,64px);line-height:1;border:0;background:transparent;padding:0;min-width:0}
+.sc small{font:800 .22em var(--body);opacity:.7;margin-top:2px}
+.r0{background:#bfe6ff}.r1{background:#d4f0ff}.r2{background:#9be3a0;border-top:4px solid #3a9d4a}
+.sc.hit{background:#fff3a8}
+.sc.ok{outline:6px solid var(--good);outline-offset:-6px;background:#d6f5e4}
+.sc.no{animation:shake .35s;outline:6px solid var(--bad);outline-offset:-6px}
+.stagebox{display:grid;grid-template-columns:90px repeat(5,1fr);gap:8px;align-items:stretch}
+.stagebox .lab{font:800 .7em var(--body);display:flex;align-items:center;justify-content:center;text-align:center;opacity:.8}
+.stagebox .cell{min-height:100px}
+.rowback{background:#d8c3f5}.rowmid{background:#c4a8ef}.rowfront{background:#a98be0}
+.aud{text-align:center;font-weight:900;padding:6px;background:var(--ink);color:#fff;border-radius:10px}
+.pick{display:flex;flex-wrap:wrap;gap:10px}
+.pk{border:4px solid var(--ink);background:var(--card);border-radius:12px;padding:6px 16px;font:800 1em var(--body);box-shadow:3px 3px 0 var(--ink)}
+.pk.on{background:var(--yellow)}
+.lbl{font:400 .8em var(--display);opacity:.7;margin-bottom:4px}
+.tf{font:400 clamp(22px,3.4vw,34px)/1.3 var(--display);background:var(--paper);border:4px solid var(--ink);border-radius:14px;padding:12px 18px;min-height:64px}
+.tf.good{background:#d6f5e4;border-color:var(--good)}.tf.bad{background:#ffe0e4;border-color:var(--bad)}
+.good-list{display:flex;flex-direction:column;gap:8px}.good-list div{background:#d6f5e4;border:3px solid var(--good);border-radius:10px;padding:6px 14px}
+.read{font:700 clamp(20px,2.8vw,30px)/2.1 var(--body);background:var(--paper);border:4px solid var(--ink);border-radius:16px;padding:16px 22px}
+.w{border-radius:8px;padding:1px 4px;cursor:pointer}
+.w:hover{background:#fff3a8}.w.ok{background:#bdf0d2;outline:3px solid var(--good)}.w.no{animation:shake .35s;background:#ffd0d6}
+.prog{font-weight:900}
+.opt{background:var(--card);border:4px solid var(--ink);border-radius:14px;padding:12px 18px;box-shadow:4px 4px 0 var(--ink);font:800 1em var(--body);text-align:left}
+.opt.ok{background:#d6f5e4;border-color:var(--good)}.opt.no{background:#ffe0e4;border-color:var(--bad)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.min{font:800 .4em var(--body);background:var(--yellow);border:3px solid var(--ink);border-radius:999px;padding:2px 10px;vertical-align:middle}
+.street{display:grid;grid-template-columns:repeat(6,1fr);border:5px solid var(--ink);border-radius:16px;overflow:hidden}
+.street .sc{min-height:clamp(84px,11vw,116px)}
+.ncards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+.ncard{background:var(--paper);border:4px solid var(--ink);border-radius:16px;padding:12px 16px;line-height:1.7;font-size:.95em}
+.ncard h3{margin-bottom:4px}
+.sn{border-radius:6px;padding:1px 3px}
+.sn.live{cursor:pointer;background:#fff7c2}.sn.live:hover{background:#ffe770}
+.sn.proof{background:#bdf0d2;outline:3px solid var(--good)}
+</style>
+
+<div class="wrap">
+  <div class="top"><div class="logo">POP-UP TOWN</div><nav class="path" id="path" aria-label="Stations"></nav></div>
+  <main class="board" id="board"></main>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const STOPS=[
+ {id:'jobs',n:'Jobs',c:'var(--yellow)'},{id:'spot',n:'Spot it',c:'var(--pink)'},{id:'room',n:'Room',c:'var(--teal)'},
+ {id:'stage',n:'Stage',c:'var(--orange)'},{id:'truth',n:'Make it true',c:'var(--blue)'},{id:'tapread',n:'Read & tap',c:'var(--yellow)'},
+ {id:'market',n:'Market',c:'var(--pink)'},{id:'card',n:'My card',c:'var(--teal)'},{id:'boss',n:'Boss',c:'var(--orange)'}];
+const done=new Set();let cur='jobs';
+function path(){$('#path').innerHTML=STOPS.map((s,i)=>`<button type="button" class="stop ${cur===s.id?'on':''} ${done.has(s.id)?'done':''}" style="--c:${s.c}" data-s="${s.id}"><b>${i+1}</b>${s.n}</button>`).join('');
+  $('#path').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>go(b.dataset.s));}
+function go(id){cur=id;path();({jobs,spot,room,stage,truth,tapread,market,card,boss})[id]();}
+function finish(id){done.add(id);path();if(done.size===STOPS.length)setTimeout(win,900);}
+const hintBox=t=>`<button type="button" class="btn alt" id="hb">💡 Pista</button><div class="hint" id="hx" hidden>${t}</div>`;
+function hintBind(){const b=$('#hb');if(b)b.onclick=()=>{$('#hx').hidden=!$('#hx').hidden;};}
+const nextBtn=(t,fn)=>{const b=document.createElement('button');b.type='button';b.className='btn pink';b.textContent=t;b.onclick=fn;return b;};
+function say(es,en){return `<div class="say">${es}${en?`<small>${en}</small>`:''}</div>`;}
+const shakeEl=el=>{el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');};
+
+/* ---------- drag or tap-then-tap ---------- */
+function dnd(root,onDrop){
+  let sel=null,drag=null;
+  const clearSel=()=>{if(sel){sel.classList.remove('sel');sel=null;}};
+  const zoneAt=(x,y)=>{const els=document.elementsFromPoint(x,y);for(const e of els){const z=e.closest&&e.closest('.drop');if(z&&root.contains(z))return z;}return null;};
+  const bad=(el)=>{el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');};
+  const attempt=(item,zone)=>{const ok=onDrop(item,zone);if(!ok)bad(zone);clearSel();return ok;};
+  root.onpointerdown=e=>{
+    const item=e.target.closest('.drag');
+    const zone=e.target.closest('.drop');
+    if(!item){if(zone&&sel){attempt(sel,zone);}return;}
+    drag={item,x:e.clientX,y:e.clientY,moved:false,ghost:null,id:e.pointerId};
+    try{item.setPointerCapture(e.pointerId);}catch(_){}
+  };
+  root.onpointermove=e=>{
+    if(!drag||e.pointerId!==drag.id)return;
+    if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>8){
+      drag.moved=true;const g=drag.item.cloneNode(true);g.classList.add('ghost');g.classList.remove('sel');document.body.appendChild(g);drag.ghost=g;}
+    if(drag.ghost){drag.ghost.style.left=e.clientX+'px';drag.ghost.style.top=e.clientY+'px';
+      root.querySelectorAll('.over').forEach(z=>z.classList.remove('over'));const z=zoneAt(e.clientX,e.clientY);if(z)z.classList.add('over');}
+  };
+  const end=e=>{
+    if(!drag||e.pointerId!==drag.id)return;
+    const d=drag;drag=null;root.querySelectorAll('.over').forEach(z=>z.classList.remove('over'));
+    if(d.ghost){d.ghost.remove();const z=zoneAt(e.clientX,e.clientY);if(z)attempt(d.item,z);else clearSel();}
+    else{if(sel===d.item)clearSel();else{clearSel();sel=d.item;sel.classList.add('sel');}}
+  };
+  root.onpointerup=end;root.onpointercancel=end;
+}
+function say(es,en){return `<div class="say">${es}${en?`<small>${en}</small>`:''}</div>`;}
+
+/* ---------- 1. JOBS ---------- */
+const JOBS=[
+ ['vet','veterinario/a','an animal clinic','una clínica veterinaria','var(--yellow)'],
+ ['chef','cocinero/a','a restaurant','un restaurante','var(--pink)'],
+ ['pilot','piloto','an airport','un aeropuerto','var(--teal)'],
+ ['firefighter','bombero/a','a fire station','un parque de bomberos','var(--orange)'],
+ ['teacher','profesor/a','a school','un colegio','var(--blue)'],
+ ['DJ','DJ','a nightclub','una discoteca','var(--yellow)'],
+ ['mechanic','mecánico/a','a garage','un taller','var(--pink)'],
+ ['nurse','enfermero/a','a hospital','un hospital','var(--teal)']];
+function jobs(){
+  let left=JOBS.length;
+  const order=[...JOBS].sort(()=>Math.random()-.5);
+  $('#board').innerHTML=`<div class="bar"><h2>Jobs <small class="min">≈ 5 min</small></h2>${say('Arrastra cada trabajo a su lugar. <small>También vale: toca el trabajo y luego su lugar.</small>')}${hintBox('Piensa: ¿dónde trabaja esta persona? Cuando acertéis, lee la frase en voz alta: "A vet works in an animal clinic."')}</div>
+   <div class="tray" id="tray">${order.map(j=>`<div class="drag sticker" data-id="${j[0]}" style="--c:${j[4]}">${esc(j[0])}<small>${esc(j[1])}</small></div>`).join('')}</div>
+   <div class="pairs">${JOBS.map(j=>`<div class="drop place" data-id="${j[0]}"><span class="pl">${esc(j[2])}</span><small>${esc(j[3])}</small></div>`).join('')}</div>`;
+  hintBind();
+  dnd($('#board'),(item,zone)=>{
+    if(!zone.classList.contains('place')||zone.classList.contains('ok'))return false;
+    if(item.dataset.id!==zone.dataset.id)return false;
+    const j=JOBS.find(x=>x[0]===item.dataset.id);
+    zone.classList.add('ok');zone.classList.remove('drop');
+    zone.innerHTML=`<span class="pl">${esc(j[0])} ✔</span><span>A ${esc(j[0])} works in ${esc(j[2])}.</span>`;
+    item.remove();left--;if(left===0)finish('jobs');return true;});
+}
+
+/* ---------- 2. ROOM ---------- */
+const OBJ={'0,3':['🪟','window'],'1,2':['📚','shelf'],'2,0':['🛋️','sofa'],'2,3':['🪴','plant']};
+const near=(r,c,R,C)=>Math.max(Math.abs(r-R),Math.abs(c-C))===1;
+const RT=[
+ ['The cat is in the top-right <u>corner</u>.','en la esquina',(r,c)=>r===0&&c===4],
+ ['The cat is <u>on</u> the shelf.','encima de (apoyado)',(r,c)=>r===0&&c===2],
+ ['The cat is <u>under</u> the shelf.','debajo de',(r,c)=>r===2&&c===2],
+ ['The cat is <u>between</u> the sofa and the plant.','entre',(r,c)=>r===2&&(c===1||c===2)],
+ ['The cat is <u>next to</u> the plant.','al lado de',(r,c)=>r===2&&(c===2||c===4)],
+ ['The cat is <u>opposite</u> the sofa.','enfrente de (misma fila, al otro lado)',(r,c)=>r===2&&c===4],
+ ['The cat is <u>above</u> the sofa.','por encima de',(r,c)=>c===0&&r<2],
+ ['The cat is <u>near</u> the window.','cerca de',(r,c)=>near(r,c,0,3)]];
+function room(){
+  let k=0,placed=null;
+  const draw=()=>{
+    const t=RT[k];
+    let cells='';
+    for(let r=0;r<3;r++)for(let c=0;c<5;c++){
+      const o=OBJ[r+','+c];
+      if(o)cells+=`<div class="cell obj">${o[0]}<span>${o[1]}</span></div>`;
+      else if(placed&&placed[0]===r&&placed[1]===c)cells+=`<div class="cell cat">🐱</div>`;
+      else cells+=`<div class="cell drop" data-r="${r}" data-c="${c}"></div>`;
+    }
+    $('#board').innerHTML=`<div class="bar"><h2>Room <small class="min">≈ 5 min</small></h2>${say('Arrastra el gato 🐱 al sitio correcto. <small>O toca el gato y luego el cuadrado.</small>')}${hintBox('in = en · on = encima · under = debajo · next to = al lado · between = entre · above = por encima · near = cerca · opposite = enfrente')}</div>
+     <div class="stage-line">${t[0]}</div><div style="opacity:.75">${esc(t[1])} · frase ${k+1} de ${RT.length}</div>
+     <div class="room" id="room">${cells}</div>
+     <div class="tray" id="tr">${placed?'':'<div class="drag sticker" id="cat" style="--c:var(--yellow)">🐱 cat</div>'}</div>`;
+    hintBind();
+    if(placed){const tr=$('#tr');tr.innerHTML='<div style="color:var(--good);font-weight:900">¡Correcto! Leed la frase en voz alta.</div>';tr.appendChild(nextBtn(k<RT.length-1?'Siguiente →':'Terminar ★',()=>{placed=null;if(k<RT.length-1){k++;draw();}else finish('room');}));return;}
+    dnd($('#board'),(item,zone)=>{
+      const r=+zone.dataset.r,c=+zone.dataset.c;
+      if(!zone.classList.contains('cell')||!RT[k][2](r,c))return false;
+      placed=[r,c];draw();return true;});
+  };
+  draw();
+}
+
+
+/* ---------- STAGE (in front of / behind / between) ---------- */
+const STG={'1,1':['🥁','drums'],'1,3':['🎤','microphone']};
+const ST=[
+ ['The singer is <u>in front of</u> the drums.','delante de (más cerca del público)',(r,c)=>r===2&&c===1],
+ ['The singer is <u>behind</u> the microphone.','detrás de (más lejos del público)',(r,c)=>r===0&&c===3],
+ ['The singer is <u>between</u> the drums and the microphone.','entre',(r,c)=>r===1&&c===2],
+ ['The singer is <u>behind</u> the drums.','detrás de',(r,c)=>r===0&&c===1],
+ ['The singer is <u>in front of</u> the microphone.','delante de',(r,c)=>r===2&&c===3],
+ ['The singer is <u>next to</u> the microphone.','al lado de',(r,c)=>r===1&&(c===2||c===4)]];
+function stage(){
+  let k=0,placed=null;
+  const draw=()=>{
+    const t=ST[k];let g='';
+    const rows=['Fondo (behind)','Medio','Delante (in front of)'],cls=['rowback','rowmid','rowfront'];
+    for(let r=0;r<3;r++){
+      g+=`<div class="lab">${rows[r]}</div>`;
+      for(let c=0;c<5;c++){
+        const o=STG[r+','+c];
+        if(o)g+=`<div class="cell obj ${cls[r]}">${o[0]}<span>${o[1]}</span></div>`;
+        else if(placed&&placed[0]===r&&placed[1]===c)g+=`<div class="cell cat">🧑‍🎤</div>`;
+        else g+=`<div class="cell drop ${cls[r]}" data-r="${r}" data-c="${c}"></div>`;
+      }
+    }
+    $('#board').innerHTML=`<div class="bar"><h2>Stage <small class="min">≈ 4 min</small></h2>${say('Arrastra a la cantante 🧑‍🎤 al sitio correcto del escenario.','Vemos el escenario desde el público: lo de abajo está DELANTE.')}${hintBox('in front of = delante de (más cerca del público 👥) · behind = detrás de (más lejos del público) · between = entre · next to = al lado de')}</div>
+     <div class="stage-line">${t[0]}</div><div style="opacity:.75">${esc(t[1])} · frase ${k+1} de ${ST.length}</div>
+     <div class="stagebox">${g}</div><div class="aud">👥 👥 👥 AUDIENCE (el público) 👥 👥 👥</div>
+     <div class="tray" id="tr">${placed?'':'<div class="drag sticker" style="--c:var(--yellow)">🧑‍🎤 singer</div>'}</div>`;
+    hintBind();
+    if(placed){const tr=$('#tr');tr.innerHTML='<div style="color:var(--good);font-weight:900">¡Correcto! Leed la frase en voz alta.</div>';tr.appendChild(nextBtn(k<ST.length-1?'Siguiente →':'Terminar ★',()=>{placed=null;if(k<ST.length-1){k++;draw();}else finish('stage');}));return;}
+    dnd($('#board'),(item,zone)=>{
+      const r=+zone.dataset.r,c=+zone.dataset.c;if(!zone.classList.contains('cell')||!ST[k][2](r,c))return false;
+      placed=[r,c];draw();return true;});
+  };
+  draw();
+}
+
+/* ---------- THE PICTURE (shared by Spot it and Make it true) ---------- */
+const ITEMS=[
+ {id:'cloud',n:'cloud',e:'☁️',c:0,r:0},{id:'kite',n:'kite',e:'🪁',c:5,r:0},{id:'plane',n:'plane',e:'✈️',c:7,r:0},
+ {id:'cat',n:'cat',e:'🐈',c:2,r:1},{id:'bird1',n:'bird',e:'🐦',c:5,r:1},{id:'bird2',n:'bird',e:'🐦',c:3,r:1},
+ {id:'skate',n:'skateboard',e:'🛹',c:0,r:2},{id:'dog1',n:'dog',e:'🐕',c:1,r:2},{id:'house',n:'house',e:'🏠',c:2,r:2},
+ {id:'bench',n:'bench',e:'🪑',c:3,r:2},{id:'bike',n:'bike',e:'🚲',c:4,r:2},{id:'tree',n:'tree',e:'🌳',c:5,r:2},
+ {id:'kid',n:'kid',e:'🧒',c:6,r:2},{id:'dog2',n:'dog',e:'🐕',c:7,r:2}];
+function scene(clickable){
+  let h='<div class="scene">';
+  for(let r=0;r<3;r++)for(let c=0;c<8;c++){
+    const it=ITEMS.find(x=>x.c===c&&x.r===r);
+    h+=it?`<button type="button" class="sc r${r}" data-id="${it.id}" ${clickable?'':'tabindex="-1" style="cursor:default"'}>${it.e}<small>${it.n}</small></button>`:`<div class="sc r${r}"></div>`;
+  }
+  return h+'</div>';
+}
+
+/* ---------- SPOT IT ---------- */
+const SPOT=[
+ {t:'Tap the animal that is <u>on</u> the house.',es:'Toca el animal que está sobre la casa.',a:'cat'},
+ {t:'Tap the dog that is <u>next to</u> the skateboard.',es:'Toca el perro que está al lado del monopatín.',a:'dog1'},
+ {t:'Tap the bird that is <u>on</u> the tree.',es:'Toca el pájaro que está sobre el árbol.',a:'bird1'},
+ {t:'Tap the thing that is <u>between</u> the house and the bike.',es:'Toca lo que está entre la casa y la bici.',a:'bench'},
+ {t:'Tap the thing that is <u>above</u> the tree and above the bird.',es:'Toca lo que está por encima del árbol y del pájaro.',a:'kite'},
+ {t:'Tap the dog that is <u>opposite</u> the skateboard.',es:'Toca el perro que está enfrente del monopatín (al otro lado).',a:'dog2'},
+ {t:'Tap the bird that is <u>on</u> the bench.',es:'Toca el pájaro que está sobre el banco.',a:'bird2'},
+ {q:'Is there a car in the picture?',o:['Yes, there is.',"No, there isn't."],a:1},
+ {q:'Are there any dogs in the picture?',o:['Yes, there are.',"No, there aren't."],a:0},
+ {q:'How many dogs are there?',o:['One','Two','Three'],a:1},
+ {q:'How many birds are there?',o:['One','Two','Three'],a:1}];
+function spot(){
+  let k=0;
+  const draw=()=>{
+    const t=SPOT[k];
+    const head=`<div class="bar"><h2>Spot it <small class="min">≈ 6 min</small></h2>${say('Lee la frase y toca lo que se pide en la imagen.','Mirad bien la imagen: ¡hay trampas!')}${hintBox('on = encima, apoyado · above = por encima · between = entre · next to = al lado · opposite = enfrente, al otro lado. There is = hay (uno) · There are = hay (varios)')}</div>`;
+    if(t.t){
+      $('#board').innerHTML=head+`<div class="stage-line">${t.t}</div><div style="opacity:.75">${esc(t.es)} · ${k+1} de ${SPOT.length}</div>${scene(true)}<div id="fb"></div>`;
+      hintBind();let ok=false;
+      $('#board').querySelectorAll('.sc[data-id]').forEach(b=>b.onclick=()=>{
+        if(ok)return;
+        if(b.dataset.id===t.a){ok=true;b.classList.add('ok');const f=$('#fb');f.innerHTML='<div style="color:var(--good);font-weight:900;margin-bottom:10px">¡Correcto! Leed la frase en voz alta.</div>';f.appendChild(nextBtn(k<SPOT.length-1?'Siguiente →':'Terminar ★',()=>{if(k<SPOT.length-1){k++;draw();}else finish('spot');}));}
+        else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');}
+      });
+    }else{
+      let ans=false;
+      $('#board').innerHTML=head+`<div class="stage-line">${esc(t.q)}</div><div style="opacity:.75">Mira la imagen · ${k+1} de ${SPOT.length}</div>${scene(false)}<div class="opts">${t.o.map((o,i)=>`<button type="button" class="opt" data-i="${i}">${esc(o)}</button>`).join('')}</div><div id="fb"></div>`;
+      hintBind();
+      $('#board').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+        if(ans)return;const i=+b.dataset.i;
+        if(i===t.a){ans=true;b.classList.add('ok');const f=$('#fb');f.innerHTML='<div style="color:var(--good);font-weight:900;margin:10px 0">¡Correcto! Decid la respuesta completa en voz alta.</div>';f.appendChild(nextBtn(k<SPOT.length-1?'Siguiente →':'Terminar ★',()=>{if(k<SPOT.length-1){k++;draw();}else finish('spot');}));}
+        else{b.classList.add('no');shakeEl(b);}
+      });
+    }
+  };
+  draw();
+}
+
+/* ---------- MAKE IT TRUE ---------- */
+const NAMES=[...new Set(ITEMS.map(i=>i.n))];
+const RELS=['next to','on','above','under','between','near','opposite'];
+function holds(a,rel,b,b2){
+  const A=ITEMS.filter(i=>i.n===a),B=ITEMS.filter(i=>i.n===b),B2=ITEMS.filter(i=>i.n===b2);
+  for(const x of A)for(const y of B){
+    if(x===y)continue;
+    const dc=Math.abs(x.c-y.c),dr=Math.abs(x.r-y.r);
+    if(rel==='next to'&&x.r===y.r&&dc===1)return true;
+    if(rel==='on'&&x.c===y.c&&x.r===y.r-1)return true;
+    if(rel==='above'&&x.c===y.c&&x.r<y.r)return true;
+    if(rel==='under'&&x.c===y.c&&x.r>y.r)return true;
+    if(rel==='near'&&dc<=2&&dr<=1)return true;
+    if(rel==='opposite'&&x.r===y.r&&dc>=5)return true;
+    if(rel==='between')for(const z of B2){if(z===x||z===y)continue;if(x.r===y.r&&x.r===z.r&&x.c>Math.min(y.c,z.c)&&x.c<Math.max(y.c,z.c))return true;}
+  }
+  return false;
+}
+function truth(){
+  let A=null,R=null,B=null,B2=null;const good=[];const need=6;
+  const sentence=()=>{if(!A||!R||!B||(R==='between'&&!B2))return null;return `The ${A} is ${R} the ${B}${R==='between'?' and the '+B2:''}.`;};
+  const draw=()=>{
+    const s=sentence();
+    $('#board').innerHTML=`<div class="bar"><h2>Make it true <small class="min">≈ 6 min</small></h2>${say('Mira la imagen y construye frases VERDADERAS.','Elige una cosa, una posición y otra cosa. Necesitáis 6 frases buenas.')}${hintBox('Ejemplo: The cat is on the house. · Si pones "between" elige dos cosas del final.')}</div>
+     ${scene(false)}
+     <div><div class="lbl">1 · The…</div><div class="pick">${NAMES.map(n=>`<button type="button" class="pk ${A===n?'on':''}" data-a="${n}">${n}</button>`).join('')}</div></div>
+     <div><div class="lbl">2 · is…</div><div class="pick">${RELS.map(n=>`<button type="button" class="pk ${R===n?'on':''}" data-r="${n}">${n}</button>`).join('')}</div></div>
+     <div><div class="lbl">3 · the…</div><div class="pick">${NAMES.map(n=>`<button type="button" class="pk ${B===n?'on':''}" data-b="${n}">${n}</button>`).join('')}</div></div>
+     ${R==='between'?`<div><div class="lbl">4 · and the…</div><div class="pick">${NAMES.map(n=>`<button type="button" class="pk ${B2===n?'on':''}" data-c="${n}">${n}</button>`).join('')}</div></div>`:''}
+     <div class="tf" id="tf">${s?esc(s):'…'}</div>
+     <div class="actions"><button type="button" class="btn" id="ck" ${s?'':'disabled style="opacity:.4"'}>Comprobar ✔</button><span class="prog">${good.length} / ${need} frases verdaderas</span></div>
+     ${good.length?`<div class="good-list">${good.map(g=>`<div>✔ ${esc(g)}</div>`).join('')}</div>`:''}<div id="fb"></div>`;
+    hintBind();
+    const bind=(attr,fn)=>$('#board').querySelectorAll(`[data-${attr}]`).forEach(b=>b.onclick=()=>{fn(b.dataset[attr]);draw();});
+    bind('a',v=>A=v);bind('r',v=>{R=v;if(v!=='between')B2=null;});bind('b',v=>B=v);bind('c',v=>B2=v);
+    const ck=$('#ck');
+    if(s)ck.onclick=()=>{
+      const ok=holds(A,R,B,B2);const tf=$('#tf');
+      if(ok){if(good.includes(s)){tf.className='tf bad';$('#fb').innerHTML='<div class="hint">Esa frase ya la tenéis. ¡Haced otra distinta!</div>';return;}
+        good.push(s);A=R=B=B2=null;draw();
+        if(good.length>=need){const f=$('#fb');f.innerHTML='<div style="color:var(--good);font-weight:900;margin:10px 0">¡Genial! Leed vuestras 6 frases en voz alta.</div>';f.appendChild(nextBtn('Terminar ★',()=>finish('truth')));}}
+      else{tf.className='tf bad';$('#fb').innerHTML='<div class="hint">Esa frase no es verdad en la imagen. Mirad otra vez dónde está cada cosa.</div>';}
+    };
+  };
+  draw();
+}
+
+/* ---------- READ & TAP: who lives where? ---------- */
+const NBP=[
+ {id:'mia',name:'Mia',s:[['m1',"I'm a vet and I work in the clinic."],['m2','I like helping animals.'],['m3','There are many dogs in my clinic.'],['m4','My house is next to the clinic.'],['m5',"It isn't between the bakery and the clinic."]]},
+ {id:'leo',name:'Leo',s:[['l1',"I'm a chef and I like cooking pasta."],['l2','I buy a lot of bread at the bakery.'],['l3','My house is between the bakery and the clinic.'],['l4',"There isn't any space in my kitchen for a dog."]]},
+ {id:'zoe',name:'Zoe',s:[['z1',"I'm a DJ and I like dancing."],['z2',"There isn't much time to sleep in my job."],['z3','My house is next to the park.'],['z4','There are some birds in the trees every morning.']]}];
+const STREET=[['🥖','bakery',0],['🏠','house',1],['🏥','clinic',0],['🏠','house',1],['🏠','house',1],['🌳','park',0]];
+const NQ=[
+ {t:'house',who:'leo',slot:1,q:'Where does Leo live? Tap his house.',es:'¿Dónde vive Leo? Toca su casa.',ev:['l3']},
+ {t:'house',who:'mia',slot:3,q:'Where does Mia live? Tap her house.',es:'¿Dónde vive Mia? Toca su casa. (Ojo: Leo ya vive en una de las dos casas junto a la clínica.)',ev:['m4','m5']},
+ {t:'house',who:'zoe',slot:4,q:'Where does Zoe live? Tap her house.',es:'¿Dónde vive Zoe? Toca su casa.',ev:['z3']},
+ {t:'who',who:'leo',q:'Who likes cooking?',es:'¿A quién le gusta cocinar?',ev:['l1']},
+ {t:'who',who:'mia',q:'Who has many dogs at work?',es:'¿Quién tiene muchos perros en el trabajo?',ev:['m3']},
+ {t:'who',who:'zoe',q:"Who doesn't have much time to sleep?",es:'¿Quién no tiene mucho tiempo para dormir?',ev:['z2']},
+ {t:'who',who:'leo',q:'Who buys a lot of bread?',es:'¿Quién compra mucho pan?',ev:['l2']}];
+function tapread(){
+  let k=0,step='ans';const placed={};
+  const draw=(msg='')=>{
+    const q=NQ[k];
+    const street=STREET.map((x,i)=>{
+      const owner=Object.keys(placed).find(p=>placed[p]===i);
+      const lab=owner?NBP.find(p=>p.id===owner).name+"'s house":x[1];
+      const clickable=x[2]&&q.t==='house'&&step==='ans'&&!owner;
+      return `<button type="button" class="sc r2 ${owner?'ok':''}" data-slot="${i}" ${clickable?'':'tabindex="-1" style="cursor:default"'}>${x[0]}<small>${esc(lab)}</small></button>`;}).join('');
+    const cards=NBP.map(p=>`<div class="ncard"><h3>${p.name}</h3>${p.s.map(x=>`<span class="sn" data-id="${x[0]}">${esc(x[1])}</span>`).join(' ')}</div>`).join('');
+    $('#board').innerHTML=`<div class="bar"><h2>Read &amp; tap <small class="min">≈ 7 min</small></h2>${say('Detectives de lectura: leed los 3 textos y resolved el misterio.',step==='ans'?'Paso 1: responde.':'Paso 2: toca la frase del texto que lo demuestra.')}${hintBox('next to = al lado de · between = entre · a lot of / many / much = mucho/s · Primero leed los tres textos en voz alta.')}</div>
+     <div class="stage-line" style="font-size:clamp(22px,3.4vw,34px)">${esc(q.q)}</div><div style="opacity:.75">${esc(q.es)} · ${k+1} de ${NQ.length}</div>
+     <div class="street">${street}</div>
+     ${q.t==='who'&&step==='ans'?`<div class="pick">${NBP.map(p=>`<button type="button" class="pk" data-who="${p.id}">${p.name}</button>`).join('')}</div>`:''}
+     <div class="ncards">${cards}</div><div id="fb">${msg}</div>`;
+    hintBind();
+    if(step==='ev')$('#board').querySelectorAll('.sn').forEach(x=>x.classList.add('live'));
+    $('#board').querySelectorAll('[data-slot]').forEach(b=>b.onclick=()=>{
+      if(!(q.t==='house'&&step==='ans'))return;
+      if(+b.dataset.slot===q.slot){placed[q.who]=q.slot;step='ev';draw('<div style="color:var(--good);font-weight:900">¡Sí! Ahora toca la frase que lo demuestra.</div>');}
+      else shakeEl(b);});
+    $('#board').querySelectorAll('[data-who]').forEach(b=>b.onclick=()=>{
+      if(b.dataset.who===q.who){step='ev';draw('<div style="color:var(--good);font-weight:900">¡Sí! Ahora toca la frase que lo demuestra.</div>');}
+      else shakeEl(b);});
+    $('#board').querySelectorAll('.sn').forEach(sp=>sp.onclick=()=>{
+      if(step!=='ev')return;
+      if(q.ev.includes(sp.dataset.id)){sp.classList.add('proof');const f=$('#fb');f.innerHTML='<div style="color:var(--good);font-weight:900;margin:10px 0">¡Esa es la prueba! Leedla en voz alta.</div>';
+        f.appendChild(nextBtn(k<NQ.length-1?'Siguiente →':'Terminar ★',()=>{if(k<NQ.length-1){k++;step='ans';draw();}else finish('tapread');}));step='done';}
+      else{shakeEl(sp);}
+    });
+  };
+  draw();
+}
+
+/* ---------- BOSS ---------- */
+const BQ=[
+ ['She is ___ engineer.',['a','an','some'],1],
+ ["There isn't ___ milk.",['many','much','an'],1],
+ ['My phone is ___ the lamp and the laptop.',['in','between','under'],1],
+ ['A person who flies planes is a…',['pilot','farmer','nurse'],0],
+ ['I ___ playing video games.',['like','am','have'],0],
+ ['How ___ followers do you have?',['much','many','some'],1],
+ ['There ___ some books on the shelf.',['is','are','an'],1],
+ ['A person who fixes cars is a…',['mechanic','lawyer','waiter'],0],
+ ["There aren't ___ eggs.",['some','any','an'],1],
+ ['She earns ___ money.',['many','a lot of','an'],1]];
+function boss(){
+  let k=0,stars=0;
+  const draw=()=>{
+    if(k>=BQ.length){
+      $('#board').innerHTML=`<div class="bar"><h2>Boss <small class="min">≈ 5 min</small></h2></div><div class="win"><h2>${stars} / ${BQ.length} ⭐</h2><div class="say">Resultado del jefe final</div></div>`;
+      $('#board').appendChild(nextBtn('Terminar ★',()=>finish('boss')));return;}
+    const [q,o,a]=BQ[k];let ans=false;
+    $('#board').innerHTML=`<div class="bar"><h2>Boss <small class="min">≈ 5 min</small></h2>${say('Jefe final: elige la respuesta correcta.',`Pregunta ${k+1} de ${BQ.length} · ⭐ ${stars}`)}</div>
+     <div class="stage-line">${esc(q)}</div><div class="opts">${o.map((t,i)=>`<button type="button" class="opt" data-i="${i}">${esc(t)}</button>`).join('')}</div><div id="fb"></div>`;
+    $('#board').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      if(ans)return;ans=true;const i=+b.dataset.i;
+      $('#board').querySelectorAll('.opt').forEach(x=>{if(+x.dataset.i===a)x.classList.add('ok');});
+      if(i===a)stars++;else{b.classList.add('no');shakeEl(b);}
+      const f=$('#fb');f.innerHTML=i===a?'<div style="color:var(--good);font-weight:900;margin:10px 0">¡Correcto!</div>':'<div style="color:var(--bad);font-weight:900;margin:10px 0">Casi. Mira la verde.</div>';
+      f.appendChild(nextBtn('Siguiente →',()=>{k++;draw();}));
+    });
+  };
+  draw();
+}
+
+/* ---------- 4. MARKET ---------- */
+const SORT=[['tomatoes',1],['rice',0],['apples',1],['milk',0],['sneakers',1],['music',0],['eggs',1],['sugar',0],['followers',1],['traffic',0],['selfies',1],['money',0]];
+const G1=[['I have ___ umbrella.','an'],["There aren't ___ tickets left.",'any'],['I need ___ advice.','some'],['There ___ two dogs in the park.','are'],['There ___ a pizza on the table.','is'],['Do you have ___ sisters?','any']];
+const G2=[['How ___ followers has she got?','many'],["There isn't ___ traffic today.",'much'],['How ___ water do you drink?','much'],["I don't have ___ emails.",'many'],['He has ___ energy!','a lot of'],['She earns ___ money.','a lot of']];
+function market(part='A'){
+  if(part==='A'){
+    let left=SORT.length;
+    $('#board').innerHTML=`<div class="bar"><h2>Market <small class="min">≈ 8 min</small></h2>${say('Mete cada producto en su cesta. <small>Arrastra o toca y luego toca la cesta.</small>')}${hintBox('MANY = se puede contar (1 tomato, 2 tomatoes). MUCH = no se cuenta (rice, milk, music).')}</div>
+     <div class="tray">${[...SORT].sort(()=>Math.random()-.5).map(s=>`<div class="drag sticker" data-v="${s[1]}" style="--c:${s[1]?'var(--orange)':'var(--teal)'}">${s[0]}</div>`).join('')}</div>
+     <div class="baskets"><div class="drop basket" data-v="1"><h3>How MANY…?</h3><small>contables: 1, 2, 3…</small><div class="in"></div></div>
+      <div class="drop basket" data-v="0"><h3>How MUCH…?</h3><small>incontables</small><div class="in"></div></div></div>`;
+    hintBind();
+    dnd($('#board'),(item,zone)=>{
+      if(!zone.classList.contains('basket')||zone.dataset.v!==item.dataset.v)return false;
+      zone.querySelector('.in').insertAdjacentHTML('beforeend',`<span class="mini">${esc(item.textContent)}</span>`);item.remove();left--;
+      if(left===0){const b=nextBtn('Siguiente: frases →',()=>market('B'));$('#board').appendChild(b);}return true;});
+  }else{
+    const sets=part==='B'?G1:G2;const chips=part==='B'?['a','an','some','any','is','are']:['much','many','a lot of'];
+    let left=sets.length;
+    $('#board').innerHTML=`<div class="bar"><h2>Market <small class="min">≈ 8 min</small></h2>${say(part==='B'?'Completa las frases con la palabra correcta.':'Última parte: much, many o a lot of.','Arrastra la palabra al hueco. Puedes usarla varias veces.')}${hintBox(part==='B'?'a / an = uno (an + vocal) · some = algunos/as (frases normales) · any = frases negativas y preguntas · is = singular · are = plural':'many + contables · much + incontables (en negativa y preguntas) · a lot of = mucho/s en frases afirmativas')}</div>
+     <div class="tray">${chips.map(c=>`<div class="drag chip" data-w="${esc(c)}">${esc(c)}</div>`).join('')}</div>
+     <div class="sent">${sets.map(s=>`<p>${esc(s[0]).replace('___',`<span class="drop gap" data-a="${esc(s[1])}">&nbsp;</span>`)}</p>`).join('')}</div>`;
+    hintBind();
+    const tray=$('#board .tray');
+    dnd($('#board'),(item,zone)=>{
+      if(!zone.classList.contains('gap')||zone.dataset.a!==item.dataset.w)return false;
+      zone.textContent=item.dataset.w;zone.classList.add('ok');zone.classList.remove('drop');left--;
+      if(left===0){if(part==='B'){$('#board').appendChild(nextBtn('Siguiente: much / many →',()=>market('C')));}else{$('#board').appendChild(nextBtn('Terminar ★',()=>finish('market')));}}return true;});
+  }
+}
+
+/* ---------- 5. MY CARD ---------- */
+const STEM=['I like','I don\'t like'],OBJS=['pizza','playing football','horror films','getting up early','cooking','TikTok','doing homework','singing','traffic jams','music'];
+function card(){
+  let stem=null;const built=[];
+  const draw=()=>{
+    $('#board').innerHTML=`<div class="bar"><h2>My card <small class="min">≈ 4 min</small></h2>${say('Crea tu tarjeta: toca una frase rosa y una cosa verde. <small>Haced 4 frases cada una y leedlas en voz alta.</small>','Construye 4 frases.')}${hintBox('I like + nombre (pizza) · I like + verbo-ing (playing) · I don\'t like = no me gusta')}</div>
+     <div class="tray" style="gap:12px">${STEM.map(s=>`<button type="button" class="chip stem" data-s="${esc(s)}" style="${stem===s?'outline:5px solid var(--blue)':''}">${esc(s)}</button>`).join('')}</div>
+     <div class="tray" style="gap:12px">${OBJS.map(o=>`<button type="button" class="chip obj" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>
+     <div class="built">${built.map(b=>`<div>${esc(b)}.</div>`).join('')||'<div style="opacity:.55">Tus frases aparecerán aquí…</div>'}</div>
+     <div id="fin"></div>`;
+    hintBind();
+    $('#board').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{stem=b.dataset.s;draw();});
+    $('#board').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{if(!stem){const t=$('#board .tray');t.classList.remove('shake');void t.offsetWidth;t.classList.add('shake');return;}built.push(stem+' '+b.dataset.o);stem=null;draw();});
+    if(built.length>=4)$('#fin').appendChild(nextBtn('Terminar ★',()=>finish('card')));
+  };
+  draw();
+}
+
+/* ---------- finale ---------- */
+function win(){
+  $('#board').innerHTML=`<div class="win"><h2>¡POP-UP TOWN ABIERTA!</h2><div class="say">Habéis completado las 9 estaciones 🎉<small>Unit 1 · Great job!</small></div><button type="button" class="btn" id="again">Jugar otra vez</button></div>`;
+  $('#again').onclick=()=>{done.clear();go('jobs');};
+  const cols=['#ffd23f','#ff5d8f','#27c4b0','#3a86ff','#ff8a3d'];const f=document.createElement('div');f.className='confetti';
+  for(let i=0;i<70;i++){const e=document.createElement('i');e.style.left=Math.random()*100+'%';e.style.background=cols[i%5];e.style.animationDuration=(2.5+Math.random()*2.5)+'s';e.style.animationDelay=Math.random()*1.2+'s';f.appendChild(e);}
+  document.body.appendChild(f);setTimeout(()=>f.remove(),7000);
+}
+
+path();go('jobs');
+</script>
+
+</body></html>

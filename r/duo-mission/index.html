@@ -1,0 +1,301 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Duo Mission</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap">
+<style>
+/* Layout: two-player co-op. Each student opens this page on her own device and picks a role; info is split so they must talk. Single dark look by choice. */
+:root{
+  --bg:#0c1020; --panel:#161c36; --panel2:#1f2748; --line:#2c3562;
+  --fg:#eef1ff; --mute:#9aa4d6; --hot:#ff4d4d; --go:#35e0a1; --warn:#ffc94d;
+  --ca:#4dc3ff; --cb:#ff9f4d;
+  --display:'Bungee','Impact',sans-serif; --body:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:19px;
+  padding-block:14px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));}
+.wrap{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1,h2{font-family:var(--display);font-weight:400;margin:0;letter-spacing:.02em;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+header h1{font-size:clamp(22px,5vw,32px)}
+header h1 span{color:var(--hot)}
+.who{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chip{border:2px solid var(--c);background:transparent;color:var(--c);border-radius:999px;padding:6px 16px;font-weight:700}
+.chip.on{background:var(--c);color:#0c1020}
+.small{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-weight:700}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,28px);display:flex;flex-direction:column;gap:16px;min-height:360px}
+.role{display:inline-block;border-radius:8px;padding:3px 12px;font:400 16px var(--display);background:var(--c);color:#0c1020}
+.crumb{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--mute);font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:14px}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.card{background:var(--panel2);border:2px solid var(--line);border-radius:16px;padding:18px;text-align:left;display:flex;flex-direction:column;gap:6px}
+.card:hover{border-color:var(--warn)}
+.card b{font:400 21px var(--display)}
+.card small{color:var(--mute);font-size:17px;font-weight:600}
+.card .tag{font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:var(--warn);font-weight:700}
+.card.done{border-color:var(--go)}.card.done .tag{color:var(--go)}
+.rule{background:var(--panel2);border-left:5px solid var(--warn);border-radius:8px;padding:12px 16px;font-weight:600}
+.bank{display:flex;flex-wrap:wrap;gap:8px}
+.bank span{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:600;font-size:17px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:460px;width:100%}
+.cellb{aspect-ratio:1.1;background:var(--panel2);border:2px solid var(--line);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;font-size:15px;min-width:0}
+.cellb .e{font-size:clamp(26px,7vw,44px);line-height:1}
+button.cellb:hover{border-color:var(--warn)}
+.cellb.ok{border-color:var(--go);background:#10382d}.cellb.no{border-color:var(--hot);background:#3a1620}
+.tray{display:flex;flex-wrap:wrap;gap:8px}
+.tray button{background:var(--panel2);border:2px solid var(--line);border-radius:10px;padding:6px 10px;font-weight:700;display:flex;gap:6px;align-items:center}
+.tray button.sel{border-color:var(--warn);background:#3a3216}
+.tray button:disabled{opacity:.35}
+table{border-collapse:collapse;width:100%}
+td,th{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left}
+th{color:var(--mute);font-size:14px;text-transform:uppercase;letter-spacing:.1em}
+.tog{background:var(--panel2);border:2px solid var(--line);border-radius:10px;padding:5px 14px;font-weight:700;min-width:90px}
+.tog.on{border-color:var(--go);background:#10382d}
+.tog.ok{border-color:var(--go);background:#10382d}.tog.no{border-color:var(--hot);background:#3a1620}
+.big{background:var(--hot);border:0;border-radius:12px;padding:11px 20px;font:400 18px var(--display);letter-spacing:.03em;color:#fff}
+.big.alt{background:var(--panel2);border:1px solid var(--line)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.note{background:var(--panel2);border-left:5px solid var(--go);border-radius:8px;padding:12px 16px;font-weight:600}
+.note.bad{border-left-color:var(--hot)}
+.story{display:flex;flex-direction:column;gap:10px;font-size:21px;line-height:1.45}
+.story p{margin:0}.story b{color:var(--warn)}
+.opts{display:grid;gap:10px}
+.opt{background:var(--panel2);border:2px solid var(--line);border-radius:12px;padding:13px 16px;font:700 20px var(--body);text-align:left}
+.opt:hover:not(:disabled){border-color:var(--warn)}
+.opt.ok{border-color:var(--go);background:#10382d}.opt.no{border-color:var(--hot);background:#3a1620}
+.secret{background:var(--panel2);border:3px dashed var(--warn);border-radius:16px;padding:26px 20px;text-align:center;font:400 clamp(30px,8vw,56px) var(--display);color:var(--warn);width:100%}
+.count{font:400 44px var(--display);font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.cover{display:flex;flex-direction:column;gap:18px;align-items:center;text-align:center;padding:30px 10px}
+.cover .msg{font:400 clamp(26px,6vw,44px)/1.15 var(--display);color:var(--warn);text-wrap:balance}
+.bar{height:10px;background:var(--panel2);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:100%;background:var(--go);transition:width linear}
+.names{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.names input{background:var(--panel2);border:2px solid var(--c);color:var(--c);border-radius:10px;padding:6px 10px;font:700 17px var(--body);width:130px}
+.timer{font:400 56px var(--display);font-variant-numeric:tabular-nums}
+.steps{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px}
+
+.say{display:inline-block;background:var(--c);color:#0c1020;border-radius:8px;padding:3px 12px;font:400 15px var(--display)}
+.line{font:600 clamp(26px,5vw,40px)/1.25 var(--body);text-wrap:balance}
+.line em{font-style:normal;color:var(--warn)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two .col{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.ans{background:var(--panel);border:2px solid var(--line);border-radius:10px;padding:10px;font:700 18px var(--body)}
+.ans.on{border-color:var(--warn);background:#3a3216}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip2{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:17px}
+.chip2.out{opacity:.25;text-decoration:line-through}
+.chip2 small{color:var(--mute);font-weight:600}
+.gl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:760px){.gl,.two{grid-template-columns:1fr}}
+.cl{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.cl li{background:var(--panel2);border-radius:10px;padding:9px 12px;font-weight:600;font-size:19px}
+.cl li b{color:var(--c)}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>DUO <span>MISSION</span></h1>
+    <div class="names"><input id="nA" value="Student A" style="--c:var(--ca)" aria-label="Nombre de A"><input id="nB" value="Student B" style="--c:var(--cb)" aria-label="Nombre de B"><button type="button" class="small" id="homeBtn">Misiones</button></div>
+  </header>
+  <main class="stage" id="stage"></main>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nm=r=>esc(($('#n'+r).value||'Student '+r).trim());
+const oth=r=>r==='A'?'B':'A';
+const S=h=>{$('#stage').innerHTML=h;};
+const col=r=>r==='A'?'--ca':'--cb';
+const say=r=>`<span class="say" style="--c:var(${col(r)})">${nm(r)} lee en voz alta</span>`;
+const done=new Set();
+$('#homeBtn').onclick=()=>home();
+const head=(t,extra='')=>`<div class="crumb"><span>${t}</span><span>${extra}</span></div>`;
+const rule=h=>`<div class="rule">${h}</div>`;
+const nextBtn=(id,t)=>`<div class="actions"><button type="button" class="big" id="${id}">${t}</button></div>`;
+const MISSIONS=[
+ {id:'quiz',name:'¿SOMOS IGUALES?',sub:'Preguntad, responded y comparad.',tag:'like · some/any · much/many'},
+ {id:'fridge',name:'FRIDGE CHECK',sub:'¿Qué hay en la nevera? ¿Qué compramos?',tag:'there is/are · much/many'},
+ {id:'room',name:'ROOM PUZZLE',sub:'Leed las pistas y colocad los objetos.',tag:'Prepositions'},
+ {id:'job',name:'GUESS THE JOB',sub:'Preguntad al ordenador y adivinad.',tag:'Jobs'},
+ {id:'case',name:'THE MISSING MICROPHONE',sub:'Leed el misterio y encontrad al ladrón.',tag:'Reading'}];
+
+function home(){
+  S(head('Elegid una misión')+rule('Dos alumnas, un ordenador. En todas las misiones <b>lo que hay que decir está escrito en pantalla</b>: solo tenéis que leerlo en voz alta (turnándoos) y elegir respuestas. Podéis hacerlas en cualquier orden.')+
+   `<div class="crumb"><span>${done.size} / ${MISSIONS.length} misiones completadas</span></div>
+   <div class="map">${MISSIONS.map(m=>`<button type="button" class="card ${done.has(m.id)?'done':''}" data-m="${m.id}"><span class="tag">${done.has(m.id)?'Completada':m.tag}</span><b>${m.name}</b><small>${m.sub}</small></button>`).join('')}</div>
+   ${done.size===MISSIONS.length?'<div class="note">¡Todas completadas! Buen trabajo en equipo.</div>':''}`);
+  $('#stage').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>({quiz:()=>quiz(0),fridge:()=>fridge(0),room,job:()=>job(0),case:casef}[b.dataset.m])());
+}
+
+/* ---------- 1. ¿SOMOS IGUALES? ---------- */
+const QS=[
+ ['Do you like pizza?','I like pizza.',"I don't like pizza."],
+ ['Do you like playing video games?','I like playing video games.',"I don't like playing video games."],
+ ['Do you like getting up early?','I like getting up early.',"I don't like getting up early."],
+ ['Do you like horror films?','I like horror films.',"I don't like horror films."],
+ ['Do you like cooking?','I like cooking.',"I don't like cooking."],
+ ['Do you have any brothers or sisters?','I have some brothers or sisters.',"I don't have any brothers or sisters."],
+ ['Do you drink a lot of water?','I drink a lot of water.',"I don't drink much water."],
+ ['Do you have many apps on your phone?','I have many apps on my phone.',"I don't have many apps on my phone."],
+ ['Do you eat much fast food?','I eat a lot of fast food.',"I don't eat much fast food."],
+ ['Do you like singing?','I like singing.',"I don't like singing."]];
+function quiz(k,ans={A:[],B:[]}){
+  if(k>=QS.length)return quizResult(ans);
+  const asker=k%2===0?'A':'B';let a={A:null,B:null};
+  S(head('¿SOMOS IGUALES?','Pregunta '+(k+1)+' / '+QS.length)+rule(`${nm(asker)} lee la pregunta en voz alta. Después, las dos contestáis (pulsad vuestra respuesta y decidla en voz alta).`)+
+   `<div>${say(asker)}</div><div class="line">${esc(QS[k][0])}</div>
+   <div class="two">${['A','B'].map(r=>`<div class="col"><span class="say" style="--c:var(${col(r)})">${nm(r)}</span>
+     <button type="button" class="ans" data-r="${r}" data-v="1">Yes, I do.</button><button type="button" class="ans" data-r="${r}" data-v="0">No, I don't.</button></div>`).join('')}</div>
+   <div id="nxw"></div>`);
+  $('#stage').querySelectorAll('.ans').forEach(b=>b.onclick=()=>{
+    a[b.dataset.r]=+b.dataset.v;
+    $('#stage').querySelectorAll(`.ans[data-r="${b.dataset.r}"]`).forEach(x=>x.classList.toggle('on',x===b));
+    if(a.A!==null&&a.B!==null){$('#nxw').innerHTML=nextBtn('nx','Siguiente');
+      $('#nx').onclick=()=>{ans.A[k]=a.A;ans.B[k]=a.B;quiz(k+1,ans);};}
+  });
+}
+function quizResult(ans){
+  let same=0;
+  const rows=QS.map((q,k)=>{
+    const a=ans.A[k],b=ans.B[k];
+    const pos=q[1],neg=q[2];
+    let t;
+    if(a&&b){t='We both '+pos.replace(/^I /,'');same++;}
+    else if(!a&&!b){t=neg.replace(/^I don't/,"We don't");same++;}
+    else t=(a?pos:neg)+'  /  '+(b?pos:neg);
+    return `<li><b style="color:var(${a===b?'--go':'--warn'})">${a===b?'=':'≠'}</b> ${esc(t)}</li>`;}).join('');
+  S(head('¿SOMOS IGUALES?','Resultado')+`<div class="line">${same} / ${QS.length} respuestas iguales</div>
+   ${rule('Turnaos para leer estas frases en voz alta. Cuando son distintas, cada una lee la suya (primero '+nm('A')+', luego '+nm('B')+').')}
+   <ul class="cl">${rows}</ul>${nextBtn('ok','Terminar')}`);
+  $('#ok').onclick=()=>{done.add('quiz');home();};
+}
+
+/* ---------- 2. FRIDGE CHECK ---------- */
+const FR=[
+ ['eggs','How many eggs are there?','There are two eggs.','6 eggs',1],
+ ['milk','How much milk is there?','There is a lot of milk.','1 bottle',0],
+ ['juice','How much juice is there?',"There isn't any juice.",'some',1],
+ ['cheese','How much cheese is there?',"There isn't much cheese.",'some',1],
+ ['tomatoes','How many tomatoes are there?','There are twelve tomatoes.','4 tomatoes',0],
+ ['yoghurts','How many yoghurts are there?','There is only one yoghurt.','4 yoghurts',1],
+ ['water','How much water is there?','There is a lot of water.','2 bottles',0],
+ ['apples','How many apples are there?',"There aren't any apples.",'5 apples',1]];
+function fridge(k,buy=[]){
+  if(k>=FR.length){
+    const l=FR.filter(x=>x[4]).map(x=>x[0]);
+    S(head('FRIDGE CHECK','Lista de la compra')+rule('Leed la lista de la compra, una frase cada una.')+
+     `<ul class="cl">${l.map((x,i)=>{const r=i%2?'B':'A';return `<li><b style="--c:var(${col(r)})">${nm(r)}</b> We need ${x.match(/^(eggs|tomatoes|yoghurts|apples)$/)?'some '+esc(x):'some '+esc(x)}.</li>`;}).join('')}</ul>${nextBtn('ok','Terminar')}`);
+    $('#ok').onclick=()=>{done.add('fridge');home();};return;}
+  const it=FR[k],asker=k%2===0?'A':'B',resp=oth(asker);let shown=false,chosen=null;
+  S(head('FRIDGE CHECK','Producto '+(k+1)+' / '+FR.length)+rule('Vamos a comprar. '+nm(asker)+' pregunta, '+nm(resp)+' mira la nevera y contesta. Después decidís juntas.')+
+   `<div>${say(asker)}</div><div class="line">${esc(it[1])}</div>
+   <div id="r1"><button type="button" class="big alt" id="sh">Ver la nevera (${nm(resp)})</button></div><div id="r2"></div>`);
+  $('#sh').onclick=()=>{
+    $('#r1').innerHTML=`<div>${say(resp)}</div><div class="line"><em>${esc(it[2])}</em></div>
+     <div class="rule">Necesitamos: <b>${esc(it[3])}</b>. ¿Compramos? (compramos si hay MENOS de lo que necesitamos)</div>
+     <div class="actions"><button type="button" class="ans" id="by">Buy it</button><button type="button" class="ans" id="no">No, we have enough</button></div><div id="fb"></div>`;
+    const pick=v=>{if(chosen!==null)return;chosen=v;const ok=v===!!it[4];
+      $('#fb').innerHTML=`<div class="note ${ok?'':'bad'}">${ok?'¡Correcto!':'Mira otra vez: '+(it[4]?'no hay suficiente, hay que comprar.':'ya hay suficiente.')}</div>${nextBtn('nx','Siguiente')}`;
+      $('#nx').onclick=()=>fridge(k+1);};
+    $('#by').onclick=()=>pick(true);$('#no').onclick=()=>pick(false);
+  };
+}
+
+/* ---------- 3. ROOM PUZZLE ---------- */
+const OB={mirror:['🪞','mirror'],speaker:['🔊','speaker'],lamp:['💡','lamp'],beanbag:['💺','beanbag'],guitar:['🎸','guitar'],skateboard:['🛹','skateboard'],rug:['🟫','rug']};
+const SOL=['mirror','speaker','lamp','','beanbag','guitar','skateboard','rug',''];
+const CLUES=['The lamp is in the top-right corner.','The guitar is under the lamp.','The beanbag is next to the guitar.','The mirror is opposite the lamp (same row, other side).','The speaker is next to the mirror.','The rug is under the beanbag.','There is nothing under the guitar.','The skateboard is in the bottom row.'];
+function room(){
+  let sel=null;const cells=Array(9).fill('');let checked=false;
+  const draw=()=>{
+    const used=new Set(cells);
+    S(head('ROOM PUZZLE')+rule('Leed las pistas en voz alta, turnándoos. Colocad los 7 objetos: tocad un objeto y luego un cuadrado. Hay 2 cuadrados vacíos.')+
+     `<div class="gl"><ul class="cl">${CLUES.map((c,i)=>{const r=i%2?'B':'A';return `<li><b style="--c:var(${col(r)})">${nm(r)}:</b> ${esc(c)}</li>`;}).join('')}
+      <li style="font-size:16px;color:var(--mute)">under = debajo de · next to = al lado de · opposite = enfrente · corner = esquina · row = fila</li></ul>
+      <div style="display:flex;flex-direction:column;gap:12px">
+       <div class="tray">${Object.keys(OB).map(k=>`<button type="button" data-k="${k}" class="${sel===k?'sel':''}" ${used.has(k)?'disabled':''}><span>${OB[k][0]}</span>${OB[k][1]}</button>`).join('')}</div>
+       <div class="grid3">${cells.map((k,i)=>`<button type="button" data-i="${i}" class="cellb ${checked?(k===SOL[i]?'ok':'no'):''}"><span class="e">${k?OB[k][0]:''}</span>${k?OB[k][1]:''}</button>`).join('')}</div>
+       <div class="actions"><button type="button" class="big" id="ck">Comprobar</button></div><div id="fb"></div></div></div>`);
+    $('#stage').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{sel=b.dataset.k;checked=false;draw();});
+    $('#stage').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;checked=false;if(sel){cells[i]=sel;sel=null;}else cells[i]='';draw();});
+    $('#ck').onclick=()=>{checked=true;draw();const n=cells.filter((k,i)=>k===SOL[i]).length;
+      if(n===9){$('#fb').innerHTML=`<div class="note">¡Perfecto! Leed ahora estas frases (una cada una):<br>The mirror is in the top-left corner.<br>The speaker is between the mirror and the lamp.<br>The rug is next to the skateboard.</div>${nextBtn('ok','Terminar')}`;$('#ok').onclick=()=>{done.add('room');home();};}
+      else $('#fb').innerHTML=`<div class="note bad">${n} / 9 cuadrados bien. Los rojos están mal: releed las pistas.</div>`;};
+  };
+  draw();
+}
+
+/* ---------- 4. GUESS THE JOB ---------- */
+const JB=[['vet','veterinario/a'],['nurse','enfermero/a'],['chef','cocinero/a'],['mechanic','mecánico/a'],['pilot','piloto'],['firefighter','bombero/a'],['DJ','DJ'],['teacher','profesor/a'],['photographer','fotógrafo/a'],['farmer','agricultor/a'],['lawyer','abogado/a'],['waiter','camarero/a']];
+const JQ=[
+ ['Do you work in a hospital or a clinic?',['vet','nurse']],
+ ['Do you wear a uniform?',['vet','nurse','chef','pilot','firefighter','waiter']],
+ ['Do you work with animals?',['vet','farmer']],
+ ['Do you work with food?',['chef','waiter','farmer']],
+ ['Do you work outside?',['farmer','firefighter','photographer']],
+ ['Do you work at night?',['nurse','DJ','firefighter','pilot']],
+ ['Do you help people?',['nurse','firefighter','teacher','lawyer','vet']],
+ ['Do you use a computer?',['photographer','lawyer','teacher','DJ']],
+ ['Do you fix things?',['mechanic']]];
+function job(n){
+  const target=JB[Math.floor(Math.random()*JB.length)][0];
+  let alive=JB.map(j=>j[0]),asked=new Set(),turn=n%2,log=[];
+  const draw=()=>{
+    const who=turn%2===0?'A':'B';
+    S(head('GUESS THE JOB','Ronda '+(n+1)+' / 3')+rule('El ordenador tiene una profesión secreta. Turnaos: una lee una pregunta en voz alta y el ordenador contesta. Los trabajos que ya no pueden ser se tachan. ¡Adivinad con las menos preguntas posibles!')+
+     `<div class="chips">${JB.map(j=>`<span class="chip2 ${alive.includes(j[0])?'':'out'}">${j[0]} <small>${j[1]}</small></span>`).join('')}</div>
+      <div>${say(who)}</div><div class="opts">${JQ.map((q,i)=>`<button type="button" class="opt" data-q="${i}" ${asked.has(i)?'disabled':''}>${esc(q[0])}</button>`).join('')}</div>
+      <div id="fb">${log.length?`<div class="note">${log[log.length-1]}</div>`:''}</div>
+      <div class="rule">Cuando lo sepáis, decidid y pulsad el trabajo:</div><div class="chips">${alive.map(j=>`<button type="button" class="tog" data-g="${j}">${j}</button>`).join('')}</div>`);
+    $('#stage').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{
+      const i=+b.dataset.q,yes=JQ[i][1].includes(target);asked.add(i);turn++;
+      alive=alive.filter(j=>JQ[i][1].includes(j)===yes);
+      log.push(`${esc(JQ[i][0])} → <b>${yes?"Yes, I do.":"No, I don't."}</b> (léelo en voz alta)`);draw();});
+    $('#stage').querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{
+      const ok=b.dataset.g===target;
+      S(head('GUESS THE JOB','Ronda '+(n+1)+' / 3')+`<div class="line">${ok?'¡Sí! ':'Casi. '}Era <em>${/^[aeiou]/i.test(target)?'an':'a'} ${esc(target)}</em></div>
+        <div class="note">Habéis hecho ${asked.size} preguntas. Decid en voz alta: "I am ${/^[aeiou]/i.test(target)?'an':'a'} ${esc(target)}."</div>${nextBtn('nx',n<2?'Siguiente ronda':'Terminar')}`);
+      $('#nx').onclick=()=>{if(n<2)job(n+1);else{done.add('job');home();}};});
+  };draw();
+}
+
+/* ---------- 5. THE MISSING MICROPHONE ---------- */
+const STORY=[
+ ['Backstage, 9 pm. The golden microphone is missing. There are four suspects: Nico, Aya, Leo and Sara.'],
+ ['Nico is a photographer. He likes taking photos. At 9 pm he was in the corridor, next to the stage door. There are many photos on his camera and they show the time.'],
+ ['Aya is a singer. She likes singing. She was in her dressing room, behind the curtain. There is a camera in the room and it shows her all night.'],
+ ['Leo is a waiter. He likes cooking. He was in the kitchen, between the fridge and the oven. There were a lot of people there and they all saw him.'],
+ ['Sara is a DJ. She likes dancing. She says she was in the VIP room, but there are not many people there and nobody saw her.'],
+ ['Clues: There is some glitter on the stage floor. There is a lot of glitter on Sara\'s jacket. There isn\'t any glitter on the other three suspects.']];
+const CQ=[
+ ['Where was Nico at 9 pm?',['in the corridor','in the kitchen','on the stage','in the VIP room'],0],
+ ['Who has a camera in the room?',['Aya','Leo','Sara','Nico'],0],
+ ['Where was Leo?',['between the fridge and the oven','next to the stage door','behind the curtain','in front of the stage'],0],
+ ['What does Sara like?',['dancing','singing','cooking','taking photos'],0],
+ ['Who has a lot of glitter on her jacket?',['Aya','Nico','Sara','Leo'],2],
+ ['Who took the golden microphone?',['Nico','Aya','Leo','Sara'],3]];
+function casef(){
+  const sh=()=>`<div class="story" style="font-size:18px">${STORY.map((p,i)=>{const r=i%2?'B':'A';return `<p><b style="color:var(${col(r)})">${nm(r)}:</b> ${esc(p[0])}</p>`;}).join('')}</div>`;
+  S(head('THE MISSING MICROPHONE','Lectura')+rule('Leed el texto en voz alta: cada una lee los párrafos de su color. Después, respondéis a las preguntas juntas con el texto delante.')+sh()+nextBtn('go','Preguntas'));
+  $('#go').onclick=()=>q(0);
+  function q(k){
+    if(k>=CQ.length){done.add('case');return home();}
+    const [qq,o,a]=CQ[k];let ans=false;
+    S(head('THE MISSING MICROPHONE','Pregunta '+(k+1)+' / '+CQ.length)+`<div class="gl"><div style="background:var(--panel2);border-radius:12px;padding:12px 16px">${sh()}</div>
+      <div style="display:flex;flex-direction:column;gap:12px"><div class="line" style="font-size:26px">${esc(qq)}</div>
+      <div class="opts">${o.map((t,i)=>`<button type="button" class="opt" data-i="${i}">${esc(t)}</button>`).join('')}</div><div id="fb"></div>${nextBtn('nx','Siguiente')}</div></div>`);
+    $('#stage').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(ans)return;ans=true;const i=+b.dataset.i;
+      $('#stage').querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.i===a)x.classList.add('ok');});
+      if(i!==a)b.classList.add('no');
+      if(k===CQ.length-1)$('#fb').innerHTML=`<div class="note ${i===a?'':'bad'}">${i===a?'¡Caso cerrado! Leed juntas: "Sara is the thief. Nobody saw her. There is a lot of glitter on her jacket."':'Pensad: ¿quién no tiene a nadie que la viera y tiene purpurina?'}</div>`;});
+    $('#nx').onclick=()=>q(k+1);
+  }
+}
+home();
+</script>
+
+</body></html>

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3º ESO — Our Year in English</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#12213B;
+    --bg-2:#182B4D;
+    --ink:#0F1B30;
+    --paper:#F4F1E7;
+    --line:#F4F1E7;
+    --card:#1D3258;
+    --card-border:rgba(244,241,231,0.14);
+    --text:#F4F1E7;
+    --text-soft:#AEBBD6;
+    --star:#FFD23F;
+  }
+  :root[data-theme="light"]{
+    --bg:#EFEADC; --bg-2:#EFEADC; --card:#FFFFFF; --card-border:rgba(15,27,48,0.12);
+    --text:#12213B; --text-soft:#4B5A7A; --line:#12213B;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:'Inter',system-ui,sans-serif;line-height:1.5;
+    background-image:
+      radial-gradient(circle at 15% 8%, rgba(255,210,63,0.10), transparent 40%),
+      radial-gradient(circle at 85% 92%, rgba(6,214,160,0.10), transparent 40%);
+  }
+  h1,h2,h3,.display{font-family:'Fredoka',system-ui,sans-serif;font-weight:600;margin:0;}
+  .wrap{max-width:900px;margin:0 auto;padding:0 26px;}
+
+  /* HERO */
+  .hero{padding:70px 0 40px;text-align:center;}
+  .hero .badge{
+    display:inline-block;background:var(--star);color:var(--ink);font-weight:700;
+    font-family:'Fredoka';border-radius:100px;padding:7px 20px;font-size:0.95rem;margin-bottom:20px;
+  }
+  .hero h1{font-size:clamp(2.1rem,5vw,3.1rem);}
+  .hero p{color:var(--text-soft);font-size:1.1rem;max-width:44ch;margin:16px auto 0;}
+
+  /* HOW IT WORKS */
+  .how{padding:20px 0 50px;}
+  .how h2{text-align:center;font-size:1.5rem;margin-bottom:6px;}
+  .how .es{text-align:center;color:var(--text-soft);font-size:0.95rem;margin-bottom:30px;}
+  .flow{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;align-items:center;}
+  .flow .step{
+    background:var(--card);border:1px solid var(--card-border);border-radius:14px;
+    padding:14px 16px;text-align:center;min-width:96px;
+  }
+  .flow .step .ic{font-size:1.5rem;}
+  .flow .step .lab{font-family:'Fredoka';font-weight:600;font-size:0.85rem;margin-top:4px;}
+  .flow .arrow{color:var(--text-soft);font-size:1.3rem;}
+
+  /* TIMELINE */
+  .timeline{position:relative;padding:20px 0 60px;}
+  .spine{
+    position:absolute;left:50%;top:0;bottom:0;width:4px;transform:translateX(-50%);
+    background-image:repeating-linear-gradient(to bottom, var(--line) 0 10px, transparent 10px 20px);
+    opacity:0.5;
+  }
+  .stop{position:relative;display:flex;margin-bottom:26px;align-items:center;}
+  .stop.right{justify-content:flex-end;}
+  .stop.left{justify-content:flex-start;}
+  .node{
+    width:47%;background:var(--card);border:1px solid var(--card-border);border-radius:20px;
+    padding:20px 22px;position:relative;
+  }
+  .stop.right .node{margin-left:6%;}
+  .stop.left .node{margin-right:6%;}
+  .num{
+    position:absolute;top:-16px;width:38px;height:38px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;font-family:'Fredoka';font-weight:700;
+    color:#fff;font-size:1.05rem;box-shadow:0 0 0 5px var(--bg);
+  }
+  .stop.right .num{left:-16px;}
+  .stop.left .num{right:-16px;}
+  .node .icon{font-size:1.9rem;}
+  .node .eyebrow{
+    font-family:'Fredoka';font-weight:600;font-size:0.78rem;letter-spacing:0.02em;
+    color:var(--text-soft);margin-top:6px;
+  }
+  .node h3{font-size:1.15rem;margin:2px 0 2px;}
+  .node .es{color:var(--text-soft);font-size:0.88rem;margin-bottom:10px;}
+  .node .goal{font-size:0.94rem;background:rgba(255,255,255,0.06);border-radius:10px;padding:9px 12px;}
+  :root[data-theme="light"] .node .goal{background:rgba(0,0,0,0.045);}
+  .node .goal b{font-family:'Fredoka';font-weight:600;}
+  .node .grammar{
+    font-size:0.86rem;color:var(--text-soft);margin-top:8px;display:flex;gap:7px;align-items:flex-start;
+  }
+  .node .grammar .g-ic{flex:0 0 auto;}
+  .node .grammar b{font-family:'Fredoka';font-weight:600;color:var(--text);}
+
+  .starter .num,.starter{--accent:#8338EC;}
+  .u1{--accent:#FF6B35;} .u2{--accent:#3A86FF;} .u3{--accent:#EF476F;}
+  .u4{--accent:#06D6A0;} .u5{--accent:#FFB703;} .u6{--accent:#B5179E;}
+  .u7{--accent:#118AB2;} .u8{--accent:#FB5607;}
+  .num{background:var(--accent);}
+  .node{border-top:3px solid var(--accent);}
+
+  .checkpoint{
+    position:relative;display:flex;justify-content:center;margin:8px 0 30px;
+  }
+  .checkpoint .pill{
+    background:var(--star);color:var(--ink);border-radius:100px;padding:10px 20px;
+    font-family:'Fredoka';font-weight:600;font-size:0.92rem;display:flex;align-items:center;gap:8px;
+    box-shadow:0 0 0 5px var(--bg);text-align:center;
+  }
+
+  .finish{text-align:center;padding:10px 0 70px;}
+  .finish .trophy{font-size:2.6rem;}
+  .finish h2{font-size:1.5rem;margin-top:8px;}
+  .finish p{color:var(--text-soft);margin-top:6px;}
+
+  @media (max-width:680px){
+    .node{width:80%;}
+    .stop.right .node{margin-left:0;}
+    .stop.left .node{margin-right:0;}
+    .stop.right,.stop.left{justify-content:center;}
+    .stop .num{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="badge">3º ESO · English</div>
+    <h1>Our Year in English</h1>
+    <p>Todo lo que vamos a hacer este curso, en un solo vistazo.</p>
+  </header>
+
+  <section class="how">
+    <h2>Every unit, same journey</h2>
+    <div class="es">Cada unidad sigue estos mismos pasos — solo cambia el tema</div>
+    <div class="flow">
+      <div class="step"><div class="ic">🧩</div><div class="lab">Vocabulary</div></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="ic">🔧</div><div class="lab">Grammar</div></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="ic">📖</div><div class="lab">Reading</div></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="ic">🎧</div><div class="lab">Listening</div></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="ic">🗣️</div><div class="lab">Speaking</div></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="ic">✍️</div><div class="lab">Writing</div></div>
+    </div>
+  </section>
+
+  <section class="timeline">
+    <div class="spine"></div>
+
+    <div class="stop left starter">
+      <div class="node">
+        <div class="num" style="background:#8338EC;">S</div>
+        <div class="icon">🏃</div>
+        <h3>Starter</h3>
+        <div class="es">Deporte, fin de semana, forma física</div>
+        <div class="goal"><b>You'll learn to:</b> talk about sports and your weekly routine</div>
+        <div class="grammar"><span class="g-ic">🔧</span><span><b>Grammar:</b> present tenses, frequency, future forms, comparatives &amp; superlatives</span></div>
+      </div>
+    </div>
+
+    <div class="stop right u1">
+      <div class="node">
+        <div class="num">1</div>
+        <div class="icon">🎬</div>
+        <div class="eyebrow">Unit 1</div>
+        <h3>Entertain Us</h3>
+        <div class="es">Cine, series y música</div>
+        <div class="goal"><b>You'll learn to:</b> talk about your favourite shows &amp; write a review</div>
+        <div class="grammar"><span class="g-ic">🔧</span><span><b>Grammar:</b> gerund or infinitive; past simple</span></div>
+      </div>
+    </div>
+
+    <div class="stop left u2">
+      <div class="node">
+        <div class="num">2</div>
+        <div class="icon">🕵️</div>
+        <div class="eyebrow">Unit 2</div>
+        <h3>It's a Crime</h3>
+        <div class="es">Delitos y seguridad online</div>
+        <div class="goal"><b>You'll learn to:</b> tell a detective story &amp; describe a photo</div>
+        <div class="grammar"><span class="g-ic">🔧</span><span><b>Grammar:</b> past continuous vs past simple; adverbs of manner</span></div>
+      </div>
+    </div>
+
+    <div class="checkpoint">
+      <div class="pill">🏁 Review 1 &amp; 2 &nbsp;·&nbsp; ⭐ Project: Online safety poster</div>
+    </div>
+
+    <div class="stop right u3">
+      <div class="node">
+        <div class="num">3</div>
+        <div class="icon">📋</div>
+        <div class="eyebrow">Unit 3</div>
+        <h3>Follow the Rules</h3>
+        <div class="es">Normas y bullying</div>
+        <div class="goal"><b>You'll learn to:</b> talk about school rules &amp; write an email</div>
+        <div class="grammar"><span class="g-ic">🔧</span><span><b>Grammar:</b> do / make; modals of obligation (must, can, be allowed to)</span></div>
+      </div>
+    </div>
+
+    <div class="stop left u4">
+      <div class="node">
+        <div class="num">4</div>
+        <div class="icon">🤝</div>
+        <div class="eyebrow">Unit 4</div>
+        <h3>Getting Along</h3>
+        <div class="es">Amistad y tecnología</div>
+        <div class="goal"><b>You'll learn to:</b> describe a friendship &amp; apologize</div>
+        <div class="grammar"><span class="g-ic">🔧</span><span><b>Grammar:</b> present perfect (just, already, yet); used to</span></div>
+      </div>
+    </div>
+
+    <div class="checkpoint">
+      <div class="pill">🏁 Review 3 &amp; 4 &nbsp;·&nbsp; ⭐ Project: Welcome poster for new students</div>
+    </div>
+
+    <div class="stop right u5">
+      <div class="node">
+        <div class="num">5</div>
+        <div class="icon">🧠</div>
+        <div class="eyebrow">Unit 5</div>
+        <h3>The Senses</h3>
+        <div class="es">Los sentidos y el sueño</div>
+        <div class="goal"><b>You'll learn to:</b> talk about food &amp; how it makes you feel</div>
+        <div class="grammar"><span class="g-ic">🔧</span><span><b>Grammar:</b> present perfect (for/since); past simple or present perfect?</span></div>
+      </div>
+    </div>
+
+    <div class="stop left u6">
+      <div class="node">
+        <div class="num">6</div>
+        <div class="icon">🎨</div>
+        <div class="eyebrow">Unit 6</div>
+        <h3>Creativity</h3>
+        <div class="es">Creatividad y cosplay</div>
+        <div class="goal"><b>You'll learn to:</b> reach an agreement &amp; write a biography</div>
+        <div class="grammar"><span class="g-ic">🔧</span><span><b>Grammar:</b> relative pronouns (who, that, which, whose); be going to &amp; will</span></div>
+      </div>
+    </div>
+
+    <div class="checkpoint">
+      <div class="pill">🏁 Review 5 &amp; 6 &nbsp;·&nbsp; ⭐ Project: Improve our classroom</div>
+    </div>
+
+    <div class="stop right u7">
+      <div class="node">
+        <div class="num">7</div>
+        <div class="icon">🌍</div>
+        <div class="eyebrow">Unit 7</div>
+        <h3>Making a Difference</h3>
+        <div class="es">Ayudar a personas y lugares</div>
+        <div class="goal"><b>You'll learn to:</b> talk about pros/cons &amp; write to persuade</div>
+        <div class="grammar"><span class="g-ic">🔧</span><span><b>Grammar:</b> first conditional; second conditional</span></div>
+      </div>
+    </div>
+
+    <div class="stop left u8">
+      <div class="node">
+        <div class="num">8</div>
+        <div class="icon">📰</div>
+        <div class="eyebrow">Unit 8</div>
+        <h3>Tell the Truth</h3>
+        <div class="es">Mentiras y fake news</div>
+        <div class="goal"><b>You'll learn to:</b> spot fake news &amp; give your opinion</div>
+        <div class="grammar"><span class="g-ic">🔧</span><span><b>Grammar:</b> too &amp; enough; may, might, must &amp; can't</span></div>
+      </div>
+    </div>
+
+    <div class="checkpoint">
+      <div class="pill">🏁 Review 7 &amp; 8 &nbsp;·&nbsp; ⭐ Project: A positive news story</div>
+    </div>
+  </section>
+
+  <div class="finish">
+    <div class="trophy">🏆</div>
+    <h2>End of the year — mission complete</h2>
+    <p>8 units, 4 checkpoints, 4 projects. Let's go.</p>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,301 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Spin and Speak</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* Layout: a two-reel slot machine on stage; side panel of sentence starters; tabs for the three speaking games */
+:root{
+  --night:#12101C; --panel:#1E1A2E; --velvet:#7A1E3A; --bulb:#FFC94A; --mint:#5FE0B5; --screen:#F6F1E7;
+  --ink:#F6F1E7; --muted:#BDB4CD; --teamA:#55B7FF; --teamB:#FF8AC8; --line:rgba(246,241,231,.16);
+  --display:'Bungee','Arial Black',Impact,sans-serif;
+  --body:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{background:var(--night);color:var(--ink)}
+body{font-family:var(--body);font-size:18px;line-height:1.45;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 40px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--bulb);outline-offset:3px}
+.wrap{max-width:1150px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+header{padding-block:24px 8px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(2rem,6vw,3.6rem);line-height:.95;margin:0;color:var(--bulb);text-shadow:0 0 24px rgba(255,201,74,.35)}
+.kicker{font-weight:800;letter-spacing:.22em;font-size:.78rem;color:var(--muted)}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.tab{background:var(--panel);border:2px dashed var(--line);border-radius:12px;padding:10px 16px;font-weight:800;color:var(--muted)}
+.tab[aria-selected="true"]{background:var(--bulb);color:var(--night);border-color:var(--bulb)}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,30px)}
+.how{color:var(--muted);margin:0 0 18px}
+.how i{display:block;color:var(--ink);opacity:.8;font-style:normal}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px}
+@media (max-width:900px){.grid{grid-template-columns:1fr}}
+
+/* reels */
+.machine{background:var(--velvet);border-radius:20px;padding:16px;box-shadow:inset 0 0 0 4px rgba(0,0,0,.25)}
+.reels{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:12px}
+@media (max-width:620px){.reels{grid-template-columns:1fr}}
+.reel{background:var(--screen);color:var(--night);border-radius:14px;padding:14px 16px;min-height:150px;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.reel small{font-weight:800;letter-spacing:.16em;font-size:.72rem;color:var(--velvet)}
+.reel .big{font-family:var(--display);font-size:clamp(1.6rem,4.5vw,2.8rem);line-height:1.05;margin-top:6px;overflow-wrap:anywhere}
+.reel .task{font-weight:800;font-size:clamp(1.1rem,2.6vw,1.5rem);line-height:1.3;margin-top:6px}
+.reel .es{font-weight:600;color:#6A5A70;font-size:.95rem;margin-top:6px}
+.reel.spinning .big,.reel.spinning .task{filter:blur(2px);opacity:.7}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.btn{border:0;border-radius:12px;padding:12px 20px;font-weight:800;background:var(--bulb);color:var(--night)}
+.btn.big{font-family:var(--display);font-weight:400;font-size:1.35rem;padding:14px 26px}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.35;cursor:default}
+.timer{margin-left:auto;font-family:var(--display);font-size:2.2rem;min-width:3ch;text-align:right;font-variant-numeric:tabular-nums;color:var(--mint)}
+.timer.low{color:#FF6B5E}
+
+/* teams */
+.teams{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.team{background:var(--night);border:3px solid transparent;border-radius:14px;padding:10px 14px}
+.team.turn.a{border-color:var(--teamA)}.team.turn.b{border-color:var(--teamB)}
+.team .row{display:flex;justify-content:space-between;align-items:center}
+.team b{font-weight:800}
+.team strong{font-family:var(--display);font-weight:400;font-size:2.2rem;font-variant-numeric:tabular-nums}
+.team.a strong{color:var(--teamA)}.team.b strong{color:var(--teamB)}
+.pts{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.pts button{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:6px 10px;font-weight:800;font-size:.9rem}
+.rubric{font-size:.88rem;color:var(--muted);margin-top:10px}
+
+/* side panel */
+aside{background:var(--night);border:1px solid var(--line);border-radius:18px;padding:16px;min-width:0}
+aside h3{font-family:var(--display);font-weight:400;font-size:1.05rem;color:var(--bulb);margin:0 0 8px}
+aside ul{margin:0 0 14px;padding-left:18px}
+aside li{margin:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chips span{border:1px solid var(--line);border-radius:99px;padding:3px 10px;font-weight:600;font-size:.88rem}
+.chips.adv span{color:var(--mint);border-color:rgba(95,224,181,.4)}
+
+/* cards (would you rather / interview) */
+.card{background:var(--screen);color:var(--night);border-radius:20px;padding:clamp(18px,3vw,30px);min-height:220px;display:flex;flex-direction:column;justify-content:center}
+.card .lbl{font-weight:800;letter-spacing:.16em;font-size:.75rem;color:var(--velvet)}
+.card .q{font-weight:800;font-size:clamp(1.3rem,3.2vw,2rem);line-height:1.25;margin-top:6px}
+.card .or{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;margin-top:10px}
+@media (max-width:620px){.card .or{grid-template-columns:1fr}}
+.card .side{background:#fff;border:3px solid var(--night);border-radius:14px;padding:16px;font-weight:800;font-size:clamp(1.05rem,2.5vw,1.4rem);text-align:center}
+.card .vs{font-family:var(--display);color:var(--velvet);text-align:center}
+.card .es{color:#6A5A70;font-weight:600;margin-top:10px}
+.nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px;color:var(--muted)}
+.nav .count{margin-right:auto;font-weight:800}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.step{flex:1 1 200px;background:var(--night);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.step b{font-family:var(--display);font-weight:400;color:var(--bulb);margin-right:6px}
+[hidden]{display:none!important}
+</style>
+
+<div class="wrap">
+<header>
+  <div><div class="kicker">UNIT 1 · PERSONALITY ADJECTIVES · SPEAKING</div><h1>Spin and Speak</h1></div>
+</header>
+
+<div class="tabs" role="tablist">
+  <button class="tab" role="tab" aria-selected="true" data-p="spin">1 · Spin and Speak</button>
+  <button class="tab" role="tab" aria-selected="false" data-p="wyr">2 · Would you rather…?</button>
+  <button class="tab" role="tab" aria-selected="false" data-p="int">3 · Interview your partner</button>
+</div>
+
+<!-- 1 SPIN -->
+<section class="stage" id="spin">
+  <p class="how">Spin the machine. You get an adjective and a challenge. Your team has 30 seconds to say a complete sentence.
+    <i>Gira la máquina: te sale un adjetivo y un reto. Tu equipo tiene 30 segundos para decir una frase completa.</i></p>
+  <div class="grid">
+    <div style="min-width:0">
+      <div class="machine">
+        <div class="reels">
+          <div class="reel" id="r1"><small>ADJECTIVE</small><div class="big" id="adj">?</div><div class="es" id="adjEs">&nbsp;</div></div>
+          <div class="reel" id="r2"><small>CHALLENGE</small><div class="task" id="task">Press SPIN to start!</div><div class="es" id="taskEs">&nbsp;</div></div>
+        </div>
+        <div class="controls">
+          <button class="btn big" id="spinBtn">SPIN</button>
+          <button class="btn ghost" id="timeBtn">Start 30 s</button>
+          <button class="btn ghost" id="esBtn">Hide Spanish</button>
+          <span class="timer" id="timer">30</span>
+        </div>
+      </div>
+      <div class="teams">
+        <div class="team a turn" id="tA"><div class="row"><b>TEAM A</b><strong id="sA">0</strong></div>
+          <div class="pts"><button data-t="A" data-v="1">+1</button><button data-t="A" data-v="2">+2</button><button data-t="A" data-v="-1">−1</button></div></div>
+        <div class="team b" id="tB"><div class="row"><b>TEAM B</b><strong id="sB">0</strong></div>
+          <div class="pts"><button data-t="B" data-v="1">+1</button><button data-t="B" data-v="2">+2</button><button data-t="B" data-v="-1">−1</button></div></div>
+      </div>
+      <p class="rubric"><b>+1</b> correct sentence · <b>+2</b> correct sentence with an adverb (quite, very…) <u>and</u> a reason (because…). The turn changes every time you spin.</p>
+    </div>
+    <aside>
+      <h3>Sentence starters</h3>
+      <ul>
+        <li>I'm quite … because …</li>
+        <li>My best friend is really …</li>
+        <li>A … person always / never …</li>
+        <li>I think … is … because …</li>
+        <li>I'm not very … when …</li>
+        <li>The opposite of … is …</li>
+      </ul>
+      <h3>How much?</h3>
+      <div class="chips adv"><span>not … at all</span><span>not very</span><span>a bit</span><span>quite</span><span>fairly</span><span>pretty</span><span>very</span><span>really</span><span>extremely</span><span>incredibly</span></div>
+      <h3>The adjectives</h3>
+      <div class="chips" id="adjList"></div>
+    </aside>
+  </div>
+</section>
+
+<!-- 2 WOULD YOU RATHER -->
+<section class="stage" id="wyr" hidden>
+  <p class="how">Choose one option and explain why. Talk with your partner for one minute, then share with the class. Do you agree?
+    <i>Elige una opción y explica por qué. Habla 1 minuto con tu compañero y luego compartidlo con la clase. ¿Estáis de acuerdo?</i></p>
+  <div class="grid">
+    <div style="min-width:0">
+      <div class="card"><div class="lbl" id="wLbl"></div><div class="q">Would you rather…</div>
+        <div class="or"><div class="side" id="wA"></div><div class="vs">OR</div><div class="side" id="wB"></div></div>
+        <div class="es" id="wEs"></div></div>
+      <div class="nav"><span class="count" id="wCount"></span><button class="btn ghost" id="wPrev">Previous</button><button class="btn ghost" id="wTime">Start 1 min</button><span class="timer" id="wTimer">60</span><button class="btn" id="wNext">Next</button></div>
+    </div>
+    <aside>
+      <h3>Say it like this</h3>
+      <ul>
+        <li>I'd rather be … because …</li>
+        <li>I'd prefer a friend who is …</li>
+        <li>For me, it's better to be … because …</li>
+        <li>I agree with you. / I don't agree because …</li>
+        <li>That's true, but …</li>
+      </ul>
+      <h3>Challenge</h3>
+      <p style="margin:0;color:var(--muted)">Use at least one adverb: <span style="color:var(--mint)">a bit, quite, really, extremely…</span></p>
+    </aside>
+  </div>
+</section>
+
+<!-- 3 INTERVIEW -->
+<section class="stage" id="int" hidden>
+  <p class="how">Work in pairs. Ask your partner the question. They answer with a personality adjective and an example. Then tell the class about your partner.
+    <i>En parejas: pregunta a tu compañero. Responde con un adjetivo y un ejemplo. Después cuéntaselo a la clase.</i></p>
+  <div class="grid">
+    <div style="min-width:0">
+      <div class="card"><div class="lbl" id="iLbl"></div><div class="q" id="iQ"></div><div class="es" id="iEs"></div></div>
+      <div class="nav"><span class="count" id="iCount"></span><button class="btn ghost" id="iPrev">Previous</button><button class="btn" id="iNext">Next question</button></div>
+      <div class="steps">
+        <div class="step"><b>1</b>Ask: <i>How do you feel before an exam?</i></div>
+        <div class="step"><b>2</b>Answer: <i>I'm extremely nervous because I never sleep well.</i></div>
+        <div class="step"><b>3</b>Report: <i>Laura is extremely nervous before exams because…</i></div>
+      </div>
+    </div>
+    <aside>
+      <h3>Report back</h3>
+      <ul>
+        <li>My partner is pretty … because he/she …</li>
+        <li>He/She isn't very … , so …</li>
+        <li>We are both … / We are very different: …</li>
+      </ul>
+      <h3>Remember: he / she + -s</h3>
+      <p style="margin:0;color:var(--muted)">She <b style="color:var(--ink)">feels</b> nervous. He <b style="color:var(--ink)">keeps</b> secrets.</p>
+    </aside>
+  </div>
+</section>
+</div>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));
+  ['spin','wyr','int'].forEach(p=>$(p).hidden=p!==t.dataset.p);
+});
+
+/* ---------- 1 SPIN ---------- */
+const ADJ=[["confident","seguro de sí mismo"],["nervous","nervioso"],["organized","organizado"],["disorganized","desorganizado"],["generous","generoso"],["mean","tacaño"],["optimistic","optimista"],["pessimistic","pesimista"],["reliable","fiable"],["unreliable","poco fiable"],["careful","prudente"],["creative","creativo"],["friendly","simpático"],["sociable","sociable"]];
+const OPP={confident:"nervous",nervous:"confident",organized:"disorganized",disorganized:"organized",generous:"mean",mean:"generous",optimistic:"pessimistic",pessimistic:"optimistic",reliable:"unreliable",unreliable:"reliable",careful:"careless",creative:"uncreative",friendly:"unfriendly",sociable:"unsociable"};
+const TASKS=[
+ ["Describe a friend or someone in your family who is <u>{a}</u>. Give an example.","Describe a un amigo o familiar que sea así. Da un ejemplo."],
+ ["Say the opposite and make ONE sentence with BOTH words.","Di el contrario y haz UNA frase con las DOS palabras."],
+ ["Finish the sentence: \"A {a} person always… / never…\"","Termina la frase: una persona así siempre… / nunca…"],
+ ["Name a famous person or character who is {a}. Why?","Di un famoso o personaje que sea así. ¿Por qué?"],
+ ["Are YOU {a}? Answer with an adverb (not at all, a bit, quite, very…) and say why.","¿Lo eres tú? Contesta con un adverbio y di por qué."],
+ ["Finish it: \"I'm {a} when…\" Give two different situations.","Termina: «Soy así cuando…». Da dos situaciones."],
+ ["Is it good or bad to be {a}? Give a reason.","¿Es bueno o malo ser así? Da una razón."],
+ ["Mime it! One person acts {a} without words. Your team guesses, then says a sentence.","¡Mímica! Uno lo representa sin hablar, el equipo adivina y dice una frase."],
+ ["Ask the other team a question with \"{a}\". They must answer with a full sentence!","Haz una pregunta al otro equipo con la palabra. ¡Deben responder con frase completa!"],
+ ["Past tense! Tell us about a time when you were {a}: \"Last year, I was {a} because…\"","¡En pasado! Cuenta una vez en la que fuiste así."],
+ ["Which job needs a {a} person? Explain why.","¿Qué trabajo necesita a alguien así? Explica por qué."],
+ ["Give advice: \"If you want to be more {a}, you should…\"","Da un consejo para ser más así."]
+];
+$('adjList').innerHTML=ADJ.map(a=>'<span>'+a[0]+'</span>').join('');
+let turn='A',sc={A:0,B:0},showEs=true,spinning=false,lastA=-1,lastT=-1;
+function teams(){$('sA').textContent=sc.A;$('sB').textContent=sc.B;$('tA').classList.toggle('turn',turn==='A');$('tB').classList.toggle('turn',turn==='B');}
+document.querySelectorAll('.pts button').forEach(b=>b.onclick=()=>{const t=b.dataset.t;sc[t]=Math.max(0,sc[t]+ +b.dataset.v);teams();});
+function pick(n,last){let i;do{i=Math.random()*n|0;}while(n>1&&i===last);return i;}
+$('spinBtn').onclick=()=>{
+  if(spinning)return;spinning=true;stopTimer('t');$('timer').textContent='30';$('timer').classList.remove('low');
+  $('r1').classList.add('spinning');$('r2').classList.add('spinning');
+  const ai=pick(ADJ.length,lastA),ti=pick(TASKS.length,lastT);lastA=ai;lastT=ti;
+  let k=0;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const iv=setInterval(()=>{
+    const a=ADJ[Math.random()*ADJ.length|0],t=TASKS[Math.random()*TASKS.length|0];
+    $('adj').textContent=a[0];$('task').innerHTML=t[0].replaceAll('{a}',a[0]);
+    if(++k>(reduce?0:14)){clearInterval(iv);
+      const A=ADJ[ai],T=TASKS[ti];
+      $('adj').textContent=A[0];$('adjEs').textContent=A[1];
+      let txt=T[0].replaceAll('{a}',A[0]);if(ti===1)txt='Opposite of <u>'+A[0]+'</u>? '+txt;
+      $('task').innerHTML=txt;$('taskEs').textContent=T[1];
+      $('r1').classList.remove('spinning');$('r2').classList.remove('spinning');spinning=false;
+    }},90);
+  if(sc._started)turn=turn==='A'?'B':'A';sc._started=true;teams();
+};
+$('esBtn').onclick=()=>{showEs=!showEs;document.querySelectorAll('.reel .es').forEach(e=>e.style.visibility=showEs?'visible':'hidden');$('esBtn').textContent=showEs?'Hide Spanish':'Show Spanish';};
+
+/* timers */
+const T={};
+function stopTimer(k){if(T[k]){clearInterval(T[k]);T[k]=null;}}
+function runTimer(k,el,secs,btn,label){
+  stopTimer(k);let s=secs;el.textContent=s;el.classList.remove('low');btn.textContent='Restart';
+  T[k]=setInterval(()=>{s--;el.textContent=Math.max(s,0);if(s<=5)el.classList.add('low');if(s<=0){stopTimer(k);btn.textContent=label;el.textContent="TIME!";}},1000);
+}
+$('timeBtn').onclick=()=>runTimer('t',$('timer'),30,$('timeBtn'),'Start 30 s');
+teams();
+
+/* ---------- 2 WOULD YOU RATHER ---------- */
+const WYR=[
+ ["have a friend who is generous but unreliable","have a friend who is reliable but a bit mean","¿Un amigo generoso pero poco fiable, o fiable pero un poco tacaño?"],
+ ["be extremely organized","be extremely creative","¿Extremadamente organizado o extremadamente creativo?"],
+ ["be too optimistic","be a bit pessimistic","¿Demasiado optimista o un poco pesimista?"],
+ ["have a teacher who is friendly but disorganized","have a teacher who is organized but not very friendly","¿Un profe simpático pero desorganizado, u organizado pero no muy simpático?"],
+ ["be very confident but not careful","be very careful but nervous","¿Muy seguro pero poco prudente, o muy prudente pero nervioso?"],
+ ["live with a really sociable flatmate who has parties every weekend","live with a quiet flatmate who never talks","¿Compañero de piso muy sociable con fiestas, o uno callado que nunca habla?"],
+ ["be nervous before a football final","be nervous before a big exam","¿Nervioso antes de una final de fútbol o antes de un examen importante?"],
+ ["work in a team with a creative person","work in a team with a reliable person","¿Trabajar con alguien creativo o con alguien fiable?"],
+ ["be famous for being generous","be famous for being creative","¿Ser famoso por generoso o por creativo?"],
+ ["have a disorganized bedroom but always be on time","have a perfect bedroom but always be late","¿Habitación desordenada pero puntual, o habitación perfecta pero siempre tarde?"]
+];
+let wi=0;
+function wDraw(){const w=WYR[wi];$('wLbl').textContent='QUESTION '+(wi+1);$('wA').textContent=w[0];$('wB').textContent=w[1];$('wEs').textContent=w[2];$('wCount').textContent=(wi+1)+' / '+WYR.length;stopTimer('w');$('wTimer').textContent='60';$('wTimer').classList.remove('low');$('wTime').textContent='Start 1 min';}
+$('wNext').onclick=()=>{wi=(wi+1)%WYR.length;wDraw();};
+$('wPrev').onclick=()=>{wi=(wi-1+WYR.length)%WYR.length;wDraw();};
+$('wTime').onclick=()=>runTimer('w',$('wTimer'),60,$('wTime'),'Start 1 min');
+wDraw();
+
+/* ---------- 3 INTERVIEW ---------- */
+const INT=[
+ ["How do you feel before an exam?","¿Cómo te sientes antes de un examen?","nervous · confident · careful"],
+ ["What do you do if a friend tells you a secret?","¿Qué haces si un amigo te cuenta un secreto?","reliable · unreliable"],
+ ["Is your bedroom tidy? Can you find your things easily?","¿Tu habitación está ordenada? ¿Encuentras tus cosas?","organized · disorganized"],
+ ["Do you like meeting new people? Why or why not?","¿Te gusta conocer gente nueva?","sociable · friendly · nervous"],
+ ["What do you do with your pocket money?","¿Qué haces con tu paga?","generous · mean · careful"],
+ ["How do you feel about the future?","¿Cómo ves el futuro?","optimistic · pessimistic"],
+ ["Are you always on time? Do you forget birthdays?","¿Eres puntual? ¿Olvidas cumpleaños?","reliable · organized"],
+ ["What do you do in your free time? Do you draw, write or make videos?","¿Qué haces en tu tiempo libre? ¿Dibujas, escribes, haces vídeos?","creative · sociable"],
+ ["How do you feel when you speak in public?","¿Cómo te sientes al hablar en público?","nervous · confident"],
+ ["What would your best friend say about your personality?","¿Qué diría tu mejor amigo de tu personalidad?","any adjective + adverb"]
+];
+let ii=0;
+function iDraw(){const q=INT[ii];$('iLbl').textContent='QUESTION '+(ii+1)+' · USEFUL WORDS: '+q[2].toUpperCase();$('iQ').textContent=q[0];$('iEs').textContent=q[1];$('iCount').textContent=(ii+1)+' / '+INT.length;}
+$('iNext').onclick=()=>{ii=(ii+1)%INT.length;iDraw();};
+$('iPrev').onclick=()=>{ii=(ii-1+INT.length)%INT.length;iDraw();};
+iDraw();
+})();
+</script>
+
+</body></html>

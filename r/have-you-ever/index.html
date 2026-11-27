@@ -1,0 +1,340 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Have You Ever…?</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* Layout: four "rooms" the class walks through; every present perfect form is painted the same two colours (have = blue, participle = green) so the pattern is seen before it is named */
+:root{
+  --bg:#F1F6FF; --panel:#FFFFFF; --ink:#13213A; --muted:#55617A; --line:rgba(19,33,58,.14);
+  --brand:#E2553A; --have:#2F6FD6; --have-soft:#E2ECFC; --pp:#1E9E63; --pp-soft:#DDF3E8;
+  --just:#C2410C; --already:#7C3AED; --yet:#0F766E;
+  --ok:#1E9E63; --ok-soft:#E1F5EA; --no:#D64545; --no-soft:#FBE6E6;
+  --display:'Lilita One','Arial Rounded MT Bold','Arial Black',sans-serif;
+  --body:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{background:var(--bg);color:var(--ink)}
+body{font-family:var(--body);font-size:19px;line-height:1.45;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+.wrap{max-width:1150px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+header{padding-block:22px 6px;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:flex-end;justify-content:space-between}
+.kick{font-weight:900;letter-spacing:.16em;font-size:.8rem;color:var(--muted)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(2.1rem,6vw,3.6rem);line-height:1;margin:2px 0 0;color:var(--brand)}
+.tg{border:2px solid var(--line);background:var(--panel);border-radius:99px;padding:7px 14px;font-weight:800;font-size:.9rem}
+.tg.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.tab{border:0;background:var(--panel);border-radius:14px;padding:10px 16px;font-weight:900;color:var(--muted);box-shadow:0 1px 0 var(--line)}
+.tab small{display:block;font-weight:700;font-size:.78rem}
+.tab[aria-selected="true"]{background:var(--brand);color:#fff}
+.stage{background:var(--panel);border-radius:22px;padding:clamp(16px,3vw,30px)}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(1.5rem,3.6vw,2.2rem);margin:0;color:var(--brand)}
+.how{margin:6px 0 18px;font-weight:700;color:var(--muted)}
+.es{color:var(--muted);font-weight:600}
+.how .es{display:block}
+.h{color:var(--have);font-weight:900}
+.p{color:var(--pp);font-weight:900}
+.btn{border:0;border-radius:14px;padding:12px 20px;font-weight:900;background:var(--brand);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.35;cursor:default}
+.navrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.navrow .count{margin-right:auto;font-weight:900;color:var(--muted)}
+
+/* 1 have you ever */
+.q{background:var(--have-soft);border-radius:22px;padding:clamp(18px,3vw,32px);text-align:center}
+.q .big{font-family:var(--display);font-size:clamp(2rem,6vw,3.6rem);line-height:1.1}
+.q .es{display:block;font-size:1.15rem;margin-top:8px}
+.hands{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin-top:16px}
+.counter{display:flex;align-items:center;gap:8px;background:#fff;border-radius:14px;padding:6px 10px;font-weight:900}
+.counter button{border:0;background:var(--have);color:#fff;border-radius:10px;width:38px;height:38px;font-size:1.3rem;font-weight:900}
+.counter b{font-family:var(--display);font-size:1.8rem;min-width:2ch;text-align:center;font-variant-numeric:tabular-nums}
+.ans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;margin-top:16px}
+.ab{border-radius:16px;padding:14px 16px;font-size:clamp(1.15rem,2.6vw,1.5rem);font-weight:800;background:#F7F9FD;border:2px solid var(--line)}
+.ab small{display:block;font-size:.8rem;font-weight:900;letter-spacing:.1em;color:var(--muted)}
+.verb{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;font-weight:900;font-size:1.15rem}
+.verb span{background:#fff;border-radius:10px;padding:6px 12px}
+.verb span:last-child{background:var(--pp);color:#fff}
+
+/* 2 notifications */
+.phone-wrap{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:820px){.phone-wrap{grid-template-columns:1fr}}
+.phone{background:#13213A;border-radius:34px;padding:18px 14px 24px;max-width:340px;width:100%;margin:0 auto}
+.phone .time{color:#fff;text-align:center;font-family:var(--display);font-size:2.6rem;line-height:1}
+.phone .date{color:#B9C4DA;text-align:center;font-weight:700;margin-bottom:12px}
+.notif{background:rgba(255,255,255,.92);border-radius:16px;padding:10px 12px;margin-top:8px;font-weight:800;font-size:1rem}
+.notif small{display:block;font-weight:900;color:var(--muted);font-size:.72rem;letter-spacing:.08em}
+.notif.cur{outline:4px solid #FFC94A}
+.notif.old{opacity:.55}
+.word{border-radius:8px;padding:0 6px;color:#fff;font-weight:900}
+.w-just{background:var(--just)}.w-already{background:var(--already)}.w-yet{background:var(--yet)}
+.qbox{background:#F7F9FD;border-radius:18px;padding:16px}
+.qbox .qq{font-size:clamp(1.2rem,2.8vw,1.6rem);font-weight:800}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin-top:14px}
+.opt{border:3px solid var(--line);background:#fff;border-radius:16px;padding:12px;font-weight:900;font-size:clamp(1.05rem,2.3vw,1.3rem)}
+.opt:hover:not(:disabled){border-color:var(--brand)}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{background:var(--no);border-color:var(--no);color:#fff}
+.fb{margin-top:14px;border-radius:16px;padding:12px 16px;font-weight:700;display:none}
+.fb.show{display:block}.fb.good{background:var(--ok-soft)}.fb.bad{background:var(--no-soft)}
+.fb .bigf{font-family:var(--display);font-weight:400;font-size:1.25rem}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.legend span{border-radius:10px;padding:6px 10px;color:#fff;font-weight:900;font-size:.95rem}
+
+/* 3 streaks */
+.streak{background:var(--pp-soft);border-radius:20px;padding:18px;text-align:center;font-size:clamp(1.25rem,3vw,1.8rem);font-weight:800}
+.streak .gapw{display:inline-block;min-width:6em;border-bottom:4px dashed var(--muted);color:var(--brand)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0}
+.chip{border:3px solid var(--line);background:#fff;border-radius:99px;padding:8px 16px;font-weight:900;font-size:1.15rem}
+.chip.sel{border-color:#FFB627;background:#FFF4DC}
+.chip.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:600px){.bins{grid-template-columns:1fr}}
+.bin{border-radius:18px;padding:14px;min-height:150px;border:3px solid;text-align:left;display:flex;flex-wrap:wrap;align-content:flex-start;gap:8px}
+.bin>div:first-child{flex-basis:100%}
+.bin b{font-family:var(--display);font-weight:400;font-size:1.7rem}
+.bin small{display:block;font-weight:800;color:var(--muted)}
+.bin .in{background:#fff;border-radius:99px;padding:4px 12px;font-weight:900}
+.b-for{border-color:var(--have);background:var(--have-soft)}.b-for b{color:var(--have)}
+.b-since{border-color:var(--pp);background:var(--pp-soft)}.b-since b{color:var(--pp)}
+
+/* 4 discover */
+.dq{background:#F7F9FD;border-radius:18px;padding:16px;margin-bottom:14px}
+.dq .ex{font-size:1.2rem;font-weight:800;margin:4px 0}
+.dq h3{font-family:var(--display);font-weight:400;margin:0 0 6px;font-size:1.3rem}
+.final{border:4px solid var(--brand);border-radius:22px;padding:20px;display:grid;gap:12px}
+.final .formula{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;font-family:var(--display);font-size:clamp(1.2rem,3vw,1.8rem)}
+.final .formula span{border-radius:14px;padding:10px 16px;background:#F7F9FD}
+.final .formula .fh{background:var(--have);color:#fff}
+.final .formula .fp{background:var(--pp);color:#fff}
+.uses{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+.use{background:#F7F9FD;border-radius:14px;padding:12px;font-weight:700}
+.use b{display:block;font-family:var(--display);font-weight:400;font-size:1.15rem}
+.hide-es .es{display:none!important}
+[hidden]{display:none!important}
+</style>
+
+<div class="wrap">
+<header>
+  <div><div class="kick">UNIT 1 · GRAMMAR 1.5 · WARM-UP</div><h1>Have You Ever…?</h1></div>
+  <button class="tg on" id="esBtn">Spanish: ON</button>
+</header>
+
+<div class="tabs" role="tablist">
+  <button class="tab" role="tab" aria-selected="true" data-p="ever">1 · Hands up!<small>¿Alguna vez…?</small></button>
+  <button class="tab" role="tab" aria-selected="false" data-p="phone">2 · Notifications<small>just · already · yet</small></button>
+  <button class="tab" role="tab" aria-selected="false" data-p="streak">3 · Streaks<small>for · since</small></button>
+  <button class="tab" role="tab" aria-selected="false" data-p="disc">4 · What did you notice?<small>Descubre la regla</small></button>
+</div>
+
+<!-- 1 -->
+<section class="stage" id="ever">
+  <h2>Hands up!</h2>
+  <p class="how">Read the question. Put your hand up if your answer is YES. Then say it: "Yes, I have!" or "No, I haven't!"
+    <span class="es">Lee la pregunta. Levanta la mano si tu respuesta es SÍ. Después dilo en voz alta.</span></p>
+  <div class="q">
+    <div class="big" id="eQ"></div>
+    <span class="es" id="eEs"></span>
+    <div class="hands">
+      <div class="counter"><button id="mn" aria-label="Fewer hands">−</button><b id="hc">0</b><button id="pl" aria-label="More hands">+</button><span>hands up</span></div>
+      <button class="btn ghost" id="eShow">Show the answers</button>
+    </div>
+  </div>
+  <div id="eAns" hidden>
+    <div class="ans">
+      <div class="ab"><small>YES</small><span id="eY"></span></div>
+      <div class="ab"><small>NO</small><span id="eN"></span></div>
+    </div>
+    <div class="verb" id="eV"></div>
+  </div>
+  <div class="navrow"><span class="count" id="eCount"></span><button class="btn ghost" id="ePrev">Previous</button><button class="btn ghost" id="eRand">Random question</button><button class="btn" id="eNext">Next question</button></div>
+</section>
+
+<!-- 2 -->
+<section class="stage" id="phone" hidden>
+  <h2>Notifications</h2>
+  <p class="how">Your phone is full of notifications! What does the coloured word mean in Spanish?
+    <span class="es">¡Tu móvil está lleno de notificaciones! ¿Qué significa la palabra de color en español?</span></p>
+  <div class="phone-wrap">
+    <div class="phone"><div class="time">13:05</div><div class="date">Thursday</div><div id="nList"></div></div>
+    <div style="min-width:0">
+      <div class="qbox"><div class="qq" id="nQ"></div><div class="opts" id="nOpts"></div><div class="fb" id="nFb"></div></div>
+      <div class="navrow"><span class="count" id="nCount"></span><button class="btn" id="nNext" disabled>Next notification</button></div>
+      <div class="legend" id="nLeg" hidden><span class="w-just">just = acaba de</span><span class="w-already">already = ya</span><span class="w-yet">yet = todavía (no) / ¿ya…?</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="stage" id="streak" hidden>
+  <h2>Streaks</h2>
+  <p class="how">How long? Tap a time, then put it in the FOR box or the SINCE box.
+    <span class="es">¿Cuánto tiempo? Pulsa una expresión y colócala en FOR o en SINCE.</span></p>
+  <div class="streak">I've had my phone <span class="gapw" id="sGap">…</span></div>
+  <div class="chips" id="sChips"></div>
+  <div class="bins">
+    <button class="bin b-for" data-b="for"><div><b>FOR</b><small>a period of time · durante (cuánto tiempo)</small></div></button>
+    <button class="bin b-since" data-b="since"><div><b>SINCE</b><small>a starting point · desde (cuándo empezó)</small></div></button>
+  </div>
+  <div class="fb" id="sFb"></div>
+</section>
+
+<!-- 4 -->
+<section class="stage" id="disc" hidden>
+  <h2>What did you notice?</h2>
+  <p class="how">You have used a new tense today without knowing it! Look at the examples and answer.
+    <span class="es">¡Hoy habéis usado un tiempo nuevo sin saberlo! Mira los ejemplos y contesta.</span></p>
+  <div id="dBox"></div>
+</section>
+</div>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));['ever','phone','streak','disc'].forEach(s=>$(s).hidden=s!==t.dataset.p);});
+$('esBtn').onclick=()=>{const off=document.body.classList.toggle('hide-es');$('esBtn').classList.toggle('on',!off);$('esBtn').textContent='Spanish: '+(off?'OFF':'ON');};
+const H=w=>'<span class="h">'+w+'</span>',P=w=>'<span class="p">'+w+'</span>';
+
+/* 1 HAVE YOU EVER */
+const E=[
+ ['eaten','sushi','eat','ate','¿Alguna vez has comido sushi?'],
+ ['been','to another country','be','was / were','¿Has estado alguna vez en otro país?'],
+ ['met','a famous person','meet','met','¿Has conocido alguna vez a un famoso?'],
+ ['broken','your phone','break','broke','¿Has roto alguna vez el móvil?'],
+ ['forgotten','your homework','forget','forgot','¿Has olvidado alguna vez los deberes?'],
+ ['won','a competition','win','won','¿Has ganado alguna vez una competición?'],
+ ['seen','a horror film alone','see','saw','¿Has visto alguna vez una peli de miedo solo?'],
+ ['flown','in a plane','fly','flew','¿Has volado alguna vez en avión?'],
+ ['ridden','a horse','ride','rode','¿Has montado alguna vez a caballo?'],
+ ['sung','karaoke','sing','sang','¿Has cantado alguna vez en un karaoke?'],
+ ['lost','your keys','lose','lost','¿Has perdido alguna vez las llaves?'],
+ ['played','video games all night','play','played','¿Has jugado alguna vez a videojuegos toda la noche?'],
+ ['fallen','asleep in class','fall','fell','¿Te has quedado dormido alguna vez en clase?'],
+ ['pretended','to be ill to miss school','pretend','pretended','¿Has fingido alguna vez estar enfermo para no ir a clase?'],
+ ['sent','a message to the wrong person','send','sent','¿Has mandado alguna vez un mensaje a la persona equivocada?'],
+ ['liked','a very old photo on someone\'s Instagram by accident','like','liked','¿Le has dado like sin querer a una foto muy antigua de alguien en Instagram?'],
+ ['called','a teacher "Mum" or "Dad" by mistake','call','called','¿Has llamado alguna vez "mamá" o "papá" a un profe sin querer?'],
+ ['walked','into a glass door','walk','walked','¿Te has chocado alguna vez con una puerta de cristal?'],
+ ['worn','your T-shirt inside out all day','wear','wore','¿Has llevado alguna vez la camiseta del revés todo el día?'],
+ ['copied','a friend\'s homework five minutes before class','copy','copied','¿Has copiado alguna vez los deberes de un amigo cinco minutos antes de clase?'],
+ ['eaten','food that fell on the floor','eat','ate','¿Te has comido alguna vez algo que se había caído al suelo?'],
+ ['broken','something and blamed your brother or sister','break','broke','¿Has roto algo y le has echado la culpa a tu hermano o hermana?'],
+ ['cried','watching a film','cry','cried','¿Has llorado alguna vez viendo una peli?'],
+ ['taken','more than 50 selfies to get ONE good photo','take','took','¿Te has hecho más de 50 selfies para conseguir UNA buena foto?'],
+ ['stayed','up all night watching a series','stay','stayed','¿Te has quedado toda la noche despierto viendo una serie?'],
+ ['spent','all your money in one day','spend','spent','¿Te has gastado alguna vez todo tu dinero en un solo día?'],
+ ['hidden','food you didn\'t like under other food','hide','hid','¿Has escondido alguna vez comida que no te gustaba debajo de otra comida?'],
+ ['woken','up late for an exam','wake','woke','¿Te has despertado alguna vez tarde para un examen?'],
+ ['danced','alone in your bedroom like a superstar','dance','danced','¿Has bailado alguna vez solo en tu cuarto como una estrella?'],
+ ['got','lost in a shopping centre','get','got','¿Te has perdido alguna vez en un centro comercial?'],
+ ['said','"you too" when a waiter said "enjoy your meal"','say','said','¿Has dicho alguna vez "igualmente" cuando un camarero te dijo "que aproveche"?'],
+ ['read','someone else\'s WhatsApp messages','read','read','¿Has leído alguna vez los WhatsApp de otra persona?'],
+ ['laughed','so much that you cried in class','laugh','laughed','¿Te has reído alguna vez tanto en clase que has acabado llorando?'],
+ ['driven','a car','drive','drove','¿Has conducido alguna vez un coche?']
+];
+let ei=0,hands=0;
+function eDraw(){const e=E[ei];hands=0;$('hc').textContent=0;
+  $('eQ').innerHTML=H('Have')+' you ever '+P(e[0])+' '+e[1]+'?';$('eEs').textContent=e[4];
+  $('eY').innerHTML='Yes, I '+H('have')+'! I '+H('\'ve')+' '+P(e[0])+' '+e[1]+'.';
+  $('eN').innerHTML='No, I '+H('haven\'t')+'. I '+H('\'ve')+' never '+P(e[0])+' '+e[1]+'.';
+  $('eV').innerHTML='<span>'+e[2]+'</span><span>'+e[3]+'</span><span>'+e[0]+'</span>';
+  $('eAns').hidden=true;$('eShow').hidden=false;$('eCount').textContent='Question '+(ei+1)+' / '+E.length;}
+$('pl').onclick=()=>{hands++;$('hc').textContent=hands;};
+$('mn').onclick=()=>{hands=Math.max(0,hands-1);$('hc').textContent=hands;};
+$('eShow').onclick=()=>{$('eAns').hidden=false;$('eShow').hidden=true;};
+$('eNext').onclick=()=>{ei=(ei+1)%E.length;eDraw();};
+$('ePrev').onclick=()=>{ei=(ei-1+E.length)%E.length;eDraw();};
+$('eRand').onclick=()=>{let n;do{n=Math.random()*E.length|0;}while(n===ei);ei=n;eDraw();};
+eDraw();
+
+/* 2 NOTIFICATIONS */
+const N=[
+ {app:'GLOVO',t:'Your order '+H('has')+' <span class="word w-just">just</span> '+P('arrived')+'. Open the door!',k:'just'},
+ {app:'WHATSAPP',t:'Mum '+H('hasn\'t')+' '+P('seen')+' your message <span class="word w-yet">yet</span>.',k:'yetn'},
+ {app:'NETFLIX',t:'You '+H('\'ve')+' <span class="word w-already">already</span> '+P('watched')+' this episode.',k:'already'},
+ {app:'INSTAGRAM',t:'Lucía '+H('has')+' <span class="word w-just">just</span> '+P('posted')+' a new story.',k:'just'},
+ {app:'CLASSROOM',t:'You '+H('haven\'t')+' '+P('finished')+' your English homework <span class="word w-yet">yet</span>.',k:'yetn'},
+ {app:'TICKETMASTER',t:'Your friend '+H('has')+' <span class="word w-already">already</span> '+P('bought')+' the concert tickets.',k:'already'},
+ {app:'TWITCH',t:'Ibai '+H('has')+' <span class="word w-just">just</span> '+P('started')+' a live stream!',k:'just'},
+ {app:'PLAY STORE',t:H('Have')+' you '+P('updated')+' the app <span class="word w-yet">yet</span>?',k:'yetq'}
+];
+const NO=[{k:'just',t:'acaba de…'},{k:'already',t:'ya'},{k:'yetn',t:'todavía no'},{k:'yetq',t:'¿ya…? (pregunta)'}];
+const NEXP={just:'"just" = acaba de. It happened a moment ago.',already:'"already" = ya. It happened before we expected.',yetn:'"not … yet" = todavía no. It hasn\'t happened, but it will.',yetq:'"…yet?" in a question = ¿ya…?'};
+let ni=0;
+function nDraw(){
+  $('nList').innerHTML=N.slice(0,ni+1).map((n,j)=>'<div class="notif'+(j===ni?' cur':' old')+'"><small>'+n.app+'</small>'+n.t+'</div>').reverse().join('');
+  const n=N[ni];$('nQ').innerHTML=n.t;$('nFb').className='fb';$('nNext').disabled=true;$('nCount').textContent='Notification '+(ni+1)+' / '+N.length;
+  const box=$('nOpts');box.innerHTML='';
+  NO.forEach(o=>{const b=document.createElement('button');b.className='opt';b.textContent=o.t;
+    b.onclick=()=>{box.querySelectorAll('.opt').forEach((x,m)=>{x.disabled=true;if(NO[m].k===n.k)x.classList.add('right');});
+      const ok=o.k===n.k;if(!ok)b.classList.add('wrong');
+      $('nFb').className='fb show '+(ok?'good':'bad');$('nFb').innerHTML='<div class="bigf">'+(ok?'Correct!':'Not quite!')+'</div>'+NEXP[n.k];
+      $('nNext').disabled=false;if(ni===N.length-1){$('nLeg').hidden=false;$('nNext').textContent='Start again';}};
+    box.appendChild(b);});
+}
+$('nNext').onclick=()=>{if(ni===N.length-1){ni=0;$('nNext').textContent='Next notification';}else ni++;nDraw();};
+nDraw();
+
+/* 3 STREAKS */
+const ST=[['three years','for'],['2020','since'],['two weeks','for'],['Monday','since'],['a long time','for'],['I was ten','since'],['five months','for'],['September','since'],['ages','for'],['last summer','since']];
+let sel=null,placed=0;
+const ch=$('sChips');
+shuffle(ST).forEach(([t,b])=>{const c=document.createElement('button');c.className='chip';c.textContent=t;c.dataset.b=b;
+  c.onclick=()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');sel=c;$('sGap').textContent=t;};ch.appendChild(c);});
+document.querySelectorAll('.bin').forEach(bin=>bin.onclick=()=>{
+  if(!sel)return;const c=sel;
+  if(c.dataset.b===bin.dataset.b){const s=document.createElement('span');s.className='in';s.textContent=c.textContent;bin.appendChild(s);
+    $('sGap').textContent=bin.dataset.b+' '+c.textContent;c.remove();sel=null;placed++;
+    $('sFb').className='fb show good';$('sFb').innerHTML='<div class="bigf">Correct!</div>I'+H('\'ve')+' '+P('had')+' my phone <b>'+bin.dataset.b+' '+c.textContent+'</b>.'+(bin.dataset.b==='for'?' <span class="es">Duración: cuánto tiempo.</span>':' <span class="es">Punto de inicio: desde cuándo.</span>');
+    if(placed===ST.length)$('sFb').innerHTML+='<div class="bigf" style="margin-top:6px">All done! FOR = how long · SINCE = from when</div>';}
+  else{c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');$('sFb').className='fb show bad';$('sFb').innerHTML='<div class="bigf">Try the other box!</div><span class="es">¿Es un periodo (cuánto) o un punto de inicio (desde cuándo)?</span>';}
+});
+
+/* 4 DISCOVER */
+const DQ=[
+ {ex:'I '+H('\'ve')+' '+P('eaten')+' sushi. · She '+H('has')+' '+P('posted')+' a story. · We '+H('haven\'t')+' '+P('finished')+'.',
+  q:'Which verb do the <span class="h">blue</span> words come from?',es:'¿De qué verbo son las palabras azules?',o:['have','be','do'],a:0,
+  ex2:'have / has (he, she, it) + haven\'t / hasn\'t. Here it is a helper verb, it doesn\'t mean "tener".',es2:'Aquí have es auxiliar: equivale a "haber" (he comido, ha subido).'},
+ {ex:P('eaten')+' · '+P('been')+' · '+P('seen')+' · '+P('played')+' · '+P('bought'),
+  q:'And the <span class="p">green</span> words? Which form of the verb are they?',es:'¿Y las palabras verdes? ¿Qué forma del verbo son?',o:['past participle (3rd column)','past simple (2nd column)','-ing form'],a:0,
+  ex2:'The 3rd column of your irregular verbs list! Regular verbs: -ed.',es2:'¡La tercera columna de la lista de irregulares que ya os sabéis!'},
+ {ex:'I '+H('\'ve')+' '+P('been')+' to London. · You '+H('\'ve')+' '+P('lost')+' your keys.',
+  q:'Do we say WHEN it happened?',es:'¿Decimos CUÁNDO pasó?',o:['No, the time is not important','Yes, always (yesterday, last year…)','Only in the future'],a:0,
+  ex2:'We talk about experiences and results, not the exact time. With "yesterday" or "last year" → past simple.',es2:'Hablamos de experiencias y resultados, no del momento exacto.'},
+ {ex:'Spanish: "He comido sushi." · "Ha llegado tu pedido." · "Todavía no he terminado."',
+  q:'So… this tense is like Spanish…',es:'Entonces, este tiempo se parece al español…',o:['he comido / ha llegado','comí / llegó','comeré / llegará'],a:0,
+  ex2:'Very similar to "pretérito perfecto": he comido = I have eaten.',es2:'Muy parecido al pretérito perfecto compuesto.'}
+];
+let di=0;
+function dDraw(){
+  if(di===DQ.length){$('dBox').innerHTML=
+   '<div class="final"><h2>You\'ve just learned the PRESENT PERFECT!</h2>'+
+   '<div class="formula"><span>I / you / we / they</span><span class="fh">have</span><span>+</span><span class="fp">past participle</span></div>'+
+   '<div class="formula"><span>he / she / it</span><span class="fh">has</span><span>+</span><span class="fp">past participle</span></div>'+
+   '<div class="uses">'+
+   '<div class="use"><b>Experiences</b>Have you ever '+P('flown')+' in a plane? <span class="es">Experiencias</span></div>'+
+   '<div class="use"><b>just · already · yet</b>Your order has just '+P('arrived')+'. <span class="es">Cosas recientes o pendientes</span></div>'+
+   '<div class="use"><b>for · since</b>I\'ve '+P('had')+' my phone for two years. <span class="es">Desde hace / desde</span></div></div>'+
+   '<div class="navrow"><span class="count"></span><button class="btn ghost" id="dR">Start again</button></div></div>';$('dR').onclick=()=>{di=0;dDraw();};return;}
+  const d=DQ[di];
+  const order=shuffle(d.o.map((t,j)=>({t,j})));
+  $('dBox').innerHTML='<div class="dq"><h3>Clue '+(di+1)+' of '+DQ.length+'</h3><div class="ex">'+d.ex+'</div></div>'+
+   '<div class="qbox"><div class="qq">'+d.q+' <span class="es" style="display:block;font-size:1rem">'+d.es+'</span></div><div class="opts" id="dO"></div><div class="fb" id="dF"></div></div>'+
+   '<div class="navrow"><span class="count"></span><button class="btn" id="dN" disabled>'+(di===DQ.length-1?'Reveal the tense':'Next clue')+'</button></div>';
+  order.forEach(o=>{const b=document.createElement('button');b.className='opt';b.textContent=o.t;
+    b.onclick=()=>{$('dO').querySelectorAll('.opt').forEach((x,m)=>{x.disabled=true;if(order[m].j===d.a)x.classList.add('right');});
+      const ok=o.j===d.a;if(!ok)b.classList.add('wrong');
+      $('dF').className='fb show '+(ok?'good':'bad');$('dF').innerHTML='<div class="bigf">'+(ok?'Yes!':'Not quite!')+'</div>'+d.ex2+' <span class="es">'+d.es2+'</span>';$('dN').disabled=false;};
+    $('dO').appendChild(b);});
+  $('dN').onclick=()=>{di++;dDraw();};
+}
+dDraw();
+})();
+</script>
+
+</body></html>

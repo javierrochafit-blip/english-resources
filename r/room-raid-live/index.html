@@ -1,0 +1,477 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Room Raid Live</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+/* Layout: one-screen "live stream" overlay — top bar, big stage, squad scoreboard on the right, teacher controls at the bottom. Single dark look on purpose (projected in class). */
+:root{
+  --ink:#14112a;      /* page */
+  --panel:#1f1b3d;    /* cards */
+  --panel2:#2a2552;
+  --line:#3b3570;
+  --text:#f4f1ff;
+  --muted:#b3acd9;
+  --live:#ff4f6d;     /* LIVE / accent */
+  --gold:#ffd23f;     /* points */
+  --ok:#3fe0c5;       /* correct */
+  --no:#ff8a5c;       /* fake / wrong */
+  --display:"Bricolage Grotesque","Arial Black",system-ui,sans-serif;
+  --body:"Atkinson Hyperlegible",Verdana,Arial,sans-serif;
+  color-scheme:dark;
+}
+html,body{height:100%}
+body{background:var(--ink);color:var(--text);font-family:var(--body);font-size:16px;overflow-x:hidden}
+*{box-sizing:border-box}
+button{font-family:var(--body);cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.app{height:100%;display:grid;grid-template-columns:minmax(0,1fr) 270px;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;
+  padding-block:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+/* top bar */
+.bar{grid-column:1/-1;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.live{display:inline-flex;align-items:center;gap:8px;background:var(--live);color:#fff;font-family:var(--display);font-weight:800;letter-spacing:.08em;padding:4px 12px;border-radius:6px;font-size:15px}
+.live i{width:10px;height:10px;border-radius:50%;background:#fff;animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.25}}
+.show{font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.01em}
+.roundlbl{color:var(--muted);font-size:15px}
+.bar .sp{flex:1}
+.prog{display:flex;gap:4px}
+.prog span{width:16px;height:6px;border-radius:3px;background:var(--line)}
+.prog span.on{background:var(--gold)}
+.prog span.now{background:var(--live)}
+.mini{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 10px;font-size:14px}
+/* stage */
+.stage{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:auto;display:flex;flex-direction:column;min-width:0}
+.tbar{position:absolute;left:0;top:0;height:6px;background:var(--gold);width:0;transition:width 1s linear;border-radius:18px 0 0 0}
+.tnum{position:absolute;right:18px;top:14px;font-family:var(--display);font-weight:800;font-size:44px;color:var(--gold);font-variant-numeric:tabular-nums;line-height:1}
+.tnum.zero{color:var(--live);animation:pulse .5s 3}
+@keyframes pulse{50%{transform:scale(1.25)}}
+.inner{margin:auto;width:100%;max-width:1100px;padding:34px 40px;display:flex;flex-direction:column;gap:22px}
+.kicker{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+h1,h2{font-family:var(--display);font-weight:800;margin:0;text-wrap:balance;letter-spacing:-.02em;line-height:1.02}
+h1{font-size:clamp(44px,7vw,96px)}
+h2{font-size:clamp(30px,4.2vw,56px)}
+.big{font-size:clamp(28px,3.8vw,52px);font-weight:700;line-height:1.25;text-wrap:balance}
+.es{color:var(--muted);font-size:clamp(16px,1.6vw,21px)}
+.gap{display:inline-block;min-width:3.2em;border-bottom:5px solid var(--gold);color:var(--gold);text-align:center;padding:0 .15em}
+.gap.filled{border-color:var(--ok);color:var(--ok)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.opt{display:flex;align-items:center;gap:14px;background:var(--panel2);border:2px solid var(--line);border-radius:14px;padding:14px 18px;font-size:clamp(22px,2.6vw,36px);font-weight:700}
+.opt b{font-family:var(--display);width:1.6em;height:1.6em;border-radius:10px;display:grid;place-items:center;background:var(--ink);color:var(--gold);font-size:.8em;flex:none}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--panel2))}
+.opt.dim{opacity:.35}
+.reveal{border-left:6px solid var(--ok);background:var(--panel2);border-radius:0 12px 12px 0;padding:14px 20px;font-size:clamp(20px,2.3vw,30px);font-weight:700}
+.reveal .es{display:block;font-weight:400;margin-top:4px}
+.reveal.fake{border-color:var(--no)}
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tf div{border:3px solid var(--line);border-radius:16px;padding:18px;text-align:center;font-family:var(--display);font-weight:800;font-size:clamp(30px,4vw,60px)}
+.tf .t{color:var(--ok)} .tf .f{color:var(--no)}
+.tf .win.t{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,transparent)}
+.tf .win.f{border-color:var(--no);background:color-mix(in srgb,var(--no) 15%,transparent)}
+.tf .lose{opacity:.25}
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+.chip{background:var(--panel2);border:2px dashed var(--muted);border-radius:12px;padding:10px 18px;font-size:clamp(24px,3vw,42px);font-weight:700}
+.chip.q{border-style:solid;border-color:var(--gold);color:var(--gold)}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;font-size:17px;line-height:1.45}
+.card h3{margin:0;font-family:var(--display);font-size:22px;color:var(--gold)}
+.rules{display:flex;flex-direction:column;gap:10px;font-size:clamp(18px,2vw,24px)}
+.rules div{display:flex;gap:14px;align-items:baseline}
+.rules b{font-family:var(--display);color:var(--live);min-width:1.4em}
+.mission{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.pts{display:inline-flex;gap:8px;align-items:center;background:var(--gold);color:var(--ink);font-weight:700;border-radius:999px;padding:6px 14px;font-size:18px;align-self:flex-start}
+.room{width:100%;max-width:860px;align-self:center;border-radius:14px;overflow:hidden;border:2px solid var(--line);background:#231f45}
+.room svg{display:block;width:100%;height:auto}
+.hidebox{display:grid;place-items:center;aspect-ratio:800/460;max-width:860px;width:100%;align-self:center;border-radius:14px;border:2px dashed var(--line);font-family:var(--display);font-size:clamp(34px,5vw,70px);font-weight:800;color:var(--muted)}
+.hot{align-self:stretch;background:linear-gradient(135deg,var(--panel2),color-mix(in srgb,var(--live) 25%,var(--panel2)));border:2px solid var(--live);border-radius:18px;padding:28px 30px;font-size:clamp(32px,4.6vw,64px);font-weight:700;text-align:center;text-wrap:balance}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{background:var(--panel2);color:var(--text);border:2px solid var(--line);border-radius:12px;padding:10px 16px;font-size:17px;font-weight:700}
+.btn:hover{border-color:var(--muted)}
+.btn.main{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.btn.red{background:var(--live);border-color:var(--live);color:#fff}
+.btn.sel{border-color:var(--gold);color:var(--gold)}
+/* scoreboard */
+.board{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;overflow:auto;min-width:0}
+.board h4{margin:0;font-family:var(--display);font-size:18px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.team{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;background:var(--panel2);border:2px solid transparent;border-radius:12px;padding:8px 10px;transition:border-color .15s,transform .15s}
+.team.pick{border-color:var(--live);transform:scale(1.03)}
+.team.lead .tn::after{content:" ★";color:var(--gold)}
+.team input{background:transparent;border:0;color:var(--text);font-weight:700;font-size:16px;width:100%;min-width:0;padding:2px}
+.team .sc{font-family:var(--display);font-weight:800;font-size:30px;color:var(--gold);font-variant-numeric:tabular-nums;grid-row:1/3;grid-column:2;align-self:center}
+.team .pm{display:flex;gap:6px}
+.team .pm button{width:38px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--ink);color:var(--text);font-size:18px;font-weight:700}
+.team .pm button.plus{color:var(--ok)}
+.board .note{font-size:13px;color:var(--muted);line-height:1.4}
+/* controls */
+.ctrl{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ctrl .sp{flex:1}
+.keys{font-size:13px;color:var(--muted)}
+.final{display:flex;flex-direction:column;gap:10px}
+.final div{display:flex;justify-content:space-between;background:var(--panel2);border-radius:12px;padding:12px 18px;font-size:clamp(20px,2.4vw,32px);font-weight:700}
+.final div:first-child{border:2px solid var(--gold);color:var(--gold)}
+@media (max-width:820px){
+  .app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto;height:auto}
+  .stage{min-height:60vh}
+  .inner{padding:26px 18px}
+  .tnum{font-size:32px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="app">
+  <header class="bar">
+    <span class="live"><i></i>LIVE</span>
+    <span class="show">Room Raid Live</span>
+    <span class="roundlbl" id="roundlbl">1º ESO · Unit 2</span>
+    <span class="sp"></span>
+    <div class="prog" id="prog" aria-label="Rondas"></div>
+    <label class="roundlbl" for="tsel">Tiempo</label>
+    <select class="mini" id="tsel"><option value="15">15 s</option><option value="20">20 s</option><option value="30" selected>30 s</option><option value="45">45 s</option><option value="60">60 s</option></select>
+    <button class="mini" id="fs">Pantalla completa</button>
+  </header>
+
+  <main class="stage" id="stagebox">
+    <div class="tbar" id="tbar"></div>
+    <div class="tnum" id="tnum" hidden></div>
+    <div class="inner" id="stage"></div>
+  </main>
+
+  <aside class="board" aria-label="Marcador">
+    <h4>Squads</h4>
+    <div id="teams"></div>
+    <div class="row">
+      <button class="btn" id="addT">+ Equipo</button>
+      <button class="btn" id="delT">− Equipo</button>
+    </div>
+    <button class="btn red" id="pick">¿Quién responde?</button>
+    <button class="btn" id="reset">Poner marcador a 0</button>
+    <p class="note" id="resetNote">Haz clic en el nombre del equipo para cambiarlo. El marcador se guarda en este navegador.</p>
+  </aside>
+
+  <footer class="ctrl">
+    <button class="btn" id="prev">← Atrás</button>
+    <button class="btn main" id="rev">Mostrar respuesta</button>
+    <button class="btn" id="timer">▶ Temporizador</button>
+    <span class="sp"></span>
+    <span class="keys">Teclas: ← → pasar · Espacio respuesta · T tiempo · R equipo al azar</span>
+    <button class="btn main" id="next">Siguiente →</button>
+  </footer>
+</div>
+
+<template id="roomSvg">
+<svg viewBox="0 0 800 460" role="img" aria-label="Gamer bedroom">
+  <rect width="800" height="460" fill="#2b2656"/>
+  <polygon points="0,370 800,370 800,460 0,460" fill="#3c3170"/>
+  <line x1="0" y1="18" x2="800" y2="18" stroke="#ff4f6d" stroke-width="6"/>
+  <line x1="0" y1="18" x2="800" y2="18" stroke="#ff4f6d" stroke-width="18" opacity=".18"/>
+  <!-- window -->
+  <rect x="300" y="60" width="0" height="0" fill="none"/>
+  <!-- bookcase -->
+  <rect x="28" y="130" width="110" height="250" rx="6" fill="#7a5a3a"/>
+  <rect x="38" y="140" width="90" height="70" fill="#4d3824"/>
+  <rect x="38" y="220" width="90" height="70" fill="#4d3824"/>
+  <rect x="38" y="300" width="90" height="70" fill="#4d3824"/>
+  <rect x="44" y="160" width="12" height="50" fill="#3fe0c5"/><rect x="58" y="152" width="12" height="58" fill="#ffd23f"/><rect x="72" y="165" width="12" height="45" fill="#ff8a5c"/><rect x="88" y="158" width="14" height="52" fill="#9f8cff"/>
+  <rect x="46" y="240" width="14" height="50" fill="#ff4f6d"/><rect x="62" y="236" width="12" height="54" fill="#3fe0c5"/><rect x="96" y="250" width="24" height="40" rx="4" fill="#ffd23f"/>
+  <rect x="44" y="322" width="80" height="16" fill="#9f8cff"/><rect x="48" y="340" width="72" height="16" fill="#3fe0c5"/>
+  <!-- pictures -->
+  <rect x="180" y="70" width="70" height="56" rx="4" fill="#f4f1ff"/><rect x="186" y="76" width="58" height="44" fill="#3fe0c5"/><circle cx="230" cy="88" r="7" fill="#ffd23f"/><polygon points="186,120 210,94 232,120" fill="#1f6b5f"/>
+  <rect x="268" y="56" width="54" height="72" rx="4" fill="#f4f1ff"/><rect x="274" y="62" width="42" height="60" fill="#ff4f6d"/><circle cx="295" cy="84" r="11" fill="#14112a"/><rect x="284" y="98" width="22" height="20" fill="#14112a"/>
+  <rect x="340" y="76" width="66" height="52" rx="4" fill="#f4f1ff"/><rect x="346" y="82" width="54" height="40" fill="#ffd23f"/><path d="M352 112 L366 96 L380 108 L394 92" stroke="#14112a" stroke-width="4" fill="none"/>
+  <!-- bed -->
+  <rect x="160" y="250" width="22" height="135" rx="5" fill="#5a4a9a"/>
+  <rect x="170" y="300" width="250" height="60" rx="10" fill="#e9e4ff"/>
+  <rect x="235" y="292" width="185" height="70" rx="12" fill="#ff4f6d"/>
+  <rect x="186" y="282" width="60" height="26" rx="12" fill="#f4f1ff"/>
+  <rect x="170" y="358" width="250" height="20" rx="4" fill="#5a4a9a"/>
+  <rect x="176" y="376" width="12" height="16" fill="#5a4a9a"/><rect x="402" y="376" width="12" height="16" fill="#5a4a9a"/>
+  <!-- floor lamp -->
+  <rect x="446" y="170" width="6" height="215" fill="#cfc8f0"/>
+  <ellipse cx="449" cy="388" rx="22" ry="6" fill="#cfc8f0"/>
+  <polygon points="424,170 474,170 462,140 436,140" fill="#ffd23f"/>
+  <polygon points="424,170 474,170 520,330 380,330" fill="#ffd23f" opacity=".08"/>
+  <!-- mini fridge -->
+  <rect x="476" y="292" width="62" height="96" rx="8" fill="#e9e4ff"/>
+  <line x1="476" y1="324" x2="538" y2="324" stroke="#b3acd9" stroke-width="3"/>
+  <rect x="526" y="300" width="5" height="16" rx="2" fill="#7f78a8"/><rect x="526" y="334" width="5" height="24" rx="2" fill="#7f78a8"/>
+  <!-- TV -->
+  <rect x="566" y="96" width="196" height="116" rx="8" fill="#0b0a18"/>
+  <rect x="574" y="104" width="180" height="100" rx="3" fill="#3a2f8a"/>
+  <rect x="574" y="170" width="180" height="34" fill="#1f6b5f"/>
+  <rect x="600" y="148" width="18" height="22" fill="#ffd23f"/><rect x="690" y="130" width="34" height="40" fill="#ff8a5c"/>
+  <circle cx="640" cy="128" r="9" fill="#f4f1ff"/>
+  <!-- desk (table) -->
+  <rect x="556" y="262" width="220" height="16" rx="4" fill="#9f8cff"/>
+  <rect x="566" y="278" width="10" height="110" fill="#6d5fc0"/><rect x="756" y="278" width="10" height="110" fill="#6d5fc0"/>
+  <!-- desk lamp -->
+  <rect x="582" y="254" width="30" height="8" rx="3" fill="#cfc8f0"/>
+  <path d="M597 254 L590 222 L612 206" stroke="#cfc8f0" stroke-width="5" fill="none"/>
+  <polygon points="604,198 630,206 618,222" fill="#3fe0c5"/>
+  <!-- gaming chair -->
+  <rect x="640" y="200" width="70" height="120" rx="18" fill="#ff4f6d"/>
+  <rect x="656" y="214" width="38" height="70" rx="10" fill="#14112a"/>
+  <rect x="628" y="314" width="94" height="22" rx="8" fill="#ff4f6d"/>
+  <rect x="671" y="336" width="8" height="38" fill="#cfc8f0"/>
+  <path d="M640 384 L675 372 L710 384" stroke="#cfc8f0" stroke-width="6" fill="none"/>
+  <!-- rug -->
+  <ellipse cx="330" cy="420" rx="120" ry="20" fill="#5a4a9a"/>
+</svg>
+</template>
+
+<script>
+(function(){
+const DATA=[
+ {name:"Celeb Check",grammar:"am / is / are",type:"mc",
+  mission:["Lee la frase y elige A, B o C.","Escribid la letra en la mini pizarra. Arriba cuando el tiempo llegue a 0."],
+  pts:"+1 por respuesta correcta",
+  items:[
+   {q:"Ruth la Empoderada ___ from Cáceres.",es:"Ruth la Empoderada es de Cáceres.",o:["am","is","are"],a:1},
+   {q:"Ibai and TheGrefg ___ streamers.",es:"Ibai y TheGrefg son streamers.",o:["is","am","are"],a:2},
+   {q:"Lamine Yamal ___ from Spain.",es:"Lamine Yamal es de España.",o:["am","is","are"],a:1},
+   {q:"Metallica ___ a pop band. It's a rock band!",es:"Metallica no es un grupo de pop. ¡Es un grupo de rock!",o:["isn't","aren't","'m not"],a:0},
+   {q:"___ Quevedo from the Canary Islands?",es:"¿Quevedo es de Canarias?",o:["Am","Is","Are"],a:1},
+   {q:"My friends and I ___ in 1º ESO.",es:"Mis amigos y yo estamos en 1º ESO.",o:["is","am","are"],a:2},
+   {q:"I ___ not a robot!",es:"¡No soy un robot!",o:["am","is","are"],a:0},
+   {q:"Pikachu ___ blue. It's yellow!",es:"Pikachu no es azul. ¡Es amarillo!",o:["is","isn't","aren't"],a:1},
+   {q:"___ you a gamer?",es:"¿Eres gamer?",o:["Am","Is","Are"],a:2},
+   {q:"___ Minecraft your favourite game?",es:"¿Minecraft es tu juego favorito?",o:["Is","Are","Am"],a:0},
+   {q:"Mbappé and Vinícius ___ Spanish.",es:"Mbappé y Vinícius no son españoles.",o:["isn't","aren't","'m not"],a:1},
+   {q:"\"Are your AirPods in your bag?\" \"Yes, they ___.\"",es:"¿Tus AirPods están en tu mochila? Sí.",o:["is","are","am"],a:1}
+  ]},
+ {name:"True or Fake?",grammar:"isn't / aren't",type:"tf",
+  mission:["Lee la frase. ¿Es verdad (TRUE) o mentira (FAKE)?","Pulgar arriba = TRUE · pulgar abajo = FAKE.","Si es FAKE, decid la frase correcta con isn't / aren't."],
+  pts:"+1 acertar · +1 extra por la frase correcta",
+  items:[
+   {s:"Minecraft is a book.",t:false,fix:"Minecraft isn't a book. It's a video game.",es:"Minecraft no es un libro. Es un videojuego."},
+   {s:"Real Madrid and Barça are football teams.",t:true,fix:"Yes! They are football teams.",es:"Sí, son equipos de fútbol."},
+   {s:"Messi and Cristiano Ronaldo are Spanish.",t:false,fix:"They aren't Spanish. Messi is Argentinian and Ronaldo is Portuguese.",es:"No son españoles."},
+   {s:"Ruth la Empoderada is from Cáceres.",t:true,fix:"Yes! She's from Cáceres, like us!",es:"Sí, es de Cáceres."},
+   {s:"Ibai is a footballer.",t:false,fix:"Ibai isn't a footballer. He's a streamer.",es:"Ibai no es futbolista. Es streamer."},
+   {s:"AC/DC are from Spain.",t:false,fix:"They aren't from Spain. They're from Australia.",es:"No son de España. Son de Australia."},
+   {s:"Queen and Metallica are rock bands.",t:true,fix:"Yes! They are rock bands.",es:"Sí, son grupos de rock."},
+   {s:"Taylor Swift is a singer.",t:true,fix:"Yes! She is a singer.",es:"Sí, es cantante."},
+   {s:"WhatsApp is a TV channel.",t:false,fix:"WhatsApp isn't a TV channel. It's an app.",es:"WhatsApp no es un canal de tele. Es una app."},
+   {s:"The Simpsons are blue.",t:false,fix:"They aren't blue. They're yellow!",es:"No son azules. ¡Son amarillos!"},
+   {s:"We are in a maths class.",t:false,fix:"We aren't in a maths class. We're in an English class!",es:"No estamos en clase de mates. ¡Estamos en inglés!"}
+  ]},
+ {name:"Ask Me!",grammar:"Who · What · Where · How old · When",type:"order",
+  mission:["Ordenad las palabras para hacer la pregunta.","Escribidla en la mini pizarra.","Después, un/a alumno/a de otro equipo la responde."],
+  pts:"+1 pregunta bien ordenada · +1 si otro equipo la responde bien",
+  items:[
+   {w:["your","who","favourite","streamer","is"],a:"Who is your favourite streamer?",ans:"My favourite streamer is Ibai."},
+   {w:["band","favourite","'s","your","what"],a:"What's your favourite band?",ans:"It's AC/DC. They're amazing!"},
+   {w:["Ruth la Empoderada","from","is","where"],a:"Where is Ruth la Empoderada from?",ans:"She's from Cáceres."},
+   {w:["app","your","'s","favourite","what"],a:"What's your favourite app?",ans:"It's TikTok."},
+   {w:["AirPods","are","your","where"],a:"Where are your AirPods?",ans:"They're in my bag."},
+   {w:["brother","old","is","your","how"],a:"How old is your brother?",ans:"He's fifteen."},
+   {w:["birthday","when","your","is"],a:"When is your birthday?",ans:"It's in May."},
+   {w:["phone","is","where","your"],a:"Where is your phone?",ans:"It's on the table."}
+  ]},
+ {name:"Streamer House Tour",grammar:"there is / there are / any",type:"mc",
+  mission:["Estamos en la casa soñada de un streamer famoso.","Elige A, B o C para completar la frase.","¿Una cosa? → There is. ¿Varias? → There are."],
+  pts:"+1 por respuesta correcta",
+  items:[
+   {q:"___ a big TV in the living room.",es:"Hay una tele grande en el salón.",o:["There's","There are","There aren't"],a:0},
+   {q:"___ three fridges in the kitchen. Full of pizza!",es:"Hay tres neveras en la cocina.",o:["There is","There are","There isn't"],a:1},
+   {q:"___ two guitars in the games room. He loves rock!",es:"Hay dos guitarras en la sala de juegos. ¡Le encanta el rock!",o:["There is","There are","There isn't"],a:1},
+   {q:"___ any books. Zero!",es:"No hay libros.",o:["There isn't","There aren't","There are"],a:1},
+   {q:"___ a cooker in the kitchen. Nobody cooks!",es:"No hay cocina (fuego). ¡Nadie cocina!",o:["There isn't","There aren't","There are"],a:0},
+   {q:"___ two lamps next to the bed.",es:"Hay dos lámparas al lado de la cama.",o:["There is","There are","Is there"],a:1},
+   {q:"___ a shower in the bedroom?",es:"¿Hay una ducha en el dormitorio?",o:["Is there","Are there","There is"],a:0},
+   {q:"___ any chairs in the games room?",es:"¿Hay sillas en la sala de juegos?",o:["Is there","Are there","There are"],a:1},
+   {q:"\"Is there a sofa?\" \"Yes, ___.\"",es:"¿Hay un sofá? Sí.",o:["there is","there are","it is"],a:0}
+  ]},
+ {name:"Room Raid",grammar:"Is there…? Are there any…?",type:"memory",
+  mission:["Mirad la habitación gamer 20 segundos. ¡Memorizad todo!","Después la tapo y os pregunto.","Respuesta corta: Yes, there is. / No, there aren't…"],
+  pts:"+1 por respuesta corta correcta",
+  items:[
+   {q:"Is there a sofa?",a:"No, there isn't.",es:"¿Hay un sofá? No."},
+   {q:"Are there any pictures?",a:"Yes, there are. There are three pictures.",es:"¿Hay cuadros? Sí, tres."},
+   {q:"Is there a fridge?",a:"Yes, there is. It's small!",es:"¿Hay una nevera? Sí, pequeña."},
+   {q:"How many lamps are there?",a:"There are two lamps.",es:"¿Cuántas lámparas hay? Dos."},
+   {q:"Is there a shower?",a:"No, there isn't.",es:"¿Hay una ducha? No."},
+   {q:"Is there a bookcase?",a:"Yes, there is.",es:"¿Hay una estantería? Sí."},
+   {q:"Are there any chairs?",a:"Yes, there's one chair. It's red!",es:"¿Hay sillas? Sí, una roja."}
+  ]},
+ {name:"Hot Seat",grammar:"Todo junto",type:"hot",
+  mission:["Sale una persona de cada equipo a la «silla caliente».","Pulsa «Nueva pregunta»: tiene el tiempo del temporizador para responder con una frase completa.","Su equipo puede ayudar con gestos, ¡pero sin hablar!"],
+  pts:"+1 por frase completa y correcta",
+  items:[{}],
+  bank:["Who is your favourite streamer?","Who is your favourite band?","Who is your favourite influencer?","Is Ruth la Empoderada from Cáceres?","Are you a fan of rock music?","Where are you from?","How old are you?","What's your favourite game?","Who is your favourite singer?","Is there a TV in your bedroom?","Are there any pictures in your bedroom?","Is your bedroom big or small?","What's your favourite app?","Are you a gamer?","Is there a sofa in your living room?","When is your birthday?","Who is your best friend?","How many bedrooms are there in your house?","Is your phone in your bag?","Are your friends in this class?","What's your favourite room in your house?"]}
+];
+const LET=["A","B","C","D"];
+/* build slide list */
+const S=[{k:"start"}];
+DATA.forEach((r,ri)=>{
+  S.push({k:"intro",r:ri});
+  if(r.type==="memory") S.push({k:"look",r:ri});
+  r.items.forEach((it,ii)=>S.push({k:r.type,r:ri,i:ii}));
+  if(r.type==="memory") S.push({k:"check",r:ri});
+});
+S.push({k:"end"});
+
+let idx=0,revealed=false,hotQ=null,hotUsed=[];
+const $=id=>document.getElementById(id);
+const stage=$("stage");
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let teams=store.get("rrl-teams",null)||["Squad 1","Squad 2","Squad 3","Squad 4","Squad 5"].map(n=>({n,s:0}));
+function saveT(){store.set("rrl-teams",teams)}
+function esc(t){return String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+
+function renderTeams(){
+  const max=Math.max(...teams.map(t=>t.s));
+  $("teams").innerHTML=teams.map((t,i)=>`<div class="team${t.s===max&&max>0?" lead":""}" data-i="${i}">
+    <input id="tn${i}" class="tn" value="${esc(t.n)}" aria-label="Nombre del equipo ${i+1}">
+    <span class="sc">${t.s}</span>
+    <span class="pm"><button class="plus" data-d="1" aria-label="Sumar punto">+1</button><button data-d="-1" aria-label="Restar punto">−1</button></span></div>`).join("");
+  $("teams").style.display="flex";$("teams").style.flexDirection="column";$("teams").style.gap="8px";
+}
+$("teams").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const i=+b.closest(".team").dataset.i;teams[i].s+= +b.dataset.d;saveT();renderTeams();});
+$("teams").addEventListener("input",e=>{if(e.target.matches("input")){const i=+e.target.closest(".team").dataset.i;teams[i].n=e.target.value;saveT();}});
+$("addT").onclick=()=>{if(teams.length<8){teams.push({n:"Squad "+(teams.length+1),s:0});saveT();renderTeams();}};
+$("delT").onclick=()=>{if(teams.length>2){teams.pop();saveT();renderTeams();}};
+let resetArm=false;
+$("reset").onclick=()=>{if(!resetArm){resetArm=true;$("reset").textContent="¿Seguro? Pulsa otra vez";setTimeout(()=>{resetArm=false;$("reset").textContent="Poner marcador a 0"},3000);return;}
+  teams.forEach(t=>t.s=0);saveT();renderTeams();resetArm=false;$("reset").textContent="Poner marcador a 0";};
+
+/* random team */
+let spinning=false;
+function pickTeam(){
+  if(spinning)return;spinning=true;
+  const els=[...document.querySelectorAll(".team")];let n=0;const total=14+Math.floor(Math.random()*els.length);
+  const step=()=>{els.forEach(e=>e.classList.remove("pick"));els[n%els.length].classList.add("pick");n++;
+    if(n<=total)setTimeout(step,60+n*12);else{spinning=false;beep(660,.15);}};
+  step();
+}
+$("pick").onclick=pickTeam;
+
+/* audio */
+let ac=null;
+function beep(f,d){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.type="square";g.gain.value=.06;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d);}catch(e){}}
+
+/* timer */
+let tLeft=0,tTot=0,tInt=null;
+function stopTimer(){clearInterval(tInt);tInt=null;$("timer").textContent="▶ Temporizador";}
+function startTimer(sec){
+  stopTimer();tTot=sec||+$("tsel").value;tLeft=tTot;
+  const tn=$("tnum"),tb=$("tbar");tn.hidden=false;tn.classList.remove("zero");tn.textContent=tLeft;
+  tb.style.transition="none";tb.style.width="100%";requestAnimationFrame(()=>{tb.style.transition="width 1s linear";});
+  $("timer").textContent="■ Parar";
+  tInt=setInterval(()=>{tLeft--;tn.textContent=Math.max(tLeft,0);tb.style.width=(Math.max(tLeft,0)/tTot*100)+"%";
+    if(tLeft<=3&&tLeft>0)beep(520,.08);
+    if(tLeft<=0){stopTimer();tn.classList.add("zero");tn.textContent="0";beep(880,.45);
+      if(S[idx].k==="look"){revealed=true;render();}}
+  },1000);
+}
+function clearTimer(){stopTimer();$("tnum").hidden=true;$("tbar").style.width="0";}
+$("timer").onclick=()=>{if(tInt){clearTimer();}else startTimer();};
+
+/* rendering */
+function gapText(q,ans,show){
+  return esc(q).replace("___",`<span class="gap${show?" filled":""}">${show?esc(ans):"?"}</span>`);
+}
+function roomHTML(){return `<div class="room">${$("roomSvg").innerHTML}</div>`;}
+function render(){
+  const s=S[idx];const r=DATA[s.r];
+  $("roundlbl").textContent=r?`Ronda ${s.r+1} · ${r.name} · ${r.grammar}`:"1º ESO · Unit 2 · present simple be + there is / there are";
+  $("prog").innerHTML=DATA.map((_,i)=>`<span class="${s.r===i?"now":(s.k==="end"||(r&&i<s.r))?"on":""}"></span>`).join("");
+  const revBtn=$("rev");revBtn.disabled=false;revBtn.style.visibility="visible";
+  let h="";
+  if(s.k==="start"){
+    revBtn.style.visibility="hidden";
+    h=`<span class="kicker">1º ESO · Unit 2 · My place</span>
+    <h1>Room Raid Live</h1>
+    <p class="es">6 rondas · present simple <b>be</b>, preguntas con <b>Who / What / Where…</b> y <b>there is / there are / any</b></p>
+    <div class="howto">
+      <div class="card"><h3>Antes de empezar</h3>Equipos de 4 (los de la derecha). Cada equipo: <b>1 mini pizarra</b> (o folio plastificado) y <b>1 rotulador</b>.</div>
+      <div class="card"><h3>Roles que rotan</h3><b>Writer</b> escribe · <b>Speaker</b> habla · <b>Captain</b> vigila el volumen. Cambian en cada ronda.</div>
+      <div class="card"><h3>Ritmo</h3>Pregunta → temporizador → <b>todos levantan a la vez</b> al llegar a 0 → muestras la respuesta → puntos.</div>
+    </div>
+    <div class="card"><h3>Stream rules</h3><div class="rules">
+      <div><b>1</b><span>Hablamos en susurros dentro del equipo.</span></div>
+      <div><b>2</b><span>La pizarra se levanta solo cuando el tiempo llega a 0.</span></div>
+      <div><b>3</b><span>Solo habla el Speaker del equipo elegido.</span></div>
+      <div><b>4</b><span>Si un equipo grita o se chiva: −1 punto.</span></div>
+    </div></div>`;
+  }
+  else if(s.k==="intro"){
+    revBtn.style.visibility="hidden";
+    h=`<span class="kicker">Ronda ${s.r+1} de ${DATA.length}</span><h1>${esc(r.name)}</h1>
+    <p class="big" style="color:var(--gold)">${esc(r.grammar)}</p>
+    <div class="mission">${r.mission.map((m,i)=>`<div class="card"><h3>${i+1}</h3>${esc(m)}</div>`).join("")}</div>
+    <span class="pts">★ ${esc(r.pts)}</span>`;
+  }
+  else if(s.k==="mc"){
+    const it=r.items[s.i];
+    h=`<span class="kicker">${esc(r.name)} · ${s.i+1}/${r.items.length}</span>
+    <p class="big">${gapText(it.q,it.o[it.a],revealed)}</p>
+    <div class="opts">${it.o.map((o,i)=>`<div class="opt${revealed?(i===it.a?" right":" dim"):""}"><b>${LET[i]}</b>${esc(o)}</div>`).join("")}</div>
+    ${revealed?`<div class="reveal">${LET[it.a]} · ${esc(it.o[it.a])}<span class="es">${esc(it.es)}</span></div>`:""}`;
+  }
+  else if(s.k==="tf"){
+    const it=r.items[s.i];
+    h=`<span class="kicker">${esc(r.name)} · ${s.i+1}/${r.items.length}</span>
+    <p class="big">${esc(it.s)}</p>
+    <div class="tf"><div class="t ${revealed?(it.t?"win":"lose"):""}">TRUE</div><div class="f ${revealed?(!it.t?"win":"lose"):""}">FAKE</div></div>
+    ${revealed?`<div class="reveal${it.t?"":" fake"}">${esc(it.fix)}<span class="es">${esc(it.es)}</span></div>`:""}`;
+  }
+  else if(s.k==="order"){
+    const it=r.items[s.i];
+    h=`<span class="kicker">${esc(r.name)} · ${s.i+1}/${r.items.length}</span>
+    <div class="chips">${it.w.map(w=>`<span class="chip">${esc(w)}</span>`).join("")}<span class="chip q">?</span></div>
+    ${revealed?`<div class="reveal">${esc(it.a)}<span class="es">Posible respuesta: ${esc(it.ans)}</span></div>`:`<p class="es">Empieza por la palabra de pregunta: Who, What, Where, How old, When…</p>`}`;
+  }
+  else if(s.k==="look"){
+    revBtn.textContent="Tapar habitación";
+    h=`<span class="kicker">${esc(r.name)} · Memoriza</span>
+    ${revealed?`<div class="hidebox">¿Qué había?</div>`:roomHTML()}
+    <div class="row"><button class="btn main" id="look20">▶ 20 segundos para memorizar</button><span class="es">Cuando acabe el tiempo, la habitación se tapa sola.</span></div>`;
+  }
+  else if(s.k==="memory"){
+    const it=r.items[s.i];
+    h=`<span class="kicker">${esc(r.name)} · ${s.i+1}/${r.items.length}</span>
+    <div class="hidebox" style="font-size:clamp(30px,4vw,56px)">${esc(it.q)}</div>
+    ${revealed?`<div class="reveal">${esc(it.a)}<span class="es">${esc(it.es)}</span></div>`:`<p class="es">Escribid la respuesta corta en la pizarra: Yes, there is. / No, there isn't. / Yes, there are. / No, there aren't.</p>`}`;
+  }
+  else if(s.k==="check"){
+    revBtn.style.visibility="hidden";
+    h=`<span class="kicker">${esc(r.name)} · Comprobamos</span><h2>¿Teníais buena memoria?</h2>${roomHTML()}`;
+  }
+  else if(s.k==="hot"){
+    revBtn.style.visibility="hidden";
+    h=`<span class="kicker">Hot Seat · una persona de cada equipo</span>
+    <div class="hot">${hotQ?esc(hotQ):"Pulsa «Nueva pregunta»"}</div>
+    <div class="row"><button class="btn main" id="newQ">Nueva pregunta + tiempo</button><button class="btn red" id="pick2">Elegir equipo al azar</button>
+    <span class="es">${hotUsed.length}/${r.bank.length} preguntas usadas</span></div>`;
+  }
+  else if(s.k==="end"){
+    revBtn.style.visibility="hidden";
+    const sorted=[...teams].sort((a,b)=>b.s-a.s);
+    h=`<span class="kicker">Final del directo</span><h1>Thanks for watching!</h1>
+    <div class="final">${sorted.map((t,i)=>`<div><span>${i+1}. ${esc(t.n)}</span><span>${t.s}</span></div>`).join("")}</div>`;
+  }
+  if(!["look"].includes(s.k)) revBtn.textContent=revealed?"Ocultar respuesta":"Mostrar respuesta";
+  stage.innerHTML=h;
+  const l20=$("look20");if(l20)l20.onclick=()=>{revealed=false;render();startTimer(20);};
+  const nq=$("newQ");if(nq)nq.onclick=()=>{const b=r.bank;let pool=b.filter(q=>!hotUsed.includes(q));if(!pool.length){hotUsed=[];pool=b.slice();}
+    hotQ=pool[Math.floor(Math.random()*pool.length)];hotUsed.push(hotQ);render();startTimer();};
+  const p2=$("pick2");if(p2)p2.onclick=pickTeam;
+  $("prev").disabled=idx===0;$("next").disabled=idx===S.length-1;
+  document.getElementById("stagebox").scrollTop=0;
+}
+function go(d){const n=idx+d;if(n<0||n>=S.length)return;idx=n;revealed=false;clearTimer();render();store.set("rrl-idx",idx);}
+$("next").onclick=()=>go(1);$("prev").onclick=()=>go(-1);
+$("rev").onclick=()=>{revealed=!revealed;if(revealed)clearTimer();render();};
+$("fs").onclick=()=>{try{if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});else document.exitFullscreen();}catch(e){}};
+document.addEventListener("keydown",e=>{if(e.target.matches("input,select"))return;
+  if(e.key==="ArrowRight")go(1);else if(e.key==="ArrowLeft")go(-1);
+  else if(e.key===" "){e.preventDefault();$("rev").click();}
+  else if(e.key==="t"||e.key==="T")$("timer").click();
+  else if(e.key==="r"||e.key==="R")pickTeam();});
+idx=Math.min(store.get("rrl-idx",0),S.length-1);
+renderTeams();render();
+})();
+</script>
+
+</body></html>

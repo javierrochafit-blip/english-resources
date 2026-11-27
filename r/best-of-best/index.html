@@ -1,0 +1,298 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Best of Best</title>
+<style>
+/* Layout: one big duel stage for the projector, a quiet teacher toolbar above, sentence help and bracket history below. */
+:root{
+  --bg:#F4F5FA; --surface:#FFFFFF; --ink:#17142B; --muted:#5C5878; --line:#DAD8E8;
+  --pink:#FF6FC2; --lime:#C6E36A; --cyan:#8FE6F0; --yellow:#FFD96B; --lilac:#B9A0F2; --coral:#FF6B86;
+  --on-bright:#17142B; --accent:#6B3FD4; --accent-ink:#FFFFFF;
+  --display:'Bricolage Grotesque','Arial Black',system-ui,sans-serif;
+  --body:'Figtree',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#13111F; --surface:#1E1B31; --ink:#F3F1FF; --muted:#A9A4C9; --line:#35304F;
+    --accent:#B9A0F2; --accent-ink:#17142B; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#13111F; --surface:#1E1B31; --ink:#F3F1FF; --muted:#A9A4C9; --line:#35304F;
+  --accent:#B9A0F2; --accent-ink:#17142B; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.45;padding-inline:max(16px,3vw);padding-block:20px 56px;margin:0}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;line-height:1.05}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.top h1{font-size:clamp(1.6rem,3.6vw,2.3rem);font-weight:800;letter-spacing:-0.01em}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tools label{font-size:.85rem;color:var(--muted);display:flex;align-items:center;gap:6px}
+select,.btn{background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;color:var(--ink);font-size:.9rem;font-weight:600}
+.btn:hover,select:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn[disabled]{opacity:.4;cursor:default}
+
+.cats{display:flex;flex-wrap:wrap;gap:8px}
+.cat{background:var(--surface);border:1.5px solid var(--line);border-radius:100px;padding:7px 14px;font-size:.88rem;font-weight:700;color:var(--ink)}
+.cat[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cat:hover{border-color:var(--accent)}
+
+.stage{display:flex;flex-direction:column;gap:16px}
+.stagehead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px}
+.cattitle{font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,4vw,2.6rem)}
+.roundtag{font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.duel{display:grid;grid-template-columns:1fr auto 1fr;gap:clamp(8px,2vw,24px);align-items:stretch}
+.opt{border:none;border-radius:28px;min-height:clamp(150px,30vh,300px);padding:20px;display:flex;align-items:center;justify-content:center;text-align:center;
+  font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,4.6vw,3.6rem);line-height:1.02;color:var(--on-bright);overflow-wrap:anywhere;
+  transition:transform .15s ease, box-shadow .15s ease}
+.opt:hover{transform:translateY(-3px) scale(1.01);box-shadow:0 8px 0 rgba(0,0,0,.18)}
+.opt:active{transform:translateY(1px)}
+.opt.a{background:var(--pink)} .opt.b{background:var(--lime)}
+.vs{align-self:center;font-family:var(--display);font-weight:800;font-size:clamp(1rem,2.4vw,1.6rem);color:var(--muted)}
+.hint{color:var(--muted);font-size:.85rem;text-align:center}
+@media (max-width:640px){
+  .duel{grid-template-columns:1fr}
+  .vs{text-align:center}
+}
+
+.champ{border-radius:32px;background:var(--yellow);color:var(--on-bright);padding:clamp(24px,5vw,56px);display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.champ .lab{font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:.85rem}
+.champ .name{font-family:var(--display);font-weight:800;font-size:clamp(2.4rem,8vw,6rem);line-height:1}
+.champ .sub{font-weight:600}
+
+.grid2{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}
+@media (max-width:860px){.grid2{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:18px 20px;min-width:0}
+.panel h2{font-size:1.15rem;margin-bottom:10px}
+.frames{display:flex;flex-direction:column;gap:8px}
+.frame{background:var(--bg);border-radius:10px;padding:10px 12px;font-weight:700}
+.frame small{display:block;color:var(--muted);font-weight:500;font-size:.8rem;margin-top:2px}
+.frame.on{outline:2.5px solid var(--accent)}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.bank span{border:1.5px solid var(--line);border-radius:100px;padding:4px 11px;font-size:.86rem;font-weight:600}
+.bank-title{margin-top:12px;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
+
+.hist{display:flex;gap:14px;overflow-x:auto;padding-bottom:6px}
+.col{display:flex;flex-direction:column;gap:6px;min-width:150px}
+.col h3{font-size:.78rem;font-family:var(--body);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.chip{border:1.5px solid var(--line);border-radius:8px;padding:5px 9px;font-size:.84rem;font-weight:600;background:var(--bg);color:var(--muted)}
+.chip.win{background:var(--cyan);border-color:var(--cyan);color:var(--on-bright);font-weight:800}
+.chip.live{border-color:var(--accent);color:var(--ink)}
+.hof{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.hof span{background:var(--yellow);color:var(--on-bright);border-radius:100px;padding:5px 12px;font-weight:700;font-size:.86rem}
+.hof span em{font-style:normal;opacity:.65;font-weight:600}
+@media (prefers-reduced-motion:reduce){.opt{transition:none}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@500;600;700&display=swap">
+
+<div class="wrap">
+  <div class="top">
+    <h1>Best of Best</h1>
+    <div class="tools">
+      <label for="mode">Modo
+        <select id="mode">
+          <option value="16" selected>Completo · las 16 opciones</option>
+          <option value="8">Rápido · 8 al azar</option>
+          <option value="4">Express · 4 al azar</option>
+        </select>
+      </label>
+      <label for="shuffle"><input type="checkbox" id="shuffle" checked> Mezclar</label>
+      <button class="btn" id="undo" disabled>Deshacer</button>
+      <button class="btn primary" id="restart">Empezar de nuevo</button>
+    </div>
+  </div>
+
+  <div class="cats" id="cats" role="group" aria-label="Category"></div>
+
+  <section class="stage" aria-live="polite">
+    <div class="stagehead">
+      <div class="cattitle" id="cattitle"></div>
+      <div class="roundtag" id="roundtag"></div>
+    </div>
+    <div id="arena"></div>
+    <div class="hint" id="hint">Click the winner · Haz clic en el ganador · Teclas: ← izquierda, → derecha</div>
+  </section>
+
+  <div class="grid2">
+    <section class="panel" aria-labelledby="fh">
+      <h2 id="fh">Say it in English</h2>
+      <div class="frames" id="frames">
+        <div class="frame" data-f="comp">A is better than B because it's more / -er …<small>A es mejor que B porque es más …</small></div>
+        <div class="frame" data-f="comp">A is more … than B. · B is less … than A.<small>A es más … que B. · B es menos … que A.</small></div>
+        <div class="frame" data-f="comp">B is not as … as A.<small>B no es tan … como A.</small></div>
+        <div class="frame" data-f="sup">For me, A is the best / the most … of all.<small>Para mí, A es el mejor / el más … de todos.</small></div>
+      </div>
+      <div class="bank-title">Adjectives</div>
+      <div class="bank" id="bank"></div>
+    </section>
+    <section class="panel" aria-labelledby="ch" style="grid-column:1/-1">
+      <h2 id="ch">All contestants</h2>
+      <div class="bank" id="all"></div>
+    </section>
+    <section class="panel" aria-labelledby="bh">
+      <h2 id="bh">Bracket</h2>
+      <div class="hist" id="hist"></div>
+      <div class="bank-title">Hall of Fame</div>
+      <div class="hof" id="hof"></div>
+    </section>
+  </div>
+</div>
+
+<script>
+const DATA = {
+  "Dessert": ["Brownie","Ice-cream","Vanilla cake","Macarons","Lemon pie","Cinnamon rolls","Churros","Cookies","Cheesecake","Yoghurt","Pudding","Doughnuts","Cupcakes","Pancakes","Waffles","Mousse"],
+  "App": ["Spotify","SoundCloud","TikTok","Instagram","Snapchat","Twitch","YouTube","Netflix","WhatsApp","Telegram","Twitter","Wattpad","BeReal","VSCO","iVoox","Storytel"],
+  "Game": ["Ludo","Poker","Chess","Checkers","Scrabble","Scattergories","Trivia","Jenga","Monopoly","Hedbanz","Uno","Guess Who","Domino","Bingo","Clue","Twister"],
+  "Console game": ["Mario Kart","Zelda","Pokémon","EA Sports FC","Super Smash Bros","Animal Crossing","Splatoon","Super Mario Odyssey","Fall Guys","Rocket League","Hogwarts Legacy","Spider-Man","Minecraft","Just Dance","Kirby","Crash Bandicoot"],
+  "Computer game": ["Fortnite","League of Legends","Valorant","Roblox","The Sims 4","Overwatch 2","Apex Legends","Dota 2","Terraria","Stardew Valley","Portal 2","Team Fortress 2","Hollow Knight","Undertale","Cuphead","Lethal Company"],
+  "Mobile game": ["Brawl Stars","Clash Royale","Clash of Clans","Subway Surfers","Candy Crush","Pokémon GO","Among Us","Free Fire","Genshin Impact","Geometry Dash","Stumble Guys","Block Blast","Mobile Legends","Plants vs. Zombies","Temple Run","Crossy Road"],
+  "YouTuber / streamer": ["Ibai","AuronPlay","IlloJuan","TheGrefg","Rubius","Vegetta777","Willyrex","DjMaRiiO","Spreen","Mikecrack","Luzu","MrBeast","IShowSpeed","Kai Cenat","PewDiePie","Quackity"],
+  "Sport": ["Baseball","Rugby","Basketball","Volleyball","Tennis","Paddle","Football","Cycling","Dancing","Hockey","Skating","Golf","Running","Swimming","Karate","Horse riding"],
+  "Food": ["Soup","Hamburger","Salad","Macaroni","Pizza","Paella","Hot dog","Veggies","Fish & chips","Chicken","Nachos","Sushi","Spaghetti","Kebab","Sandwich","Stew"],
+  "Drink": ["Water","Juice","Cola","Soda","Lemonade","Smoothie","Hot cocoa","Cocktail","Coffee","Tea","Frappé","Milkshake","Coconut water","Soy milk","Milk","Kombucha"],
+  "Disney movie": ["Ratatouille","Up","Aladdin","Lilo & Stitch","Encanto","Soul","Cars","Moana","Finding Nemo","The Lion King","Onward","Frozen","Toy Story","Coco","Zootopia","Brave"],
+  "Pet": ["Dog","Rabbit","Guinea pig","Horse","Parakeet","Mouse","Ferret","Squirrel","Goldfish","Turtle","Cat","Parrot","Iguana","Snake","Frog","Hamster"],
+  "Hobby": ["Painting","Drawing","Playing music","Listening to music","Dancing","Singing","Board games","Videogames","Baking","Gardening","Reading","Writing","Puzzles","Pottery","Cinema","Photography"],
+  "Subject": ["French","English","Literature","Drama","Maths","Chemistry","P.E.","Geography","History","Latin","Art","Physics","Music","ICT","Philosophy","Biology"],
+  "Device": ["Printer","Flash drive","Calculator","Air conditioner","Camera","AirPods","Cell phone","Tablet","Loudspeaker","GPS","Activity watch","Television","PlayStation","Drone","Laptop","Computer"],
+  "Transport": ["Motorbike","Bike","Car","Scooter","Bus","Tram","Airplane","Helicopter","Ferry","Motorboat","Cruise ship","Hot-air balloon","Yacht","Jeep","Underground","Taxi"],
+  "Place": ["Park","Shopping mall","Restaurant","Cinema","School","Library","Museum","Bowling alley","Arcade","Supermarket","Bakery","Pool","Square","Aquarium","Zoo","Stadium"],
+  "City": ["Rome","Paris","Dublin","London","Madrid","Lisbon","Berlin","Copenhagen","Tokyo","Beijing","Buenos Aires","Caracas","Rabat","Ankara","New York","Ottawa"],
+  "Film genre": ["Comedy","Drama","Rom-com","Romance","Animated","Adventure","Historical","Musical","Horror","Slasher","Mystery","Fantasy","Sci-fi","Action","Western","Documentary"],
+  "Object at home": ["Sofa","Bed","Ceiling fan","Heater","Bathtub","Shower","Washing machine","Dishwasher","Armchair","Chair","Mirror","Shelf","Microwave oven","Oven","Fridge","Freezer"],
+  "Series": ["Stranger Things","Squid Game","Money Heist","The Umbrella Academy","Wednesday","Sex Education","Prison Break","Breaking Bad","Elite","Black Mirror","Heartstopper","Atypical","Game of Thrones","Euphoria","House of the Dragon","Riverdale"]
+};
+const BANK = ["cheap","famous","creative","competitive","entertaining","expensive","tasty","healthy","fun","boring","popular","addictive","useful","useless","relaxing","exciting","big","small","fast","slow","good","bad","funny","cool"];
+const ROUNDS = {16:"Round of 16",8:"Quarter final",4:"Semifinal",2:"Final"};
+
+const $ = id => document.getElementById(id);
+let cat = "Dessert", state = null, hist = [];
+let hof = [];
+try { hof = JSON.parse(localStorage.getItem("bob-hof")||"[]"); } catch(e){ hof = []; }
+
+function nice(c){ return /^YouTuber/.test(c) ? c : c.toLowerCase(); }
+function shuffled(a){ const b=a.slice(); for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [b[i],b[j]]=[b[j],b[i]];} return b; }
+
+function start(){
+  const n = +$("mode").value;
+  let pool = DATA[cat].slice();
+  if (n < 16) pool = shuffled(pool).slice(0,n);
+  else if ($("shuffle").checked) pool = shuffled(pool);
+  state = { rounds:[pool], winners:[], idx:0, done:false };
+  hist = [];
+  render();
+}
+function cur(){ const r = state.rounds[state.rounds.length-1]; return [r[state.idx*2], r[state.idx*2+1]]; }
+
+function pick(side){
+  if (!state || state.done) return;
+  hist.push(JSON.stringify(state));
+  const [a,b] = cur();
+  state.winners.push(side===0?a:b);
+  state.idx++;
+  const r = state.rounds[state.rounds.length-1];
+  if (state.idx*2 >= r.length){
+    if (state.winners.length === 1){
+      state.done = true;
+      hof.push({cat, name:state.winners[0]});
+      hof = hof.slice(-12);
+      try { localStorage.setItem("bob-hof", JSON.stringify(hof)); } catch(e){}
+    } else {
+      state.rounds.push(state.winners); state.winners=[]; state.idx=0;
+    }
+  }
+  render();
+}
+function undo(){
+  if (!hist.length) return;
+  const wasDone = state.done;
+  state = JSON.parse(hist.pop());
+  if (wasDone){ hof.pop(); try{ localStorage.setItem("bob-hof", JSON.stringify(hof)); }catch(e){} }
+  render();
+}
+
+function render(){
+  $("cattitle").textContent = "The best " + nice(cat);
+  document.querySelectorAll(".cat").forEach(b=>b.setAttribute("aria-pressed", b.dataset.c===cat));
+  $("undo").disabled = !hist.length;
+  const arena = $("arena");
+  arena.textContent = "";
+  const r = state.rounds[state.rounds.length-1];
+  const size = state.done ? 1 : r.length;
+
+  if (state.done){
+    $("roundtag").textContent = "Champion";
+    $("hint").textContent = "Leave it on screen for a moment · Dejadlo en pantalla un momento";
+    const c = document.createElement("div"); c.className="champ";
+    c.innerHTML = '<div class="lab">The best of best</div><div class="name"></div><div class="sub"></div>';
+    c.querySelector(".name").textContent = state.winners[0];
+    c.querySelector(".sub").textContent = "Winner of The best " + nice(cat);
+    arena.appendChild(c);
+  } else {
+    const total = r.length/2;
+    $("roundtag").textContent = ROUNDS[r.length] + " · duel " + (state.idx+1) + " of " + total;
+    $("hint").textContent = "Click the winner · Haz clic en el ganador · Teclas: ← izquierda, → derecha";
+    const [a,b] = cur();
+    const d = document.createElement("div"); d.className="duel";
+    const A = document.createElement("button"); A.className="opt a"; A.textContent=a; A.onclick=()=>pick(0);
+    const V = document.createElement("div"); V.className="vs"; V.textContent="VS";
+    const B = document.createElement("button"); B.className="opt b"; B.textContent=b; B.onclick=()=>pick(1);
+    d.append(A,V,B); arena.appendChild(d);
+  }
+  // sentence frame highlight: superlative frame in the final
+  const isFinal = state.done || r.length===2;
+  document.querySelectorAll(".frame").forEach(f=> f.classList.toggle("on", f.dataset.f === (isFinal?"sup":"comp")));
+  const all=$("all"); all.textContent=""; DATA[cat].forEach(n=>{const s=document.createElement("span"); s.textContent=n; all.appendChild(s);});
+  renderHist();
+}
+
+function renderHist(){
+  const h = $("hist"); h.textContent="";
+  state.rounds.forEach((r,ri)=>{
+    const isCurrent = ri===state.rounds.length-1 && !state.done;
+    const col = document.createElement("div"); col.className="col";
+    const t = document.createElement("h3"); t.textContent = ROUNDS[r.length]; col.appendChild(t);
+    const next = state.rounds[ri+1] || (ri===state.rounds.length-1 ? state.winners : []);
+    r.forEach((name,i)=>{
+      const c = document.createElement("div"); c.className="chip"; c.textContent=name;
+      const advanced = next.includes(name) || (state.done && ri===state.rounds.length-1 && state.winners[0]===name);
+      if (advanced) c.classList.add("win");
+      else if (isCurrent && Math.floor(i/2)===state.idx) c.classList.add("live");
+      col.appendChild(c);
+    });
+    h.appendChild(col);
+  });
+  if (state.done){
+    const col = document.createElement("div"); col.className="col";
+    const t = document.createElement("h3"); t.textContent="Champion"; col.appendChild(t);
+    const c = document.createElement("div"); c.className="chip win"; c.textContent=state.winners[0]; col.appendChild(c);
+    h.appendChild(col);
+  }
+  const hf = $("hof"); hf.textContent="";
+  if (!hof.length){ const s=document.createElement("span"); s.textContent="Empty so far · Aún vacío"; s.style.background="var(--bg)"; s.style.color="var(--muted)"; hf.appendChild(s); }
+  hof.slice().reverse().forEach(x=>{ const s=document.createElement("span"); s.textContent=x.name+" "; const e=document.createElement("em"); e.textContent=x.cat; s.appendChild(e); hf.appendChild(s); });
+}
+
+// setup
+const cats = $("cats");
+Object.keys(DATA).forEach(c=>{
+  const b = document.createElement("button"); b.className="cat"; b.dataset.c=c; b.textContent=c;
+  b.setAttribute("aria-pressed", c===cat);
+  b.onclick=()=>{ cat=c; start(); };
+  cats.appendChild(b);
+});
+BANK.forEach(w=>{ const s=document.createElement("span"); s.textContent=w; $("bank").appendChild(s); });
+$("restart").onclick=start; $("undo").onclick=undo; $("mode").onchange=start; $("shuffle").onchange=start;
+document.addEventListener("keydown",e=>{
+  if (e.target.tagName==="SELECT"||e.target.tagName==="INPUT") return;
+  if (e.key==="ArrowLeft") pick(0);
+  else if (e.key==="ArrowRight") pick(1);
+  else if (e.key==="z"||e.key==="Z"||e.key==="Backspace") undo();
+});
+start();
+</script>
+
+</body></html>

@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unit 1 · Jobs & Personal Info</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+  :root{
+    --dark:#1F2E33;
+    --dark-2:#2A3D43;
+    --light:#FBFBF6;
+    --tealtint:#E4F1F1;
+    --orangetint:#FBE7DA;
+    --teal:#2E7D82;
+    --teal-soft:#8FD6DA;
+    --orange:#C1592D;
+    --orange-soft:#E8935A;
+    --text-soft:#4A5568;
+    --text-soft-dark:#C9D3D6;
+    --card:#FFFFFF;
+    --shadow: 0 10px 30px rgba(31,46,51,0.12);
+    --radius: 22px;
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    margin:0;
+    font-family:'Nunito Sans', Arial, sans-serif;
+    background:var(--light);
+    color:var(--dark);
+    -webkit-font-smoothing:antialiased;
+    padding-top:env(safe-area-inset-top,0px);
+    padding-bottom:env(safe-area-inset-bottom,0px);
+    overflow:hidden;
+  }
+  h1,h2,h3{font-family:'Fredoka', Arial, sans-serif; margin:0;}
+  p,li{margin:0;}
+  button{font-family:inherit; cursor:pointer;}
+  ::selection{background:var(--teal-soft); color:var(--dark);}
+
+  /* ---------- App shell ---------- */
+  #app{
+    height:100vh;
+    height:100dvh;
+    display:flex;
+    flex-direction:column;
+  }
+  #progress-wrap{
+    height:6px;
+    background:rgba(0,0,0,0.06);
+    flex:none;
+  }
+  #progress-bar{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg, var(--teal), var(--orange-soft));
+    transition:width .45s ease;
+  }
+  #stage{
+    flex:1;
+    position:relative;
+    overflow:hidden;
+  }
+  .screen{
+    position:absolute;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    justify-content:safe center;
+    padding:56px 8vw 32px;
+    opacity:0;
+    transform:translateY(18px);
+    pointer-events:none;
+    transition:opacity .4s ease, transform .4s ease;
+    overflow-y:auto;
+  }
+  .screen.active{
+    opacity:1;
+    transform:translateY(0);
+    pointer-events:auto;
+  }
+  @media (prefers-reduced-motion: reduce){
+    .screen{transition:opacity .01s linear; transform:none;}
+    #progress-bar{transition:none;}
+  }
+  .screen-inner{
+    width:100%;
+    max-width:980px;
+    display:flex;
+    flex-direction:column;
+    gap:28px;
+    margin:auto;
+  }
+  .eyebrow{
+    font-size:15px;
+    font-weight:700;
+    letter-spacing:2px;
+    color:var(--teal);
+  }
+  .eyebrow.orange{color:var(--orange);}
+  .step-count{
+    position:absolute;
+    top:20px;
+    right:28px;
+    font-size:14px;
+    font-weight:700;
+    color:var(--text-soft);
+    background:var(--card);
+    padding:8px 16px;
+    border-radius:100px;
+    box-shadow:var(--shadow);
+  }
+
+  /* ---------- Footer nav ---------- */
+  #nav{
+    flex:none;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    padding:16px 24px calc(16px + env(safe-area-inset-bottom,0px));
+    background:var(--card);
+    box-shadow:0 -4px 18px rgba(0,0,0,0.06);
+  }
+  .navbtn{
+    border:none;
+    border-radius:100px;
+    padding:14px 26px;
+    font-size:17px;
+    font-weight:700;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .navbtn.primary{background:var(--dark); color:var(--light);}
+  .navbtn.primary:hover{background:var(--teal);}
+  .navbtn.ghost{background:transparent; color:var(--text-soft);}
+  .navbtn:disabled{opacity:.35; cursor:default;}
+  .navbtn:focus-visible, button:focus-visible, select:focus-visible{
+    outline:3px solid var(--orange-soft);
+    outline-offset:2px;
+  }
+  #dots{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+  .dot{
+    width:9px; height:9px; border-radius:50%;
+    background:#D8DEDD;
+    border:none;
+    padding:0;
+  }
+  .dot.done{background:var(--teal);}
+  .dot.current{background:var(--orange); transform:scale(1.35);}
+
+  /* ---------- Reusable pieces ---------- */
+  .goal-row, .card-row{display:flex; gap:24px; flex-wrap:wrap;}
+  .goal-card{
+    flex:1 1 220px;
+    background:var(--card);
+    border-radius:var(--radius);
+    padding:32px 28px;
+    box-shadow:var(--shadow);
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+  .goal-card .emoji{font-size:40px;}
+  .goal-card h3{font-size:22px; font-weight:700;}
+  .goal-card p{font-size:16px; color:var(--text-soft); line-height:1.4;}
+
+  .pill{
+    display:inline-flex;
+    flex-direction:column;
+    align-items:center;
+    line-height:1.3;
+    background:var(--card);
+    color:var(--teal);
+    padding:8px 18px;
+    border-radius:18px;
+    font-size:15px;
+    font-weight:700;
+    box-shadow:var(--shadow);
+  }
+  .pill .es{font-size:11px; font-weight:600; color:var(--text-soft);}
+
+  .guess-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(220px,1fr));
+    gap:18px;
+  }
+  .guess-card{
+    background:var(--card);
+    border:none;
+    border-radius:18px;
+    padding:22px 24px;
+    box-shadow:var(--shadow);
+    text-align:left;
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    transition:transform .15s ease;
+  }
+  .guess-card:hover{transform:translateY(-3px);}
+  .guess-card .name{font-size:20px; font-weight:700;}
+  .guess-card .answer{
+    font-size:15px;
+    color:var(--teal);
+    font-weight:700;
+    max-height:0;
+    overflow:hidden;
+    opacity:0;
+    transition:max-height .3s ease, opacity .3s ease;
+  }
+  .guess-card.revealed .answer{max-height:40px; opacity:1;}
+  .guess-card .hint{font-size:13px; color:var(--text-soft);}
+
+  .job-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(150px,1fr));
+    gap:16px;
+  }
+  .job-card{
+    background:var(--card);
+    border:none;
+    border-radius:16px;
+    padding:20px 14px;
+    box-shadow:var(--shadow);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:6px;
+    perspective:600px;
+  }
+  .job-card .emoji{font-size:44px;}
+  .job-card .en{font-size:17px; font-weight:700; text-align:center;}
+  .job-card .es{font-size:14px; color:var(--text-soft); text-align:center;}
+  .job-card{transition:transform .15s ease, box-shadow .15s ease;}
+  .job-card.flipped{transform:translateY(-4px); box-shadow:0 14px 28px rgba(46,125,130,0.25);}
+
+  .prep-item{
+    background:var(--card);
+    border-radius:16px;
+    padding:20px 26px;
+    box-shadow:var(--shadow);
+    display:flex;
+    align-items:center;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .prep-item p{font-size:19px; flex:1; min-width:220px;}
+  .prep-item select{
+    font-family:inherit;
+    font-size:16px;
+    font-weight:700;
+    color:var(--teal);
+    border:2px solid var(--tealtint);
+    border-radius:10px;
+    padding:8px 12px;
+    background:var(--tealtint);
+  }
+  .prep-item.correct{box-shadow:0 0 0 3px #4C9E6C inset, var(--shadow);}
+  .prep-item.incorrect{box-shadow:0 0 0 3px var(--orange) inset, var(--shadow);}
+
+  .prep-explain-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(200px,1fr));
+    gap:20px;
+  }
+  .prep-explain-card{
+    background:var(--card);
+    border-radius:18px;
+    padding:18px 20px 22px;
+    box-shadow:var(--shadow);
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .prep-scene{
+    position:relative;
+    width:100%;
+    height:96px;
+    background:var(--tealtint);
+    border-radius:12px;
+    overflow:hidden;
+  }
+  .prep-scene .obj{
+    position:absolute;
+    font-size:38px;
+    line-height:1;
+  }
+  .prep-explain-card h3{font-size:20px; font-weight:700;}
+  .prep-explain-card .muted{font-size:14px; font-weight:400; color:var(--text-soft);}
+  .prep-explain-card p{font-size:15px; color:var(--text-soft);}
+
+  .formula{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:var(--dark);
+    color:#fff;
+    padding:12px 22px;
+    border-radius:100px;
+    font-size:20px;
+    font-weight:700;
+    flex-wrap:wrap;
+  }
+  .formula .tag{
+    background:rgba(255,255,255,0.14);
+    padding:4px 12px;
+    border-radius:100px;
+    font-size:16px;
+  }
+  .rule-block{
+    background:var(--card);
+    border-radius:18px;
+    padding:26px 30px;
+    box-shadow:var(--shadow);
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+  .rule-block h3{font-size:22px; font-weight:700; color:var(--dark);}
+  .ex-line{
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+    font-size:19px;
+    padding:4px 0;
+  }
+  .ex-line .en{color:var(--dark);}
+  .ex-line .es{font-size:14px; color:var(--text-soft);}
+  .ex-line b{color:var(--teal);}
+  .hl{color:var(--orange); font-weight:700;}
+  .remember{
+    background:var(--orangetint);
+    border-radius:16px;
+    padding:18px 24px;
+    display:flex;
+    align-items:flex-start;
+    gap:14px;
+    font-size:16px;
+    color:#7A3E1F;
+  }
+  .remember .icon{font-size:24px; flex:none;}
+  .two-col{display:flex; gap:24px; flex-wrap:wrap;}
+  .two-col > div{flex:1 1 260px;}
+
+  .match-wrap{display:flex; gap:24px; flex-wrap:wrap;}
+  .match-col{flex:1 1 240px; display:flex; flex-direction:column; gap:10px;}
+  .match-item{
+    background:var(--card);
+    border:2px solid transparent;
+    border-radius:14px;
+    padding:14px 18px;
+    font-size:17px;
+    font-weight:700;
+    color:var(--dark);
+    box-shadow:var(--shadow);
+    text-align:left;
+  }
+  .match-item.selected{border-color:var(--teal); background:var(--tealtint);}
+  .match-item.matched{background:#DCF3E3; border-color:#4C9E6C; color:#256B3F; opacity:.8;}
+  .match-item.wrong{border-color:var(--orange); background:var(--orangetint);}
+  .match-feedback{font-size:16px; font-weight:700; margin-top:16px; min-height:22px; color:var(--teal);}
+
+  .pcat-row{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    align-items:center;
+    background:var(--card);
+    border-radius:18px;
+    padding:20px 24px;
+    box-shadow:var(--shadow);
+  }
+  .pcat-row.solved{box-shadow:0 0 0 3px #4C9E6C inset, var(--shadow);}
+  .pcat-sentence{flex:1 1 220px; font-size:17px;}
+  .pcat-badge{font-size:13px; font-weight:700; color:#256B3F; display:none; margin-left:6px;}
+  .pcat-row.solved .pcat-badge{display:inline;}
+  .pcat-scene{
+    position:relative;
+    width:230px;
+    height:170px;
+    background:var(--tealtint);
+    border-radius:14px;
+    overflow:hidden;
+    flex:none;
+  }
+  .pcat-scene .box{position:absolute; left:76px; top:76px; font-size:46px; z-index:2;}
+  .pcat-scene .cat{position:absolute; opacity:0; transition:left .35s ease, top .35s ease, opacity .35s ease, font-size .35s ease;}
+  .pcat-opts{display:flex; flex-wrap:wrap; gap:8px; flex:1 1 220px;}
+  .pcat-opt{
+    border:2px solid var(--tealtint);
+    background:var(--tealtint);
+    border-radius:10px;
+    padding:8px 14px;
+    font-size:14px;
+    font-weight:700;
+    color:var(--dark);
+  }
+  .pcat-opt.active{background:var(--teal); border-color:var(--teal); color:#fff;}
+  .pcat-opt.right{background:#DCF3E3; border-color:#4C9E6C; color:#256B3F;}
+
+  .checkbtn{
+    align-self:flex-start;
+    background:var(--orange);
+    color:#fff;
+    border:none;
+    border-radius:100px;
+    padding:14px 28px;
+    font-size:16px;
+    font-weight:700;
+  }
+  .checkbtn:hover{background:#A54B26;}
+  #prep-feedback, #quiz-feedback{font-size:16px; font-weight:700; min-height:24px;}
+
+  table.grammar{
+    width:100%;
+    border-collapse:separate;
+    border-spacing:0 10px;
+  }
+  table.grammar th{
+    font-size:16px;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    color:#fff;
+    padding:16px;
+    text-align:center;
+  }
+  table.grammar th:first-child{background:var(--teal); border-radius:14px 0 0 14px;}
+  table.grammar th:last-child{background:var(--orange); border-radius:0 14px 14px 0;}
+  table.grammar td{
+    background:var(--card);
+    padding:16px 20px;
+    font-size:17px;
+  }
+  table.grammar td:first-child{border-radius:14px 0 0 14px;}
+  table.grammar td:last-child{border-radius:0 14px 14px 0;}
+  table.grammar .muted{color:var(--text-soft); font-size:15px;}
+
+  .quiz-q{
+    background:var(--card);
+    border-radius:16px;
+    padding:22px 26px;
+    box-shadow:var(--shadow);
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+  .quiz-q p.stem{font-size:19px;}
+  .quiz-opts{display:flex; gap:12px; flex-wrap:wrap;}
+  .quiz-opt{
+    border:2px solid var(--tealtint);
+    background:var(--tealtint);
+    border-radius:10px;
+    padding:10px 18px;
+    font-size:16px;
+    font-weight:700;
+    color:var(--dark);
+  }
+  .quiz-opt.correct{background:#DCF3E3; border-color:#4C9E6C; color:#256B3F;}
+  .quiz-opt.incorrect{background:var(--orangetint); border-color:var(--orange); color:var(--orange);}
+  .quiz-opt:disabled{cursor:default;}
+  .quiz-explain{font-size:14px; color:var(--text-soft); display:none;}
+  .quiz-explain.show{display:block;}
+
+  .reading-card{
+    background:var(--card);
+    border-radius:var(--radius);
+    padding:40px 44px;
+    box-shadow:var(--shadow);
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+  }
+  .reading-card h3{font-size:22px; color:var(--teal);}
+  .reading-card p{font-size:18px; line-height:1.6;}
+
+  .comp-list{display:flex; flex-direction:column; gap:14px;}
+  .comp-q{
+    background:var(--card);
+    border-radius:14px;
+    padding:16px 22px;
+    box-shadow:var(--shadow);
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .comp-q .num{
+    background:var(--tealtint); color:var(--teal); font-weight:700;
+    width:30px; height:30px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    flex:none; font-size:15px;
+  }
+  .comp-q p{font-size:18px;}
+
+  textarea{
+    width:100%;
+    min-height:150px;
+    font-family:inherit;
+    font-size:17px;
+    padding:20px;
+    border-radius:16px;
+    border:2px solid var(--tealtint);
+    resize:vertical;
+    background:var(--card);
+    color:var(--dark);
+  }
+  .starters{
+    background:var(--tealtint);
+    border-radius:16px;
+    padding:26px 30px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .starters p{font-size:17px;}
+  .save-note{font-size:13px; color:var(--text-soft);}
+
+  .rating{display:flex; gap:10px;}
+  .rate-btn{
+    width:52px; height:52px;
+    border-radius:50%;
+    border:2px solid var(--tealtint);
+    background:var(--card);
+    font-size:18px;
+    font-weight:700;
+    color:var(--teal);
+  }
+  .rate-btn.selected{background:var(--teal); color:#fff; border-color:var(--teal);}
+
+  .dark-screen{background:var(--dark); color:var(--light);}
+  .dark-screen .eyebrow{color:var(--orange-soft);}
+  .dark-screen .goal-card, .dark-screen .card{background:var(--dark-2);}
+
+  /* ---------- Typography helpers ---------- */
+  .display-xl{font-size:clamp(52px,9vw,120px); font-weight:700; line-height:1.02;}
+  .display-l{font-size:clamp(34px,5vw,60px); font-weight:600; line-height:1.1;}
+  .lead{font-size:clamp(17px,2vw,22px); color:var(--text-soft); line-height:1.5;}
+  .dark-screen .lead{color:var(--text-soft-dark);}
+
+  .center{text-align:center;}
+  .startbtn{
+    align-self:center;
+    background:var(--orange);
+    color:#fff;
+    border:none;
+    padding:18px 40px;
+    border-radius:100px;
+    font-size:19px;
+    font-weight:700;
+    box-shadow:0 10px 24px rgba(193,89,45,0.35);
+  }
+  .startbtn:hover{background:#A54B26;}
+
+  @media (max-width:640px){
+    .screen{padding:40px 6vw 24px;}
+    .step-count{display:none;}
+    .reading-card{padding:26px 24px;}
+    #nav{padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));}
+    .navbtn{padding:12px 18px; font-size:15px;}
+  }
+</style>
+</head>
+<body>
+
+<div id="app">
+  <div id="progress-wrap"><div id="progress-bar"></div></div>
+
+  <div id="stage">
+
+    <!-- 0: COVER -->
+    <section class="screen dark-screen" data-id="cover">
+      <div class="step-count" style="background:var(--dark-2); color:var(--text-soft-dark); box-shadow:none;">Unit 1</div>
+      <div class="screen-inner center" style="align-items:center;">
+        <p class="eyebrow orange">LET'S GO FORWARD 2</p>
+        <h1 class="display-xl">Unit 1</h1>
+        <h2 style="font-size:clamp(28px,4vw,44px); font-weight:500; color:var(--teal-soft);">Jobs &amp; All About You</h2>
+        <p class="lead">4&ordm; Diversificaci&oacute;n &middot; &iexcl;Empezamos el libro de verdad!</p>
+        <button class="startbtn" id="startBtn">Empezar &rarr;</button>
+      </div>
+    </section>
+
+    <!-- 1: OBJECTIVES -->
+    <section class="screen" data-id="objetivos">
+      <div class="screen-inner">
+        <p class="eyebrow">TODAY'S GOALS &middot; OBJETIVOS DE HOY</p>
+        <h2 class="display-l">Today you will be able to&hellip; <span style="color:var(--text-soft); font-weight:400;">/ Hoy vas a ser capaz de&hellip;</span></h2>
+        <div class="goal-row">
+          <div class="goal-card">
+            <span class="emoji">&#x1F4AC;</span>
+            <h3>Talk about jobs</h3>
+            <p>Hablar de profesiones y decir a qu&eacute; se dedica la gente.</p>
+          </div>
+          <div class="goal-card">
+            <span class="emoji">&#x2764;&#xFE0F;</span>
+            <h3>Say what you like</h3>
+            <p>Usar like + noun y like + verb-ing: "I like football" / "I like playing football".</p>
+          </div>
+          <div class="goal-card">
+            <span class="emoji">&#x1F4CD;</span>
+            <h3>Describe a place</h3>
+            <p>Usar there is / there are, a / an / some / any y preposiciones de lugar.</p>
+          </div>
+          <div class="goal-card">
+            <span class="emoji">&#x1F4CA;</span>
+            <h3>Talk about quantities</h3>
+            <p>Usar much, many, a lot of y lots of: "How many followers?" / "How much money?"</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2: WARM UP -->
+    <!-- 2: VOCAB JOBS (explanation) -->
+    <section class="screen" data-id="vocab">
+      <div class="screen-inner">
+        <p class="eyebrow">VOCABULARY</p>
+        <h2 class="display-l">Jobs <span style="color:var(--text-soft); font-weight:400;">/ Profesiones</span></h2>
+        <p class="lead">Este es el vocabulario que vamos a usar hoy. L&eacute;elo y toca las 3 profesiones que m&aacute;s te gustar&iacute;an.</p>
+        <div class="job-grid" id="jobGrid"></div>
+      </div>
+    </section>
+
+    <!-- 2b: VOCAB MATCHING FLASHCARDS -->
+    <section class="screen" data-id="match-vocab">
+      <div class="screen-inner">
+        <p class="eyebrow">VOCABULARY &middot; &#x1F517;</p>
+        <h2 class="display-l">Match the words <span style="color:var(--text-soft); font-weight:400;">/ Une cada palabra con su traducci&oacute;n</span></h2>
+        <p class="lead">Toca una palabra en ingl&eacute;s y despu&eacute;s su traducci&oacute;n en espa&ntilde;ol.</p>
+        <div id="matchVocab"></div>
+      </div>
+    </section>
+
+    <!-- 3: WARM UP (activity using the vocab above) -->
+    <section class="screen" data-id="warmup">
+      <div class="screen-inner">
+        <p class="eyebrow orange">WARM-UP &middot; 10 MIN</p>
+        <h2 class="display-l">Who's who? <span style="color:var(--text-soft); font-weight:400;">/ &iquest;Qui&eacute;n es qui&eacute;n?</span></h2>
+        <p class="lead">Ahora usa ese vocabulario: piensa a qu&eacute; se dedica cada persona y dilo en voz alta en ingl&eacute;s. Toca la tarjeta para comprobarlo.</p>
+        <div class="guess-grid" id="guessGrid"></div>
+        <div>
+          <p class="lead" style="margin-bottom:10px;"><b>Word bank:</b></p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;" id="wordBank"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3b: MORE FAMOUS PEOPLE MATCHING -->
+    <section class="screen" data-id="match-famous">
+      <div class="screen-inner">
+        <p class="eyebrow orange">WARM-UP &middot; &#x1F517;</p>
+        <h2 class="display-l">More famous people! <span style="color:var(--text-soft); font-weight:400;">/ &iexcl;M&aacute;s famosos!</span></h2>
+        <p class="lead">Une cada persona famosa con su profesi&oacute;n en ingl&eacute;s.</p>
+        <div id="matchFamous"></div>
+      </div>
+    </section>
+
+    <!-- 4: PREPOSITIONS EXPLANATION -->
+    <section class="screen" data-id="prepositions-explain">
+      <div class="screen-inner">
+        <p class="eyebrow">VOCABULARY &middot; &#x1F4CD;</p>
+        <h2 class="display-l">What do they mean? <span style="color:var(--text-soft); font-weight:400;">/ &iquest;Qu&eacute; significan?</span></h2>
+        <p class="lead">Antes de practicar, mira qu&eacute; significa cada preposici&oacute;n. Ejemplo: la caja &#x1F4E6; y el gato &#x1F431;.</p>
+        <div class="prep-explain-grid">
+          <div class="prep-explain-card">
+            <div class="prep-scene">
+              <span class="obj" style="left:14px; top:33px;">&#x1F4E6;</span>
+              <span class="obj" style="left:96px; top:33px;">&#x1F431;</span>
+            </div>
+            <h3>next to <span class="muted">/ al lado de</span></h3>
+            <p>The cat is next to the box.</p>
+          </div>
+          <div class="prep-explain-card">
+            <div class="prep-scene">
+              <span class="obj" style="left:6px; top:33px;">&#x1F4E6;</span>
+              <span class="obj" style="left:70px; top:33px;">&#x1F431;</span>
+              <span class="obj" style="left:128px; top:33px;">&#x1F4E6;</span>
+            </div>
+            <h3>between <span class="muted">/ entre</span></h3>
+            <p>The cat is between the two boxes.</p>
+          </div>
+          <div class="prep-explain-card">
+            <div class="prep-scene">
+              <span class="obj" style="left:55px; top:8px; font-size:32px; opacity:.55;">&#x1F4E6;</span>
+              <span class="obj" style="left:60px; top:48px;">&#x1F431;</span>
+            </div>
+            <h3>in front of <span class="muted">/ delante de</span></h3>
+            <p>The cat is in front of the box.</p>
+          </div>
+          <div class="prep-explain-card">
+            <div class="prep-scene">
+              <span class="obj" style="left:60px; top:8px; opacity:.55; font-size:32px;">&#x1F431;</span>
+              <span class="obj" style="left:55px; top:48px;">&#x1F4E6;</span>
+            </div>
+            <h3>behind <span class="muted">/ detr&aacute;s de</span></h3>
+            <p>The cat is behind the box.</p>
+          </div>
+          <div class="prep-explain-card">
+            <div class="prep-scene">
+              <span class="obj" style="left:63px; top:2px;">&#x1F4E6;</span>
+              <span class="obj" style="left:68px; top:60px; font-size:30px;">&#x1F431;</span>
+            </div>
+            <h3>under <span class="muted">/ debajo de</span></h3>
+            <p>The cat is under the box.</p>
+          </div>
+          <div class="prep-explain-card">
+            <div class="prep-scene">
+              <span class="obj" style="left:52px; top:30px; font-size:56px; opacity:.5;">&#x1F4E6;</span>
+              <span class="obj" style="left:66px; top:38px; font-size:26px;">&#x1F431;</span>
+            </div>
+            <h3>in <span class="muted">/ dentro de</span></h3>
+            <p>The cat is in the box.</p>
+          </div>
+          <div class="prep-explain-card">
+            <div class="prep-scene">
+              <span class="obj" style="left:58px; top:44px;">&#x1F4E6;</span>
+              <span class="obj" style="left:70px; top:14px; font-size:28px;">&#x1F431;</span>
+            </div>
+            <h3>on <span class="muted">/ encima de</span></h3>
+            <p>The cat is on the box.</p>
+          </div>
+          <div class="prep-explain-card">
+            <div class="prep-scene">
+              <span class="obj" style="left:26px; top:33px;">&#x1F4CD;</span>
+              <span class="obj" style="left:96px; top:33px;">&#x1F431;</span>
+            </div>
+            <h3>at <span class="muted">/ en (un punto concreto)</span></h3>
+            <p>The cat is at the door.</p>
+          </div>
+          <div class="prep-explain-card">
+            <div class="prep-scene">
+              <span class="obj" style="left:10px; top:33px;">&#x1F4E6;</span>
+              <span class="obj" style="left:120px; top:33px;">&#x1F431;</span>
+            </div>
+            <h3>near <span class="muted">/ cerca de</span></h3>
+            <p>The cat is near the box.</p>
+          </div>
+          <div class="prep-explain-card">
+            <div class="prep-scene">
+              <span class="obj" style="left:60px; top:60px;">&#x1F4E6;</span>
+              <span class="obj" style="left:70px; top:4px; font-size:28px;">&#x1F431;</span>
+            </div>
+            <h3>above <span class="muted">/ por encima de</span></h3>
+            <p>The cat is above the box (not touching it).</p>
+          </div>
+          <div class="prep-explain-card">
+            <div class="prep-scene">
+              <span class="obj" style="left:14px; top:33px;">&#x1F4E6;</span>
+              <div style="position:absolute; left:50%; top:6px; bottom:6px; width:2px; background:#C7D0CF;"></div>
+              <span class="obj" style="left:106px; top:33px;">&#x1F431;</span>
+            </div>
+            <h3>opposite <span class="muted">/ enfrente de</span></h3>
+            <p>The cat is opposite the box.</p>
+          </div>
+        </div>
+        <p style="font-size:15px; color:var(--text-soft);"><b>in</b> = countries, cities, rooms (in Spain, in the kitchen) &middot; <b>on</b> = surfaces, streets (on the table, on Elvas Street) &middot; <b>at</b> = exact points, addresses, events (at school, at the bus stop, at the concert)</p>
+      </div>
+    </section>
+
+    <!-- 5: PREPOSITIONS PRACTICE -->
+    <section class="screen" data-id="prepositions">
+      <div class="screen-inner">
+        <p class="eyebrow orange">PRACTICE &middot; &#x1F4CD;</p>
+        <h2 class="display-l">Now you try <span style="color:var(--text-soft); font-weight:400;">/ Ahora te toca a ti</span></h2>
+        <p class="lead">Choose the correct preposition in each sentence. / Elige la preposici&oacute;n correcta en cada frase.</p>
+        <div id="prepList" style="display:flex; flex-direction:column; gap:14px;"></div>
+        <div style="display:flex; align-items:center; gap:18px; flex-wrap:wrap;">
+          <button class="checkbtn" id="checkPrep">Check answers</button>
+          <p id="prep-feedback"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4b: PREPOSITIONS DYNAMIC GAME -->
+    <section class="screen" data-id="prepositions-game">
+      <div class="screen-inner">
+        <p class="eyebrow orange">GAME &middot; &#x1F431;</p>
+        <h2 class="display-l">Move the cat! <span style="color:var(--text-soft); font-weight:400;">/ &iexcl;Mueve al gato!</span></h2>
+        <p class="lead">Toca cada preposici&oacute;n y observa c&oacute;mo se mueve el gato. Cuando encuentres la correcta para la frase, se pondr&aacute; verde.</p>
+        <div id="prepGame" style="display:flex; flex-direction:column; gap:16px;"></div>
+      </div>
+    </section>
+
+    <!-- 6a: GRAMMAR - LIKE -->
+    <section class="screen" data-id="grammar-like">
+      <div class="screen-inner">
+        <p class="eyebrow">GRAMMAR 1/4 &middot; &#x2764;&#xFE0F;</p>
+        <h2 class="display-l">Like + noun / Like + verb-ing</h2>
+        <div class="rule-block">
+          <h3>&iquest;C&oacute;mo funciona?</h3>
+          <p style="font-size:17px; color:var(--text-soft);">Despu&eacute;s de <b style="color:var(--teal);">like</b> puedes usar un sustantivo (noun) o un verbo terminado en <b style="color:var(--orange);">-ing</b>. Nunca un infinitivo sin -ing.</p>
+          <div class="two-col">
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <span class="formula">S + like/likes + <span class="tag">noun</span></span>
+              <p class="ex-line"><span class="en">I <b>like</b> football.</span></p>
+              <p class="ex-line"><span class="en">Vinicius <b>likes</b> football.</span></p>
+              <p class="ex-line"><span class="en">She <b>likes</b> video games.</span></p>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <span class="formula">S + like/likes + <span class="tag">verb-ing</span></span>
+              <p class="ex-line"><span class="en">I <b>like</b> playing football.</span></p>
+              <p class="ex-line"><span class="en">Ibai <b>likes</b> streaming every night.</span></p>
+              <p class="ex-line"><span class="en">Rosal&iacute;a <b>likes</b> singing.</span></p>
+            </div>
+          </div>
+        </div>
+        <div class="rule-block">
+          <h3>Negativa y pregunta</h3>
+          <div class="two-col">
+            <div>
+              <span class="formula" style="background:var(--orange);">don't/doesn't + <span class="tag">like</span></span>
+              <p class="ex-line" style="margin-top:10px;"><span class="en">I <b>don't like</b> sport.</span></p>
+              <p class="ex-line"><span class="en">She <b>doesn't like</b> waking up early.</span></p>
+            </div>
+            <div>
+              <span class="formula" style="background:var(--teal);">Do/Does + S + <span class="tag">like</span>...?</span>
+              <p class="ex-line" style="margin-top:10px;"><span class="en"><b>Do</b> you <b>like</b> video games?</span></p>
+              <p class="ex-line"><span class="en"><b>Does</b> Rosal&iacute;a <b>like</b> singing?</span></p>
+            </div>
+          </div>
+        </div>
+        <div class="remember">
+          <span class="icon">&#x1F4A1;</span>
+          <p>Recuerda: con <b>he / she / it</b> siempre a&ntilde;ades una <b>-s</b>: he <b>likes</b>, she <b>likes</b>, my dog <b>likes</b>&hellip; igual que con cualquier verbo en Present Simple.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6a-practice: QUICK CHECK - LIKE -->
+    <section class="screen" data-id="practice-like">
+      <div class="screen-inner">
+        <p class="eyebrow orange">QUICK CHECK &middot; &#x2705;</p>
+        <h2 class="display-l">Try it now <span style="color:var(--text-soft); font-weight:400;">/ Practica lo que acabas de ver</span></h2>
+        <div id="quizListLike" style="display:flex; flex-direction:column; gap:16px;"></div>
+      </div>
+    </section>
+
+    <!-- 6b: GRAMMAR - A/AN/SOME/ANY -->
+    <section class="screen" data-id="grammar-articles">
+      <div class="screen-inner">
+        <p class="eyebrow">GRAMMAR 2/4 &middot; &#x1F4E6;</p>
+        <h2 class="display-l">A / An / Some / Any</h2>
+        <div class="two-col">
+          <div class="rule-block">
+            <h3>Singular &middot; uno solo</h3>
+            <p class="ex-line"><span class="formula" style="font-size:16px; padding:8px 16px;">a + <span class="tag">consonante</span></span></p>
+            <p class="ex-line"><span class="en">a <b>j</b>ob, a <b>c</b>amera, a <b>m</b>icrophone</span></p>
+            <p class="ex-line" style="margin-top:14px;"><span class="formula" style="font-size:16px; padding:8px 16px;">an + <span class="tag">vocal (a,e,i,o,u)</span></span></p>
+            <p class="ex-line"><span class="en">an <b>o</b>ffice, an <b>i</b>nfluencer, an <b>a</b>ctor</span></p>
+          </div>
+          <div class="rule-block">
+            <h3>Plural &middot; incontables</h3>
+            <p class="ex-line"><span class="formula" style="font-size:16px; padding:8px 16px; background:var(--teal);">some <span class="tag">&#x2795; frases positivas</span></span></p>
+            <p class="ex-line"><span class="en">There are <b>some</b> cameras.</span></p>
+            <p class="ex-line"><span class="en">I have <b>some</b> water.</span></p>
+            <p class="ex-line" style="margin-top:14px;"><span class="formula" style="font-size:16px; padding:8px 16px; background:var(--orange);">any <span class="tag">&#x2796; / &#x2753;</span></span></p>
+            <p class="ex-line"><span class="en">There isn't <b>any</b> coffee.</span></p>
+            <p class="ex-line"><span class="en">Do you have <b>any</b> pets?</span></p>
+          </div>
+        </div>
+        <div class="remember">
+          <span class="icon">&#x1F4A1;</span>
+          <p><b>some</b> = frases afirmativas &middot; <b>any</b> = frases negativas y preguntas. &iexcl;Nunca uses "some" en una pregunta o "any" en una frase positiva!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6b-practice: QUICK CHECK - A/AN/SOME/ANY -->
+    <section class="screen" data-id="practice-articles">
+      <div class="screen-inner">
+        <p class="eyebrow orange">QUICK CHECK &middot; &#x2705;</p>
+        <h2 class="display-l">Try it now <span style="color:var(--text-soft); font-weight:400;">/ Practica lo que acabas de ver</span></h2>
+        <div id="quizListArticles" style="display:flex; flex-direction:column; gap:16px;"></div>
+      </div>
+    </section>
+
+    <!-- 6c: GRAMMAR - THERE IS/ARE -->
+    <section class="screen" data-id="grammar-there">
+      <div class="screen-inner">
+        <p class="eyebrow">GRAMMAR 3/4 &middot; &#x1F4CD;</p>
+        <h2 class="display-l">There is / There are</h2>
+        <div class="two-col">
+          <div class="rule-block">
+            <h3>There is <span style="color:var(--text-soft); font-weight:400; font-size:16px;">(singular / incontable)</span></h3>
+            <span class="formula">There is + a/an/some + <span class="tag">noun</span></span>
+            <p class="ex-line" style="margin-top:10px;"><span class="en"><b>There is</b> a laptop on the desk.</span></p>
+            <p class="ex-line"><span class="en"><b>There is</b> some milk in the fridge.</span></p>
+          </div>
+          <div class="rule-block">
+            <h3>There are <span style="color:var(--text-soft); font-weight:400; font-size:16px;">(plural)</span></h3>
+            <span class="formula" style="background:var(--teal);">There are + some/number + <span class="tag">nouns</span></span>
+            <p class="ex-line" style="margin-top:10px;"><span class="en"><b>There are</b> three microphones.</span></p>
+            <p class="ex-line"><span class="en"><b>There are</b> some cameras in the studio.</span></p>
+          </div>
+        </div>
+        <div class="rule-block">
+          <h3>Negativa y pregunta</h3>
+          <div class="two-col">
+            <div>
+              <p class="ex-line"><span class="en"><b>There isn't</b> any coffee in the kitchen.</span></p>
+              <p class="ex-line"><span class="en"><b>There aren't</b> any pets in my house.</span></p>
+            </div>
+            <div>
+              <p class="ex-line"><span class="en"><b>Is there</b> a camera in the studio?</span></p>
+              <p class="ex-line"><span class="en"><b>Are there</b> any pets in your house?</span></p>
+            </div>
+          </div>
+        </div>
+        <div class="remember">
+          <span class="icon">&#x1F4A1;</span>
+          <p>There is / there are describe qu&eacute; hay en un lugar. Combinan con lo que acabas de ver: <b>a/an</b> (singular), <b>some</b> (positiva) y <b>any</b> (negativa/pregunta).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6c-practice: QUICK CHECK - THERE IS/ARE -->
+    <section class="screen" data-id="practice-there">
+      <div class="screen-inner">
+        <p class="eyebrow orange">QUICK CHECK &middot; &#x2705;</p>
+        <h2 class="display-l">Try it now <span style="color:var(--text-soft); font-weight:400;">/ Practica lo que acabas de ver</span></h2>
+        <div id="quizListThere" style="display:flex; flex-direction:column; gap:16px;"></div>
+      </div>
+    </section>
+
+    <!-- 6d: GRAMMAR - MUCH/MANY/A LOT OF/LOTS OF -->
+    <section class="screen" data-id="grammar-quantifiers">
+      <div class="screen-inner">
+        <p class="eyebrow">GRAMMAR 4/4 &middot; &#x1F4CA;</p>
+        <h2 class="display-l">Much / Many / A lot of / Lots of</h2>
+        <div class="two-col">
+          <div class="rule-block">
+            <h3>MUCH <span style="color:var(--text-soft); font-weight:400; font-size:16px;">(incontables &middot; no se pueden contar)</span></h3>
+            <span class="formula" style="background:var(--orange);">much + <span class="tag">uncountable</span></span>
+            <p class="ex-line" style="margin-top:10px;"><span class="en">How <b>much</b> money does a streamer earn?</span></p>
+            <p class="ex-line"><span class="en">I don't have <b>much</b> time.</span></p>
+          </div>
+          <div class="rule-block">
+            <h3>MANY <span style="color:var(--text-soft); font-weight:400; font-size:16px;">(contables &middot; plural)</span></h3>
+            <span class="formula" style="background:var(--teal);">many + <span class="tag">countable plural</span></span>
+            <p class="ex-line" style="margin-top:10px;"><span class="en">How <b>many</b> followers does Ibai have?</span></p>
+            <p class="ex-line"><span class="en">She doesn't have <b>many</b> friends here.</span></p>
+          </div>
+        </div>
+        <div class="rule-block">
+          <h3>A LOT OF / LOTS OF <span style="color:var(--text-soft); font-weight:400; font-size:16px;">(valen para los dos, mucho m&aacute;s usados en frases afirmativas)</span></h3>
+          <span class="formula">a lot of / lots of + <span class="tag">countable or uncountable</span></span>
+          <div class="two-col" style="margin-top:10px;">
+            <div>
+              <p class="ex-line"><span class="en">Influencers get <b>a lot of</b> comments. <span class="es">(contable)</span></span></p>
+              <p class="ex-line"><span class="en">There are <b>lots of</b> people in the stadium.</span></p>
+            </div>
+            <div>
+              <p class="ex-line"><span class="en">We eat <b>a lot of</b> pizza on Fridays. <span class="es">(incontable)</span></span></p>
+              <p class="ex-line"><span class="en">He has <b>lots of</b> money.</span></p>
+            </div>
+          </div>
+        </div>
+        <div class="remember">
+          <span class="icon">&#x1F4A1;</span>
+          <p><b>much</b> y <b>many</b> se usan sobre todo en <b>negativas y preguntas</b> (How much...? / How many...? / I don't have much...). En frases <b>afirmativas</b> usa <b>a lot of</b> o <b>lots of</b>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6d-practice: QUICK CHECK - QUANTIFIERS -->
+    <section class="screen" data-id="practice-quantifiers">
+      <div class="screen-inner">
+        <p class="eyebrow orange">QUICK CHECK &middot; &#x2705;</p>
+        <h2 class="display-l">Try it now <span style="color:var(--text-soft); font-weight:400;">/ Practica lo que acabas de ver</span></h2>
+        <div id="quizListQuantifiers" style="display:flex; flex-direction:column; gap:16px;"></div>
+      </div>
+    </section>
+
+    <!-- 6e: GRAMMAR PRACTICE (MIXED REVIEW) -->
+    <section class="screen" data-id="grammar-practice">
+      <div class="screen-inner">
+        <p class="eyebrow orange">MIXED REVIEW &middot; &#x1F3AF;</p>
+        <h2 class="display-l">Everything together <span style="color:var(--text-soft); font-weight:400;">/ Todo junto</span></h2>
+        <div id="quizList" style="display:flex; flex-direction:column; gap:16px;"></div>
+      </div>
+    </section>
+
+    <!-- 7: READING -->
+    <section class="screen" data-id="reading">
+      <div class="screen-inner">
+        <p class="eyebrow">READING &middot; &#x1F4D6;</p>
+        <h2 class="display-l" style="font-size:clamp(30px,4.5vw,48px);">Ibai Llanos: Spain's number one streamer</h2>
+        <p class="lead" style="font-style:italic;">No te preocupes si no entiendes todas las palabras: busca los cognados y sigue leyendo.</p>
+        <div class="reading-card">
+          <h3>&#x1F3AE; Ibai Llanos</h3>
+          <p>Ibai Llanos is a famous Spanish streamer. He was born in Bilbao, in the Basque Country, on 26th March 1995. Today, he is one of the most popular content creators in the world.</p>
+          <p>Ibai started his career in 2014. At first, he talked about video games on the internet and commentated on <i>League of Legends</i> matches for a company called LVP. Later, in 2020, he worked for a team named G2 Esports.</p>
+          <p>In 2021, Ibai created something new: a boxing show called <i>La Velada del A&ntilde;o</i>. There are millions of people watching it every year on Twitch! In the same year, he also started a project with the footballer Gerard Piqu&eacute;. Together, they created an esports team called KOI.</p>
+          <p>Ibai likes football a lot, so in 2022 he helped to create the Kings League, a seven-a-side football competition. Ibai is the president of his own team, Porcinos FC, and there are famous ex-players in the league, like Ronaldinho!</p>
+          <p>On Twitch, Ibai has more than twenty million followers, and on YouTube he has more than sixteen million subscribers. He likes talking to his fans and interviewing famous people on his channel. Some people say Ibai isn't just a streamer &mdash; he is also a businessman.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8: COMPREHENSION -->
+    <section class="screen" data-id="comprehension">
+      <div class="screen-inner">
+        <p class="eyebrow orange">COMPREHENSION &middot; &#x1F50E;</p>
+        <h2 class="display-l">What have we understood? <span style="color:var(--text-soft); font-weight:400;">/ &iquest;Qu&eacute; hemos entendido?</span></h2>
+        <div class="comp-list">
+          <div class="comp-q"><span class="num">1</span><p>Where and when was Ibai born?</p></div>
+          <div class="comp-q"><span class="num">2</span><p>What did Ibai talk about at the start of his career?</p></div>
+          <div class="comp-q"><span class="num">3</span><p>What is "La Velada del A&ntilde;o"?</p></div>
+          <div class="comp-q"><span class="num">4</span><p>Who did Ibai work with to create KOI?</p></div>
+          <div class="comp-q"><span class="num">5</span><p>What is the Kings League, and what is Ibai's team called?</p></div>
+          <div class="comp-q"><span class="num">6</span><p>How many followers does Ibai have on Twitch?</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9: WRITING -->
+    <section class="screen" data-id="writing">
+      <div class="screen-inner">
+        <p class="eyebrow">WRITING &middot; &#x270D;&#xFE0F;</p>
+        <h2 class="display-l">My dream job <span style="color:var(--text-soft); font-weight:400;">/ Mi trabajo ideal</span></h2>
+        <p class="lead">Escribe 5-6 frases sobre tu trabajo ideal (real o inventado).</p>
+        <div class="starters">
+          <p><b>Sentence starters</b></p>
+          <p>My dream job is ______ .</p>
+          <p>I like ______ (noun) / I like ______-ing.</p>
+          <p>There is / There are ______ in my workplace.</p>
+          <p>I need a / an / some ______ for this job.</p>
+          <p>I have a lot of / lots of ______ in my job.</p>
+          <p>I like this job because ______ .</p>
+        </div>
+        <textarea id="writingBox" placeholder="Escribe aqu&iacute; tu texto&hellip;"></textarea>
+        <p class="save-note">Tu texto se guarda autom&aacute;ticamente en este dispositivo mientras trabajas.</p>
+      </div>
+    </section>
+
+    <!-- 10: EXIT TICKET -->
+    <section class="screen dark-screen" data-id="exit">
+      <div class="screen-inner">
+        <p class="eyebrow orange">EXIT TICKET &middot; &#x1F39F;&#xFE0F;</p>
+        <h2 class="display-l">What am I taking away today? <span style="color:var(--text-soft-dark); font-weight:400;">/ &iquest;Qu&eacute; me llevo hoy?</span></h2>
+        <div class="goal-card" style="background:var(--dark-2);">
+          <span class="emoji">&#x1F4A1;</span>
+          <p style="font-size:18px;">Una palabra nueva que he aprendido hoy es&hellip;</p>
+          <input id="exitWord" type="text" style="font-family:inherit; font-size:17px; padding:12px 16px; border-radius:10px; border:none; background:#1B2529; color:var(--light);" placeholder="Escribe aqu&iacute;">
+        </div>
+        <div class="goal-card" style="background:var(--dark-2);">
+          <span class="emoji">&#x2B50;</span>
+          <p style="font-size:18px;">Del 1 al 5, &iquest;cu&aacute;nto has entendido like + noun/-ing, a/an/some/any, there is/are y much/many/a lot of?</p>
+          <div class="rating" id="rating"></div>
+        </div>
+        <div class="goal-card" style="background:var(--dark-2);">
+          <span class="emoji">&#x1F680;</span>
+          <p style="font-size:18px;">Ma&ntilde;ana quiero seguir practicando&hellip;</p>
+          <input id="exitNext" type="text" style="font-family:inherit; font-size:17px; padding:12px 16px; border-radius:10px; border:none; background:#1B2529; color:var(--light);" placeholder="Escribe aqu&iacute;">
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <div id="nav">
+    <button class="navbtn ghost" id="prevBtn">&larr; Atr&aacute;s</button>
+    <div id="dots"></div>
+    <button class="navbtn primary" id="nextBtn">Siguiente &rarr;</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var screens = Array.prototype.slice.call(document.querySelectorAll('.screen'));
+  var total = screens.length;
+  var current = 0;
+
+  var progressBar = document.getElementById('progress-bar');
+  var dotsWrap = document.getElementById('dots');
+  var prevBtn = document.getElementById('prevBtn');
+  var nextBtn = document.getElementById('nextBtn');
+
+  screens.forEach(function(s, i){
+    var d = document.createElement('button');
+    d.className = 'dot';
+    d.setAttribute('aria-label', 'Ir al paso ' + (i+1));
+    d.addEventListener('click', function(){ goTo(i); });
+    dotsWrap.appendChild(d);
+  });
+  var dots = Array.prototype.slice.call(dotsWrap.children);
+
+  function render(){
+    screens.forEach(function(s, i){
+      s.classList.toggle('active', i === current);
+    });
+    dots.forEach(function(d, i){
+      d.classList.toggle('current', i === current);
+      d.classList.toggle('done', i < current);
+    });
+    progressBar.style.width = (((current+1) / total) * 100) + '%';
+    prevBtn.disabled = current === 0;
+    nextBtn.textContent = current === total - 1 ? 'Terminar \u2713' : 'Siguiente \u2192';
+  }
+
+  function goTo(i){
+    if (i < 0 || i >= total) return;
+    current = i;
+    render();
+  }
+
+  prevBtn.addEventListener('click', function(){ goTo(current - 1); });
+  nextBtn.addEventListener('click', function(){
+    if (current === total - 1) { goTo(0); return; }
+    goTo(current + 1);
+  });
+  document.getElementById('startBtn').addEventListener('click', function(){ goTo(1); });
+
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight') goTo(current + 1);
+    if (e.key === 'ArrowLeft') goTo(current - 1);
+  });
+
+  render();
+
+  /* ---------- Warm-up: guess who ---------- */
+  var people = [
+    {name:'Ibai Llanos', emoji:'\u{1F3AE}', job:'streamer'},
+    {name:'Vinicius Jr.', emoji:'\u26BD', job:'footballer'},
+    {name:'Rosal\u00eda', emoji:'\u{1F3A4}', job:'singer'},
+    {name:'MrBeast', emoji:'\u{1F3A5}', job:'YouTuber'},
+    {name:'Georgina Rodr\u00edguez', emoji:'\u{1F4F8}', job:'influencer'},
+    {name:'Tu profe favorito/a', emoji:'\u{1F34E}', job:'teacher'},
+    {name:'El gu\u00eda del Teatro Romano de M\u00e9rida', emoji:'\u{1F9ED}', job:'tour guide'},
+    {name:'El/la veterinario/a de tu barrio', emoji:'\u{1F43E}', job:'vet'}
+  ];
+  var guessGrid = document.getElementById('guessGrid');
+  people.forEach(function(p){
+    var card = document.createElement('button');
+    card.className = 'guess-card';
+    card.innerHTML = '<span style="font-size:28px;">' + p.emoji + '</span><span class="name">' + p.name + '</span><span class="hint">Toca para comprobar</span><span class="answer">' + p.job + '</span>';
+    card.addEventListener('click', function(){
+      card.classList.toggle('revealed');
+    });
+    guessGrid.appendChild(card);
+  });
+
+  var wordBank = [
+    ['streamer','streamer'], ['footballer','futbolista'], ['singer','cantante'],
+    ['YouTuber','youtuber'], ['influencer','influencer'], ['teacher','profesor/a'],
+    ['tour guide','gu\u00eda tur\u00edstico/a'], ['vet','veterinario/a']
+  ];
+  var wordBankWrap = document.getElementById('wordBank');
+  wordBank.forEach(function(w){
+    var span = document.createElement('span');
+    span.className = 'pill';
+    span.innerHTML = '<span class="en">' + w[0] + '</span><span class="es">' + w[1] + '</span>';
+    wordBankWrap.appendChild(span);
+  });
+
+  /* ---------- Vocabulary flip cards ---------- */
+  var jobs = [
+    ['\u{1F468}\u200D\u{1F373}','chef','cocinero/a'],
+    ['\u{1F46E}','police officer','polic\u00eda'],
+    ['\u{1F468}\u200D\u{1F3EB}','teacher','profesor/a'],
+    ['\u26BD','footballer','futbolista'],
+    ['\u{1F3AE}','streamer','streamer'],
+    ['\u{1F691}','paramedic','param\u00e9dico/a'],
+    ['\u2702\uFE0F','hairdresser','peluquero/a'],
+    ['\u{1F468}\u200D\u2695\uFE0F','doctor / nurse','m\u00e9dico/a'],
+    ['\u{1F3A8}','designer','dise\u00f1ador/a'],
+    ['\u{1F4F1}','influencer','influencer'],
+    ['\u{1F527}','mechanic','mec\u00e1nico/a'],
+    ['\u2708\uFE0F','pilot','piloto'],
+    ['\u{1F9D1}\u200D\u{1F3A8}','artist','artista'],
+    ['\u{1F9ED}','tour guide','gu\u00eda tur\u00edstico/a'],
+    ['\u{1F4BC}','manager','encargado/a'],
+    ['\u{1F43E}','vet','veterinario/a'],
+    ['\u{1F3A7}','DJ','DJ'],
+    ['\u2696\uFE0F','lawyer','abogado/a']
+  ];
+  var jobGrid = document.getElementById('jobGrid');
+  jobs.forEach(function(j){
+    var card = document.createElement('button');
+    card.className = 'job-card';
+    card.innerHTML = '<span class="emoji">' + j[0] + '</span><span class="en">' + j[1] + '</span><span class="es">' + j[2] + '</span>';
+    card.addEventListener('click', function(){ card.classList.toggle('flipped'); });
+    jobGrid.appendChild(card);
+  });
+
+  /* ---------- Matching / flashcard game (reusable) ---------- */
+  function shuffleArray(arr){
+    for (var i = arr.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+    }
+    return arr;
+  }
+
+  function renderMatchingGame(containerId, pairs){
+    var container = document.getElementById(containerId);
+    if (!container) return;
+    var leftItems = pairs.map(function(p, i){ return {id:i, text:p[0]}; });
+    var rightItems = shuffleArray(pairs.map(function(p, i){ return {id:i, text:p[1]}; }));
+
+    var wrap = document.createElement('div');
+    wrap.className = 'match-wrap';
+    var leftCol = document.createElement('div');
+    leftCol.className = 'match-col';
+    var rightCol = document.createElement('div');
+    rightCol.className = 'match-col';
+    wrap.appendChild(leftCol);
+    wrap.appendChild(rightCol);
+    container.appendChild(wrap);
+
+    var feedback = document.createElement('p');
+    feedback.className = 'match-feedback';
+    container.appendChild(feedback);
+
+    var selectedLeft = null, selectedRight = null, matchedCount = 0;
+
+    function makeBtn(item, col, isLeft){
+      var b = document.createElement('button');
+      b.className = 'match-item';
+      b.textContent = item.text;
+      b.dataset.id = item.id;
+      b.addEventListener('click', function(){
+        if (b.classList.contains('matched')) return;
+        if (isLeft){
+          if (selectedLeft) selectedLeft.classList.remove('selected');
+          selectedLeft = b;
+        } else {
+          if (selectedRight) selectedRight.classList.remove('selected');
+          selectedRight = b;
+        }
+        b.classList.add('selected');
+        if (selectedLeft && selectedRight){
+          var isMatch = selectedLeft.dataset.id === selectedRight.dataset.id;
+          var l = selectedLeft, r = selectedRight;
+          if (isMatch){
+            l.classList.add('matched'); l.classList.remove('selected');
+            r.classList.add('matched'); r.classList.remove('selected');
+            matchedCount++;
+            feedback.style.color = '#256B3F';
+            feedback.textContent = matchedCount === pairs.length
+              ? '\u{1F389} ' + matchedCount + ' / ' + pairs.length + ' \u00a1Completado!'
+              : matchedCount + ' / ' + pairs.length;
+            selectedLeft = null; selectedRight = null;
+          } else {
+            l.classList.add('wrong'); r.classList.add('wrong');
+            setTimeout(function(){
+              l.classList.remove('selected', 'wrong');
+              r.classList.remove('selected', 'wrong');
+            }, 550);
+            selectedLeft = null; selectedRight = null;
+          }
+        }
+      });
+      col.appendChild(b);
+    }
+    leftItems.forEach(function(it){ makeBtn(it, leftCol, true); });
+    rightItems.forEach(function(it){ makeBtn(it, rightCol, false); });
+  }
+
+  renderMatchingGame('matchVocab', jobs.map(function(j){ return [j[1], j[2]]; }));
+
+  renderMatchingGame('matchFamous', [
+    ['Ibai Llanos','streamer'],
+    ['Vinicius Jr.','footballer'],
+    ['Rosal\u00eda','singer'],
+    ['MrBeast','YouTuber'],
+    ['Georgina Rodr\u00edguez','influencer'],
+    ['Okuda San Miguel','artist'],
+    ['Carlo Ancelotti','manager'],
+    ['David Guetta','DJ'],
+    ['Gordon Ramsay','chef'],
+    ['Amal Clooney','lawyer']
+  ]);
+
+  /* ---------- Prepositions ---------- */
+  var prepData = [
+    {sentence:'The cat is hiding ___ the sofa \u2014 you can only see the tip of its tail.', answer:'under'},
+    {sentence:'At break time, Marta always stands ___ her two best friends, with one on each side of her.', answer:'between'},
+    {sentence:'When the teacher explains a new topic, she stands ___ the whole class, facing everyone.', answer:'in front of'},
+    {sentence:"Alex quickly hides his phone ___ his back so the teacher can't see it.", answer:'behind'},
+    {sentence:'In the cafeteria, Pablo always sits ___ his best friend, at the same table.', answer:'next to'},
+    {sentence:'Our new puppy loves sleeping ___ the kitchen table, in a cool, shady spot.', answer:'under'},
+    {sentence:'The new bakery is ___ the supermarket and the pharmacy, right in the middle of the street.', answer:'between'},
+    {sentence:'Before the concert starts, hundreds of fans are waiting ___ the stage, ready to see Rosal\u00eda.', answer:'in front of'},
+    {sentence:'The football players line up ___ their captain before the match starts.', answer:'behind'},
+    {sentence:'On the plane, Georgina sits ___ the window, so she can see the clouds.', answer:'next to'},
+    {sentence:'There are two computers ___ Alex\u2019s office.', answer:'in'},
+    {sentence:'MrBeast lives ___ the United States.', answer:'in'},
+    {sentence:'The remote control is ___ the sofa \u2014 you just have to look down.', answer:'on'},
+    {sentence:'There is a big poster ___ the wall, right above the desk.', answer:'on'},
+    {sentence:'Rosal\u00eda is performing ___ the concert tonight.', answer:'at'},
+    {sentence:'Please wait for me ___ the bus stop \u2014 I won\u2019t be long.', answer:'at'},
+    {sentence:'My house is ___ the school \u2014 it only takes two minutes to walk there.', answer:'near'},
+    {sentence:'Vinicius lives ___ the stadium, so he never arrives late for training.', answer:'near'},
+    {sentence:'There is a shelf ___ the desk, but it doesn\u2019t touch it.', answer:'above'},
+    {sentence:'A plane is flying ___ the city right now.', answer:'above'},
+    {sentence:'The bakery is ___ the bank, on the other side of the street.', answer:'opposite'},
+    {sentence:'In class, Marta sits ___ the whiteboard, facing it directly.', answer:'opposite'}
+  ];
+  var prepOptions = ['in front of','next to','behind','between','under','in','on','at','near','above','opposite'];
+  var prepList = document.getElementById('prepList');
+  prepData.forEach(function(item, idx){
+    var row = document.createElement('div');
+    row.className = 'prep-item';
+    row.dataset.answer = item.answer;
+    var opts = '<option value="">___</option>' + prepOptions.map(function(o){return '<option value="'+o+'">'+o+'</option>';}).join('');
+    row.innerHTML = '<p>' + (idx+1) + '. ' + item.sentence.replace('___', '<select id="prep' + idx + '">' + opts + '</select>') + '</p>';
+    prepList.appendChild(row);
+  });
+  document.getElementById('checkPrep').addEventListener('click', function(){
+    var correctCount = 0;
+    prepData.forEach(function(item, idx){
+      var sel = document.getElementById('prep' + idx);
+      var row = sel.closest('.prep-item');
+      row.classList.remove('correct','incorrect');
+      if (sel.value === item.answer){
+        row.classList.add('correct');
+        correctCount++;
+      } else if (sel.value){
+        row.classList.add('incorrect');
+      }
+    });
+    document.getElementById('prep-feedback').textContent = correctCount + ' / ' + prepData.length + ' correctas';
+    document.getElementById('prep-feedback').style.color = correctCount === prepData.length ? '#256B3F' : 'var(--orange)';
+  });
+
+  /* ---------- Move the cat! dynamic preposition game ---------- */
+  var PREP_POS = {
+    'on':          {left:84,  top:40,  size:30, z:3, op:1},
+    'above':       {left:84,  top:4,   size:30, z:3, op:1},
+    'in':          {left:92,  top:86,  size:20, z:3, op:1},
+    'under':       {left:84,  top:134, size:28, z:3, op:1},
+    'behind':      {left:78,  top:58,  size:30, z:1, op:.55},
+    'in front of': {left:92,  top:112, size:32, z:3, op:1},
+    'next to':     {left:150, top:88,  size:30, z:3, op:1},
+    'near':        {left:190, top:88,  size:30, z:3, op:1}
+  };
+
+  function renderPrepGame(containerId, items){
+    var container = document.getElementById(containerId);
+    if (!container) return;
+    items.forEach(function(item, idx){
+      var row = document.createElement('div');
+      row.className = 'pcat-row';
+      var sentenceHtml = (idx + 1) + '. ' + item.sentence.replace('___', '<b style="color:var(--teal);">___</b>');
+      row.innerHTML =
+        '<p class="pcat-sentence">' + sentenceHtml + '<span class="pcat-badge">&#x2705; &iexcl;Correcto!</span></p>' +
+        '<div class="pcat-scene"><span class="box">&#x1F4E6;</span><span class="cat">&#x1F431;</span></div>' +
+        '<div class="pcat-opts"></div>';
+      container.appendChild(row);
+      var catEl = row.querySelector('.cat');
+      var optsWrap = row.querySelector('.pcat-opts');
+      Object.keys(PREP_POS).forEach(function(prep){
+        var btn = document.createElement('button');
+        btn.className = 'pcat-opt';
+        btn.textContent = prep;
+        btn.addEventListener('click', function(){
+          var pos = PREP_POS[prep];
+          catEl.style.left = pos.left + 'px';
+          catEl.style.top = pos.top + 'px';
+          catEl.style.fontSize = pos.size + 'px';
+          catEl.style.zIndex = pos.z;
+          catEl.style.opacity = pos.op;
+          Array.prototype.forEach.call(optsWrap.children, function(b){ b.classList.remove('active'); });
+          btn.classList.add('active');
+          if (prep === item.answer){
+            row.classList.add('solved');
+            btn.classList.add('right');
+          }
+        });
+        optsWrap.appendChild(btn);
+      });
+    });
+  }
+
+  renderPrepGame('prepGame', [
+    {sentence:'The cat sleeps ___ the box every afternoon.', answer:'in'},
+    {sentence:"There's a picture ___ the box, right on top.", answer:'on'},
+    {sentence:'A shadow moves quietly ___ the box, almost invisible.', answer:'behind'},
+    {sentence:'The curious cat sits right ___ the box, staring at it.', answer:'in front of'},
+    {sentence:"The cat's favourite hiding spot is ___ the box, safe and hidden.", answer:'under'},
+    {sentence:'My cat likes to sit ___ the box, just a few centimetres away.', answer:'next to'},
+    {sentence:'A bird flies ___ the box before landing on the shelf.', answer:'above'},
+    {sentence:"The vet's clinic is ___ the park, just a short walk away.", answer:'near'}
+  ]);
+
+  /* ---------- Grammar practice quizzes (reusable renderer) ---------- */
+  function renderQuiz(containerId, data){
+    var list = document.getElementById(containerId);
+    if (!list) return;
+    data.forEach(function(q, idx){
+      var box = document.createElement('div');
+      box.className = 'quiz-q';
+      var optsHtml = q.options.map(function(o){
+        return '<button class="quiz-opt" data-value="' + o + '">' + o + '</button>';
+      }).join('');
+      box.innerHTML = '<p class="stem">' + (idx+1) + '. ' + q.stem + '</p><div class="quiz-opts">' + optsHtml + '</div>';
+      list.appendChild(box);
+      var buttons = box.querySelectorAll('.quiz-opt');
+      buttons.forEach(function(btn){
+        btn.addEventListener('click', function(){
+          buttons.forEach(function(b){
+            b.disabled = true;
+            if (b.dataset.value === q.correct) b.classList.add('correct');
+          });
+          if (btn.dataset.value !== q.correct) btn.classList.add('incorrect');
+        });
+      });
+    });
+  }
+
+  renderQuiz('quizListLike', [
+    {stem:"I like ___ .", options:['music','musics'], correct:'music'},
+    {stem:"She likes ___ every weekend.", options:['dance','dancing'], correct:'dancing'},
+    {stem:"We like ___ films on Fridays.", options:['watch','watching'], correct:'watching'},
+    {stem:"They like ___ in the school choir.", options:['sing','singing'], correct:'singing'}
+  ]);
+
+  renderQuiz('quizListArticles', [
+    {stem:"I need ___ umbrella \u2014 it's raining!", options:['a','an'], correct:'an'},
+    {stem:"She wants ___ orange for breakfast.", options:['a','an'], correct:'an'},
+    {stem:"There are ___ apples in the bag.", options:['some','any'], correct:'some'},
+    {stem:"I don't have ___ money on me.", options:['some','any'], correct:'any'}
+  ]);
+
+  renderQuiz('quizListThere', [
+    {stem:"___ a camera in the studio.", options:['There is','There are'], correct:'There is'},
+    {stem:"___ three chairs in my room.", options:['There is','There are'], correct:'There are'},
+    {stem:"___ any pets in your house?", options:['Is there','Are there'], correct:'Are there'},
+    {stem:"There ___ any coffee left in the kitchen.", options:['isn\u2019t','aren\u2019t'], correct:'isn\u2019t'}
+  ]);
+
+  renderQuiz('quizListQuantifiers', [
+    {stem:"How ___ followers does Ibai have on Twitch?", options:['much','many'], correct:'many'},
+    {stem:"I don't have ___ time for homework today.", options:['much','many'], correct:'much'},
+    {stem:"There are ___ people in the Kings League stadium.", options:['much','a lot of'], correct:'a lot of'},
+    {stem:"How ___ money does a streamer earn?", options:['much','many'], correct:'much'},
+    {stem:"Influencers get ___ comments every day.", options:['much','lots of'], correct:'lots of'},
+    {stem:"She doesn't have ___ friends at the new school.", options:['much','many'], correct:'many'},
+    {stem:"We eat ___ pizza on Fridays!", options:['many','lots of'], correct:'lots of'},
+    {stem:"Is there ___ traffic today?", options:['much','many'], correct:'much'}
+  ]);
+
+  renderQuiz('quizList', [
+    {stem:"Rosal\u00eda likes ___ in the studio.", options:['sing','singing'], correct:'singing'},
+    {stem:"Alex likes ___ video games every night.", options:['play','playing'], correct:'playing'},
+    {stem:"There ___ a big camera in his room.", options:['is','are'], correct:'is'},
+    {stem:"There ___ three microphones on the desk.", options:['is','are'], correct:'are'},
+    {stem:"I'd like ___ apple, please.", options:['a','an'], correct:'an'},
+    {stem:"There isn't ___ milk in the fridge.", options:['some','any'], correct:'any'},
+    {stem:"How ___ homework do we have?", options:['much','many'], correct:'much'},
+    {stem:"There are ___ cameras in the studio.", options:['much','a lot of'], correct:'a lot of'}
+  ]);
+
+  /* ---------- Writing autosave ---------- */
+  var writingBox = document.getElementById('writingBox');
+  try {
+    var saved = localStorage.getItem('diver-unit1-writing');
+    if (saved) writingBox.value = saved;
+  } catch(e){}
+  writingBox.addEventListener('input', function(){
+    try { localStorage.setItem('diver-unit1-writing', writingBox.value); } catch(e){}
+  });
+
+  /* ---------- Exit ticket ---------- */
+  var ratingWrap = document.getElementById('rating');
+  for (var i = 1; i <= 5; i++){
+    (function(n){
+      var b = document.createElement('button');
+      b.className = 'rate-btn';
+      b.textContent = n;
+      b.addEventListener('click', function(){
+        Array.prototype.forEach.call(ratingWrap.children, function(c){ c.classList.remove('selected'); });
+        b.classList.add('selected');
+      });
+      ratingWrap.appendChild(b);
+    })(i);
+  }
+
+})();
+</script>
+</body>
+</html>

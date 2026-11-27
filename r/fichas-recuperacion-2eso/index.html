@@ -1,0 +1,230 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Fichas recuperación 2º ESO</title>
+<style>
+/* Layout: worksheet column, one coloured box per exercise, sticky-free, big tap targets */
+:root{
+  --bg:#f3f6fb; --paper:#ffffff; --ink:#1d2a44; --muted:#5b6782; --line:#d7deea;
+  --blue:#2f5bd3; --ok:#1f8a4c; --okbg:#e3f5ea; --bad:#c23a3a; --badbg:#fbe6e6;
+  --c1:#e6eefc; --c1b:#2f5bd3; --c2:#e7f6ef; --c2b:#1f8a6a; --c3:#fdf1e1; --c3b:#c27412;
+  --c4:#f3e9fb; --c4b:#7c46b8; --c5:#e5f4f8; --c5b:#147a92; --c6:#fde9ef; --c6b:#b8346b; --c7:#eef1e2; --c7b:#5f7a1c;
+  --display:"Bricolage Grotesque",system-ui,sans-serif; --body:"Lexend",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#121826; --paper:#1a2233; --ink:#e7ecf6; --muted:#a3aec6; --line:#2e3a52;
+  --blue:#7ea0ff; --ok:#5fd394; --okbg:#173527; --bad:#ff8a8a; --badbg:#3b1d22;
+  --c1:#1d2a47; --c1b:#7ea0ff; --c2:#173229; --c2b:#5fd3a8; --c3:#33281a; --c3b:#f0b25c;
+  --c4:#2b2140; --c4b:#c39af0; --c5:#163039; --c5b:#62c6de; --c6:#3a1d2a; --c6b:#f08ab5; --c7:#262c18; --c7b:#b5d36a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121826; --paper:#1a2233; --ink:#e7ecf6; --muted:#a3aec6; --line:#2e3a52;
+  --blue:#7ea0ff; --ok:#5fd394; --okbg:#173527; --bad:#ff8a8a; --badbg:#3b1d22;
+  --c1:#1d2a47; --c1b:#7ea0ff; --c2:#173229; --c2b:#5fd3a8; --c3:#33281a; --c3b:#f0b25c;
+  --c4:#2b2140; --c4b:#c39af0; --c5:#163039; --c5b:#62c6de; --c6:#3a1d2a; --c6b:#f08ab5; --c7:#262c18; --c7b:#b5d36a; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
+.wrap{max-width:780px;margin:0 auto;padding-block:24px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:20px}
+header h1{font-family:var(--display);font-weight:800;font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.1;margin:4px 0;text-wrap:balance}
+.eyebrow{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.lead{color:var(--muted);margin:6px 0 0}
+.id{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;grid-template-columns:2fr 1fr;gap:12px}
+@media(max-width:560px){.id{grid-template-columns:1fr}}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:.85rem;font-weight:600;color:var(--muted)}
+input[type=text],select{font:inherit;font-size:1rem;color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0}
+input[type=text]:focus,select:focus,button:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+.ex{background:var(--tint);border-left:6px solid var(--edge);border-radius:14px;padding:18px 18px 20px}
+.ex h2{font-family:var(--display);font-weight:800;font-size:1.25rem;margin:0;color:var(--edge);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ex h2 .pts{font-family:var(--body);font-size:.85rem;font-weight:600;color:var(--muted)}
+.inst{margin:4px 0 14px;font-size:.95rem}
+.inst span{display:block;color:var(--muted);font-size:.88rem}
+.bank{display:flex;flex-wrap:wrap;gap:8px;background:var(--paper);border:2px dashed var(--edge);border-radius:10px;padding:10px;margin-bottom:14px}
+.bank b{font-weight:600;padding:2px 10px;border-radius:999px;background:var(--tint)}
+ol.q{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;counter-reset:n}
+ol.q>li{counter-increment:n;background:var(--paper);border-radius:10px;padding:10px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;border:2px solid transparent}
+ol.q>li::before{content:counter(n);font-weight:600;color:var(--edge);min-width:1.2em}
+ol.q>li .es{flex-basis:100%;font-size:.82rem;color:var(--muted);padding-left:1.7em}
+ol.q>li input[type=text]{width:9.5em}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{font:inherit;font-size:.95rem;border:2px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:5px 14px;cursor:pointer}
+.pill[aria-pressed="true"]{background:var(--edge);border-color:var(--edge);color:var(--paper);font-weight:600}
+li.ok{border-color:var(--ok)!important;background:var(--okbg)!important}
+li.bad{border-color:var(--bad)!important;background:var(--badbg)!important}
+.fix{flex-basis:100%;font-size:.85rem;color:var(--bad);font-weight:600;padding-left:1.7em}
+.c1{--tint:var(--c1);--edge:var(--c1b)}.c2{--tint:var(--c2);--edge:var(--c2b)}.c3{--tint:var(--c3);--edge:var(--c3b)}.c4{--tint:var(--c4);--edge:var(--c4b)}.c5{--tint:var(--c5);--edge:var(--c5b)}.c6{--tint:var(--c6);--edge:var(--c6b)}.c7{--tint:var(--c7);--edge:var(--c7b)}
+.send{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.btn{font:inherit;font-weight:600;font-size:1.05rem;background:var(--blue);color:#fff;border:0;border-radius:12px;padding:12px 22px;cursor:pointer}
+.btn[disabled]{opacity:.5;cursor:default}
+.msg{font-size:.95rem}
+.msg.err{color:var(--bad);font-weight:600}
+.score{font-family:var(--display);font-weight:800;font-size:2rem;color:var(--blue)}
+.text{background:var(--paper);border-radius:10px;padding:14px 16px;margin-bottom:14px;line-height:1.65}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;max-width:780px;margin:16px auto 0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.tab{font-weight:600;text-decoration:none;color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:999px;padding:7px 16px}
+.tab[aria-current="page"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.player{background:var(--paper);border:2px solid var(--edge);border-radius:12px;padding:14px 16px;margin-bottom:14px;display:flex;flex-direction:column;gap:8px}
+.pbar{display:flex;flex-wrap:wrap;gap:8px}
+.pbtn{font:inherit;font-weight:600;border:0;border-radius:10px;padding:10px 16px;cursor:pointer;background:var(--edge);color:var(--paper)}
+.pbtn.alt{background:var(--tint);color:var(--ink);border:2px solid var(--edge)}
+.pbtn[disabled]{opacity:.5;cursor:default}
+.pinfo{margin:0;font-size:.85rem;color:var(--muted)}
+.note{font-size:.85rem;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){li{transition:background .2s,border-color .2s}}
+</style>
+
+<nav class="tabs" style="display:flex;gap:8px;flex-wrap:wrap;max-width:780px;margin:16px auto 0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))"><a href="#f1" data-k="1" class="pill" style="text-decoration:none">Ficha 1</a><a href="#f2" data-k="2" class="pill" style="text-decoration:none">Ficha 2</a><a href="#f3" data-k="3" class="pill" style="text-decoration:none">Ficha 3</a><a href="#f4" data-k="4" class="pill" style="text-decoration:none">Ficha 4</a></nav>
+<div class="wrap">
+  <header>
+    <div class="eyebrow" id="eyebrow"></div>
+    <h1 id="titulo"></h1>
+    <p class="lead">Complete all the exercises and click <b>Finish and send</b> at the end. / Haz todos los ejercicios y pulsa <b>Terminar y enviar</b> al final. Solo puedes enviarla una vez.</p>
+  </header>
+
+  <section class="id" aria-label="Datos del alumno">
+    <label class="f" for="nombre">Name and surname / Nombre y apellidos<input type="text" id="nombre" autocomplete="name"></label>
+    <label class="f" for="grupo">Class / Grupo<input type="text" id="grupo" placeholder="3º ESO B"></label>
+  </section>
+
+  <div id="exercises"></div>
+
+  <section class="send">
+    <button class="btn" id="enviar" type="button">Finish and send / Terminar y enviar</button>
+    <div class="msg" id="msg" role="status"></div>
+  </section>
+</div>
+
+
+<script>var ALL={"1":{"sheet":"2ª tanda · Ficha 1","eyebrow":"Recuperación Inglés 2º ESO · Unit 3 Challenge yourself!","title":"Ficha 1 · Challenge yourself!","ex":[{"type":"match","c":"c1","title":"Adventure sports","en":"Match the sports with their Spanish meaning.","es":"Une cada deporte con su significado en español.","options":["escalada","piragüismo","surf","paracaidismo","puenting","bicicleta de montaña","submarinismo","tirolina"],"items":[["rock climbing","escalada"],["kayaking","piragüismo"],["surfing","surf"],["skydiving","paracaidismo"],["bungee jumping","puenting"],["mountain biking","bicicleta de montaña"],["scuba diving","submarinismo"],["zip-lining","tirolina"]]},{"type":"type","c":"c2","title":"Adjectives of feeling","en":"Complete with an adjective from the box. There is one extra word.","es":"Completa con un adjetivo del recuadro. Sobra uno.","bank":["nervous","bored","scared","excited","embarrassed","proud","relaxed"],"items":[["I've got an exam tomorrow. I'm really","",".","Tengo un examen mañana.",["nervous"]],["The film was very long and slow. I was","",".","La película era muy larga y lenta.",["bored"]],["My little brother is","","of spiders.","A mi hermano pequeño le dan miedo las arañas.",["scared"]],["We're going to Disneyland tomorrow! We're very","",".","¡Mañana vamos a Disneyland!",["excited"]],["He fell over in front of the whole class. He was very","",".","Se cayó delante de toda la clase.",["embarrassed"]],["She won the race. Her parents were very","",".","Ganó la carrera. Sus padres estaban muy orgullosos.",["proud"]]]},{"type":"type","c":"c3","title":"Past continuous: affirmative and negative","en":"Write the past continuous of the verb in brackets.","es":"Escribe el pasado continuo: was/were + verbo con -ing. Negativa: wasn't/weren't + -ing.","items":[["At 8 o'clock yesterday I (have)","","breakfast.","Ayer a las 8 estaba desayunando.",["was having"]],["They (cycle)","","along the river.","Estaban montando en bici junto al río.",["were cycling"]],["She (not / sleep)","","at midnight.","No estaba durmiendo a medianoche.",["wasn't sleeping","was not sleeping"]],["We (swim)","","in the sea.","Estábamos nadando en el mar.",["were swimming"]],["It (rain)","","when we left school.","Estaba lloviendo cuando salimos del instituto.",["was raining"]],["You (not / listen)","","to the teacher!","¡No estabas escuchando a la profesora!",["weren't listening","were not listening"]]]},{"type":"select","c":"c4","title":"Past continuous: questions and short answers","en":"Choose the correct question or answer.","es":"Pregunta: was/were + sujeto + verbo-ing. Respuesta corta: Yes, I was / No, they weren't.","items":[["What","were you doing","at 10 o'clock last night?",["were you doing","did you doing","you were doing"]],["Was Sara skiing? — Yes,","she was",".",["she was","she did","she were"]],["Were your friends diving? — No,","they weren't",".",["they weren't","they didn't","they wasn't"]],["Where","was he walking","when it started to snow?",["was he walking","he was walking","did he walking"]],["Why","were they laughing","in the museum?",["were they laughing","they were laughing","did they laughing"]]]},{"type":"select","c":"c5","title":"Past simple or past continuous?","en":"Choose the correct form.","es":"Acción larga (estaba haciendo) → past continuous. Acción corta que la interrumpe → past simple.","items":[["I","dropped","my phone when I was running.",["dropped","was dropping"]],["While we","were kayaking",", it started to rain.",["were kayaking","kayaked"]],["She was surfing when she","saw","a dolphin.",["saw","was seeing"]],["What were you doing when I","called","you?",["called","was calling"]],["They","were having","dinner when the lights went out.",["were having","had"]],["When the teacher came in, we","were talking",".",["were talking","talked"]]]},{"type":"select","c":"c6","title":"Reading: Fly like a bird","en":"Read the text and choose the correct answer.","es":"Lee el texto y elige la respuesta correcta.","text":"Last summer, fourteen-year-old Marta from Granada tried paragliding for the first time. \"I was really nervous at the beginning,\" she says. \"My legs were shaking!\" Her instructor, Luis, was flying with her. They ran down the hill and suddenly they were in the air.\nWhile they were flying over the mountains, Marta saw some eagles and a river. \"It was amazing. I wasn't scared any more. I felt free, like a bird,\" she says. After twenty minutes, the wind changed and they landed in a field. Some horses were running around the field, and they looked very surprised!\nNow Marta wants to learn to fly alone. But first she needs to be sixteen.","items":[["How did Marta feel at the beginning?","Nervous","",["Nervous","Bored","Relaxed"]],["Who was flying with her?","Her instructor","",["Her instructor","Her mum","A friend from school"]],["What did she see while they were flying?","Eagles and a river","",["Eagles and a river","Dolphins","A big city"]],["Why did they land?","The wind changed.","",["The wind changed.","Marta was scared.","It started to rain."]],["What were the horses doing?","Running","",["Running","Sleeping","Drinking water"]]]},{"type":"select","c":"c7","title":"Listening: A weekend adventure","en":"Listen to Jack and Lucy and choose the correct answer. Read the questions first!","es":"Escucha a Jack y Lucy y elige la respuesta correcta. ¡Lee primero las preguntas!","audio":[["Lucy","Hi Jack! What did you do at the weekend?"],["Jack","I went kayaking on the river with my cousins. It was great!"],["Lucy","Really? Was it difficult?"],["Jack","A bit. While we were going round a corner, my cousin Dan fell into the water!"],["Lucy","Oh no! Was he OK?"],["Jack","Yes, he was fine. He was wearing a life jacket. But the water was really cold!"],["Lucy","What were you doing when he fell in?"],["Jack","I was taking photos with my phone. So now I have a very funny photo of him!"],["Lucy","Ha ha! I went climbing on Saturday. I was a bit scared, but I got to the top."],["Jack","Well done! You must be really proud."]],"items":[["What did Jack do at the weekend?","He went kayaking.","",["He went kayaking.","He went climbing.","He went surfing."]],["Who fell into the water?","Jack's cousin Dan","",["Jack's cousin Dan","Jack","Lucy"]],["Why was Dan OK?","He was wearing a life jacket.","",["He was wearing a life jacket.","The water was warm.","He was a very good swimmer."]],["What was Jack doing when Dan fell in?","Taking photos","",["Taking photos","Swimming","Eating a sandwich"]],["How did Lucy feel when she was climbing?","A bit scared","",["A bit scared","Bored","Angry"]]]}]},"2":{"sheet":"2ª tanda · Ficha 2","eyebrow":"Recuperación Inglés 2º ESO · Unit 4 Protecting the planet","title":"Ficha 2 · Protecting the planet","ex":[{"type":"match","c":"c1","title":"The environment","en":"Match the words with their Spanish meaning.","es":"Une cada palabra con su significado en español.","options":["contaminación","basura","contenedor de reciclaje","calentamiento global","energía","bolsa de plástico","deforestación","sequía"],"items":[["pollution","contaminación"],["rubbish","basura"],["recycling bin","contenedor de reciclaje"],["global warming","calentamiento global"],["energy","energía"],["plastic bag","bolsa de plástico"],["deforestation","deforestación"],["drought","sequía"]]},{"type":"type","c":"c2","title":"Green verbs","en":"Complete with a verb from the box. There is one extra word.","es":"Completa con un verbo del recuadro. Sobra uno.","bank":["recycle","reuse","save","waste","plant","pollute","protect"],"items":[["Don't throw that bottle on the floor!","","it in the yellow bin.","¡Recíclala en el contenedor amarillo!",["recycle"]],["Turn off the lights to","","energy.","Apaga las luces para ahorrar energía.",["save"]],["Factories","","the air with smoke.","Las fábricas contaminan el aire con humo.",["pollute"]],["Don't","","water when you brush your teeth.","No malgastes agua al lavarte los dientes.",["waste"]],["Our class is going to","","ten trees in the school garden.","Vamos a plantar diez árboles.",["plant"]],["You can","","old jars to keep your pens in.","Puedes reutilizar tarros viejos para guardar bolis.",["reuse"]]]},{"type":"type","c":"c3","title":"will / won't: predictions","en":"Write will or won't + the verb in brackets.","es":"Escribe will o won't + el verbo entre paréntesis.","items":[["In 2080, people (live)","","on Mars.","En 2080 la gente vivirá en Marte.",["will live","'ll live"]],["Cars (not / use)","","petrol.","Los coches no usarán gasolina.",["won't use","will not use"]],["Summers (be)","","hotter.","Los veranos serán más calurosos.",["will be","'ll be"]],["Some countries (not / have)","","enough water.","Algunos países no tendrán suficiente agua.",["won't have","will not have"]],["Robots (do)","","the housework.","Los robots harán las tareas de casa.",["will do","'ll do"]],["The sea level (rise)","",".","El nivel del mar subirá.",["will rise","'ll rise"]]]},{"type":"select","c":"c4","title":"First conditional","en":"Choose the correct form.","es":"If + presente → will + verbo. ¡Después de if no va will!","items":[["If we recycle more, there","will be","less rubbish.",["will be","is","would be"]],["If it","rains","tomorrow, we'll stay at home.",["rains","will rain","rained"]],["If you don't hurry, you","will miss","the bus.",["will miss","miss","missed"]],["If they cut down the forest, the animals","will lose","their homes.",["will lose","lose","lost"]],["We'll have a picnic if the weather","is","nice.",["is","will be","be"]],["If I","don't finish","my project, my teacher will be angry.",["don't finish","won't finish","didn't finish"]]]},{"type":"pillsent","c":"c5","title":"will: short answers","en":"Choose the correct short answer.","es":"Elige la respuesta corta correcta.","pills":["will","won't"],"items":[["Will you help me with the poster? — Yes, I","will","."],["Will they win the final? — No, they","won't","."],["Will your aunt come to the party? — Yes, she","will","."],["Will we be late? — No, we","won't","."]]},{"type":"select","c":"c6","title":"Listening: Plastic-Free Week","en":"Listen to the radio interview and choose the correct answer. Read the questions first!","es":"Escucha la entrevista de radio y elige la respuesta correcta. ¡Lee primero las preguntas!","audio":[["Presenter","Hello and welcome to Green Radio. Today we're talking to Emma, a student from Hillside School. Hello Emma!"],["Emma","Hi! Next month our school will have a Plastic-Free Week. Students won't bring plastic bottles or plastic bags to school."],["Presenter","That's a great idea. Why did you start it?"],["Emma","Last year we cleaned the beach near our town, and we found more than three hundred plastic bottles. It was terrible!"],["Presenter","What will students use instead?"],["Emma","They'll bring metal bottles, and the school canteen will use paper cups."],["Presenter","And what will happen if someone forgets?"],["Emma","If someone brings a plastic bottle, they'll put it in the recycling bin and pay one euro. The money will go to an animal charity."],["Presenter","Do you think it will work?"],["Emma","Yes, I'm sure it will. If every school does this, there will be much less plastic in the sea."]],"items":[["When will the Plastic-Free Week be?","Next month","",["Next month","Next week","Next year"]],["What did they find on the beach?","More than 300 plastic bottles","",["More than 300 plastic bottles","A lot of dead fish","Some old shoes"]],["What will the canteen use?","Paper cups","",["Paper cups","Glass cups","Plastic cups"]],["What will happen if someone brings a plastic bottle?","They'll pay one euro.","",["They'll pay one euro.","They'll go home.","They'll clean the beach."]],["Where will the money go?","To an animal charity","",["To an animal charity","To the school","To Green Radio"]]]}]},"3":{"sheet":"2ª tanda · Ficha 3","eyebrow":"Recuperación Inglés 2º ESO · Unit 5 The smart shopper","title":"Ficha 3 · The smart shopper","ex":[{"type":"match","c":"c1","title":"Shopping words","en":"Match the words with their Spanish meaning.","es":"Une cada palabra con su significado en español.","options":["tique / recibo","descuento","rebajas","dinero en efectivo","precio","probador","cliente","dependiente"],"items":[["receipt","tique / recibo"],["discount","descuento"],["sales","rebajas"],["cash","dinero en efectivo"],["price","precio"],["changing room","probador"],["customer","cliente"],["shop assistant","dependiente"]]},{"type":"type","c":"c2","title":"Money verbs","en":"Complete with a verb from the box. There is one extra word.","es":"Completa con un verbo del recuadro. Sobra uno.","bank":["spend","earn","borrow","lend","cost","pay","keep"],"items":[["My sister and I work in a café at weekends. We","","fifty euros a week.","Mi hermana y yo ganamos 50 euros a la semana.",["earn"]],["How much does this T-shirt","","?","¿Cuánto cuesta esta camiseta?",["cost"]],["Can I","","your calculator? I'll give it back tomorrow.","¿Me dejas tu calculadora? (yo la cojo prestada)",["borrow"]],["Can you","","me five euros, please?","¿Me prestas cinco euros? (tú me los prestas)",["lend"]],["Don't","","all your money on sweets!","¡No te gastes todo el dinero en chuches!",["spend"]],["You can","","by card or in cash.","Puedes pagar con tarjeta o en efectivo.",["pay"]]]},{"type":"type","c":"c3","title":"be going to: plans","en":"Write the correct form of be going to + the verb in brackets.","es":"am/is/are (not) going to + verbo.","items":[["I (buy)","","new trainers on Saturday.","Voy a comprarme zapatillas nuevas.",["am going to buy","'m going to buy"]],["She (not / spend)","","her birthday money.","No va a gastarse el dinero de su cumpleaños.",["isn't going to spend","is not going to spend","'s not going to spend"]],["We (open)","","a bank account.","Vamos a abrir una cuenta en el banco.",["are going to open","'re going to open"]],["My cousins (sell)","","their old bikes online.","Mis primos van a vender sus bicis viejas.",["are going to sell","'re going to sell"]],["He (not / ask)","","his parents for money.","No va a pedir dinero a sus padres.",["isn't going to ask","is not going to ask","'s not going to ask"]],["","","(you / look) for a summer job?","¿Vas a buscar un trabajo de verano?",["are you going to look"]]]},{"type":"select","c":"c4","title":"Present continuous for future arrangements","en":"Choose the correct form.","es":"Planes ya organizados (con día y hora) → present continuous.","items":[["On Sunday I","am visiting","my grandparents in Cáceres.",["am visiting","visit","visited"]],["Where","are you going","on Saturday night?",["are you going","do you go","did you go"]],["We","are flying","to Paris on Friday. We've got the tickets!",["are flying","fly","flew"]],["He","isn't coming","to the cinema tonight. He's ill.",["isn't coming","doesn't come","didn't come"]],["My uncle","is arriving","at 6 pm tomorrow.",["is arriving","arrives","arrived"]]]},{"type":"select","c":"c5","title":"Reading: How Noah saved €300","en":"Read the text and choose the correct answer.","es":"Lee el texto y elige la respuesta correcta.","text":"Last year, thirteen-year-old Noah from Bilbao wanted an electric scooter. It cost €300. \"My parents said: if you want it, you have to pay for it,\" he says.\nSo Noah made a plan. First, he stopped spending money on snacks and video games. Then he started earning money: he washed his neighbours' cars every Saturday and earned €10 for each car. He also sold his old toys online.\nNoah wrote everything in a notebook. \"Every week I wrote how much I earned and how much I saved. It helped me a lot,\" he explains.\nAfter eight months, he had €300. \"I'm going to buy the scooter next week,\" he says. \"And I'm going to keep saving. Now I want a new laptop!\"","items":[["Why did Noah have to save?","His parents wanted him to pay for it.","",["His parents wanted him to pay for it.","He lost his money.","His old scooter was broken."]],["What did he stop doing?","Spending money on snacks and games","",["Spending money on snacks and games","Going out with friends","Washing cars"]],["How did he earn money?","He washed cars and sold old toys.","",["He washed cars and sold old toys.","He worked in a supermarket.","He borrowed money from friends."]],["How much did he get for each car?","€10","",["€10","€30","€8"]],["What did he write in his notebook?","How much he earned and saved","",["How much he earned and saved","His homework","Ideas for video games"]],["What is he going to do next week?","Buy the scooter","",["Buy the scooter","Buy a laptop","Sell his toys"]]]},{"type":"select","c":"c6","title":"Listening: In a clothes shop","en":"Listen to Hannah in a shop and choose the correct answer. Read the questions first!","es":"Escucha a Hannah en una tienda y elige la respuesta correcta. ¡Lee primero las preguntas!","audio":[["Assistant","Hello! Can I help you?"],["Hannah","Yes, please. How much is this green jacket?"],["Assistant","It's forty-five euros, but there's a twenty per cent discount today, so it's thirty-six euros."],["Hannah","Great! Can I try it on?"],["Assistant","Of course. The changing rooms are over there, next to the shoes."],["Hannah","Hmm, it's a bit small. Have you got it in a large?"],["Assistant","Yes, here you are."],["Hannah","Perfect. I'll take it. Can I pay by card?"],["Assistant","Sorry, the card machine isn't working today. Only cash."],["Hannah","No problem. Here's forty euros."],["Assistant","Thank you. Here's your change and your receipt. Have a nice day!"]],"items":[["How much is the jacket today?","36 euros","",["36 euros","45 euros","40 euros"]],["Where are the changing rooms?","Next to the shoes","",["Next to the shoes","Next to the door","Upstairs"]],["What's the problem with the first jacket?","It's too small.","",["It's too small.","It's too expensive.","It's the wrong colour."]],["How does Hannah pay?","In cash","",["In cash","By card","With her phone"]],["How much change does she get?","4 euros","",["4 euros","5 euros","9 euros"]]]}]},"4":{"sheet":"2ª tanda · Ficha 4","eyebrow":"Recuperación Inglés 2º ESO · Unit 6 The right job","title":"Ficha 4 · The right job","ex":[{"type":"match","c":"c1","title":"Jobs","en":"Match the jobs with their Spanish meaning.","es":"Une cada profesión con su significado en español.","options":["veterinario/a","bombero/a","fontanero/a","arquitecto/a","abogado/a","periodista","mecánico/a","peluquero/a"],"items":[["vet","veterinario/a"],["firefighter","bombero/a"],["plumber","fontanero/a"],["architect","arquitecto/a"],["lawyer","abogado/a"],["journalist","periodista"],["mechanic","mecánico/a"],["hairdresser","peluquero/a"]]},{"type":"type","c":"c2","title":"Personality adjectives","en":"Complete with an adjective from the box. There is one extra word.","es":"Completa con un adjetivo del recuadro. Sobra uno.","bank":["patient","creative","brave","organised","sociable","reliable","calm"],"items":[["She waits for everyone and never gets angry. She's","",".","Espera a todo el mundo y nunca se enfada.",["patient"]],["He loves drawing and always has new ideas. He's","",".","Le encanta dibujar y siempre tiene ideas nuevas.",["creative"]],["Firefighters go into burning buildings. They're very","",".","Los bomberos entran en edificios en llamas.",["brave"]],["My desk is always tidy and I plan everything. I'm","",".","Mi mesa siempre está ordenada y lo planifico todo.",["organised","organized"]],["Irene loves parties and meeting people. She's","",".","A Irene le encantan las fiestas y conocer gente.",["sociable"]],["You can always trust him. He does what he says. He's","",".","Siempre puedes confiar en él.",["reliable"]]]},{"type":"select","c":"c3","title":"can / can't: ability and permission","en":"Choose the correct option.","es":"can = poder / saber hacer algo. can't = no poder.","items":[["","Can","I open the window? It's hot in here.",["Can","Do","Am"]],["My grandma is 80, but she","can ride","a horse!",["can ride","cans ride","can to ride"]],["Sorry, you","can't use","your mobile phone during the exam.",["can't use","don't can use","aren't use"]],["","Can","your brother speak Italian? — Yes, he can.",["Can","Does","Is"]],["Penguins","can't fly",".",["can't fly","don't can fly","not can fly"]],["You can go to the concert, but you","can't","come home after midnight.",["can't","don't","aren't"]]]},{"type":"pillsent","c":"c4","title":"someone, anyone, something, anything","en":"Choose the correct word.","es":"some- → frases afirmativas · any- → negativas y preguntas.","pills":["someone","anyone","something","anything"],"items":[["There's","someone","at the door. Can you open it?"],["I'm hungry. I want to eat","something","."],["Is there","anyone","in the gym? — No, it's empty."],["I didn't buy","anything","at the market."],["Did","anyone","call me this morning?"],["I think","someone","took my ruler!"]]},{"type":"select","c":"c5","title":"Reading: The best job in the world?","en":"Read the text and choose the correct answer.","es":"Lee el texto y elige la respuesta correcta.","text":"Sebastian Smith is 26 and he has a very unusual job: he tests water slides! He travels to hotels and water parks around the world and goes down their slides. Then he writes a report: Is the slide fast enough? Is it safe? Is it fun?\n\"People think I'm on holiday all the time, but it's hard work,\" Sebastian says. \"Sometimes I go down the same slide fifty times in one day. And I can't be scared of heights!\"\nBefore this job, Sebastian worked in an office. \"I didn't like it. I wanted a job outside.\" He saw this job on the internet and sent an email. Two hundred people wanted the job, but the company chose him because he was brave, organised and a strong swimmer.\nHis advice? \"Find something you love and look for a job like that. Anything is possible!\"","items":[["What does Sebastian test?","Water slides","",["Water slides","Swimming pools","Hotel rooms"]],["What does he write after he tests a slide?","A report","",["A report","A blog post","A book"]],["How many times does he sometimes go down the same slide in one day?","Fifty","",["Fifty","Fifteen","Two hundred"]],["Where did he work before?","In an office","",["In an office","In a water park","In a school"]],["Why did the company choose him?","He was brave, organised and a strong swimmer.","",["He was brave, organised and a strong swimmer.","He was a friend of the boss.","He didn't want much money."]],["What is his advice?","Find something you love.","",["Find something you love.","Work in an office.","Don't travel."]]]}]}};var K=(location.hash||"#f1").slice(2);if(!ALL[K])K="1";window.FICHA_DATA=ALL[K];document.querySelectorAll(".tabs a").forEach(function(a){if(a.dataset.k===K)a.setAttribute("aria-pressed","true");a.addEventListener("click",function(){setTimeout(function(){location.reload()},0)})});</script>
+<script>
+var D = window.FICHA_DATA;
+var EX = D.ex;
+document.getElementById("eyebrow").textContent = D.eyebrow;
+document.getElementById("titulo").textContent = D.title;
+document.title = D.title;
+
+function norm(s){ return String(s).trim().toLowerCase().replace(/[\u2019\u2018\u0060\u00b4]/g,"'").replace(/\s+/g," ").replace(/[.!?]$/,""); }
+function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function el(t,p){ var e=document.createElement(t); p=p||{}; for(var x in p){ if(x==="class") e.className=p[x]; else e.setAttribute(x,p[x]); } for(var k=2;k<arguments.length;k++){ e.append(arguments[k]); } return e; }
+
+
+// ── Listening: el navegador lee el diálogo en voz alta (inglés, dos voces)
+var TTS = window.speechSynthesis || null;
+function pickVoices(){
+  if(!TTS) return [];
+  var vs=TTS.getVoices().filter(function(v){ return /^en[-_]/i.test(v.lang); });
+  var gb=vs.filter(function(v){ return /GB/i.test(v.lang); });
+  var pool=gb.length>=2?gb:(gb.concat(vs.filter(function(v){ return gb.indexOf(v)<0; })));
+  return pool;
+}
+function audioPlayer(lines){
+  var wrap=el("div",{"class":"player"});
+  var play=el("button",{type:"button","class":"pbtn"},"▶ Listen / Escuchar");
+  var slow=el("button",{type:"button","class":"pbtn alt"},"🐢 Slower / Más despacio");
+  var stop=el("button",{type:"button","class":"pbtn alt"},"■ Stop");
+  var info=el("p",{"class":"pinfo"},"You can listen as many times as you want. / Puedes escucharlo todas las veces que quieras.");
+  var bar=el("div",{"class":"pbar"},play,slow,stop);
+  wrap.append(bar,info);
+  if(!TTS){
+    info.textContent="Your browser can't play the audio. Open the worksheet in Google Chrome. / Tu navegador no puede reproducir el audio: abre la ficha con Google Chrome.";
+    play.disabled=slow.disabled=stop.disabled=true; return wrap;
+  }
+  var speakers=[]; lines.forEach(function(l){ if(speakers.indexOf(l[0])<0) speakers.push(l[0]); });
+  function run(rate){
+    TTS.cancel();
+    var vs=pickVoices();
+    lines.forEach(function(l){
+      var u=new SpeechSynthesisUtterance(l[1]);
+      var idx=speakers.indexOf(l[0]);
+      if(vs.length){ u.voice=vs[idx % vs.length]; u.lang=u.voice.lang; } else { u.lang="en-GB"; }
+      if(vs.length<2) u.pitch= idx%2 ? 0.8 : 1.25;
+      u.rate=rate;
+      TTS.speak(u);
+    });
+  }
+  play.addEventListener("click",function(){ run(0.95); });
+  slow.addEventListener("click",function(){ run(0.7); });
+  stop.addEventListener("click",function(){ TTS.cancel(); });
+  if(TTS.getVoices().length===0 && "onvoiceschanged" in TTS){ TTS.onvoiceschanged=function(){}; }
+  return wrap;
+}
+
+var root=document.getElementById("exercises");
+var locked=false;
+EX.forEach(function(ex,ei){
+  var box=el("section",{"class":"ex "+ex.c,id:"ex"+ei});
+  box.append(el("h2",{},(ei+1)+". "+ex.title, el("span",{"class":"pts"}, ex.items.length+" points")));
+  box.append(el("p",{"class":"inst"}, ex.en, el("span",{}, ex.es)));
+  if(ex.text){ var tx=el("div",{"class":"text"}); ex.text.split("\n").forEach(function(par){ tx.append(el("p",{style:"margin:0 0 8px"},par)); }); box.append(tx); }
+  if(ex.audio){ box.append(audioPlayer(ex.audio)); }
+  if(ex.bank){ var b=el("div",{"class":"bank","aria-label":"Word box"}); ex.bank.forEach(function(w){ b.append(el("b",{},w)); }); box.append(b); }
+  var ol=el("ol",{"class":"q"});
+  ex.items.forEach(function(it,ii){
+    var li=el("li",{}); var id="e"+ei+"i"+ii;
+    if(ex.type==="match"){
+      var s=el("select",{id:id,"aria-label":it[0]}); s.append(el("option",{value:""},"— choose —"));
+      shuffle(ex.options).forEach(function(o){ s.append(el("option",{value:o},o)); });
+      li.append(el("b",{},it[0]),"→",s);
+    } else if(ex.type==="type"){
+      var inp=el("input",{type:"text",id:id,autocomplete:"off",autocapitalize:"off",spellcheck:"false","aria-label":"answer"});
+      if(it[0]) li.append(it[0]); li.append(inp); if(it[2]) li.append(it[2]);
+      if(it[3]) li.append(el("span",{"class":"es"},it[3]));
+    } else if(ex.type==="select"){
+      var s2=el("select",{id:id,"aria-label":"answer"}); s2.append(el("option",{value:""},"— choose —"));
+      shuffle(it[3]).forEach(function(o){ s2.append(el("option",{value:o},o)); });
+      if(it[0]) li.append(it[0]); li.append(s2); if(it[2]) li.append(it[2]);
+    } else {
+      var g=el("div",{"class":"pills",role:"group",id:id});
+      ex.pills.forEach(function(p){
+        var bt=el("button",{type:"button","class":"pill","aria-pressed":"false"},p);
+        bt.addEventListener("click",function(){ if(locked) return; g.querySelectorAll(".pill").forEach(function(x){ x.setAttribute("aria-pressed","false"); }); bt.setAttribute("aria-pressed","true"); g.dataset.v=p; });
+        g.append(bt);
+      });
+      if(ex.type==="pills"){ li.append(el("b",{},it[0]),g); if(it[2]) li.append(el("span",{"class":"es"},it[2])); }
+      else { if(it[0]) li.append(it[0]); li.append(g); if(it[2]) li.append(it[2]); }
+    }
+    ol.append(li);
+  });
+  box.append(ol); root.append(box);
+});
+
+function answerOf(ex,ii,ei){ var n=document.getElementById("e"+ei+"i"+ii); return (ex.type==="pills"||ex.type==="pillsent") ? (n.dataset.v||"") : n.value; }
+function correctOf(ex,it){ return ex.type==="type" ? it[4] : [it[1]]; }
+
+var msg=document.getElementById("msg"), btn=document.getElementById("enviar");
+btn.addEventListener("click",function(){
+  if(locked) return;
+  var nombre=document.getElementById("nombre").value.trim(), grupo=document.getElementById("grupo").value.trim();
+  if(!nombre||!grupo){ msg.className="msg err"; msg.textContent="Write your name and class at the top. / Escribe tu nombre y grupo arriba."; document.getElementById(nombre?"grupo":"nombre").focus(); return; }
+  var empty=0; EX.forEach(function(ex,ei){ ex.items.forEach(function(it,ii){ if(!norm(answerOf(ex,ii,ei))) empty++; }); });
+  if(empty && btn.dataset.warned!=="1"){ msg.className="msg err"; msg.textContent="You have "+empty+" empty answers. Click again to send anyway. / Te faltan "+empty+" respuestas. Pulsa otra vez para enviar igualmente."; btn.dataset.warned="1"; return; }
+  locked=true; btn.disabled=true;
+  var score=0,total=0,detail=[],porEj=[],resp=[],ejs=[];
+  EX.forEach(function(ex,ei){
+    var s=0;
+    ex.items.forEach(function(it,ii){
+      total++; var a=answerOf(ex,ii,ei); var ok=correctOf(ex,it).some(function(c){ return norm(c)===norm(a); });
+      if(ok){ s++; score++; }
+      var li=document.getElementById("ex"+ei).querySelectorAll("ol.q>li")[ii];
+      li.classList.add(ok?"ok":"bad");
+      if(!ok) li.append(el("span",{"class":"fix"},"✓ "+correctOf(ex,it)[0]));
+      li.querySelectorAll("input,select").forEach(function(x){ x.disabled=true; });
+      detail.push((ei+1)+"."+(ii+1)+": "+(a||"(vacío)")+" "+(ok?"✔":"✘"));
+      resp.push({a:a,ok:ok});
+    });
+    porEj.push("Ej."+(ei+1)+": "+s+"/"+ex.items.length);
+    ejs.push(s);
+  });
+  var nota=Math.round(score/total*100)/10;
+  msg.className="msg"; msg.innerHTML="";
+  msg.append(el("div",{"class":"score"}, score+" / "+total+"  ·  "+String(nota).replace(".",",")+" / 10"));
+  msg.append(el("div",{},"Check your mistakes in red: the correct answer is next to them. / Revisa tus fallos en rojo: al lado tienes la respuesta correcta."));
+  var status=el("div",{"class":"note"},"Sending… / Enviando…"); msg.append(status);
+  var payload={ficha:D.sheet,nombre:nombre,grupo:grupo,puntos:score,total:total,nota:nota,porEjercicio:porEj.join(" · "),respuestas:detail.join(" | "),resp:resp,ejs:ejs};
+  if(window.google && google.script && google.script.run){
+    google.script.run
+      .withSuccessHandler(function(){ status.textContent="✔ Sent to your teacher. / Enviado a tu profesora."; })
+      .withFailureHandler(function(){ status.textContent="It wasn't sent. Take a screenshot and show it to your teacher. / No se ha enviado. Haz una captura y enséñasela a tu profesora."; })
+      .guardarResultado(payload);
+  } else {
+    status.textContent="Vista previa: en la versión de los alumnos, este resultado le llegaría a la profesora.";
+  }
+});
+
+</script>
+</body></html>

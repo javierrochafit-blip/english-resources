@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AURA BATTLE — Starter Unit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B0716;
+    --bg2:#150C2B;
+    --panel:#1B1233;
+    --panel-2:#241A42;
+    --line:rgba(255,255,255,0.10);
+    --text:#F3EEFF;
+    --text-soft:#B4A8DE;
+    --cyan:#28E0FF;
+    --pink:#FF3FA6;
+    --gold:#FFD23F;
+    --purple:#9B5CFF;
+    --green:#2CE897;
+    --red:#FF5B6E;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;min-height:100vh;background:var(--bg);color:var(--text);
+    font-family:'Manrope',system-ui,sans-serif;
+    background-image:
+      radial-gradient(circle at 12% 15%, rgba(155,92,255,0.22), transparent 42%),
+      radial-gradient(circle at 88% 20%, rgba(40,224,255,0.16), transparent 40%),
+      radial-gradient(circle at 50% 95%, rgba(255,63,166,0.14), transparent 45%);
+  }
+  h1,h2,h3,.display{font-family:'Bungee',system-ui,sans-serif;font-weight:400;margin:0;letter-spacing:0.01em;}
+  .wrap{max-width:920px;margin:0 auto;padding:0 22px;}
+
+  /* ---- top bar: score + level nav ---- */
+  .topbar{
+    position:sticky;top:0;z-index:60;background:rgba(11,7,22,0.92);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);padding:10px 0;
+  }
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+  .score{display:flex;gap:10px;align-items:center;}
+  .team{
+    display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);
+    border-radius:12px;padding:6px 10px;
+  }
+  .team.a{box-shadow: inset 3px 0 0 var(--cyan);}
+  .team.b{box-shadow: inset 3px 0 0 var(--pink);}
+  .team .name{font-weight:700;font-size:0.85rem;}
+  .team .pts{font-family:'Bungee';font-size:1.05rem;}
+  .team.a .pts{color:var(--cyan);}
+  .team.b .pts{color:var(--pink);}
+  .team button{
+    width:24px;height:24px;border-radius:7px;border:1px solid var(--line);background:var(--panel-2);
+    color:var(--text);cursor:pointer;font-weight:800;font-size:0.9rem;line-height:1;
+  }
+  .levelnav{display:flex;align-items:center;gap:8px;}
+  .dots{display:flex;gap:6px;}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--line);cursor:pointer;border:none;padding:0;}
+  .dot.active{background:var(--gold);width:22px;border-radius:5px;}
+  .navbtn{
+    background:var(--panel-2);border:1px solid var(--line);color:var(--text);border-radius:9px;
+    padding:7px 12px;font-weight:700;cursor:pointer;font-size:0.85rem;
+  }
+  .navbtn:hover{border-color:var(--purple);}
+
+  /* ---- levels ---- */
+  .level{display:none;padding:44px 0 70px;animation:fade .35s ease;}
+  .level.active{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+  .lvl-head{text-align:center;margin-bottom:8px;}
+  .lvl-head .kicker{color:var(--text-soft);font-weight:700;font-size:0.85rem;text-transform:uppercase;letter-spacing:0.08em;}
+  .lvl-head h2{font-size:clamp(1.6rem,4.4vw,2.4rem);margin:8px 0;}
+  .lvl-head .es{color:var(--text-soft);max-width:56ch;margin:0 auto;font-size:0.98rem;}
+
+  /* ---- level 0: title ---- */
+  .titlescreen{text-align:center;padding:40px 0 20px;}
+  .titlescreen .glow{font-size:3.2rem;}
+  .titlescreen h1{font-size:clamp(2.4rem,8vw,4.2rem);
+    background:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink));
+    -webkit-background-clip:text;background-clip:text;color:transparent;line-height:1;}
+  .titlescreen .sub{font-size:1.15rem;color:var(--text-soft);margin-top:18px;}
+  .startbtn{
+    margin-top:34px;font-family:'Bungee';font-size:1.1rem;background:var(--gold);color:#160B2E;
+    border:none;border-radius:100px;padding:16px 40px;cursor:pointer;box-shadow:0 0 40px rgba(255,210,63,0.35);
+  }
+  .rules-mini{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:40px;}
+  .rules-mini div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:0.88rem;color:var(--text-soft);}
+
+  /* ---- rule cards (level 1) ---- */
+  .rule-list{display:flex;flex-direction:column;gap:12px;margin-top:30px;}
+  .rule{
+    background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 20px;
+    cursor:pointer;transition:border-color .15s ease;
+  }
+  .rule:hover{border-color:var(--purple);}
+  .rule .num{font-family:'Bungee';color:var(--gold);font-size:0.95rem;margin-right:8px;}
+  .rule .txt{font-size:1.08rem;line-height:1.5;}
+  .rule .hl{border-bottom:2px dashed var(--cyan);font-weight:700;}
+  .rule .tag{
+    display:none;margin-top:10px;background:var(--panel-2);border-radius:10px;padding:10px 14px;
+    font-size:0.9rem;color:var(--text-soft);border-left:3px solid var(--gold);
+  }
+  .rule .tag b{color:var(--gold);font-family:'Bungee';font-size:0.82rem;display:block;margin-bottom:3px;}
+  .rule.open .tag{display:block;}
+  .rule .tap-hint{color:var(--text-soft);font-size:0.78rem;margin-top:4px;}
+
+  /* ---- sorting chips (level 2) ---- */
+  .chipgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:26px;}
+  .chip{
+    background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:16px 10px;
+    text-align:center;font-weight:700;cursor:pointer;font-size:1rem;transition:all .15s ease;
+  }
+  .chip[data-state="1"]{border-color:var(--cyan);background:rgba(40,224,255,0.12);}
+  .chip[data-state="2"]{border-color:var(--pink);background:rgba(255,63,166,0.12);}
+  .chip[data-state="3"]{border-color:var(--gold);background:rgba(255,210,63,0.12);}
+  .chip .tick{display:none;font-size:0.85rem;margin-top:4px;}
+  .chip.correct .tick{display:block;color:var(--green);}
+  .chip.wrong .tick{display:block;color:var(--red);}
+  .legend3{display:flex;justify-content:center;gap:18px;margin-top:22px;flex-wrap:wrap;font-size:0.9rem;color:var(--text-soft);}
+  .legend3 span{display:inline-flex;align-items:center;gap:6px;}
+  .legend3 i{width:13px;height:13px;border-radius:4px;display:inline-block;}
+  .centerbtn{display:flex;justify-content:center;margin-top:28px;}
+  .bigbtn{
+    font-family:'Bungee';background:var(--purple);color:#fff;border:none;border-radius:100px;
+    padding:13px 28px;font-size:0.95rem;cursor:pointer;
+  }
+
+  /* ---- flip cards (level 3 & 5) ---- */
+  .flipgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:28px;}
+  .flip{perspective:1200px;height:130px;cursor:pointer;}
+  .flip-inner{position:relative;width:100%;height:100%;transition:transform .5s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d;}
+  .flip.flipped .flip-inner{transform:rotateY(180deg);}
+  .flip-face{
+    position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;
+    display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:14px;
+    border:1px solid var(--line);background:var(--panel);
+  }
+  .flip-front{font-weight:700;font-size:1.05rem;}
+  .flip-back{transform:rotateY(180deg);font-size:0.92rem;}
+  .flip-back.plus{background:linear-gradient(160deg, rgba(44,232,151,0.25), var(--panel));border-color:var(--green);}
+  .flip-back.minus{background:linear-gradient(160deg, rgba(255,91,110,0.25), var(--panel));border-color:var(--red);}
+  .flip-back .verdict{font-family:'Bungee';font-size:1.1rem;margin-bottom:6px;}
+  .flip-back.plus .verdict{color:var(--green);}
+  .flip-back.minus .verdict{color:var(--red);}
+
+  /* ---- battle royale (level 4) ---- */
+  .profiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px;}
+  @media (max-width:700px){.profiles{grid-template-columns:1fr;}}
+  .profile{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center;}
+  .profile .emoji{font-size:2.2rem;}
+  .profile h3{font-size:1.05rem;margin:8px 0 12px;}
+  .profile .bar-bg{background:var(--panel-2);border-radius:100px;height:14px;overflow:hidden;}
+  .profile .bar-fill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--purple),var(--pink));}
+  .profile .val{font-family:'Bungee';margin-top:6px;font-size:0.95rem;color:var(--gold);}
+
+  .quiz-item{
+    background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;
+    display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px;
+  }
+  .quiz-item .sentence{font-size:1.03rem;flex:1;min-width:220px;}
+  .quiz-item .missing{border-bottom:2px dashed var(--text-soft);padding:0 4px;}
+  .quiz-btns{display:flex;gap:8px;}
+  .quiz-btns button{
+    font-family:'Manrope';font-weight:700;font-size:0.88rem;padding:8px 13px;border-radius:9px;
+    border:1.5px solid var(--line);background:var(--panel-2);color:var(--text);cursor:pointer;
+  }
+  .quiz-btns button.correct{background:var(--green);border-color:var(--green);color:#0B2E1E;}
+  .quiz-btns button.wrong{background:var(--red);border-color:var(--red);color:#2E0B10;}
+
+  /* ---- world tour (level 5) ---- */
+  .dest-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:26px;}
+  .dest{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center;}
+  .dest .emoji{font-size:2.4rem;}
+  .dest h3{font-size:1rem;margin:8px 0 4px;}
+  .dest .aura{font-family:'Bungee';color:var(--cyan);font-size:1rem;}
+
+  footer.end{text-align:center;padding:20px 0 70px;color:var(--text-soft);}
+  footer.end .trophy{font-size:2.4rem;}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="score">
+      <div class="team a">
+        <span class="name">TEAM A</span><span class="pts" id="score-a">0</span>
+        <button onclick="changeScore('a',1)">+</button><button onclick="changeScore('a',-1)">−</button>
+      </div>
+      <div class="team b">
+        <span class="name">TEAM B</span><span class="pts" id="score-b">0</span>
+        <button onclick="changeScore('b',1)">+</button><button onclick="changeScore('b',-1)">−</button>
+      </div>
+    </div>
+    <div class="levelnav">
+      <button class="navbtn" onclick="go(current-1)">← Prev</button>
+      <div class="dots" id="dots"></div>
+      <button class="navbtn" onclick="go(current+1)">Next →</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- LEVEL 0 -->
+  <section class="level active" data-level="0">
+    <div class="titlescreen">
+      <div class="glow">✨💀✨</div>
+      <h1>AURA BATTLE</h1>
+      <div class="sub">Starter Unit — Season 1</div>
+      <p style="max-width:50ch;margin:22px auto 0;color:var(--text-soft);">Every action gives you aura or takes it away. Today, Team A vs Team B fight for aura points using English.</p>
+      <p style="max-width:50ch;margin:10px auto 0;color:var(--text-soft);font-size:0.92rem;">Cada acción te da o te quita aura. Hoy, Equipo A contra Equipo B luchan por puntos de aura usando inglés.</p>
+      <button class="startbtn" onclick="go(1)">START ▶</button>
+      <div class="rules-mini">
+        <div>🗣️ Answer out loud</div>
+        <div>👆 One tap = one answer</div>
+        <div>🏆 Most points wins</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEVEL 1: THE AURA CODE -->
+  <section class="level" data-level="1">
+    <div class="lvl-head">
+      <div class="kicker">Round 1 · Reading</div>
+      <h2>THE AURA CODE</h2>
+      <p class="es">Read each rule. Tap it and guess the grammar hiding inside before you check. / Lee cada regla, adivina qué tiempo verbal esconde y luego comprueba.</p>
+    </div>
+    <div class="rule-list" id="rule-list">
+      <div class="rule">
+        <div class="txt"><span class="num">01</span>Real legends <span class="hl">never brag</span> about their aura.</div>
+        <div class="tap-hint">👆 tap to check</div>
+        <div class="tag"><b>PRESENT SIMPLE + FREQUENCY ADVERB</b>General truth / how often something happens. "Never" = 0%.</div>
+      </div>
+      <div class="rule">
+        <div class="txt"><span class="num">02</span>Right now, someone in this room <span class="hl">is losing</span> aura.</div>
+        <div class="tap-hint">👆 tap to check</div>
+        <div class="tag"><b>PRESENT CONTINUOUS</b>Something happening right now, at this moment.</div>
+      </div>
+      <div class="rule">
+        <div class="txt"><span class="num">03</span>You <span class="hl">usually gain</span> aura when you help a friend.</div>
+        <div class="tap-hint">👆 tap to check</div>
+        <div class="tag"><b>PRESENT SIMPLE + FREQUENCY ADVERB</b>A habit or routine. "Usually" = most of the time.</div>
+      </div>
+      <div class="rule">
+        <div class="txt"><span class="num">04</span>Tonight, the whole squad <span class="hl">is meeting up</span> for the first Aura Battle.</div>
+        <div class="tap-hint">👆 tap to check</div>
+        <div class="tag"><b>PRESENT CONTINUOUS FOR FUTURE</b>A fixed plan or arrangement. "Tonight" = future time expression.</div>
+      </div>
+      <div class="rule">
+        <div class="txt"><span class="num">05</span>A true aura king has <span class="hl">more aura than</span> a follower — but <span class="hl">not as much as</span> a legend.</div>
+        <div class="tap-hint">👆 tap to check</div>
+        <div class="tag"><b>COMPARATIVE + NOT AS...AS</b>Comparing two things: one has more, one has less.</div>
+      </div>
+      <div class="rule">
+        <div class="txt"><span class="num">06</span>The rarest aura of all belongs to <span class="hl">the most humble</span> person in the room.</div>
+        <div class="tap-hint">👆 tap to check</div>
+        <div class="tag"><b>SUPERLATIVE</b>Comparing three or more things — the winner out of everyone.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEVEL 2: DO / PLAY / GO -->
+  <section class="level" data-level="2">
+    <div class="lvl-head">
+      <div class="kicker">Round 2 · Vocabulary</div>
+      <h2>DO · PLAY · GO</h2>
+      <p class="es">Tap each sport once for each colour: DO, PLAY or GO. Then check the answers. / Toca cada deporte hasta encontrar el color correcto: DO, PLAY o GO.</p>
+    </div>
+    <div class="legend3">
+      <span><i style="background:var(--cyan);"></i>DO</span>
+      <span><i style="background:var(--pink);"></i>PLAY</span>
+      <span><i style="background:var(--gold);"></i>GO</span>
+    </div>
+    <div class="chipgrid" id="chipgrid">
+      <div class="chip" data-correct="1"><span class="w">athletics</span><div class="tick"></div></div>
+      <div class="chip" data-correct="2"><span class="w">basketball</span><div class="tick"></div></div>
+      <div class="chip" data-correct="3"><span class="w">cycling</span><div class="tick"></div></div>
+      <div class="chip" data-correct="1"><span class="w">karate</span><div class="tick"></div></div>
+      <div class="chip" data-correct="2"><span class="w">volleyball</span><div class="tick"></div></div>
+      <div class="chip" data-correct="3"><span class="w">surfing</span><div class="tick"></div></div>
+      <div class="chip" data-correct="1"><span class="w">yoga</span><div class="tick"></div></div>
+      <div class="chip" data-correct="2"><span class="w">tennis</span><div class="tick"></div></div>
+      <div class="chip" data-correct="3"><span class="w">swimming</span><div class="tick"></div></div>
+      <div class="chip" data-correct="1"><span class="w">martial arts</span><div class="tick"></div></div>
+    </div>
+    <div class="centerbtn"><button class="bigbtn" onclick="checkChips()">CHECK ANSWERS</button></div>
+  </section>
+
+  <!-- LEVEL 3: GAIN OR DRAIN -->
+  <section class="level" data-level="3">
+    <div class="lvl-head">
+      <div class="kicker">Round 3 · Vocabulary + Speaking</div>
+      <h2>GAIN OR DRAIN?</h2>
+      <p class="es">Discuss each card as a class first — then flip it to see the official verdict. / Debatid cada carta en clase y luego dadle la vuelta para ver el veredicto oficial.</p>
+    </div>
+    <div class="flipgrid">
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">hang out with friends</div>
+        <div class="flip-face flip-back plus"><div class="verdict">+ AURA 🔥</div>You always gain aura when you hang out with friends.</div>
+      </div></div>
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">argue with your parents</div>
+        <div class="flip-face flip-back minus"><div class="verdict">− AURA 💀</div>You usually lose aura when you argue with your parents.</div>
+      </div></div>
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">being lazy</div>
+        <div class="flip-face flip-back minus"><div class="verdict">− AURA 💀</div>Lazy people never gain aura on a Monday.</div>
+      </div></div>
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">being honest</div>
+        <div class="flip-face flip-back plus"><div class="verdict">+ AURA 🔥</div>Honest people always keep their aura.</div>
+      </div></div>
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">have a sleepover</div>
+        <div class="flip-face flip-back plus"><div class="verdict">+ AURA 🔥</div>You often gain aura at a good sleepover.</div>
+      </div></div>
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">being shy in public</div>
+        <div class="flip-face flip-back minus"><div class="verdict">DEBATABLE 🤔</div>Some say it drains aura. Others say it's mysterious. You decide!</div>
+      </div></div>
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">go to an amusement park</div>
+        <div class="flip-face flip-back plus"><div class="verdict">+ AURA 🔥</div>You always gain aura on the biggest ride.</div>
+      </div></div>
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">being helpful</div>
+        <div class="flip-face flip-back plus"><div class="verdict">+ AURA 🔥</div>Helpful people rarely lose aura.</div>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- LEVEL 4: BATTLE ROYALE -->
+  <section class="level" data-level="4">
+    <div class="lvl-head">
+      <div class="kicker">Round 4 · Grammar</div>
+      <h2>AURA BATTLE ROYALE</h2>
+      <p class="es">Three players. One winner. Complete each sentence — tap the correct word. / Tres jugadores, un ganador. Completa cada frase tocando la palabra correcta.</p>
+    </div>
+    <div class="profiles">
+      <div class="profile">
+        <div class="emoji">🧛</div>
+        <h3>THE LEGEND</h3>
+        <div class="bar-bg"><div class="bar-fill" style="width:92%;"></div></div>
+        <div class="val">92 AURA</div>
+      </div>
+      <div class="profile">
+        <div class="emoji">🐣</div>
+        <h3>THE NPC</h3>
+        <div class="bar-bg"><div class="bar-fill" style="width:34%;"></div></div>
+        <div class="val">34 AURA</div>
+      </div>
+      <div class="profile">
+        <div class="emoji">🃏</div>
+        <h3>THE WILDCARD</h3>
+        <div class="bar-bg"><div class="bar-fill" style="width:60%;"></div></div>
+        <div class="val">60 AURA</div>
+      </div>
+    </div>
+
+    <div class="quiz-item">
+      <div class="sentence">1. The Legend has <span class="missing">___</span> aura <span class="missing">___</span> the Wildcard.</div>
+      <div class="quiz-btns">
+        <button data-correct="true">more / than</button>
+        <button data-correct="false">most / as</button>
+      </div>
+    </div>
+    <div class="quiz-item">
+      <div class="sentence">2. The NPC has <span class="missing">___</span> aura <span class="missing">___</span> the Wildcard.</div>
+      <div class="quiz-btns">
+        <button data-correct="true">less / than</button>
+        <button data-correct="false">the least / as</button>
+      </div>
+    </div>
+    <div class="quiz-item">
+      <div class="sentence">3. The Legend has <span class="missing">___</span> aura of the three.</div>
+      <div class="quiz-btns">
+        <button data-correct="true">the most</button>
+        <button data-correct="false">more</button>
+      </div>
+    </div>
+    <div class="quiz-item">
+      <div class="sentence">4. The NPC has <span class="missing">___</span> aura of the three.</div>
+      <div class="quiz-btns">
+        <button data-correct="true">the least</button>
+        <button data-correct="false">less</button>
+      </div>
+    </div>
+    <div class="quiz-item">
+      <div class="sentence">5. The Wildcard's aura is <span class="missing">___</span> as high <span class="missing">___</span> the Legend's.</div>
+      <div class="quiz-btns">
+        <button data-correct="true">not / as</button>
+        <button data-correct="false">less / than</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEVEL 5: WORLD TOUR -->
+  <section class="level" data-level="5">
+    <div class="lvl-head">
+      <div class="kicker">Round 5 · Bonus</div>
+      <h2>AURA WORLD TOUR</h2>
+      <p class="es">Which place has the most aura? Discuss, then flip the last cards. / ¿Qué lugar tiene más aura? Debatid y luego girad las últimas cartas.</p>
+    </div>
+    <div class="dest-grid">
+      <div class="dest"><div class="emoji">🏜️</div><h3>desert</h3><div class="aura">wild · remote</div></div>
+      <div class="dest"><div class="emoji">🏝️</div><h3>island</h3><div class="aura">peaceful · scenic</div></div>
+      <div class="dest"><div class="emoji">🌲</div><h3>rainforest</h3><div class="aura">mysterious · wild</div></div>
+      <div class="dest"><div class="emoji">🏔️</div><h3>mountain</h3><div class="aura">epic · remote</div></div>
+    </div>
+    <div class="flipgrid" style="margin-top:30px;">
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">The rainforest is ___ (mysterious) than the island.</div>
+        <div class="flip-face flip-back plus"><div class="verdict">more</div>"The rainforest is more mysterious than the island."</div>
+      </div></div>
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">The desert isn't ___ crowded ___ the island.</div>
+        <div class="flip-face flip-back plus"><div class="verdict">as / as</div>"The desert isn't as crowded as the island."</div>
+      </div></div>
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">The mountain is ___ (epic) place of all four.</div>
+        <div class="flip-face flip-back plus"><div class="verdict">the most</div>"The mountain is the most epic place of all four."</div>
+      </div></div>
+    </div>
+  </section>
+
+  <footer class="end">
+    <div class="trophy">🏆</div>
+    <h2 style="font-size:1.3rem;">SEASON 1 · COMPLETE</h2>
+    <p>Now let's open the book and level up for real. / Ahora abrimos el libro y subimos de nivel de verdad.</p>
+  </footer>
+
+</div>
+
+<script>
+let current = 0;
+const levels = document.querySelectorAll('.level');
+const dotsWrap = document.getElementById('dots');
+levels.forEach((lvl,i)=>{
+  const d = document.createElement('button');
+  d.className = 'dot' + (i===0 ? ' active':'');
+  d.onclick = ()=> go(i);
+  dotsWrap.appendChild(d);
+});
+function go(n){
+  if(n<0 || n>=levels.length) return;
+  levels[current].classList.remove('active');
+  dotsWrap.children[current].classList.remove('active');
+  current = n;
+  levels[current].classList.add('active');
+  dotsWrap.children[current].classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function changeScore(team, delta){
+  const el = document.getElementById('score-'+team);
+  el.textContent = Math.max(0, parseInt(el.textContent) + delta);
+}
+
+// rule cards
+document.querySelectorAll('.rule').forEach(r=>{
+  r.addEventListener('click', ()=> r.classList.toggle('open'));
+});
+
+// flip cards
+document.querySelectorAll('.flip').forEach(card=>{
+  card.addEventListener('click', ()=> card.classList.toggle('flipped'));
+});
+
+// chip sorter
+document.querySelectorAll('.chip').forEach(chip=>{
+  chip.dataset.state = "0";
+  chip.addEventListener('click', ()=>{
+    let s = (parseInt(chip.dataset.state) + 1) % 4;
+    chip.dataset.state = s;
+    chip.setAttribute('data-state', s);
+    chip.classList.remove('correct','wrong');
+  });
+});
+function checkChips(){
+  document.querySelectorAll('.chip').forEach(chip=>{
+    const state = chip.getAttribute('data-state');
+    const correct = chip.getAttribute('data-correct');
+    chip.classList.remove('correct','wrong');
+    chip.classList.add(state === correct ? 'correct' : 'wrong');
+  });
+}
+
+// quiz buttons (level 4)
+document.querySelectorAll('.quiz-btns').forEach(group=>{
+  group.querySelectorAll('button').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      if(group.dataset.answered) return;
+      group.dataset.answered = "1";
+      group.querySelectorAll('button').forEach(b=>{
+        b.classList.add(b.dataset.correct === "true" ? 'correct' : 'wrong');
+      });
+    });
+  });
+});
+</script>
+
+</body>
+</html>

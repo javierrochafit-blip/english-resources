@@ -1,0 +1,337 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Seacrest Survey Lab</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Space+Mono:wght@400;700&display=swap">
+<style>
+/* Layout: one retro desktop. A single window shows one lesson step; a taskbar at the bottom switches steps. */
+:root{
+  --desk:#1700d1; --desk2:#2103d6;
+  --win:#f4f4f4; --ink:#111; --mute:#4a4a55;
+  --bar:#1700d1; --barfg:#fff; --btn:#d9d9d9;
+  --orange:#ff7222; --pink:#ff6fae; --ok:#0a8a3a; --bad:#c4161c; --hi:#fff3e0;
+  --display:"Silkscreen","Courier New",monospace;
+  --body:"Space Mono","Courier New",monospace;
+}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{margin:0;background:var(--desk);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:18px 96px;
+  background-image:linear-gradient(45deg,var(--desk2) 25%,transparent 25%,transparent 75%,var(--desk2) 75%),linear-gradient(45deg,var(--desk2) 25%,transparent 25%,transparent 75%,var(--desk2) 75%);
+  background-size:28px 28px;background-position:0 0,14px 14px}
+.wrap{max-width:900px;margin:0 auto}
+.win{background:var(--win);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
+.tb{background:var(--bar);color:var(--barfg);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 10px;font-family:var(--display);font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.tb span:first-child{min-width:0;overflow-wrap:anywhere}
+.tb .ctl{display:flex;gap:4px;flex:none}
+.tb .ctl i{width:20px;height:20px;background:var(--btn);border:2px solid var(--ink);display:block}
+.pane{padding:22px 24px 28px}
+h1,h2,h3{font-family:var(--display);text-transform:uppercase;letter-spacing:.04em;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,7vw,54px);line-height:1.05}
+h2{font-size:clamp(20px,4.4vw,28px);line-height:1.2;margin-bottom:6px}
+h3{font-size:15px;margin-bottom:6px}
+p{margin:0 0 12px}
+.es{color:var(--mute);font-size:13px}
+.tag{display:inline-block;background:var(--orange);color:var(--ink);border:2px solid var(--ink);padding:1px 8px;font-family:var(--display);font-size:12px;letter-spacing:.05em;text-transform:uppercase}
+.tag.b{background:var(--bar);color:#fff}.tag.p{background:var(--pink)}.tag.g{background:#bfe8c9}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-block:16px}
+.card{border:3px solid var(--ink);background:#fff;padding:14px;min-width:0}
+.card .n{font-family:var(--display);font-size:34px;line-height:1;color:var(--bar)}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-block:14px 8px}
+.flow .step{border:3px solid var(--ink);background:var(--hi);padding:8px 14px;font-family:var(--display);font-size:15px}
+.flow .arr{font-family:var(--display);font-size:22px}
+.banner{background:var(--ink);color:#fff;padding:12px 16px;font-family:var(--display);font-size:clamp(14px,3.4vw,18px);letter-spacing:.04em;text-transform:uppercase;margin-top:18px}
+button,.chip{font:inherit;cursor:pointer}
+.btn{background:var(--btn);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:8px 14px;font-family:var(--display);font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.main{background:var(--orange)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+/* example */
+.qa{border:3px solid var(--ink);background:#fff;margin-bottom:10px;min-width:0}
+.qa button{all:unset;display:block;width:100%;box-sizing:border-box;cursor:pointer;padding:10px 14px}
+.qa button:focus-visible{outline:3px solid var(--pink);outline-offset:-3px}
+.qa .q{font-weight:700}
+.qa .a{color:var(--bar);font-weight:700;margin-top:2px}
+.qa .why{display:none;border-top:3px dashed var(--ink);background:var(--hi);padding:10px 14px}
+.qa.open .why{display:block}
+.qa.open{box-shadow:4px 4px 0 var(--orange)}
+.hl{background:#ffe08a;padding:0 2px}
+/* upgrade */
+.up{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:14px}
+.up .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:620px){.up .row{grid-template-columns:1fr}}
+.box{border:3px solid var(--ink);padding:10px 12px;background:#fff;min-width:0}
+.box.weak{background:#ffe5e5}.box.strong{background:#e3f6e8}
+.box small{display:block;font-family:var(--display);font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.tool{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin-block:12px}
+.tool .box b{color:var(--bar)}
+/* write */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-block:8px 16px}
+.chip{border:3px solid var(--ink);background:#fff;padding:6px 12px;font-family:var(--display);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+.chip[aria-pressed="true"]{background:var(--bar);color:#fff}
+.field{margin-bottom:16px}
+.field label{display:flex;gap:8px;align-items:baseline;font-weight:700;margin-bottom:4px}
+.field label .num{flex:none;background:var(--bar);color:#fff;font-family:var(--display);padding:0 7px}
+textarea{width:100%;min-height:64px;resize:vertical;font:inherit;border:3px solid var(--ink);padding:8px 10px;background:#fff;color:var(--ink);line-height:1.6}
+textarea:focus{outline:3px solid var(--pink);outline-offset:1px}
+.starters{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.starters button{border:2px solid var(--ink);background:var(--hi);padding:2px 8px;font-size:12px;color:var(--ink)}
+.stars{display:flex;gap:4px;margin-block:4px 8px}
+.stars button{all:unset;cursor:pointer;font-size:34px;line-height:1;color:#b9b9c4;-webkit-text-stroke:2px var(--ink);padding:2px 4px}
+.stars button.on{color:#ffc21a}
+.stars button:focus-visible{outline:3px solid var(--pink)}
+.check{border:3px solid var(--ink);background:#fff;padding:12px 14px;margin-top:8px}
+.check ul{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px 18px}
+.check li{display:flex;gap:10px;align-items:baseline}
+.box2{flex:none;width:18px;height:18px;border:3px solid var(--ink);display:inline-block;background:#fff;position:relative;top:3px}
+.check li.ok .box2{background:var(--ok)}
+.check li.ok .box2::after{content:"";position:absolute;left:3px;top:-1px;width:5px;height:9px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(40deg)}
+.check li.ok{color:var(--ok);font-weight:700}
+.score{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px}
+.score .big{font-family:var(--display);font-size:34px}
+.meter{flex:1;min-width:140px;height:20px;border:3px solid var(--ink);background:#fff}
+.meter div{height:100%;width:0;background:var(--ok);transition:width .25s}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+.toast{min-height:22px;font-weight:700;color:var(--ok);margin-top:8px}
+/* taskbar */
+.task{position:fixed;left:0;right:0;bottom:0;background:var(--btn);border-top:3px solid var(--ink);padding:8px max(12px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));display:flex;gap:8px;justify-content:center;flex-wrap:wrap;z-index:5}
+.task button{border:3px solid var(--ink);background:#fff;padding:6px 12px;font-family:var(--display);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);box-shadow:2px 2px 0 var(--ink)}
+.task button[aria-selected="true"]{background:var(--bar);color:#fff}
+.view{display:none}.view.on{display:block}
+.hero{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+.hero .sub{display:inline-block;background:var(--pink);border:3px solid var(--ink);padding:6px 12px;font-family:var(--display);font-size:clamp(13px,3.2vw,17px);text-transform:uppercase;margin-top:12px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+ <div class="win">
+  <div class="tb"><span id="wtitle">Seacrest Computers · Customer Survey</span><span class="ctl" aria-hidden="true"><i></i><i></i><i></i></span></div>
+  <div class="pane">
+
+  <!-- 1 WHY -->
+  <section class="view on" id="v-why" aria-label="Why">
+   <div class="hero"><div>
+     <h1>Survey</h1>
+     <span class="sub">Writing: your first real job task</span>
+   </div></div>
+   <div style="margin-top:22px">
+    <h2>What is a customer survey?</h2>
+    <p>A few short questions a company asks <b>after</b> you buy something or after a repair. Seacrest Computers wants to know: did you like it?</p>
+    <p class="es">Una encuesta de satisfacción: preguntas cortas que una empresa hace después de una compra o una reparación.</p>
+    <div class="flow" aria-label="Buy, ask, improve"><span class="step">1 · Client buys</span><span class="arr">&rarr;</span><span class="step">2 · Company asks</span><span class="arr">&rarr;</span><span class="step">3 · Company improves</span></div>
+   </div>
+   <h2 style="margin-top:22px">Why it matters for your future</h2>
+   <div class="grid3">
+    <div class="card"><div class="n">1</div><h3>IT jobs = clients</h3><p>After you fix or sell a PC, the client gets a satisfaction survey. It is part of the job.</p><p class="es">En informática siempre hay clientes. Leer y escribir encuestas es trabajo real.</p></div>
+    <div class="card"><div class="n">2</div><h3>The tech world speaks English</h3><p>Tickets, forms, emails and apps are in English. Short, clear answers save time.</p><p class="es">Tickets, formularios y apps están en inglés.</p></div>
+    <div class="card"><div class="n">3</div><h3>Good answers = good impression</h3><p>Clear writing helps in your internship (FCT), your CV and job interviews.</p><p class="es">Escribir claro te ayuda en las prácticas, el CV y las entrevistas.</p></div>
+   </div>
+   <div class="banner">Today you practise. Tomorrow it's real.</div>
+   <div class="actions"><button class="btn main" data-go="example">Next: see an example</button></div>
+  </section>
+
+  <!-- 2 EXAMPLE -->
+  <section class="view" id="v-example" aria-label="Example">
+   <h2>Look at the example</h2>
+   <p>Click each answer to see what makes it work.</p>
+   <p class="es">Pulsa en cada respuesta para ver por qué funciona.</p>
+   <div id="qa"></div>
+   <div class="actions"><button class="btn main" data-go="tools">Next: your toolbox</button></div>
+  </section>
+
+  <!-- 3 TOOLS -->
+  <section class="view" id="v-tools" aria-label="Toolbox">
+   <h2>Weak answer vs. strong answer</h2>
+   <p>A strong answer = <span class="tag b">answer</span> + <span class="tag">because</span> + <span class="tag p">a detail</span>. Press the button to upgrade each answer.</p>
+   <div id="up" class="up"></div>
+   <h2 style="margin-top:24px">Your toolbox</h2>
+   <p class="es">Con estas frases puedes escribir todo el survey.</p>
+   <div class="tool">
+    <div class="box"><small>Your computer</small><b>I bought a ___ .</b><br><b>I chose a ___ .</b><div class="es">Aprende estas dos frases tal cual.</div></div>
+    <div class="box"><small>Your reason</small><b>I prefer ___ because ...</b><br>I choose it because it's ___ .</div>
+    <div class="box"><small>Comparative</small><b>It's ___-er than ...</b><br><b>It's more ___ than ...</b><div class="es">lighter than a desktop · more powerful than a tablet</div></div>
+    <div class="box"><small>Superlative</small><b>It's the ___-est ...</b><br><b>It's the most ___ ...</b><div class="es">the fastest in the shop · the most practical for me</div></div>
+    <div class="box"><small>Rating + comment</small><b>4/5. Great, but a bit expensive!</b><br>5/5 Perfect! · 3/5 OK, but too heavy. · 2/5 Too slow.</div>
+    <div class="box"><small>Useful words</small>light · fast · cheap · powerful · secure · reliable · portable · expensive · heavy</div>
+   </div>
+   <div class="actions"><button class="btn main" data-go="write">Next: write my survey</button></div>
+  </section>
+
+  <!-- 4 WRITE -->
+  <section class="view" id="v-write" aria-label="Write">
+   <h2>Your mission</h2>
+   <p>You just bought a computer at Seacrest Computers. Write your own customer survey. Choose one:</p>
+   <div class="chips" id="chips" role="group" aria-label="Choose your computer"></div>
+   <div class="field"><label for="name"><span>Name</span></label><textarea id="name" rows="1" style="min-height:44px" placeholder="Your name and group"></textarea></div>
+
+   <div class="field"><label for="q1"><span class="num">1</span><span>What kind of computer did you purchase today?</span></label>
+    <textarea id="q1" rows="2" placeholder="I bought a ..."></textarea>
+    <div class="starters" data-for="q1"><button type="button" data-ins="I bought a ">I bought a ...</button><button type="button" data-ins="I chose a ">I chose a ...</button></div></div>
+
+   <div class="field"><label for="q2"><span class="num">2</span><span>Why did you choose this kind of computer?</span></label>
+    <textarea id="q2" rows="3" placeholder="I chose it because ..."></textarea>
+    <div class="starters" data-for="q2"><button type="button" data-ins="I chose it because ">because ...</button><button type="button" data-ins="It's lighter than ">...-er than</button><button type="button" data-ins="It's more powerful than ">more ... than</button></div></div>
+
+   <div class="field"><label for="q3"><span class="num">3</span><span>What kind of computer do you typically use?</span></label>
+    <textarea id="q3" rows="2" placeholder="I usually use ..."></textarea>
+    <div class="starters" data-for="q3"><button type="button" data-ins="I usually use ">I usually use ...</button></div></div>
+
+   <div class="field"><label for="q4"><span class="num">4</span><span>Why?</span></label>
+    <textarea id="q4" rows="3" placeholder="I like them because ..."></textarea>
+    <div class="starters" data-for="q4"><button type="button" data-ins="They're the most practical for me. ">the most ...</button><button type="button" data-ins="It's the fastest ">the ...-est</button><button type="button" data-ins="I like them because ">because ...</button></div></div>
+
+   <div class="field"><span class="lbl" style="display:flex;gap:8px;align-items:baseline;font-weight:700"><span class="num" style="background:var(--bar);color:#fff;font-family:var(--display);padding:0 7px">5</span><span id="q5l">How would you rate your new computer?</span></span>
+    <div class="stars" id="stars" role="radiogroup" aria-labelledby="q5l"></div>
+    <label for="q5" class="es" style="display:block;margin-bottom:4px">Add a final comment</label>
+    <textarea id="q5" rows="2" placeholder="Great, but a bit expensive!"></textarea></div>
+
+   <div class="check" aria-live="polite"><h3>Check it · Self-check</h3>
+    <ul id="checklist"></ul>
+    <div class="score"><span class="big" id="score">0 / 6</span><div class="meter" aria-hidden="true"><div id="meter"></div></div></div>
+    <p class="note">These ticks are only a guide to help you. Your teacher gives the final score.</p></div>
+
+   <div class="actions"><button class="btn main" id="copy" type="button">Copy my survey</button><button class="btn" id="clear" type="button">Start again</button></div>
+   <div class="toast" id="toast" role="status"></div>
+   <p class="note">Your work is saved in this browser while you write. To hand it in, copy it and paste it where your teacher tells you, or write it on the printed sheet.</p>
+  </section>
+
+  </div>
+ </div>
+</div>
+
+<nav class="task" role="tablist" aria-label="Lesson steps">
+ <button role="tab" aria-selected="true" data-go="why">1 Why</button>
+ <button role="tab" aria-selected="false" data-go="example">2 Example</button>
+ <button role="tab" aria-selected="false" data-go="tools">3 Toolbox</button>
+ <button role="tab" aria-selected="false" data-go="write">4 Write</button>
+</nav>
+
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  function store(k,v){try{if(v===undefined){return localStorage.getItem(k)}localStorage.setItem(k,v)}catch(e){return null}}
+
+  /* navigation */
+  var titles={why:'Seacrest Computers · Customer Survey',example:'The example survey',tools:'Weak vs. strong · Toolbox',write:'My customer survey'};
+  function go(id){
+    $$('.view').forEach(function(v){v.classList.toggle('on',v.id==='v-'+id)});
+    $$('.task button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.go===id?'true':'false')});
+    $('#wtitle').textContent=titles[id];
+    window.scrollTo(0,0);
+    try{history.replaceState(null,'','#'+id)}catch(e){}
+  }
+  document.addEventListener('click',function(e){var t=e.target.closest('[data-go]');if(t){go(t.dataset.go)}});
+  window.addEventListener('hashchange',function(){var h=location.hash.slice(1);if(titles[h])go(h)});
+
+  /* example */
+  var ex=[
+   ['What kind of computer did you purchase today?','A tablet.','What','Short and direct. Name the computer and nothing else.','Respuesta corta: solo el tipo de ordenador.'],
+   ['Why did you choose this kind of computer?','I travel a lot, and <span class="hl">it’s lighter than</span> my laptop.','Why + comparative','A reason plus a comparative: lighter than. (Comparative = compare two things.)','Una razón con un comparativo.'],
+   ['What kind of computer do you typically use?','Laptop computers.','Habit','What you normally use. Plural is fine here.','Lo que usas normalmente.'],
+   ['Why?','I like their portability. <span class="hl">They’re the most practical</span> for me.','Superlative','The most practical compares one thing with all the others.','Un superlativo: el/la más...'],
+   ['How would you rate your new computer?','4/5. Great, but a bit expensive!','Rating + comment','A number from 1 to 5 and a short comment with an opinion.','Una nota del 1 al 5 y un comentario.']
+  ];
+  $('#qa').innerHTML=ex.map(function(r,i){return '<div class="qa" id="qa'+i+'"><button type="button" aria-expanded="false"><div class="q">'+(i+1)+'. '+r[0]+'</div><div class="a">&rarr; '+r[1]+'</div></button><div class="why"><span class="tag b">'+r[2]+'</span><p style="margin:8px 0 2px">'+r[3]+'</p><p class="es" style="margin:0">'+r[4]+'</p></div></div>'}).join('');
+  $$('#qa .qa button').forEach(function(b){b.addEventListener('click',function(){var p=b.parentNode,o=!p.classList.contains('open');p.classList.toggle('open',o);b.setAttribute('aria-expanded',o)})});
+
+  /* upgrade */
+  var up=[
+   ['It’s good.','I chose a laptop because it’s lighter than a desktop.'],
+   ['I like gaming PCs.','I prefer gaming PCs because they’re more powerful than notebooks.'],
+   ['It’s bad.','It’s too heavy, and it’s slower than my old laptop.']
+  ];
+  $('#up').innerHTML=up.map(function(r,i){return '<div class="row"><div class="box weak"><small>Weak</small>'+r[0]+'</div><div class="box strong"><small>Strong</small><span id="s'+i+'" style="display:none">'+r[1]+'</span><button class="btn" type="button" data-up="'+i+'">Upgrade it</button></div></div>'}).join('');
+  $$('[data-up]').forEach(function(b){b.addEventListener('click',function(){var s=$('#s'+b.dataset.up);s.style.display='inline';b.style.display='none'})});
+
+  /* chips */
+  var comps=['a gaming PC','a workstation','a notebook','a tablet','a desktop','a server for my company'];
+  var chosen=null;
+  $('#chips').innerHTML=comps.map(function(c,i){return '<button type="button" class="chip" aria-pressed="false" data-c="'+i+'">'+c.replace(/^a /,'')+'</button>'}).join('');
+  $$('.chip').forEach(function(b){b.addEventListener('click',function(){
+    var i=+b.dataset.c;chosen=i;
+    $$('.chip').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    var q1=$('#q1');if(!q1.value.trim()){q1.value='I chose '+comps[i]+'.';}
+    save();update();
+  })});
+
+  /* stars */
+  var rating=0;
+  $('#stars').innerHTML=[1,2,3,4,5].map(function(n){return '<button type="button" role="radio" aria-checked="false" aria-label="'+n+' out of 5" data-s="'+n+'">★</button>'}).join('');
+  function paintStars(){$$('#stars button').forEach(function(b){var on=+b.dataset.s<=rating;b.classList.toggle('on',on);b.setAttribute('aria-checked',+b.dataset.s===rating?'true':'false')})}
+  $$('#stars button').forEach(function(b){b.addEventListener('click',function(){rating=+b.dataset.s;paintStars();save();update()})});
+
+  /* starters insert */
+  $$('.starters button').forEach(function(b){b.addEventListener('click',function(){
+    var ta=$('#'+b.parentNode.dataset.for);var add=b.dataset.ins;
+    var v=ta.value;ta.value=v&&!/\s$/.test(v)?v+' '+add:v+add;ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length);save();update();
+  })});
+
+  /* checks */
+  var checks=[
+   ['I named my computer','Say what you bought in answer 1.'],
+   ['I gave a reason with "because"','Use because in answer 2 or 4.'],
+   ['I used one comparative','Example: lighter than / more powerful than.'],
+   ['I used one superlative','Example: the fastest / the most practical.'],
+   ['I gave a rating 1-5 and a comment','Press a star and write a comment.'],
+   ['Capital letters and full stops','Start with a capital letter, finish with . ! or ?']
+  ];
+  $('#checklist').innerHTML=checks.map(function(c,i){return '<li id="c'+i+'"><span class="box2"></span><span>'+c[0]+'</span></li>'}).join('');
+  function val(id){return $('#'+id).value.trim()}
+  function evalAll(){
+    var q1=val('q1'),q2=val('q2'),q3=val('q3'),q4=val('q4'),q5=val('q5');
+    var main=q1+' '+q2+' '+q3+' '+q4;
+    var r=[];
+    r.push(/\b(gaming pc|pc|workstation|notebook|tablet|desktop|server|laptop|computer)\b/i.test(q1));
+    r.push(/\bbecause\b/i.test(q2+' '+q4));
+    r.push(/\b(\w+er|better|worse)\s+than\b|\bmore\s+\w+\s+than\b|\bless\s+\w+\s+than\b/i.test(main));
+    r.push(/\bthe\s+(\w+est|best|worst|most\s+\w+|least\s+\w+)\b/i.test(main+' '+q5));
+    r.push(rating>0 && q5.split(/\s+/).filter(Boolean).length>=2);
+    var all=[q1,q2,q3,q4,q5].filter(Boolean);
+    function okSentence(t){return t.split(/[.!?]+\s+/).filter(Boolean).every(function(s){return /^[A-Z0-9À-Ý]/.test(s)}) && /[.!?)]$/.test(t)}
+    r.push(all.length>=4 && all.every(okSentence));
+    return r;
+  }
+  function update(){
+    var r=evalAll(),n=r.filter(Boolean).length;
+    r.forEach(function(ok,i){$('#c'+i).classList.toggle('ok',ok)});
+    $('#score').textContent=n+' / 6';$('#meter').style.width=(n/6*100)+'%';
+  }
+
+  /* save / load */
+  var ids=['name','q1','q2','q3','q4','q5'];
+  function save(){var o={r:rating,c:chosen};ids.forEach(function(i){o[i]=$('#'+i).value});store('seacrest-survey',JSON.stringify(o))}
+  function load(){var raw=store('seacrest-survey');if(!raw)return;try{var o=JSON.parse(raw);ids.forEach(function(i){if(o[i])$('#'+i).value=o[i]});rating=o.r||0;chosen=(o.c===0||o.c)?o.c:null;if(chosen!==null){var b=$('.chip[data-c="'+chosen+'"]');if(b)b.setAttribute('aria-pressed','true')}}catch(e){}}
+  ids.forEach(function(i){$('#'+i).addEventListener('input',function(){save();update()})});
+  load();paintStars();update();
+  var h=location.hash.slice(1);if(titles[h])go(h);
+
+  /* copy / clear */
+  function textOut(){
+    var n=val('name');
+    var out=(n?'Name: '+n+'\n':'')+'SEACREST COMPUTERS - CUSTOMER SURVEY\n\n';
+    out+='1. What kind of computer did you purchase today?\n-> '+val('q1')+'\n';
+    out+='2. Why did you choose this kind of computer?\n-> '+val('q2')+'\n';
+    out+='3. What kind of computer do you typically use?\n-> '+val('q3')+'\n';
+    out+='4. Why?\n-> '+val('q4')+'\n';
+    out+='5. How would you rate your new computer?\n-> '+(rating?rating+'/5. ':'')+val('q5')+'\n';
+    return out;
+  }
+  function toast(t){$('#toast').textContent=t;setTimeout(function(){$('#toast').textContent=''},3500)}
+  $('#copy').addEventListener('click',function(){
+    var t=textOut();
+    function fallback(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(ta);toast(ok?'Copied! Now paste it where your teacher says.':'Could not copy. Select your text and copy it by hand.')}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast('Copied! Now paste it where your teacher says.')},fallback)}else{fallback()}
+  });
+  var armed=false;
+  $('#clear').addEventListener('click',function(){
+    var b=$('#clear');
+    if(!armed){armed=true;b.textContent='Press again to delete everything';setTimeout(function(){armed=false;b.textContent='Start again'},3500);return}
+    armed=false;b.textContent='Start again';
+    ids.forEach(function(i){$('#'+i).value=''});rating=0;chosen=null;
+    $$('.chip').forEach(function(x){x.setAttribute('aria-pressed','false')});
+    paintStars();save();update();toast('Cleared.');
+  });
+})();
+</script>
+
+</body></html>

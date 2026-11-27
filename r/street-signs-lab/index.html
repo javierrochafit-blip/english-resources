@@ -1,0 +1,424 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Street Signs Lab</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Nunito:wght@400;700;800&display=swap">
+<style>
+/* Concept: a city-navigation lab. Asphalt greys, road-marking yellow, white-on-blue sign tiles. */
+:root{
+  --bg:#F3F0E6; --ink:#16202B; --muted:#55606B; --card:#FFFFFF; --line:#D8D1BC; --asph:#2A2F36;
+  --blue:#1F5FE0; --yel:#FFC72C; --ok:#1F8A4C; --okbg:#DDF3E5; --bad:#C93A3A; --badbg:#FBE1E1; --on:#16202B; --shadow:rgba(22,32,43,.22);
+  --f-d:'Barlow Condensed','Arial Narrow',Impact,sans-serif; --f-b:'Nunito',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#14181D; --ink:#F2F0E8; --muted:#A9B2BC; --card:#1F252C; --line:#38414B; --asph:#0E1114;
+  --blue:#4C8DFF; --yel:#FFD04A; --ok:#4CC27E; --okbg:#173325; --bad:#FF7777; --badbg:#3A1E1E; --on:#14181D; --shadow:rgba(0,0,0,.5); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14181D; --ink:#F2F0E8; --muted:#A9B2BC; --card:#1F252C; --line:#38414B; --asph:#0E1114;
+  --blue:#4C8DFF; --yel:#FFD04A; --ok:#4CC27E; --okbg:#173325; --bad:#FF7777; --badbg:#3A1E1E; --on:#14181D; --shadow:rgba(0,0,0,.5); color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-b);font-size:18px;line-height:1.45;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 40px;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--asph);z-index:30}
+h1,h2,h3{font-family:var(--f-d);font-weight:800;text-transform:uppercase;letter-spacing:.03em;margin:0;line-height:1.02;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:4px solid var(--yel);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto}
+/* top bar */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--asph);color:#F2F0E8;
+  margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:8px max(16px,env(safe-area-inset-left,0px));border-bottom:4px solid var(--yel)}
+.top .wrap{display:flex;gap:12px;align-items:center}
+.brand{font-family:var(--f-d);font-weight:800;font-size:1.5rem;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;background:none;border:0;color:#F2F0E8;padding:0}
+.brand b{color:var(--yel)}
+.nav{display:flex;gap:6px;overflow-x:auto;flex:1;min-width:0;padding:2px 0;scrollbar-width:thin}
+.nav button{flex:none;min-width:38px;height:38px;border-radius:10px;border:2px solid #5A6572;background:transparent;color:#F2F0E8;font-family:var(--f-d);font-weight:800;font-size:1.15rem;padding:0 8px}
+.nav button.cur{background:var(--yel);color:#16202B;border-color:var(--yel)}
+.nav button.done::after{content:" ✓";font-size:.9rem}
+.esb{flex:none;border:2px solid var(--yel);background:transparent;color:var(--yel);border-radius:10px;height:38px;padding:0 12px;font-weight:800}
+.esb.on{background:var(--yel);color:#16202B}
+.pbar{height:6px;background:#3A424C;margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)))}
+.pbar i{display:block;height:100%;width:0;background:var(--yel);transition:width .4s}
+/* generic */
+.es{display:none;color:var(--muted);font-style:italic;font-size:.92em}
+.es-on .es{display:block}
+.es-on .es.i{display:inline}
+.btn{border:3px solid var(--on);background:var(--yel);color:#16202B;border-radius:12px;padding:8px 18px;font-weight:800;box-shadow:0 4px 0 var(--on);transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--on)}
+.btn.blue{background:var(--blue);color:#fff}.btn.ghost{background:var(--card);color:var(--ink);border-color:var(--line);box-shadow:0 4px 0 var(--line)}
+.btn.sm{padding:5px 12px;font-size:.92rem}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.hd{padding:clamp(18px,3vw,30px) 0 10px;display:flex;gap:16px;align-items:center}
+.hd .num{flex:none;width:clamp(58px,9vw,84px);aspect-ratio:1;background:var(--blue);color:#fff;border:4px solid #fff;outline:3px solid var(--blue);border-radius:16px;display:grid;place-items:center;font-family:var(--f-d);font-weight:800;font-size:clamp(2.2rem,5vw,3.4rem);box-shadow:0 5px 0 var(--shadow)}
+.hd h1{font-size:clamp(2rem,5.5vw,3.6rem)}
+.hd p{margin:4px 0 0;color:var(--muted)}
+.road{height:10px;margin:6px 0 16px;background:repeating-linear-gradient(90deg,var(--yel) 0 28px,transparent 28px 48px);opacity:.9;border-radius:4px}
+.card{background:var(--card);border:3px solid var(--line);border-radius:20px;padding:clamp(14px,2.4vw,24px)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.tag{display:inline-block;background:var(--asph);color:#F2F0E8;font-family:var(--f-d);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.95rem;padding:2px 10px;border-radius:6px}
+.tag.y{background:var(--yel);color:#16202B}
+/* signs */
+.sign{width:100%;height:auto;display:block;filter:drop-shadow(0 5px 0 var(--shadow))}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+.scard{border:3px solid var(--line);background:var(--card);border-radius:18px;padding:14px;text-align:center;cursor:pointer;transition:transform .12s}
+.scard:hover{transform:translateY(-3px)}
+.scard .sign{width:min(100%,150px);margin:0 auto 8px}
+.scard b{font-family:var(--f-d);font-size:1.6rem;text-transform:uppercase;letter-spacing:.04em;display:block;line-height:1.05}
+.scard .ex{font-size:.95rem;margin-top:6px}
+.spk{width:34px;height:34px;border-radius:50%;border:2px solid var(--on);background:var(--yel);display:inline-grid;place-items:center;padding:0;vertical-align:middle}
+/* quiz */
+.qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px;flex-wrap:wrap}
+.dots{display:flex;gap:6px}.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);background:transparent}
+.dots i.ok{background:var(--ok);border-color:var(--ok)}.dots i.bad{background:var(--bad);border-color:var(--bad)}.dots i.cur{border-color:var(--ink)}
+.q{font-size:clamp(1.15rem,2.4vw,1.6rem);font-weight:800;margin:6px 0 12px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+.opt{border:3px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;text-align:left;font-weight:700;font-size:1.05rem;min-height:56px;display:flex;align-items:center;gap:10px}
+.opt:hover{border-color:var(--blue)}
+.opt .sign{width:84px;flex:none}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.opts.lock .opt{pointer-events:none}
+.fb{margin-top:12px;border-radius:14px;padding:10px 14px;font-weight:700;display:none}
+.fb.show{display:block}.fb.ok{background:var(--okbg);border:3px solid var(--ok)}.fb.bad{background:var(--badbg);border:3px solid var(--bad)}
+.fb small{display:block;font-weight:400;margin-top:2px}
+.nextrow{display:flex;gap:10px;margin-top:12px;justify-content:flex-end;flex-wrap:wrap}
+/* player */
+.player{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.script{display:none;margin-top:8px;border-left:6px solid var(--yel);padding:6px 12px;background:color-mix(in srgb,var(--yel) 14%,transparent);border-radius:0 10px 10px 0}
+.script.on{display:block}
+.script p{margin:0 0 4px}
+.script b{font-family:var(--f-d);text-transform:uppercase;letter-spacing:.04em}
+.wave{display:inline-flex;gap:3px;align-items:center;height:22px}
+.wave i{width:4px;height:6px;background:var(--blue);border-radius:2px}
+.playing .wave i{animation:wv .7s infinite ease-in-out}
+.wave i:nth-child(2){animation-delay:.12s!important}.wave i:nth-child(3){animation-delay:.24s!important}.wave i:nth-child(4){animation-delay:.36s!important}.wave i:nth-child(5){animation-delay:.48s!important}
+@keyframes wv{0%,100%{height:6px}50%{height:22px}}
+@media(prefers-reduced-motion:reduce){.playing .wave i{animation:none;height:14px}}
+/* chat */
+.chat{display:flex;flex-direction:column;gap:10px}
+.bub{max-width:88%;border:3px solid var(--line);border-radius:18px 18px 18px 4px;background:var(--card);padding:8px 14px}
+.bub.r{align-self:flex-end;border-radius:18px 18px 4px 18px;background:color-mix(in srgb,var(--blue) 14%,var(--card))}
+.bub b{display:block;font-family:var(--f-d);text-transform:uppercase;letter-spacing:.06em;font-size:.95rem;color:var(--muted)}
+.hl{background:color-mix(in srgb,var(--yel) 55%,transparent);border-radius:4px;padding:0 3px}
+.story p{margin:0 0 .7em;font-size:1.12rem}
+/* map */
+.mapwrap{position:relative}
+.mapsvg{width:100%;height:auto;display:block;border:4px solid var(--asph);border-radius:16px}
+.mapsvg .lbl{font-family:var(--f-d);font-weight:800;font-size:22px;text-transform:uppercase;letter-spacing:.04em;fill:#16202B;pointer-events:none}
+.mapsvg .blk{stroke:#16202B;stroke-width:3}
+.pick .blk{cursor:pointer}.pick .blk:hover{stroke:#FF4D8D;stroke-width:6}
+.mapsvg .blk.good{stroke:#1F8A4C;stroke-width:8}.mapsvg .blk.wrong{stroke:#C93A3A;stroke-width:8}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+/* build */
+.slots{display:flex;gap:8px;flex-wrap:wrap;min-height:70px;padding:8px;border:3px dashed var(--line);border-radius:14px;margin:8px 0}
+.slots .sl{display:flex;align-items:center;gap:6px;background:var(--card);border:3px solid var(--line);border-radius:12px;padding:4px 10px 4px 4px;font-weight:800}
+.slots .sl .sign{width:52px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px}
+.tile{border:3px solid var(--line);background:var(--card);border-radius:12px;padding:6px;font-size:.82rem;font-weight:800;text-align:center;text-transform:uppercase;letter-spacing:.02em}
+.tile .sign{width:60px;margin:0 auto 3px}
+/* gap input */
+.gap{font:inherit;font-weight:800;border:0;border-bottom:4px solid var(--blue);background:color-mix(in srgb,var(--blue) 8%,transparent);padding:2px 8px;width:11em;color:var(--ink);border-radius:6px 6px 0 0}
+textarea.ta{width:100%;min-height:96px;font:inherit;border:3px solid var(--line);border-radius:12px;padding:10px;background:var(--card);color:var(--ink);resize:vertical}
+.hero{padding:clamp(24px,6vw,56px) 0 10px}
+.hero h1{font-size:clamp(3rem,11vw,7rem);line-height:.92}
+.hero h1 span{display:inline-block;background:var(--blue);color:#fff;padding:0 .2em;border-radius:12px;transform:rotate(-1.5deg);margin-top:.08em}
+.hero p{max-width:52ch;font-size:1.15rem;color:var(--muted)}
+.mission{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin-top:18px}
+.mi{border:3px solid var(--line);background:var(--card);border-radius:16px;padding:12px 14px;text-align:left;display:flex;gap:12px;align-items:center}
+.mi:hover{border-color:var(--blue)}
+.mi .n{flex:none;width:44px;height:44px;border-radius:10px;background:var(--blue);color:#fff;font-family:var(--f-d);font-weight:800;font-size:1.6rem;display:grid;place-items:center}
+.mi.done .n{background:var(--ok)}
+.mi b{display:block;font-family:var(--f-d);text-transform:uppercase;letter-spacing:.04em;font-size:1.25rem;line-height:1.05}
+.mi span.s{font-size:.9rem;color:var(--muted)}
+.badge{border:6px double var(--asph);border-radius:24px;padding:24px;text-align:center;background:var(--card)}
+.badge .big{font-family:var(--f-d);font-weight:800;font-size:clamp(3rem,10vw,6rem);line-height:1}
+.sc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.sc div{border:3px solid var(--line);border-radius:12px;padding:8px}
+.sc b{font-family:var(--f-d);font-size:1.8rem;display:block}
+</style>
+<div class="top"><div class="wrap"><button class="brand" id="home"><b>STREET</b> SIGNS LAB</button><nav class="nav" id="nav" aria-label="Stations"></nav><button class="esb on" id="esb" aria-pressed="true">ES</button></div><div class="pbar"><i id="pb"></i></div></div>
+<div class="wrap" id="app"></div>
+<script>
+(function(){
+var SPK='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16202B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="#16202B"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>';
+function h(tag,p){var el=document.createElement(tag);if(p)for(var k in p){var v=p[k];if(v==null||v===false)continue;
+  if(k==="class")el.className=v;else if(k==="html")el.innerHTML=v;else if(k.slice(0,2)==="on")el.addEventListener(k.slice(2),v);else if(k==="style")el.style.cssText=v;else el.setAttribute(k,v===true?"":v);}
+  for(var i=2;i<arguments.length;i++)add(el,arguments[i]);return el;}
+function add(el,c){if(c==null||c===false)return;if(Array.isArray(c))c.forEach(function(x){add(el,x);});else el.appendChild(typeof c==="object"?c:document.createTextNode(c));}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function es(t){return h("div",{class:"es"},t);}
+
+/* ---------- audio ---------- */
+var HAS=("speechSynthesis" in window),VOICES=[],tokA=0;
+function loadV(){try{VOICES=speechSynthesis.getVoices().filter(function(v){return /^en/i.test(v.lang);});}catch(e){}}
+if(HAS){loadV();try{speechSynthesis.onvoiceschanged=loadV;}catch(e){}}
+function pickV(k){var gb=VOICES.filter(function(v){return /en[-_]GB/i.test(v.lang);});var pool=gb.length>1?gb:VOICES;return pool.length?pool[k%pool.length]:null;}
+function stopAudio(){tokA++;try{if(HAS)speechSynthesis.cancel();}catch(e){}}
+function say(t,rate){if(!HAS)return;try{stopAudio();var u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=rate||.85;speechSynthesis.speak(u);}catch(e){}}
+function playLines(lines,rate,onstate){if(!HAS){onstate&&onstate(false);return;}var my=++tokA;try{speechSynthesis.cancel();}catch(e){}onstate&&onstate(true);
+  lines.forEach(function(l,i){var u=new SpeechSynthesisUtterance(l.t);u.lang="en-GB";u.rate=rate||.85;u.pitch=l.p||1;var v=pickV(l.v||0);if(v)u.voice=v;
+    u.onend=function(){if(my===tokA&&i===lines.length-1)onstate&&onstate(false);};u.onerror=function(){if(my===tokA)onstate&&onstate(false);};
+    try{speechSynthesis.speak(u);}catch(e){}});}
+function spk(t){return h("button",{class:"spk","aria-label":"Listen: "+t,onclick:function(e){e.stopPropagation();say(t);},html:SPK});}
+function player(lines,opt){opt=opt||{};var slow=false,wrap=h("div"),playing=false;
+  var wave=h("span",{class:"wave",html:"<i></i><i></i><i></i><i></i><i></i>"});
+  var play=h("button",{class:"btn blue",onclick:function(){playLines(lines,slow?.6:.85,function(on){playing=on;wrap.classList.toggle("playing",on);});}},"▶ Listen");
+  var sl=h("button",{class:"btn ghost sm",onclick:function(){slow=!slow;sl.textContent=slow?"🐢 Slow: ON":"🐢 Slow";sl.classList.toggle("ghost",!slow);}},"🐢 Slow");
+  var st=h("button",{class:"btn ghost sm",onclick:function(){stopAudio();wrap.classList.remove("playing");}},"■ Stop");
+  var sc=h("div",{class:"script"},lines.map(function(l){return h("p",null,l.who?h("b",null,l.who+": "):"",l.t);}));
+  var scb=h("button",{class:"btn ghost sm",onclick:function(){var on=sc.classList.toggle("on");scb.textContent=on?"Hide script":"Show script";}},"Show script");
+  wrap.append(h("div",{class:"player"},play,wave,sl,st,scb),sc);
+  if(!HAS){sc.classList.add("on");wrap.insertBefore(h("div",{class:"tag y"},"No audio in this browser: read the script"),wrap.firstChild);}
+  return wrap;}
+
+/* ---------- signs ---------- */
+var W='stroke="#fff" fill="none" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"';
+var LEFT='<path d="M64 84 V50 Q64 36 50 36 H34" '+W+'/><polygon points="22,36 40,22 40,50" fill="#fff"/>';
+var ONL='<path d="M46 92 V10 M78 92 V10" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="8" y="34" width="24" height="34" rx="5" fill="#fff"/>';
+var UP='<path d="M32 94 V46 M68 94 V46" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M50 86 V40" '+W+'/><polygon points="50,8 31,38 69,38" fill="#fff"/>';
+var SIGNS=[
+ {id:"left",en:"turn left",es:"gira a la izquierda",ex:"Turn left at the bank.",xs:"Gira a la izquierda en el banco.",svg:LEFT},
+ {id:"right",en:"turn right",es:"gira a la derecha",ex:"Turn right at the school.",xs:"Gira a la derecha en el colegio.",svg:'<g transform="translate(100 0) scale(-1 1)">'+LEFT+'</g>'},
+ {id:"straight",en:"go straight",es:"sigue recto",ex:"Go straight to the park.",xs:"Sigue recto hasta el parque.",svg:'<path d="M50 86 V38" '+W+'/><polygon points="50,12 31,42 69,42" fill="#fff"/>'},
+ {id:"onleft",en:"on the left",es:"a la izquierda (está a la izquierda)",ex:"The bakery is on the left.",xs:"La panadería está a la izquierda.",svg:ONL},
+ {id:"onright",en:"on the right",es:"a la derecha (está a la derecha)",ex:"The cinema is on the right.",xs:"El cine está a la derecha.",svg:'<g transform="translate(100 0) scale(-1 1)">'+ONL+'</g>'},
+ {id:"up",en:"go up",es:"sube (por la calle)",ex:"Go up High Street.",xs:"Sube por High Street.",svg:UP},
+ {id:"down",en:"go down",es:"baja (por la calle)",ex:"Go down Park Road.",xs:"Baja por Park Road.",svg:'<g transform="rotate(180 50 50)">'+UP+'</g>'},
+ {id:"cross",en:"cross the street",es:"cruza la calle",ex:"Cross the street at the lights.",xs:"Cruza la calle en el semáforo.",svg:'<g fill="#fff"><rect x="16" y="14" width="68" height="9" rx="2"/><rect x="16" y="30" width="68" height="9" rx="2"/><rect x="16" y="46" width="68" height="9" rx="2"/></g><path d="M20 78 H68" '+W+' stroke-width="6"/><polygon points="86,78 68,66 68,90" fill="#fff"/>'}];
+function sById(id){return SIGNS.filter(function(s){return s.id===id;})[0];}
+function signEl(s,cls){return h("div",{class:cls||"",html:'<svg class="sign" viewBox="0 0 100 100" role="img" aria-label="Sign: '+s.en+'"><rect x="2" y="2" width="96" height="96" rx="16" fill="var(--blue)" stroke="#fff" stroke-width="3"/>'+s.svg+'</svg>'});}
+
+/* ---------- map ---------- */
+var BLK=[{id:"bakery",x:10,y:10,w:160,h:160,c:"#FFC785"},{id:"cinema",x:230,y:10,w:160,h:160,c:"#B5E3EE"},{id:"school",x:450,y:10,w:140,h:160,c:"#E1D1FF"},
+ {id:"bank",x:10,y:230,w:160,h:190,c:"#FFE27A"},{id:"supermarket",x:230,y:230,w:160,h:190,c:"#BDEBC9"},{id:"park",x:450,y:230,w:140,h:190,c:"#8FD694"}];
+function mapEl(){var s='<svg class="mapsvg" viewBox="0 0 600 440" role="img" aria-label="Map: High Street, Main Street and Park Road"><rect width="600" height="440" fill="#CFD8DC"/>'+
+  '<rect y="180" width="600" height="40" fill="#8A97A0"/><rect x="180" width="40" height="440" fill="#8A97A0"/><rect x="400" width="40" height="440" fill="#8A97A0"/>'+
+  '<g stroke="#fff" stroke-width="3" stroke-dasharray="14 12"><line x1="0" y1="200" x2="600" y2="200"/><line x1="200" y1="0" x2="200" y2="440"/><line x1="420" y1="0" x2="420" y2="440"/></g>';
+  BLK.forEach(function(b){s+='<rect class="blk" data-id="'+b.id+'" x="'+b.x+'" y="'+b.y+'" width="'+b.w+'" height="'+b.h+'" rx="12" fill="'+b.c+'"/><text class="lbl" x="'+(b.x+b.w/2)+'" y="'+(b.y+b.h/2+8)+'" text-anchor="middle">'+b.id+'</text>';});
+  s+='<text class="lbl" style="font-size:17px;fill:#fff" x="300" y="195" text-anchor="middle">MAIN STREET</text><text class="lbl" style="font-size:17px;fill:#fff" transform="translate(194 330) rotate(-90)" text-anchor="middle">HIGH STREET</text><text class="lbl" style="font-size:17px;fill:#fff" transform="translate(414 330) rotate(-90)" text-anchor="middle">PARK ROAD</text>'+
+  '<circle cx="200" cy="415" r="12" fill="#FF8A3D" stroke="#16202B" stroke-width="3"/><text class="lbl" style="font-size:17px" x="226" y="431">YOU ARE HERE</text>'+
+  '<g id="dot" style="display:none"><circle r="14" fill="#FF4D8D" stroke="#fff" stroke-width="3"/><path id="ar" d="M0 -9 L7 5 L-7 5Z" fill="#fff"/></g></svg>';
+  var w=h("div",{class:"mapwrap",html:s});w._tok=0;return w;}
+function route(w,path){var dot=w.querySelector("#dot"),ar=w.querySelector("#ar");dot.style.display="";var seg=0,t=0,tok=++w._tok;
+  dot.setAttribute("transform","translate("+path[0][0]+" "+path[0][1]+")");
+  function f(){if(tok!==w._tok||!w.isConnected)return;var a=path[seg],b=path[seg+1],len=Math.hypot(b[0]-a[0],b[1]-a[1]);t+=3.2/len;
+    if(t>=1){t=0;seg++;if(seg>=path.length-1){dot.setAttribute("transform","translate("+b[0]+" "+b[1]+")");return;}a=path[seg];b=path[seg+1];}
+    var x=a[0]+(b[0]-a[0])*t,y=a[1]+(b[1]-a[1])*t;dot.setAttribute("transform","translate("+x+" "+y+")");ar.setAttribute("transform","rotate("+(Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI+90)+")");requestAnimationFrame(f);}
+  requestAnimationFrame(f);}
+var P={
+ bakery:[[200,415],[200,200],[110,200]], bakeryUp:[[200,415],[200,200],[200,90]],
+ cinemaR:[[200,415],[200,200],[330,200]], schoolFar:[[200,415],[200,200],[520,200]],
+ bankL:[[200,415],[200,200],[110,200]], park:[[200,415],[200,200],[420,200],[420,330]], school:[[200,415],[200,200],[420,200],[420,90]],
+ bankNear:[[200,415],[200,330]], sup:[[200,415],[200,330]]};
+/* pick-a-block listening/reading item */
+function mapPick(a,path,onDone){var mp=mapEl(),done=false;mp.classList.add("pick");
+  [].forEach.call(mp.querySelectorAll(".blk"),function(b){b.addEventListener("click",function(){if(done)return;var id=b.getAttribute("data-id");
+    if(id===a){done=true;b.classList.add("good");mp.classList.remove("pick");route(mp,path);onDone(true);}
+    else{b.classList.add("wrong");mp.classList.add("shake");setTimeout(function(){mp.classList.remove("shake");b.classList.remove("wrong");},500);onDone(false,true);}});});
+  return mp;}
+
+/* ---------- quiz engine ---------- */
+function runQuiz(root,items,finish){var idx=0,res=[],dots=h("div",{class:"dots"});
+  items.forEach(function(){dots.append(h("i"));});
+  var box=h("div",{class:"card"});root.append(box);
+  function show(){box.innerHTML="";[].forEach.call(dots.children,function(d,i){d.className=res[i]===true?"ok":res[i]===false?"bad":(i===idx?"cur":"");});
+    var it=items[idx];var head=h("div",{class:"qhead"},h("span",{class:"tag"},(it.tag||"Question")+" "+(idx+1)+"/"+items.length),dots);
+    var fb=h("div",{class:"fb"}),next=h("button",{class:"btn",disabled:true,onclick:function(){stopAudio();idx++;if(idx>=items.length)end();else show();}},idx===items.length-1?"Finish ✓":"Next ➜");
+    var body=h("div");
+    function settle(ok,why,whyEs){if(res[idx]!==undefined)return;res[idx]=ok;[].forEach.call(dots.children,function(d,i){d.className=res[i]===true?"ok":res[i]===false?"bad":(i===idx?"cur":"");});
+      fb.className="fb show "+(ok?"ok":"bad");fb.innerHTML="";fb.append(ok?"✔ Correct!":"✘ Not quite.");if(why){fb.append(h("small",null,why));}if(whyEs)fb.append(h("small",{class:"es"},whyEs));next.disabled=false;}
+    box.append(head,body,fb,h("div",{class:"nextrow"},next));
+    if(it.custom){body.append(it.custom({settle:settle}));return;}
+    if(it.pre)body.append(it.pre);
+    if(it.audio)body.append(player(it.audio));
+    body.append(h("div",{class:"q"},it.q),it.es?es(it.es):"");
+    var og=h("div",{class:"opts"});
+    shuffle(it.opts).forEach(function(o){var b=h("button",{class:"opt",onclick:function(){og.classList.add("lock");b.classList.add(o.ok?"ok":"bad");if(!o.ok)[].forEach.call(og.children,function(x){if(x._ok)x.classList.add("ok");});settle(o.ok,it.why,it.whyEs);}},o.n);b._ok=o.ok;og.append(b);});
+    body.append(og);}
+  function end(){var sc=res.filter(Boolean).length;box.innerHTML="";box.append(h("div",{class:"qhead"},h("span",{class:"tag y"},"Station complete")),h("div",{class:"badge"},h("div",{class:"big"},sc+" / "+items.length),h("p",null,sc===items.length?"Perfect! Great detective work.":sc>=items.length*.7?"Very good! Check the red ones again.":"Keep going! Try again to improve."),es(sc===items.length?"¡Perfecto! Gran trabajo.":sc>=items.length*.7?"¡Muy bien! Repasa las que fallaste.":"¡Ánimo! Inténtalo otra vez.")),
+    h("div",{class:"nextrow"},h("button",{class:"btn ghost",onclick:function(){root.innerHTML="";finish(sc,items.length,true);}},"↺ Try again"),h("button",{class:"btn",onclick:function(){finish(sc,items.length,false);}},"Next station ➜")));}
+  show();}
+
+/* ---------- state ---------- */
+var ST={cur:-1,scores:{},es:true};
+var STATIONS=[];
+function header(n,title,sub,subEs){return h("div",null,h("div",{class:"hd"},h("div",{class:"num"},n),h("div",null,h("h1",null,title),h("p",null,sub),es(subEs))),h("div",{class:"road"}));}
+
+/* ===== 1 Meet the signs ===== */
+STATIONS.push({t:"Meet the signs",s:"Aprende las 8 señales",r:function(root){
+  root.append(header(1,"Meet the signs","Tap a sign to hear it. Repeat after the voice!","Toca una señal para escucharla. ¡Repite después!"));
+  var g=h("div",{class:"sgrid"});
+  SIGNS.forEach(function(s){var c=h("div",{class:"scard",tabindex:0,role:"button","aria-label":s.en,onclick:function(){say(s.en);},onkeydown:function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();say(s.en);}}},signEl(s),h("b",null,s.en,h("span",{style:"margin-left:8px"},spk(s.en))),es(s.es),h("div",{class:"ex"},"“"+s.ex+"”"),es(s.xs));g.append(c);});
+  root.append(g);
+  var all=h("div",{class:"nextrow",style:"justify-content:space-between"},h("button",{class:"btn blue",onclick:function(){playLines(SIGNS.map(function(s){return {t:s.en};}),.7);}},"▶ Say all 8"),h("button",{class:"btn",onclick:function(){done(0,1);}},"Next station ➜"));
+  root.append(all);
+  root.append(h("div",{class:"card",style:"margin-top:16px"},h("span",{class:"tag y"},"Remember"),h("p",{style:"margin:8px 0 0"},h("b",null,"turn / go / cross"),"  → tell a person what to DO.   ",h("b",null,"on the left / on the right"),"  → say WHERE a place is."),es("turn / go / cross → dicen qué HACER. on the left / on the right → dicen DÓNDE está un lugar.")));
+  function done(){complete(0,1,1);}
+}});
+
+/* ===== 2 Sign match (see + hear) ===== */
+STATIONS.push({t:"Sign match",s:"Ver y escuchar",r:function(root,rerun){
+  root.append(header(2,"Sign match","Look at the sign OR listen. Choose the right answer.","Mira la señal O escucha. Elige la respuesta correcta."));
+  var pool=shuffle(SIGNS),items=[];
+  pool.slice(0,4).forEach(function(s){var o=shuffle(SIGNS.filter(function(x){return x!==s;})).slice(0,3);
+    items.push({tag:"See it",pre:h("div",{style:"max-width:170px;margin:4px 0 10px"},signEl(s)),q:"What does this sign say?",es:"¿Qué dice esta señal?",opts:[{n:s.en,ok:true}].concat(o.map(function(x){return {n:x.en};})),why:s.ex,whyEs:s.xs});});
+  pool.slice(4).forEach(function(s){var o=shuffle(SIGNS.filter(function(x){return x!==s;})).slice(0,3);
+    items.push({tag:"Hear it",pre:h("div",{class:"player"},h("button",{class:"btn blue",onclick:function(){say(s.en,.8);}},"▶ Listen"),h("button",{class:"btn ghost sm",onclick:function(){say(s.en,.55);}},"🐢 Slow")),q:"Which sign do you hear?",es:"¿Qué señal oyes?",opts:[{n:signEl(s),ok:true}].concat(o.map(function(x){return {n:signEl(x)};})),why:"“"+s.en+"” → "+s.ex,whyEs:s.es});});
+  runQuiz(root,shuffle(items),function(sc,t,again){if(again)return rerun();complete(1,sc,t);});
+}});
+
+/* ===== 3 Listening 1 ===== */
+var LST=[
+ {t:"Go up High Street. Cross Main Street. The bakery is on the left.",a:"bakery",p:P.bakeryUp,es:"Sube por High Street. Cruza Main Street. La panadería está a la izquierda."},
+ {t:"Go up High Street. Turn right at Main Street. The supermarket is on the right.",a:"cinema",p:P.cinemaR,es:"Sube por High Street. Gira a la derecha en Main Street. El supermercado está a la derecha. (¡Cuidado: ¿a la derecha de quién?)",trap:true},
+ {t:"Go up High Street. Turn left at Main Street. The bank is on the left.",a:"bank",p:P.bankL,es:"Sube por High Street. Gira a la izquierda en Main Street. El banco está a la izquierda."},
+ {t:"Go up High Street. Turn right at Main Street. Go straight. Cross Park Road. The school is on the left.",a:"school",p:P.schoolFar,es:"Sube por High Street. Gira a la derecha en Main Street. Sigue recto. Cruza Park Road. El colegio está a la izquierda."},
+ {t:"Go up High Street. Turn right at Main Street. Turn right at Park Road. Go down. The park is on the left.",a:"park",p:P.park,es:"Sube por High Street. Gira a la derecha en Main Street y otra vez a la derecha en Park Road. Baja. El parque está a la izquierda."},
+ {t:"Go up High Street. Turn right at Main Street. Turn left at Park Road. Go up. The school is on the right.",a:"school",p:P.school,es:"Sube por High Street. Gira a la derecha en Main Street y a la izquierda en Park Road. Sube. El colegio está a la derecha."}];
+LST[1]={t:"Go up High Street. Turn right at Main Street. The cinema is on the left.",a:"cinema",p:P.cinemaR,es:"Sube por High Street. Gira a la derecha en Main Street. El cine está a la izquierda."};
+STATIONS.push({t:"Listening 1",s:"Follow the voice",r:function(root,rerun){
+  root.append(header(3,"Follow the voice","Listen to the directions. Start at YOU ARE HERE. Click the place on the map.","Escucha las indicaciones. Empieza en YOU ARE HERE. Haz clic en el lugar del mapa."));
+  var items=shuffle(LST).slice(0,5).map(function(l){return {tag:"Listening",custom:function(api){var wrap=h("div",{class:"two"});var left=h("div");
+    left.append(player([{t:l.t}]),h("div",{class:"q"},"Where are you now?"),es("¿Dónde estás ahora?"));
+    var mp=mapPick(l.a,l.p,function(ok,miss){if(ok)api.settle(true,l.t,l.es);else if(miss){/* try again */ }});
+    wrap.append(left,mp);return wrap;}};});
+  runQuiz(root,items,function(sc,t,again){if(again)return rerun();complete(2,sc,t);});
+}});
+
+/* ===== 4 Reading 1 ===== */
+function bub(who,en,esx,r){return h("div",{class:"bub"+(r?" r":"")},h("b",null,who),en,es(esx));}
+STATIONS.push({t:"Reading 1",s:"Concert night",r:function(root,rerun){
+  root.append(header(4,"Concert night","Imagine it! Read the chat. Then answer.","¡Imagínalo! Lee el chat y responde."));
+  var chat=h("div",{class:"chat"},
+   bub("Lucía","Hey Marc! Where are you?","¡Hola Marc! ¿Dónde estás?"),
+   bub("Marc","I’m in High Street, near the bank. I’m waiting for you.","Estoy en High Street, cerca del banco. Te estoy esperando.",1),
+   bub("Lucía","Great! Rosalía is singing in the park tonight! Do you know the way?","¡Genial! ¡Rosalía canta en el parque esta noche! ¿Sabes el camino?"),
+   bub("Marc","No! I never go to the park. I usually listen to Rosalía on Spotify, but tonight I want to see her live!","¡No! Nunca voy al parque. Normalmente escucho a Rosalía en Spotify, ¡pero esta noche quiero verla en directo!",1),
+   bub("Lucía","OK. Go up High Street. Turn right at Main Street. Turn right at Park Road. Go down. The park is on the left.","Vale. Sube por High Street. Gira a la derecha en Main Street y otra vez a la derecha en Park Road. Baja. El parque está a la izquierda."),
+   bub("Marc","Thanks! What are you doing now?","¡Gracias! ¿Qué estás haciendo ahora?",1),
+   bub("Lucía","I’m running to the park! Hurry up!","¡Estoy corriendo al parque! ¡Date prisa!"));
+  root.append(h("div",{class:"card",style:"margin-bottom:16px"},h("span",{class:"tag y"},"Read"),h("div",{style:"margin-top:10px"},chat),h("div",{style:"margin-top:10px"},h("button",{class:"btn ghost sm",onclick:function(){playLines([{who:"Lucía",t:"Hey Marc! Where are you?",v:0},{who:"Marc",t:"I’m in High Street, near the bank. I’m waiting for you.",v:1,p:.8},{who:"Lucía",t:"Great! Rosalía is singing in the park tonight! Do you know the way?",v:0},{who:"Marc",t:"No! I never go to the park. I usually listen to Rosalía on Spotify, but tonight I want to see her live!",v:1,p:.8},{who:"Lucía",t:"OK. Go up High Street. Turn right at Main Street. Turn right at Park Road. Go down. The park is on the left.",v:0},{who:"Marc",t:"Thanks! What are you doing now?",v:1,p:.8},{who:"Lucía",t:"I’m running to the park! Hurry up!",v:0}],.85);}},"▶ Read it to me")),es("Pista: ¿qué frases usan -ing (ahora) y cuáles dicen hábitos (usually, never)?")));
+  var items=[
+   {q:"Where is Marc?",es:"¿Dónde está Marc?",opts:[{n:"In High Street, near the bank.",ok:true},{n:"In the park.",},{n:"At school."},{n:"At the cinema."}],why:"“I’m in High Street, near the bank.”"},
+   {q:"What does Marc usually do?",es:"¿Qué hace Marc normalmente?",opts:[{n:"He listens to Rosalía on Spotify.",ok:true},{n:"He goes to concerts."},{n:"He sings in the park."},{n:"He runs to school."}],why:"“I usually listen to Rosalía on Spotify” → habit (usually) = Present Simple.",whyEs:"usually = hábito → Present Simple."},
+   {q:"What is Lucía doing now?",es:"¿Qué está haciendo Lucía ahora?",opts:[{n:"She is running to the park.",ok:true},{n:"She runs to the park every day."},{n:"She is waiting at the bank."},{n:"She is singing."}],why:"“I’m running to the park!” → now = am + verb-ing.",whyEs:"ahora = am/is/are + -ing."},
+   {tag:"Map",custom:function(api){var w=h("div",{class:"two"}),l=h("div");l.append(h("div",{class:"q"},"Click the PARK. Follow Lucía’s directions from YOU ARE HERE."),es("Haz clic en el PARQUE. Sigue las indicaciones de Lucía desde YOU ARE HERE."));
+     w.append(l,mapPick("park",P.park,function(ok){if(ok)api.settle(true,"Up High Street → right at Main Street → right at Park Road → down. The park is on the left.","Sube → derecha en Main Street → derecha en Park Road → baja. El parque está a la izquierda.");}));return w;}},
+   {tag:"Now or always?",q:"“Marc is waiting for Lucía.”",es:"¿Ahora o siempre?",opts:[{n:"NOW (am/is/are + -ing)",ok:true},{n:"ALWAYS (habit)"}],why:"is waiting = ahora mismo."},
+   {tag:"Now or always?",q:"“I never go to the park.”",es:"¿Ahora o siempre?",opts:[{n:"NOW (am/is/are + -ing)"},{n:"ALWAYS (habit)",ok:true}],why:"never = hábito."}];
+  runQuiz(root,items,function(sc,t,again){if(again)return rerun();complete(3,sc,t);});
+}});
+
+/* ===== 5 Listening 2 ===== */
+STATIONS.push({t:"Listening 2",s:"Excuse me!",r:function(root,rerun){
+  root.append(header(5,"Excuse me!","Listen to the conversation. Then answer.","Escucha la conversación. Después responde."));
+  var D=[{who:"Sam",t:"Excuse me! Where is the cinema, please?",v:0},{who:"Nora",t:"Go up High Street. Turn right at Main Street. The cinema is on the left.",v:1,p:1.15},{who:"Sam",t:"Thank you! Is it far?",v:0},{who:"Nora",t:"No, it isn’t. It’s two minutes. I’m waiting for my sister here. She always takes the bus on Saturdays.",v:1,p:1.15},{who:"Sam",t:"I’m meeting my friends. We go to the cinema every Saturday.",v:0},{who:"Nora",t:"Have fun! Oh, look! It’s raining!",v:1,p:1.15}];
+  var pl=h("div",{class:"card",style:"margin-bottom:16px"},h("span",{class:"tag y"},"Listen"),player(D),es("Escucha dos veces. Después, comprueba con el script."));
+  root.append(pl);
+  var items=[
+   {q:"Where does Sam want to go?",es:"¿A dónde quiere ir Sam?",opts:[{n:"To the cinema.",ok:true},{n:"To the bank."},{n:"To the park."},{n:"To the bakery."}],why:"“Where is the cinema, please?”"},
+   {tag:"Build the route",custom:function(api){var seq=[],box=h("div");var slots=h("div",{class:"slots"}),tiles=h("div",{class:"tiles"});
+     function draw(){slots.innerHTML="";if(!seq.length)slots.append(h("span",{class:"es i",style:"padding:8px"},"Tap the signs in order"));seq.forEach(function(id){var s=sById(id);slots.append(h("div",{class:"sl"},signEl(s),s.en));});}
+     SIGNS.forEach(function(s){tiles.append(h("button",{class:"tile",onclick:function(){if(seq.length<4){seq.push(s.id);draw();}}},signEl(s),s.en));});
+     var ck=h("button",{class:"btn",onclick:function(){var ok=seq.join()==="up,right";api.settle(ok,"Go up High Street → turn right at Main Street.","Sube por High Street → gira a la derecha en Main Street.");}},"Check");
+     var cl=h("button",{class:"btn ghost sm",onclick:function(){seq=[];draw();}},"Clear");
+     box.append(h("div",{class:"q"},"Nora’s directions: build the first two steps with the signs."),es("Las indicaciones de Nora: construye los dos primeros pasos con las señales."),slots,h("div",{class:"row",style:"display:flex;gap:8px;margin-bottom:10px"},ck,cl),tiles);draw();return box;}},
+   {q:"What is Nora doing?",es:"¿Qué está haciendo Nora?",opts:[{n:"She is waiting for her sister.",ok:true},{n:"She takes the bus."},{n:"She is going to the cinema."},{n:"She is raining."}],why:"“I’m waiting for my sister here.” → now = am + -ing."},
+   {q:"When does Sam go to the cinema?",es:"¿Cuándo va Sam al cine?",opts:[{n:"Every Saturday.",ok:true},{n:"Right now."},{n:"Never."},{n:"On Fridays."}],why:"“We go to the cinema every Saturday.” → habit = Present Simple."},
+   {q:"What is the weather like now?",es:"¿Qué tiempo hace ahora?",opts:[{n:"It’s raining.",ok:true},{n:"It’s sunny."},{n:"It’s snowing."},{n:"It never rains."}],why:"“Oh, look! It’s raining!” → Look! = ahora."}];
+  runQuiz(root,items,function(sc,t,again){if(again)return rerun();complete(4,sc,t);});
+}});
+
+/* ===== 6 Reading 2 ===== */
+function gapItem(pre,ans,post,hint,why,whyEs){return {tag:"Write it",custom:function(api){var inp=h("input",{class:"gap",type:"text",autocomplete:"off","aria-label":"answer"});
+  var ck=h("button",{class:"btn",onclick:function(){var v=inp.value.toLowerCase().replace(/[’`]/g,"'").replace(/\s+/g," ").trim();var ok=ans.indexOf(v)>-1;inp.disabled=true;ck.disabled=true;api.settle(ok,(ok?"":"Answer: "+ans[0]+". ")+why,whyEs);}},"Check");
+  inp.addEventListener("keydown",function(e){if(e.key==="Enter")ck.click();});
+  return h("div",null,h("div",{class:"q"},pre," ",inp," ",post,"  ",h("span",{class:"tag"},hint)),h("div",{class:"nextrow",style:"justify-content:flex-start"},ck));}};}
+STATIONS.push({t:"Reading 2",s:"Saturday in Sunnyside",r:function(root,rerun){
+  root.append(header(6,"Saturday in Sunnyside","Read the text. Find who is where right now.","Lee el texto. Descubre quién está dónde ahora mismo."));
+  var story=h("div",{class:"story card",style:"margin-bottom:16px"},h("span",{class:"tag y"},"Read"),
+   h("p",{style:"margin-top:10px"},"It is Saturday morning in Sunnyside and the streets are busy."),
+   h("p",null,h("b",null,"Nico"),h("span",{class:"hl"}," usually plays video games"),h("span",null," on Saturdays, but "),h("span",{class:"hl"},"today he is walking down Park Road"),". He is going to the park."),
+   h("p",null,h("b",null,"Alba"),h("span",{class:"hl"}," never goes to the bank"),", but ",h("span",{class:"hl"},"right now she is standing in the bank"),"! She is chatting with her aunt."),
+   h("p",null,h("b",null,"Tariq"),h("span",{class:"hl"}," always eats at the bakery"),h("span",null," on Saturdays. "),h("span",{class:"hl"},"At the moment he is eating a sandwich there"),"."),
+   h("p",null,h("b",null,"Dario and Yara"),h("span",{class:"hl"}," usually go to the cinema"),", but ",h("span",{class:"hl"},"today they are going to the supermarket"),"."),
+   es("Es sábado por la mañana en Sunnyside y las calles están llenas. Nico normalmente juega a videojuegos los sábados, pero hoy baja por Park Road. Va al parque. Alba nunca va al banco, pero ahora mismo está en el banco. Charla con su tía. Tariq siempre come en la panadería los sábados. Ahora se está comiendo un bocadillo allí. Dario y Yara normalmente van al cine, pero hoy van al supermercado."),
+   h("div",{style:"margin-top:8px"},h("button",{class:"btn ghost sm",onclick:function(){say("It is Saturday morning in Sunnyside and the streets are busy. Nico usually plays video games on Saturdays, but today he is walking down Park Road. He is going to the park. Alba never goes to the bank, but right now she is standing in the bank! She is chatting with her aunt. Tariq always eats at the bakery on Saturdays. At the moment he is eating a sandwich there. Dario and Yara usually go to the cinema, but today they are going to the supermarket.",.85);}},"▶ Read it to me")));
+  root.append(story);
+  var items=[
+   {q:"Where is Alba right now?",es:"¿Dónde está Alba ahora mismo?",opts:[{n:"In the bank.",ok:true},{n:"At the bakery."},{n:"In the park."},{n:"At the cinema."}],why:"“right now she is standing in the bank”"},
+   {q:"What does Nico usually do on Saturdays?",es:"¿Qué hace Nico normalmente los sábados?",opts:[{n:"He plays video games.",ok:true},{n:"He walks down Park Road."},{n:"He eats at the bakery."},{n:"He goes to the bank."}],why:"usually = hábito → Present Simple."},
+   {q:"Who is eating a sandwich at the moment?",es:"¿Quién se está comiendo un bocadillo?",opts:[{n:"Tariq.",ok:true},{n:"Nico."},{n:"Alba."},{n:"Dario."}],why:"“At the moment he is eating a sandwich there.”"},
+   {tag:"Map",custom:function(api){var w=h("div",{class:"two"}),l=h("div");l.append(h("div",{class:"q"},"Dario and Yara are going to the…? Click the place."),es("Dario y Yara van a…? Haz clic en el lugar."));
+     w.append(l,mapPick("supermarket",P.sup,function(ok){if(ok)api.settle(true,"“today they are going to the supermarket”.","hoy van al supermercado.");}));return w;}},
+   gapItem("Tariq",["eats"],"at the bakery every Saturday. (eat)","ALWAYS","every Saturday = hábito → he + verb + s.","every Saturday = hábito."),
+   gapItem("Nico",["is walking","'s walking"],"down Park Road now. (walk)","NOW","now = ahora → is + verb-ing.","now = ahora.")];
+  runQuiz(root,items,function(sc,t,again){if(again)return rerun();complete(5,sc,t);});
+}});
+
+/* ===== 7 Mix it up ===== */
+STATIONS.push({t:"Mix it up",s:"Simple vs Continuous",r:function(root,rerun){
+  root.append(header(7,"Mix it up","Signs + now + always. Choose the correct verb.","Señales + ahora + siempre. Elige el verbo correcto."));
+  function mk(s,a,b,ok,why,whyEs){return {tag:"Choose",q:s,opts:[{n:a,ok:ok===0},{n:b,ok:ok===1}],why:why,whyEs:whyEs};}
+  var items=shuffle([
+   mk("Look! A boy ____ left.","turns","is turning",1,"Look! = ahora → is + verb-ing.","Look! = ahora."),
+   mk("I ____ the street at the lights every day.","cross","am crossing",0,"every day = hábito → Present Simple.","every day = hábito."),
+   mk("____ she go up High Street every morning?","Does","Is",0,"every morning = hábito → Does + verb.","every morning = hábito."),
+   mk("Right now we ____ down Park Road.","go","are going",1,"Right now = ahora → are + going.","Right now = ahora."),
+   mk("He ____ turn right at the bank on Fridays.","doesn’t","isn’t",0,"on Fridays = hábito → doesn’t + verb.","on Fridays = hábito."),
+   mk("Shh! The baby ____ .","sleeps","is sleeping",1,"Shh! = ahora → is sleeping.","Shh! = ahora."),
+   mk("I ____ this sign! It is easy.","like","am liking",0,"like es un verbo de sentimiento: no se usa en -ing.","like no se usa en -ing."),
+   mk("Are they ____ the street?","cross","crossing",1,"Are + verb-ing = pregunta de ahora.","Are + -ing = ahora.")]);
+  runQuiz(root,items,function(sc,t,again){if(again)return rerun();complete(6,sc,t);});
+}});
+
+/* ===== 8 Be the GPS ===== */
+var GPS=[{a:"bakery",p:P.bakery,m:"Go up High Street. Turn left at Main Street. The bakery is on the right."},
+ {a:"school",p:P.school,m:"Go up High Street. Turn right at Main Street. Turn left at Park Road. Go up. The school is on the right."},
+ {a:"park",p:P.park,m:"Go up High Street. Turn right at Main Street. Turn right at Park Road. Go down. The park is on the left."}];
+STATIONS.push({t:"Be the GPS",s:"Da las indicaciones",r:function(root){
+  root.append(header(8,"Be the GPS","Watch the route. Write the directions. Then check the model.","Mira el recorrido. Escribe las indicaciones. Después comprueba el modelo."));
+  var cur=0;var holder=h("div");root.append(holder);
+  function show(){holder.innerHTML="";var g=GPS[cur],mp=mapEl();
+    var ta=h("textarea",{class:"ta",placeholder:"Go up High Street. Turn …",rows:4});
+    var model=h("div",{class:"script"},h("p",null,g.m),h("button",{class:"btn ghost sm",onclick:function(){say(g.m);}},"▶ Listen"));
+    var left=h("div",null,h("span",{class:"tag"},"Route "+(cur+1)+" / "+GPS.length),h("div",{class:"q"},"Where are we going? Write the directions from YOU ARE HERE."),es("¿A dónde vamos? Escribe las indicaciones desde YOU ARE HERE."),
+      h("div",{class:"player"},h("button",{class:"btn blue",onclick:function(){route(mp,g.p);}},"▶ Play the route"),h("button",{class:"btn ghost sm",onclick:function(){model.classList.toggle("on");}},"Show model")),ta,model,
+      h("div",{class:"tiles",style:"margin-top:10px"},SIGNS.map(function(s){return h("div",{class:"tile",style:"pointer-events:none"},signEl(s),s.en);})));
+    holder.append(h("div",{class:"two card"},left,mp),h("div",{class:"nextrow"},cur>0?h("button",{class:"btn ghost",onclick:function(){cur--;show();}},"⬅ Back"):"",cur<GPS.length-1?h("button",{class:"btn",onclick:function(){cur++;show();}},"Next route ➜"):h("button",{class:"btn",onclick:function(){complete(7,1,1);}},"Finish ✓")),
+      h("div",{class:"card",style:"margin-top:14px"},h("span",{class:"tag y"},"Pair work"),h("p",{style:"margin:8px 0 0"},"Student A chooses a place and writes directions. Student B reads them and says the place."),es("El alumno A elige un lugar y escribe las indicaciones. El alumno B las lee y dice el lugar.")));}
+  show();
+}});
+
+/* ===== 9 Final ===== */
+STATIONS.push({t:"Final badge",s:"Tu insignia",r:function(root){
+  root.append(header(9,"Your badge","Here are your results.","Aquí tienes tus resultados."));
+  var names=["Meet the signs","Sign match","Listening 1","Reading 1","Listening 2","Reading 2","Mix it up","Be the GPS"],tot=0,mx=0;
+  var sc=h("div",{class:"sc"});
+  names.forEach(function(n,i){var s=ST.scores[i];if(s){tot+=s.s;mx+=s.t;}sc.append(h("div",null,h("b",null,s?s.s+"/"+s.t:"–"),n));});
+  var pct=mx?Math.round(tot/mx*100):0;
+  root.append(h("div",{class:"badge"},h("span",{class:"tag y"},"Street Signs Detective"),h("div",{class:"big"},pct+"%"),h("p",null,pct>=90?"Wow! You are a city navigation expert!":pct>=70?"Great job! You know your signs.":"Good start! Play again and improve."),es(pct>=90?"¡Guau! Eres un experto en direcciones.":pct>=70?"¡Buen trabajo! Conoces las señales.":"¡Buen comienzo! Vuelve a jugar para mejorar."),sc,h("button",{class:"btn",onclick:function(){ST.scores={};go(0);}},"↺ Play again")));
+}});
+
+/* ---------- shell ---------- */
+var app=document.getElementById("app"),nav=document.getElementById("nav");
+function drawNav(){nav.innerHTML="";STATIONS.forEach(function(s,i){var b=h("button",{class:(i===ST.cur?"cur ":"")+(ST.scores[i]?"done":""),title:s.t,"aria-label":"Station "+(i+1)+": "+s.t,onclick:function(){go(i);}},String(i+1));nav.append(b);});
+  var d=Object.keys(ST.scores).length;document.getElementById("pb").style.width=Math.min(100,d/ (STATIONS.length-1)*100)+"%";}
+function complete(i,sc,t){ST.scores[i]={s:sc,t:t};go(i+1);}
+function go(i){stopAudio();ST.cur=i;app.innerHTML="";window.scrollTo(0,0);
+  if(i<0){home();drawNav();return;}
+  var root=h("div",{style:"padding-bottom:20px"});app.append(root);
+  function rerun(){stopAudio();root.innerHTML="";STATIONS[i].r(root,rerun);}
+  STATIONS[i].r(root,rerun);drawNav();}
+function home(){
+  app.append(h("div",{class:"hero"},h("span",{class:"tag y"},"Unit 2 · Directions"),h("h1",null,"Street",h("br"),h("span",null,"Signs Lab")),h("p",null,"Learn the 8 direction signs, listen, read and practise them with everything we know: free time, Present Simple and Present Continuous."),es("Aprende las 8 señales de dirección, escucha, lee y practícalas con todo lo que sabemos: tiempo libre, Present Simple y Present Continuous.")));
+  var m=h("div",{class:"mission"});STATIONS.forEach(function(s,i){m.append(h("button",{class:"mi"+(ST.scores[i]?" done":""),onclick:function(){go(i);}},h("span",{class:"n"},i+1),h("span",null,h("b",null,s.t),h("span",{class:"s"},s.s))));});
+  app.append(m,h("div",{class:"nextrow",style:"justify-content:center;margin-top:22px"},h("button",{class:"btn blue",style:"font-size:1.3rem;padding:12px 30px",onclick:function(){go(0);}},"Start ➜")));}
+document.getElementById("home").onclick=function(){go(-1);};
+document.getElementById("esb").onclick=function(){ST.es=!ST.es;document.body.classList.toggle("es-on",ST.es);var b=document.getElementById("esb");b.classList.toggle("on",ST.es);b.setAttribute("aria-pressed",ST.es);};
+document.body.classList.add("es-on");
+go(-1);
+})();
+</script>
+
+</body></html>

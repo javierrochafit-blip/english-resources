@@ -1,0 +1,434 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Unit 2 Showdown</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
+<style>
+/* Concept: a game-show stage. Deep violet set, hot-pink and lime spotlights, chunky arcade buttons, huge type for the projector. */
+:root{
+  --bg:#14103A; --card:#231C63; --card2:#2E2778; --ink:#F4F1FF; --muted:#BDB6EE; --line:#41399A;
+  --pink:#FF4D8D; --lime:#C6F135; --cyan:#3DDCFF; --yel:#FFD23F; --vio:#A78BFA; --org:#FF8A3D;
+  --on:#1B1340; --sign:#2B6CF0; --glow:#FFD23F; --shadow:rgba(0,0,0,.45);
+  --skin:#EDB98F; --hair:#4A2F27; --shirt:#3DDCFF; --pants:#A78BFA;
+  --f-d:'Lilita One','Arial Black',system-ui,sans-serif; --f-b:'Nunito',system-ui,sans-serif;
+  color-scheme:dark}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){
+  --bg:#FFF6E4; --card:#FFFFFF; --card2:#FFEDCC; --ink:#1F1750; --muted:#5B5390; --line:#E3D3AA;
+  --pink:#FF5C93; --lime:#BDEB2C; --cyan:#3FD0F2; --yel:#FFCB2E; --vio:#A58BFB; --org:#FF8A3D;
+  --on:#1B1340; --shadow:rgba(31,23,80,.35); --skin:#EDB98F; --hair:#4A2F27; --shirt:#3FD0F2; --pants:#7C66D9; color-scheme:light}}
+:root[data-theme="light"]{
+  --bg:#FFF6E4; --card:#FFFFFF; --card2:#FFEDCC; --ink:#1F1750; --muted:#5B5390; --line:#E3D3AA;
+  --pink:#FF5C93; --lime:#BDEB2C; --cyan:#3FD0F2; --yel:#FFCB2E; --vio:#A58BFB; --org:#FF8A3D;
+  --on:#1B1340; --shadow:rgba(31,23,80,.35); --skin:#EDB98F; --hair:#4A2F27; --shirt:#3FD0F2; --pants:#7C66D9; color-scheme:light}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-b);font-size:18px;line-height:1.45;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 var(--dockh,190px);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(55vw 45vh at 8% -8%,color-mix(in srgb,var(--pink) 30%,transparent),transparent 70%),
+  radial-gradient(50vw 45vh at 98% 0%,color-mix(in srgb,var(--cyan) 26%,transparent),transparent 70%),
+  radial-gradient(60vw 40vh at 50% 108%,color-mix(in srgb,var(--vio) 28%,transparent),transparent 70%)}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-d);font-weight:400;margin:0;line-height:1.05;text-wrap:balance;letter-spacing:.01em}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:4px solid var(--cyan);outline-offset:3px}
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);
+  margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px))) 0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:10px max(16px,env(safe-area-inset-left,0px));border-bottom:3px solid var(--line)}
+.top .wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.brand{font-family:var(--f-d);font-size:1.5rem;background:none;border:0;padding:0;margin-right:auto;text-align:left}
+.brand b{color:var(--yel);font-weight:400}
+.btn{border:3px solid var(--on);background:var(--yel);color:var(--on);border-radius:14px;padding:8px 16px;font-weight:800;box-shadow:0 5px 0 var(--on);transition:transform .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--on)}
+.btn.pink{background:var(--pink)}.btn.cyan{background:var(--cyan)}.btn.lime{background:var(--lime)}.btn.ghost{background:var(--card);color:var(--ink);border-color:var(--line);box-shadow:0 5px 0 var(--line)}
+.btn.sm{padding:5px 12px;font-size:.92rem;box-shadow:0 4px 0 var(--on)}
+.btn.ghost.sm{box-shadow:0 4px 0 var(--line)}
+.btn.xl{font-family:var(--f-d);font-size:1.6rem;padding:12px 30px;font-weight:400}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.btn.on{background:var(--lime);color:var(--on);border-color:var(--on)}
+/* home */
+.hero{padding-block:clamp(28px,6vw,64px) 14px;text-align:center}
+.eyebrow{display:inline-block;background:var(--cyan);color:var(--on);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.9rem;padding:5px 14px;border-radius:999px;transform:rotate(-2deg)}
+.hero h1{font-size:clamp(3.4rem,12vw,8rem);margin-top:10px;color:var(--ink);text-shadow:4px 4px 0 var(--pink),8px 8px 0 var(--vio)}
+.hero p{max-width:46ch;margin:22px auto 0;color:var(--muted);font-size:1.15rem}
+.panel{background:var(--card);border:3px solid var(--line);border-radius:26px;padding:clamp(16px,2.6vw,28px)}
+.setup{margin-top:24px;display:grid;gap:14px}
+.setup h2{font-size:1.6rem}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cnt{width:52px;height:52px;border-radius:14px;border:3px solid var(--line);background:var(--card2);font-family:var(--f-d);font-size:1.5rem;color:var(--ink)}
+.cnt.on{background:var(--yel);color:var(--on);border-color:var(--on);box-shadow:0 4px 0 var(--on)}
+.names{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.names label{display:flex;align-items:center;gap:8px;background:var(--card2);border-radius:14px;padding:6px 10px 6px 6px;border:3px solid var(--line)}
+.names i{width:30px;height:30px;border-radius:9px;flex:none}
+.names input{flex:1;min-width:0;background:transparent;border:0;color:var(--ink);font:inherit;font-weight:800;padding:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:26px}
+.tile{position:relative;text-align:left;border:3px solid var(--on);border-radius:24px;padding:18px 18px 16px;min-width:0;color:var(--on);box-shadow:0 7px 0 var(--on);overflow:hidden;display:flex;flex-direction:column;gap:6px;min-height:178px;transition:transform .12s}
+.tile:hover{transform:translateY(-4px) rotate(-.6deg)}
+.tile:active{transform:translateY(3px);box-shadow:0 2px 0 var(--on)}
+.tile .no{position:absolute;right:10px;top:-14px;font-family:var(--f-d);font-size:6.5rem;line-height:1;opacity:.22}
+.tile h3{font-size:1.65rem;position:relative}
+.tile p{margin:0;font-weight:700;position:relative;font-size:1rem}
+.tile .done{margin-top:auto;font-weight:800;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase}
+.tile.c-pink{background:var(--pink)}.tile.c-lime{background:var(--lime)}.tile.c-cyan{background:var(--cyan)}.tile.c-yel{background:var(--yel)}.tile.c-vio{background:var(--vio)}.tile.c-org{background:var(--org)}
+.tile.final{background:linear-gradient(135deg,var(--yel),var(--pink))}
+/* round */
+.rhead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:18px 0 12px}
+.rhead h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}
+.rhead .cnt2{margin-left:auto;font-family:var(--f-d);font-size:1.4rem;background:var(--card);border:3px solid var(--line);border-radius:999px;padding:2px 18px}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--yel)}.dots i.now{background:var(--pink);transform:scale(1.35)}
+.stage{background:var(--card);border:4px solid var(--on);border-radius:32px;box-shadow:0 8px 0 var(--on);padding:clamp(16px,2.4vw,30px);min-height:clamp(280px,44vh,520px);display:flex;flex-direction:column;gap:16px;position:relative}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-weight:800;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;padding:4px 12px;border-radius:999px;background:var(--cyan);color:var(--on)}
+.chip.wb{background:var(--lime)}.chip.dbl{background:var(--pink)}
+.prompt{font-family:var(--f-d);font-size:clamp(2.2rem,min(7vw,11vh),5.2rem);text-align:center;line-height:1.05;margin:auto 0;overflow-wrap:anywhere}
+.sent{font-family:var(--f-d);font-size:clamp(1.6rem,min(4.2vw,6.4vh),3rem);text-align:center;line-height:1.35;margin:auto 0}
+.gap{display:inline-block;min-width:3.6em;border-bottom:5px dashed var(--pink);margin:0 .1em;height:1em;vertical-align:baseline}
+.sub{text-align:center;color:var(--muted);font-weight:700;font-size:1.1rem}
+.es{display:none;text-align:center;color:var(--muted);font-style:italic;font-size:1.15rem}
+body.es-on .es{display:block}
+.ans{background:var(--lime);color:var(--on);border:4px solid var(--on);border-radius:22px;padding:14px 20px;text-align:center;animation:pop .35s}
+.ans .a{font-family:var(--f-d);font-size:clamp(1.9rem,5vw,3.4rem);line-height:1.1;overflow-wrap:anywhere}
+.ans .w{font-weight:700;font-size:1.1rem;margin-top:4px}
+.ans .who{font-weight:800;margin-top:6px;font-size:.95rem;letter-spacing:.04em;text-transform:uppercase}
+.spk{border:3px solid var(--on);background:var(--yel);border-radius:50%;width:42px;height:42px;display:inline-grid;place-items:center;vertical-align:middle;margin-left:8px;padding:0}
+.spk svg{width:20px;height:20px;fill:var(--on)}
+@keyframes pop{0%{transform:scale(.85);opacity:0}70%{transform:scale(1.04)}100%{transform:scale(1);opacity:1}}
+.ctrl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.ctrl .sp{flex:1}
+.timer{display:flex;align-items:center;gap:8px;background:var(--card);border:3px solid var(--line);border-radius:14px;padding:4px 8px}
+.timer .t{font-family:var(--f-d);font-size:1.6rem;min-width:2.4ch;text-align:center}
+.tbar{height:10px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:12px}
+.tbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--lime),var(--yel),var(--pink))}
+.timeup{animation:shake .5s 2}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+select.sel{font:inherit;font-weight:800;background:var(--card2);color:var(--ink);border:3px solid var(--line);border-radius:10px;padding:3px 6px}
+/* signs, body, map */
+.sign{width:min(100%,230px);height:auto;display:block;margin:0 auto;filter:drop-shadow(0 6px 0 var(--shadow))}
+.signs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:6px}
+.signs .sign{width:100%}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.bodysvg{width:100%;max-height:42vh;display:block;margin:0 auto}
+.part{stroke:#1B1340;stroke-width:2}
+.part.hl,.part.hl *{stroke:var(--glow);stroke-width:7}
+.part.hl{animation:pulse 1s infinite alternate;filter:drop-shadow(0 0 10px var(--glow))}
+@keyframes pulse{to{filter:drop-shadow(0 0 22px var(--pink))}}
+.mapwrap{background:#E4E0FA;border:4px solid var(--on);border-radius:20px;overflow:hidden}
+.mapsvg{display:block;width:100%;height:auto;max-height:44vh;margin:0 auto}
+.blk{stroke:#1B1340;stroke-width:3}
+.blk.target{stroke:#FF4D8D;stroke-width:8;animation:pulse2 .8s infinite alternate}
+@keyframes pulse2{to{stroke-width:3}}
+.lbl{font-family:'Lilita One','Arial Black',sans-serif;font-size:24px;fill:#1B1340;pointer-events:none}
+.wordbank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.wordbank span{background:var(--card2);border:3px solid var(--line);border-radius:999px;padding:3px 14px;font-weight:800}
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.ab{grid-template-columns:1fr}}
+.ab div{background:var(--card2);border:4px solid var(--line);border-radius:22px;padding:16px;font-family:var(--f-d);font-size:clamp(1.4rem,3vw,2.2rem);text-align:center;position:relative;padding-top:38px}
+.ab b{position:absolute;left:50%;top:-18px;transform:translateX(-50%);width:44px;height:44px;border-radius:50%;background:var(--yel);color:var(--on);display:grid;place-items:center;font-family:var(--f-d);font-size:1.5rem;border:3px solid var(--on)}
+.ab div.win{background:var(--lime);color:var(--on);border-color:var(--on)}
+.endcard{text-align:center;margin:auto}
+.endcard h2{font-size:clamp(2.4rem,7vw,4.4rem)}
+/* dock */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:25;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-top:4px solid var(--line);
+  padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.dock .in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.team{display:flex;align-items:center;gap:8px;border:3px solid var(--on);border-radius:18px;padding:6px 8px 6px 12px;color:var(--on);box-shadow:0 4px 0 var(--on);min-width:0}
+.team .nm{flex:1;min-width:0;font-weight:800;line-height:1.1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.team .sc{font-family:var(--f-d);font-size:2.2rem;min-width:1.6ch;text-align:center;line-height:1}
+.team .sc.bump{animation:pop .35s}
+.team button{border:3px solid var(--on);background:#1B1340;color:#fff;width:40px;height:40px;border-radius:12px;font-family:var(--f-d);font-size:1.15rem;padding:0;flex:none}
+.team button.minus{background:transparent;color:var(--on);width:32px;height:32px;font-size:1rem}
+.team.hint{animation:glow 1s infinite alternate}
+@keyframes glow{to{transform:translateY(-3px)}}
+.k{font-size:.8rem;color:var(--muted);text-align:center;margin-top:6px}
+/* overlay */
+.ov{position:fixed;inset:0;z-index:40;background:color-mix(in srgb,var(--bg) 94%,transparent);overflow:auto;padding:calc(20px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+.ov .wrap{max-width:1000px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.box{border:3px solid var(--on);border-radius:20px;padding:14px 16px;color:var(--on)}
+.box h3{font-size:1.5rem;margin-bottom:6px}
+.box p{margin:6px 0}
+.box .f{font-weight:800;background:var(--on);color:var(--bg);border-radius:10px;padding:4px 10px;display:inline-block;margin:3px 3px 3px 0}
+.vl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 18px}
+.vl div{display:flex;justify-content:space-between;gap:10px;border-bottom:2px dashed var(--line);padding:4px 0}
+.vl b{font-weight:800}
+.podium{display:flex;gap:14px;align-items:flex-end;justify-content:center;margin:30px 0 10px;flex-wrap:wrap}
+.pod{width:min(210px,42vw);border:4px solid var(--on);border-radius:22px 22px 0 0;text-align:center;color:var(--on);padding:12px 8px;box-shadow:0 7px 0 var(--on)}
+.pod .rk{font-family:var(--f-d);font-size:3.4rem;line-height:1}
+.pod .pn{font-weight:800;overflow-wrap:anywhere}.pod .ps{font-family:var(--f-d);font-size:2.4rem}
+.conf{position:fixed;top:-20px;width:12px;height:16px;z-index:50;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="bg" aria-hidden="true"></div>
+<div class="top"><div class="wrap">
+  <button class="brand" id="home" aria-label="Menú principal"><b>UNIT 2</b> SHOWDOWN</button>
+  <button class="btn sm ghost" id="es-b" aria-pressed="true">Español: sí</button>
+  <button class="btn sm cyan" id="cheat-b">Chuleta</button>
+  <button class="btn sm pink" id="pod-b">Podio</button>
+  <button class="btn sm ghost" id="fs-b">Pantalla completa</button>
+</div></div>
+<div class="wrap" id="app"></div>
+<div class="dock" id="dock"></div>
+<div class="ov" id="ov" hidden></div>
+
+<script>
+(function(){
+"use strict";
+function h(tag,props){var el=document.createElement(tag);if(props)for(var k in props){var v=props[k];if(v==null||v===false)continue;
+  if(k==="class")el.className=v;else if(k==="html")el.innerHTML=v;else if(k.indexOf("on")===0)el.addEventListener(k.slice(2),v);else if(k==="style")el.style.cssText=v;else el.setAttribute(k,v===true?"":v);}
+  for(var i=2;i<arguments.length;i++){var c=arguments[i];(Array.isArray(c)?c:[c]).forEach(function(x){if(x==null||x===false)return;el.append(x&&x.nodeType?x:document.createTextNode(x));});}
+  return el;}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+var SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+function say(t){try{if(!("speechSynthesis" in window))return;var u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+function spk(t){return h("button",{class:"spk","aria-label":"Escuchar: "+t,onclick:function(e){e.stopPropagation();say(t);}, html:SPK});}
+function beep(){try{var C=window.AudioContext||window.webkitAudioContext;var c=new C(),o=c.createOscillator(),g=c.createGain();o.type="square";o.frequency.value=660;g.gain.value=.08;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.35);}catch(e){}}
+var COL=["pink","lime","cyan","yel","vio","org"];
+var COLV={pink:"var(--pink)",lime:"var(--lime)",cyan:"var(--cyan)",yel:"var(--yel)",vio:"var(--vio)",org:"var(--org)"};
+
+/* ---------- state ---------- */
+var KEY="u2show-v1";
+var S={n:2,names:["Team 1","Team 2","Team 3","Team 4","Team 5","Team 6"],score:[0,0,0,0,0,0],es:true,done:{},pts:1};
+try{var o=JSON.parse(localStorage.getItem(KEY)||"null");if(o&&o.names){S.names=o.names;S.n=o.n||2;}}catch(e){}
+function saveS(){try{localStorage.setItem(KEY,JSON.stringify({names:S.names,n:S.n}));}catch(e){}}
+document.body.classList.add("es-on");
+var app=document.getElementById("app"),dock=document.getElementById("dock"),ov=document.getElementById("ov");
+
+/* ---------- dock ---------- */
+function drawDock(bump){dock.innerHTML="";var inn=h("div",{class:"in"});
+  for(var i=0;i<S.n;i++)(function(i){var sc=h("div",{class:"sc"+(bump===i?" bump":"")},S.score[i]);
+    inn.append(h("div",{class:"team","style":"background:"+COLV[COL[i]]},h("div",{class:"nm"},S.names[i]),
+      h("button",{class:"minus","aria-label":"Quitar punto a "+S.names[i],onclick:function(){S.score[i]=Math.max(0,S.score[i]-S.pts);drawDock();}},"−"),sc,
+      h("button",{"aria-label":"Sumar "+S.pts+" a "+S.names[i],onclick:function(){S.score[i]+=S.pts;drawDock(i);}},"+"+S.pts)));})(i);
+  dock.append(inn);dock.append(h("div",{class:"k"},"Atajos: Espacio = mostrar / siguiente · ← → = moverse · 1–"+S.n+" = sumar punto al equipo"));
+  fit();}
+function fit(){try{document.body.style.setProperty("--dockh",(dock.offsetHeight+24)+"px");}catch(e){}}
+try{new ResizeObserver(fit).observe(dock);}catch(e){}
+
+/* ---------- content ---------- */
+var ACT=[["dance","bailar"],["go out","salir"],["exercise","hacer ejercicio"],["go swimming","ir a nadar"],["travel","viajar"],["chat","charlar / chatear"],["play the guitar","tocar la guitarra"],["listen to music","escuchar música"],["take photos","hacer fotos"],["play football","jugar al fútbol"]];
+var BODY=[{id:"head",en:"head",es:"cabeza"},{id:"hair",en:"hair",es:"pelo",all:1},{id:"ears",en:"ears",es:"orejas",all:1},{id:"eyes",en:"eyes",es:"ojos",all:1},{id:"nose",en:"nose",es:"nariz"},{id:"mouth",en:"mouth",es:"boca"},{id:"body",en:"body",es:"cuerpo"},
+ {id:"arm",en:"arm",es:"brazo"},{id:"hand",en:"hand",es:"mano"},{id:"fingers",en:"fingers",es:"dedos de la mano",all:1},{id:"leg",en:"leg",es:"pierna"},{id:"foot",en:"foot",es:"pie"},{id:"toes",en:"toes",es:"dedos del pie",all:1}];
+var W='stroke="#fff" fill="none" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"';
+var LEFT='<path d="M64 84 V50 Q64 36 50 36 H34" '+W+'/><polygon points="22,36 40,22 40,50" fill="#fff"/>';
+var ONL='<path d="M46 92 V10 M78 92 V10" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="8" y="34" width="24" height="34" rx="5" fill="#fff"/>';
+var UP='<path d="M32 94 V46 M68 94 V46" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M50 86 V40" '+W+'/><polygon points="50,8 31,38 69,38" fill="#fff"/>';
+var SIGNS=[
+ {en:"turn left",es:"gira a la izquierda",ex:"Turn left at the bank.",xs:"Gira a la izquierda en el banco.",svg:LEFT},
+ {en:"turn right",es:"gira a la derecha",ex:"Turn right at the school.",xs:"Gira a la derecha en el colegio.",svg:'<g transform="translate(100 0) scale(-1 1)">'+LEFT+'</g>'},
+ {en:"go straight",es:"sigue recto",ex:"Go straight to the park.",xs:"Sigue recto hasta el parque.",svg:'<path d="M50 86 V38" '+W+'/><polygon points="50,12 31,42 69,42" fill="#fff"/>'},
+ {en:"on the left",es:"a la izquierda (está a la izquierda)",ex:"The bakery is on the left.",xs:"La panadería está a la izquierda.",svg:ONL},
+ {en:"on the right",es:"a la derecha (está a la derecha)",ex:"The cinema is on the right.",xs:"El cine está a la derecha.",svg:'<g transform="translate(100 0) scale(-1 1)">'+ONL+'</g>'},
+ {en:"go up",es:"sube (por la calle)",ex:"Go up High Street.",xs:"Sube por High Street.",svg:UP},
+ {en:"go down",es:"baja (por la calle)",ex:"Go down Park Road.",xs:"Baja por Park Road.",svg:'<g transform="rotate(180 50 50)">'+UP+'</g>'},
+ {en:"cross the street",es:"cruza la calle",ex:"Cross the street at the lights.",xs:"Cruza la calle en el semáforo.",svg:'<g fill="#fff"><rect x="16" y="14" width="68" height="9" rx="2"/><rect x="16" y="30" width="68" height="9" rx="2"/><rect x="16" y="46" width="68" height="9" rx="2"/></g><path d="M20 78 H68" '+W+' stroke-width="6"/><polygon points="86,78 68,66 68,90" fill="#fff"/>'}];
+function signEl(s){return h("div",{html:'<svg class="sign" viewBox="0 0 100 100" role="img" aria-label="Señal: '+s.en+'"><rect x="2" y="2" width="96" height="96" rx="16" fill="var(--sign)" stroke="#fff" stroke-width="3"/>'+s.svg+'</svg>'});}
+
+/* body svg */
+function bodyEl(hl){var ids=hl.all?[hl.id]:[hl.id];
+  var el=h("div",{html:'<svg class="bodysvg" viewBox="0 0 300 500" role="img" aria-label="Cuerpo humano"><g fill="none">'+
+  '<rect class="part" data-id="arm" x="70" y="156" width="30" height="122" rx="15" fill="var(--shirt)"/><rect class="part" data-id="arm" x="200" y="156" width="30" height="122" rx="15" fill="var(--shirt)"/>'+
+  '<rect class="part" data-id="leg" x="108" y="296" width="36" height="140" rx="16" fill="var(--pants)"/><rect class="part" data-id="leg" x="156" y="296" width="36" height="140" rx="16" fill="var(--pants)"/>'+
+  '<rect class="part" data-id="body" x="104" y="146" width="92" height="156" rx="20" fill="var(--shirt)"/>'+
+  '<rect x="141" y="126" width="18" height="24" fill="var(--skin)" stroke="#1B1340" stroke-width="2"/>'+
+  '<ellipse class="part" data-id="foot" cx="124" cy="450" rx="24" ry="13" fill="var(--skin)"/><ellipse class="part" data-id="foot" cx="176" cy="450" rx="24" ry="13" fill="var(--skin)"/>'+
+  [110,124,138,162,176,190].map(function(x,i){return '<circle class="part" data-id="toes" cx="'+x+'" cy="'+(i%3===1?470:468)+'" r="5" fill="var(--skin)"/>';}).join("")+
+  '<circle class="part" data-id="hand" cx="85" cy="292" r="15" fill="var(--skin)"/><circle class="part" data-id="hand" cx="215" cy="292" r="15" fill="var(--skin)"/>'+
+  [72,82,92,201,211,221].map(function(x,i){return '<rect class="part" data-id="fingers" x="'+x+'" y="'+(i%3===1?306:304)+'" width="7" height="'+(i%3===1?20:18)+'" rx="3" fill="var(--skin)"/>';}).join("")+
+  '<circle class="part" data-id="ears" cx="104" cy="88" r="10" fill="var(--skin)"/><circle class="part" data-id="ears" cx="196" cy="88" r="10" fill="var(--skin)"/>'+
+  '<circle class="part" data-id="head" cx="150" cy="84" r="46" fill="var(--skin)"/>'+
+  '<path class="part" data-id="hair" d="M104 78 Q106 34 150 32 Q194 34 196 78 Q176 56 150 58 Q124 56 104 78Z" fill="var(--hair)"/>'+
+  '<g class="part" data-id="eyes"><ellipse cx="133" cy="86" rx="8" ry="6" fill="#fff"/><ellipse cx="167" cy="86" rx="8" ry="6" fill="#fff"/><circle cx="133" cy="86" r="3" fill="#1B1340" stroke="none"/><circle cx="167" cy="86" r="3" fill="#1B1340" stroke="none"/></g>'+
+  '<path class="part" data-id="nose" d="M150 90 L143 108 L157 108Z" fill="var(--skin)"/><path class="part" data-id="mouth" d="M135 120 Q150 134 165 120 Q150 124 135 120Z" fill="#C7392F"/></g></svg>'});
+  var els=el.querySelectorAll('[data-id="'+hl.id+'"]');
+  [].forEach.call(els,function(e,i){if(hl.all||i===0)e.classList.add("hl");});
+  return el;}
+
+/* map */
+var BLK=[{id:"bakery",x:10,y:10,w:160,h:160,c:"#FFC785"},{id:"cinema",x:230,y:10,w:160,h:160,c:"#B5E3EE"},{id:"school",x:450,y:10,w:140,h:160,c:"#E1D1FF"},
+ {id:"bank",x:10,y:230,w:160,h:190,c:"#FFE27A"},{id:"supermarket",x:230,y:230,w:160,h:190,c:"#BDEBC9"},{id:"park",x:450,y:230,w:140,h:190,c:"#8FD694"}];
+function mapEl(target){var s='<svg class="mapsvg" viewBox="0 0 600 440" role="img" aria-label="Mapa: High Street, Main Street y Park Road"><rect width="600" height="440" fill="#CFD8DC"/>'+
+  '<rect y="180" width="600" height="40" fill="#8A97A0"/><rect x="180" width="40" height="440" fill="#8A97A0"/><rect x="400" width="40" height="440" fill="#8A97A0"/>'+
+  '<g stroke="#fff" stroke-width="3" stroke-dasharray="14 12"><line x1="0" y1="200" x2="600" y2="200"/><line x1="200" y1="0" x2="200" y2="440"/><line x1="420" y1="0" x2="420" y2="440"/></g>';
+  BLK.forEach(function(b){s+='<rect class="blk'+(b.id===target?' target':'')+'" data-id="'+b.id+'" x="'+b.x+'" y="'+b.y+'" width="'+b.w+'" height="'+b.h+'" rx="12" fill="'+b.c+'"/><text class="lbl" x="'+(b.x+b.w/2)+'" y="'+(b.y+b.h/2+8)+'" text-anchor="middle">'+b.id+'</text>';});
+  s+='<text class="lbl" style="font-size:17px;fill:#fff" x="300" y="195" text-anchor="middle">MAIN STREET</text><text class="lbl" style="font-size:17px;fill:#fff" transform="translate(194 330) rotate(-90)" text-anchor="middle">HIGH STREET</text><text class="lbl" style="font-size:17px;fill:#fff" transform="translate(414 330) rotate(-90)" text-anchor="middle">PARK ROAD</text>'+
+  '<circle cx="200" cy="415" r="12" fill="#FF8A3D" stroke="#1B1340" stroke-width="3"/><text class="lbl" style="font-size:17px" x="226" y="431">YOU ARE HERE</text>'+
+  '<g id="dot" style="display:none"><circle r="14" fill="#FF4D8D" stroke="#fff" stroke-width="3"/><path id="ar" d="M0 -9 L7 5 L-7 5Z" fill="#fff"/></g></svg>';
+  var w=h("div",{class:"mapwrap",html:s});w._tok=0;return w;}
+function route(w,path){var dot=w.querySelector("#dot"),ar=w.querySelector("#ar");dot.style.display="";var seg=0,t=0,tok=++w._tok;
+  dot.setAttribute("transform","translate("+path[0][0]+" "+path[0][1]+")");
+  function f(){if(tok!==w._tok||!w.isConnected)return;var a=path[seg],b=path[seg+1],len=Math.hypot(b[0]-a[0],b[1]-a[1]);t+=3.2/len;
+    if(t>=1){t=0;seg++;if(seg>=path.length-1){dot.setAttribute("transform","translate("+b[0]+" "+b[1]+")");return;}a=path[seg];b=path[seg+1];}
+    var x=a[0]+(b[0]-a[0])*t,y=a[1]+(b[1]-a[1])*t;dot.setAttribute("transform","translate("+x+" "+y+")");ar.setAttribute("transform","rotate("+(Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI+90)+")");requestAnimationFrame(f);}
+  requestAnimationFrame(f);}
+var MAPS=[
+ {t:"Go up High Street. The supermarket is on the right.",es:"Sube por High Street. El supermercado está a la derecha.",a:"supermarket",p:[[200,415],[200,320]]},
+ {t:"Go up High Street. The bank is on the left.",es:"Sube por High Street. El banco está a la izquierda.",a:"bank",p:[[200,415],[200,320]]},
+ {t:"Go up High Street. Turn left at Main Street. The bakery is on the right.",es:"Sube por High Street. Gira a la izquierda en Main Street. La panadería está a la derecha.",a:"bakery",p:[[200,415],[200,200],[110,200]]},
+ {t:"Go up High Street. Turn right at Main Street. The cinema is on the left.",es:"Sube por High Street. Gira a la derecha en Main Street. El cine está a la izquierda.",a:"cinema",p:[[200,415],[200,200],[330,200]]},
+ {t:"Go up High Street. Cross Main Street. The cinema is on the right.",es:"Sube por High Street. Cruza Main Street. El cine está a la derecha.",a:"cinema",p:[[200,415],[200,200],[200,90]]},
+ {t:"Go up High Street. Turn right at Main Street. Turn right at Park Road. Go down. The park is on the left.",es:"Sube por High Street. Gira a la derecha en Main Street y otra vez a la derecha en Park Road. Baja. El parque está a la izquierda.",a:"park",p:[[200,415],[200,200],[420,200],[420,330]]},
+ {t:"Go up High Street. Turn right at Main Street. Turn left at Park Road. Go up. The school is on the right.",es:"Sube por High Street. Gira a la derecha en Main Street y a la izquierda en Park Road. Sube. El colegio está a la derecha.",a:"school",p:[[200,415],[200,200],[420,200],[420,90]]}];
+var GPS=[
+ {a:"bakery",p:MAPS[2].p,m:"Go up High Street. Turn left at Main Street. The bakery is on the right."},
+ {a:"school",p:MAPS[6].p,m:"Go up High Street. Turn right at Main Street. Turn left at Park Road. The school is on the right."},
+ {a:"park",p:MAPS[5].p,m:"Go up High Street. Turn right at Main Street. Turn right at Park Road. The park is on the left."}];
+
+var SVC=[
+ {s:"Mateo ______ (play) football every Saturday.",a:"plays",w:"every Saturday = hábito → Present Simple. Mateo = he → +s",es:"Mateo juega al fútbol todos los sábados."},
+ {s:"Cris ______ (not / listen) to rap.",a:"doesn't listen",w:"Cris = she → doesn't + verbo sin -s",es:"Cris no escucha rap."},
+ {s:"______ you ______ (go) out on Fridays?",a:"Do you go",w:"Pregunta en Present Simple: Do + sujeto + verbo",es:"¿Sales los viernes?"},
+ {s:"Samu and Amir ______ (chat) in the group chat every night.",a:"chat",w:"every night = hábito. They → verbo sin -s",es:"Samu y Amir charlan en el grupo todas las noches."},
+ {s:"Look! Wendy ______ (dance) in the corridor.",a:"is dancing",w:"Look! = ahora mismo → is + -ing (dance → dancing)",es:"¡Mira! Wendy está bailando en el pasillo."},
+ {s:"Shh! Jaime ______ (sleep) in class.",a:"is sleeping",w:"Shh! = ahora mismo → is + -ing",es:"¡Shh! Jaime está durmiendo en clase."},
+ {s:"I ______ (not / chat) right now.",a:"'m not chatting",w:"right now → am not + -ing (chat → chatting)",es:"Ahora mismo no estoy chateando."},
+ {s:"______ they ______ (wait) for the bus?",a:"Are they waiting",w:"Pregunta continuous: Are + sujeto + -ing",es:"¿Están esperando el autobús?"},
+ {s:"What ______ you ______ (do) at the moment?",a:"are you doing",w:"at the moment = ahora → are + sujeto + -ing",es:"¿Qué estás haciendo en este momento?"},
+ {s:"Óscar usually ______ (exercise) at the gym, but today he ______ (swim) in the sea.",a:"exercises / is swimming",w:"usually = hábito (Simple) · today = ahora (Continuous)",es:"Óscar normalmente hace ejercicio en el gimnasio, pero hoy nada en el mar."},
+ {s:"My parents ______ (not / work) at the moment.",a:"aren't working",w:"at the moment → are not + -ing",es:"Mis padres no están trabajando ahora."},
+ {s:"My brother ______ (not / eat) fish.",a:"doesn't eat",w:"brother = he → doesn't + verbo sin -s",es:"Mi hermano no come pescado."},
+ {s:"Does Zoe take photos? Yes, she ______.",a:"does",w:"Respuesta corta en Simple: Yes, she does.",es:"¿Hace Zoe fotos? Sí."},
+ {s:"Is Ismael listening to music? No, he ______.",a:"isn't",w:"Respuesta corta en Continuous: No, he isn't.",es:"¿Está Ismael escuchando música? No."},
+ {s:"Lidia ______ (take) a selfie right now.",a:"is taking",w:"take → taking (se quita la e)",es:"Lidia se está haciendo un selfie ahora mismo."},
+ {s:"We ______ (travel) to Valencia every summer.",a:"travel",w:"every summer = hábito. We → sin -s",es:"Viajamos a Valencia todos los veranos."}];
+var TRAP=[
+ ["I'm wanting a pizza.","I want a pizza.",2,"want = deseo → no se usa en continuous"],
+ ["Cris knows the answer.","Cris is knowing the answer.",1,"know = pensamiento → no se usa en continuous"],
+ ["They are liking the new teacher.","They like the new teacher.",2,"like = sentimiento → no se usa en continuous"],
+ ["I need help right now.","I'm needing help right now.",1,"need → no se usa en continuous"],
+ ["Zoe is hating Mondays.","Zoe hates Mondays.",2,"hate = sentimiento → no se usa en continuous"],
+ ["Jaime loves chocolate.","Jaime is loving chocolate.",1,"love = sentimiento → no se usa en continuous"]];
+var FIX=[
+ ["Samu play football every day.","Samu plays football every day.","he/she/it → verbo + s"],
+ ["She don't like pizza.","She doesn't like pizza.","she → doesn't"],
+ ["Do he chat online?","Does he chat online?","he → Does"],
+ ["Look! It rains.","Look! It is raining.","Look! = ahora → is + -ing"],
+ ["I am know the answer.","I know the answer.","know no se usa en continuous"],
+ ["They is waiting for us.","They are waiting for us.","they → are"],
+ ["Does she goes out on Fridays?","Does she go out on Fridays?","Después de does, el verbo sin -s"],
+ ["We aren't listen to music now.","We aren't listening to music now.","aren't + verbo + -ing"]];
+
+/* ---------- item builders ---------- */
+function sentence(s){var parts=s.split("______"),f=document.createDocumentFragment();parts.forEach(function(p,i){f.append(p);if(i<parts.length-1)f.append(h("span",{class:"gap"}));});return f;}
+function chips(tag,extra){return h("div",{class:"chips"},h("span",{class:"chip wb"},"Whiteboard time"),h("span",{class:"chip"},tag),extra?h("span",{class:"chip dbl"},extra):null);}
+function ansBox(a,w){return h("div",{class:"ans"},h("div",{class:"a"},a,spk(a.replace(/ \/ /g,". "))),w?h("div",{class:"w"},w):null,h("div",{class:"who"},"¿Quién ha acertado? Pulsa + en su equipo"));}
+function vocabItem(en,es,tag){return {tag:tag,show:function(st){st.append(chips(tag),h("div",{class:"prompt"},es),h("div",{class:"sub"},"Write it in English"));},ans:function(){return ansBox(en);}};}
+function bodyItem(b){return {tag:"Body",show:function(st){st.append(chips("Body"),h("div",{class:"two"},bodyEl(b),h("div",null,h("div",{class:"prompt",style:"margin:0"},"What is it?"),h("div",{class:"sub",style:"margin-top:10px"},"Write the part of the body"))));},ans:function(){return ansBox(b.en,b.es);}};}
+function svcItem(it,dbl){return {tag:"Simple / Continuous",dbl:dbl,show:function(st){st.append(chips("Simple / Continuous",dbl),h("div",{class:"sent"},sentence(it.s)),h("div",{class:"es"},it.es));},ans:function(){return ansBox(it.a,it.w);}};}
+function trapItem(t,dbl){var sw=Math.random()<.5;var A=sw?t[1]:t[0],Bt=sw?t[0]:t[1];var good=(t[2]===1)?(sw?"B":"A"):(sw?"A":"B");
+  return {tag:"Spot the trap",show:function(st){st.append(chips("Spot the trap",dbl),h("div",{class:"sub"},"Which one is correct? Write A or B"),h("div",{class:"ab"},h("div",{class:good==="A"?"":""},h("b",null,"A"),A),h("div",null,h("b",null,"B"),Bt)));},
+   ans:function(){return ansBox(good,t[3]);},after:function(st){[].forEach.call(st.querySelectorAll(".ab > div"),function(d,i){if((i===0?"A":"B")===good)d.classList.add("win");});}};}
+function fixItem(f,dbl){return {tag:"Fix it",show:function(st){st.append(chips("Fix it",dbl),h("div",{class:"sub"},"There is a mistake. Write the sentence correctly"),h("div",{class:"sent"},f[0]));},ans:function(){return ansBox(f[1],f[2]);}};}
+function mapItem(m,dbl){return {tag:"Map mission",show:function(st){var mp=mapEl(null);st._map=mp;st.append(chips("Map mission",dbl),h("div",{class:"two",style:"align-items:start"},h("div",{class:"gcol"},h("div",{class:"sent",style:"font-size:clamp(1.3rem,min(2.6vw,4.4vh),2rem);margin:0;text-align:left"},m.t),h("div",{class:"es",style:"text-align:left"},m.es),h("div",{class:"sub",style:"text-align:left"},"Where are you? Write the place")),mp));},
+   ans:function(st){var mp=st._map;[].forEach.call(mp.querySelectorAll(".blk"),function(b){b.classList.toggle("target",b.getAttribute("data-id")===m.a);});route(mp,m.p);return ansBox(m.a,null);}};}
+function gpsItem(g,dbl){return {tag:"Be the GPS",show:function(st){var mp=mapEl(null);st._map=mp;var play=h("button",{class:"btn pink sm",onclick:function(){route(mp,g.p);}},"Play the route");
+   st.append(chips("Be the GPS",dbl),h("div",{class:"two",style:"align-items:start"},h("div",{class:"gcol"},h("div",{class:"sent",style:"font-size:clamp(1.4rem,min(2.8vw,4.6vh),2.1rem);margin:0 0 12px;text-align:left"},"Watch the dot. Write the directions!"),h("div",{class:"row",style:"margin-bottom:12px"},play),
+   h("div",{class:"wordbank",style:"justify-content:flex-start"},["go up","go down","turn left","turn right","on the left","on the right","cross"].map(function(w){return h("span",null,w);}))),mp));},
+   ans:function(st){var mp=st._map;[].forEach.call(mp.querySelectorAll(".blk"),function(b){b.classList.toggle("target",b.getAttribute("data-id")===g.a);});route(mp,g.p);return ansBox(g.m,null);}};}
+function learnItem(s){return {tag:"Learn",show:function(st){st.append(h("div",{class:"chips"},h("span",{class:"chip"},"Repeat after me")),h("div",{class:"two"},signEl(s),h("div",null,h("div",{class:"prompt",style:"margin:0"},s.en,spk(s.en)),h("div",{class:"es",style:"margin-top:8px;font-size:1.5rem"},s.es))));},
+   ans:function(){return h("div",{class:"ans"},h("div",{class:"a",style:"font-size:clamp(1.4rem,3.2vw,2.2rem)"},s.ex,spk(s.ex)),h("div",{class:"w"},s.xs));}};}
+function flashItem(s,dbl){return {tag:"Sign flash",show:function(st){st.append(chips("Sign flash",dbl),h("div",{class:"two"},signEl(s),h("div",null,h("div",{class:"prompt",style:"margin:0"},"What does it say?"),h("div",{class:"sub",style:"margin-top:10px"},"Write the phrase"))));},ans:function(){return ansBox(s.en,s.es);}};}
+function pick(a,n){return shuffle(a).slice(0,n);}
+var VOC=function(){var l=[];ACT.forEach(function(w){l.push(["Activity",w[0],w[1]]);});BODY.forEach(function(b){l.push(["Body",b.en,b.es]);});SIGNS.forEach(function(s){l.push(["Directions",s.en,s.es]);});return l;};
+function vocPool(n,dbl){return pick(VOC(),n).map(function(v){return vocabItem(v[1],v[2],v[0]);});}
+
+var ROUNDS=[
+ {id:"dir",t:"Learn: Directions",es:"Las 8 señales nuevas",d:"Se enseñan las 8 señales (con audio) y luego se practican: ven la señal y escriben la frase.",c:"cyan",pts:1,build:function(){return SIGNS.map(learnItem).concat(shuffle(SIGNS).map(function(s){return flashItem(s);}));}},
+ {id:"blitz",t:"Word Blitz",es:"Vocabulario relámpago",d:"Aparece una palabra en español. Escriben la palabra en inglés en la pizarra.",c:"pink",pts:1,build:function(){return vocPool(16);}},
+ {id:"body",t:"Body Check",es:"Partes del cuerpo",d:"Una parte del cuerpo parpadea. Escriben cómo se dice en inglés.",c:"lime",pts:1,build:function(){return shuffle(BODY).map(bodyItem);}},
+ {id:"svc",t:"Simple or Continuous?",es:"Presente simple y continuo",d:"Una frase con hueco y el verbo entre paréntesis. Escriben la forma correcta.",c:"yel",pts:1,build:function(){return pick(SVC,14).map(function(x){return svcItem(x);});}},
+ {id:"trap",t:"Spot the Trap",es:"Verbos de estado",d:"Dos frases, A y B: solo una es correcta. (love, like, want, know, need, hate no se usan en continuous.)",c:"vio",pts:1,build:function(){return shuffle(TRAP).map(function(x){return trapItem(x);});}},
+ {id:"fix",t:"Fix It!",es:"Corrige el error",d:"Una frase con un error. La escriben bien en la pizarra.",c:"org",pts:1,build:function(){return shuffle(FIX).map(function(x){return fixItem(x);});}},
+ {id:"map",t:"Map Mission",es:"Direcciones en el mapa",d:"Siguen las instrucciones desde YOU ARE HERE y escriben el destino. Después: ven el recorrido y ellos dan las direcciones (Be the GPS).",c:"cyan",pts:1,build:function(){return shuffle(MAPS).slice(0,6).map(function(m){return mapItem(m);}).concat(shuffle(GPS).map(function(g){return gpsItem(g);}));}},
+ {id:"final",t:"Final Showdown",es:"Mezcla de todo · puntos dobles",d:"13 cartas de todo lo de la Unit 2, mezcladas. Cada acierto vale el doble.",c:"final",pts:2,build:function(){
+   var l=[];l=l.concat(vocPool(3));l=l.concat(pick(BODY,2).map(bodyItem));l=l.concat(pick(SVC,3).map(function(x){return svcItem(x,"x2");}));l=l.concat(pick(TRAP,1).map(function(x){return trapItem(x,"x2");}));
+   l=l.concat(pick(FIX,1).map(function(x){return fixItem(x,"x2");}));l=l.concat(pick(MAPS,2).map(function(m){return mapItem(m,"x2");}));l=l.concat([flashItem(pick(SIGNS,1)[0],"x2")]);return shuffle(l);}}];
+
+/* ---------- screens ---------- */
+var cur=null,tInt=null;
+function stopTimer(){if(tInt){clearInterval(tInt);tInt=null;}}
+function home(){stopTimer();cur=null;S.pts=1;drawDock();app.innerHTML="";window.scrollTo(0,0);
+  app.append(h("div",{class:"hero"},h("span",{class:"eyebrow"},"Repaso · Unit 2"),h("h1",null,"Showdown"),
+    h("p",null,"Equipos, pizarras y puntos. Aparece una carta, todos escriben, se muestra la respuesta y se suman los puntos.")));
+  var setup=h("div",{class:"panel setup"},h("h2",null,"1 · ¿Cuántos equipos?"));
+  var row=h("div",{class:"row"});[2,3,4,5,6].forEach(function(n){row.append(h("button",{class:"cnt"+(S.n===n?" on":""),"aria-label":n+" equipos","aria-pressed":S.n===n?"true":"false",onclick:function(){S.n=n;saveS();home();}},n));});
+  setup.append(row);var names=h("div",{class:"names"});
+  for(var i=0;i<S.n;i++)(function(i){names.append(h("label",null,h("i",{style:"background:"+COLV[COL[i]]}),h("input",{value:S.names[i],"aria-label":"Nombre del equipo "+(i+1),maxlength:"18",oninput:function(e){S.names[i]=e.target.value||("Team "+(i+1));saveS();drawDock();}})));})(i);
+  setup.append(names,h("div",{class:"sub",style:"text-align:left"},"Cada equipo necesita una pizarra pequeña y un rotulador. Los nombres se pueden cambiar."));
+  app.append(setup);
+  app.append(h("h2",{style:"margin-top:30px;font-size:1.6rem"},"2 · Elige una ronda"));
+  var g=h("div",{class:"grid"});
+  ROUNDS.forEach(function(r,i){g.append(h("button",{class:"tile c-"+r.c+(r.c==="final"?" final":""),onclick:function(){openRound(r);}},h("span",{class:"no"},i===7?"★":String(i)),h("h3",null,(i===0?"":i+" · ")+r.t),h("p",null,r.es),h("p",{style:"font-weight:400"},r.d),h("span",{class:"done"},S.done[r.id]?"Hecha":(r.pts>1?"Puntos x2":"Pizarra"))));});
+  app.append(g);
+  app.append(h("p",{class:"sub",style:"margin-top:26px"},"Sugerencia de orden: primero enseña la ronda 0 (direcciones), luego 1 a 6 y termina con la Final. Cada ronda dura 10–15 minutos."));}
+
+function openRound(r){stopTimer();var items=r.build();cur={r:r,items:items,i:0,rev:false};S.pts=r.pts;drawDock();draw();}
+function draw(){stopTimer();var r=cur.r,items=cur.items;app.innerHTML="";window.scrollTo(0,0);
+  var end=cur.i>=items.length;
+  app.append(h("div",{class:"rhead"},h("button",{class:"btn sm ghost",onclick:home},"← Menú"),h("h2",null,r.t),h("span",{class:"cnt2"},end?"Fin":(cur.i+1)+" / "+items.length)));
+  var dots=h("div",{class:"dots"});items.forEach(function(_,k){dots.append(h("i",{class:(k<cur.i?"on":"")+(k===cur.i?" now":"")}));});app.append(dots);
+  var st=h("div",{class:"stage"});app.append(st);
+  if(end){S.done[r.id]=1;st.append(h("div",{class:"endcard"},h("h2",null,"Round complete!"),h("p",{class:"sub"},"Mira el marcador de abajo y suma los últimos puntos."),
+    h("div",{class:"row",style:"justify-content:center;margin-top:18px"},h("button",{class:"btn xl lime",onclick:function(){openRound(r);}},"Otra vez (barajado)"),h("button",{class:"btn xl pink",onclick:home},"Menú"),h("button",{class:"btn xl",onclick:podium},"Podio"))));confetti(40);return;}
+  var it=items[cur.i];it.show(st);var ansHost=h("div");st.append(ansHost);cur.ansHost=ansHost;cur.st=st;
+  var tsel=h("select",{class:"sel","aria-label":"Segundos"},[20,30,60].map(function(n){return h("option",{value:n,selected:n===(cur.tsec||30)},n+" s");}));
+  tsel.addEventListener("change",function(){cur.tsec=+tsel.value;});
+  var tt=h("span",{class:"t"},cur.tsec||30),bar=h("div",{class:"tbar"},h("i"));
+  var tbtn=h("button",{class:"btn sm cyan",onclick:function(){if(tInt){stopTimer();bar.firstChild.style.width="100%";tt.textContent=cur.tsec||30;tbtn.textContent="Tiempo";return;}
+    var total=cur.tsec||30,left=total;tbtn.textContent="Parar";tt.textContent=left;bar.firstChild.style.width="100%";
+    tInt=setInterval(function(){left--;tt.textContent=Math.max(left,0);bar.firstChild.style.width=(Math.max(left,0)/total*100)+"%";if(left<=0){stopTimer();tbtn.textContent="Tiempo";beep();st.classList.add("timeup");setTimeout(function(){st.classList.remove("timeup");},1100);}},1000);}},"Tiempo");
+  var rb=h("button",{class:"btn xl pink",id:"rev",onclick:reveal},"Mostrar respuesta");
+  var ctrl=h("div",{class:"ctrl"},h("button",{class:"btn ghost",onclick:function(){if(cur.i>0){cur.i--;draw();}},disabled:cur.i===0},"← Antes"),h("div",{class:"timer"},tsel,tt,tbtn),h("span",{class:"sp"}),rb,h("button",{class:"btn",id:"nx",onclick:next},"Siguiente →"));
+  app.append(ctrl,bar);
+  cur.rev=false;cur.rb=rb;}
+function reveal(){if(!cur||cur.i>=cur.items.length||cur.rev)return;var it=cur.items[cur.i];cur.rev=true;cur.ansHost.append(it.ans(cur.st));if(it.after)it.after(cur.st);
+  cur.rb.disabled=true;[].forEach.call(dock.querySelectorAll(".team"),function(t){t.classList.add("hint");});setTimeout(function(){[].forEach.call(dock.querySelectorAll(".team"),function(t){t.classList.remove("hint");});},3000);}
+function next(){if(!cur)return;cur.i++;draw();}
+
+/* overlays */
+function closeOv(){ov.hidden=true;ov.innerHTML="";}
+function confetti(n){for(var i=0;i<n;i++){var c=h("i",{class:"conf","style":"left:"+Math.random()*100+"vw;background:"+COLV[COL[i%6]]+";animation-duration:"+(2+Math.random()*2.5)+"s;animation-delay:"+Math.random()*.6+"s"});document.body.append(c);setTimeout(function(x){x.remove();}.bind(null,c),5500);}}
+function podium(){ov.hidden=false;ov.innerHTML="";var order=[];for(var i=0;i<S.n;i++)order.push(i);order.sort(function(a,b){return S.score[b]-S.score[a];});
+  var pod=h("div",{class:"podium"});var heights=[210,170,140,120,110,100];
+  order.forEach(function(ti,rank){pod.append(h("div",{class:"pod","style":"background:"+COLV[COL[ti]]+";min-height:"+heights[rank]+"px"},h("div",{class:"rk"},rank+1),h("div",{class:"pn"},S.names[ti]),h("div",{class:"ps"},S.score[ti])));});
+  var dsp=[];if(order.length>=3){dsp=[pod.children[1],pod.children[0],pod.children[2]].concat([].slice.call(pod.children,3));pod.innerHTML="";dsp.forEach(function(x){pod.append(x);});}
+  ov.append(h("div",{class:"wrap"},h("div",{class:"row"},h("h2",{style:"font-size:clamp(2rem,6vw,3.6rem)"},"Podium"),h("button",{class:"btn ghost sm",style:"margin-left:auto",onclick:closeOv},"Cerrar")),pod,
+    h("div",{class:"row",style:"justify-content:center"},h("button",{class:"btn lime",onclick:function(){for(var i=0;i<6;i++)S.score[i]=0;drawDock();closeOv();}},"Poner marcador a cero"))));confetti(70);}
+function cheat(tab){ov.hidden=false;ov.innerHTML="";tab=tab||"g";var wrap=h("div",{class:"wrap"});
+  var tabs=h("div",{class:"tabs"});[["g","Gramática"],["w","Vocabulario"],["d","Direcciones"]].forEach(function(t){tabs.append(h("button",{class:"btn sm"+(tab===t[0]?" on":" ghost"),onclick:function(){cheat(t[0]);}},t[1]));});
+  wrap.append(h("div",{class:"row"},h("h2",{style:"font-size:clamp(2rem,6vw,3.2rem)"},"Chuleta"),h("button",{class:"btn ghost sm",style:"margin-left:auto",onclick:closeOv},"Cerrar")),tabs);
+  var body=h("div");
+  if(tab==="g"){body.append(h("div",{class:"cols"},
+    h("div",{class:"box","style":"background:var(--yel)"},h("h3",null,"Present Simple"),h("p",null,"Lo que haces normalmente. ",h("b",null,"every day, on Saturdays, usually, never")),
+      h("p",null,h("span",{class:"f"},"+"),"I / you / we / they play · he / she / it play",h("b",null,"s")),h("p",null,h("span",{class:"f"},"−"),"don't / doesn't + verbo"),h("p",null,h("span",{class:"f"},"?"),"Do / Does + sujeto + verbo"),h("p",null,"Yes, she ",h("b",null,"does"),". / No, I ",h("b",null,"don't"),".")),
+    h("div",{class:"box","style":"background:var(--cyan)"},h("h3",null,"Present Continuous"),h("p",null,"Lo que pasa ahora. ",h("b",null,"now, right now, at the moment, Look!")),
+      h("p",null,h("span",{class:"f"},"+"),"am / is / are + verbo",h("b",null,"-ing")),h("p",null,h("span",{class:"f"},"−"),"am not / isn't / aren't + verbo-ing"),h("p",null,h("span",{class:"f"},"?"),"Am / Is / Are + sujeto + verbo-ing"),h("p",null,"Yes, he ",h("b",null,"is"),". / No, they ",h("b",null,"aren't"),".")),
+    h("div",{class:"box","style":"background:var(--pink)"},h("h3",null,"Ortografía"),h("p",null,"go → goes · watch → watches · study → studies · have → has"),h("p",null,"take → taking · dance → dancing · chat → chatting · swim → swimming")),
+    h("div",{class:"box","style":"background:var(--lime)"},h("h3",null,"Verbos de estado"),h("p",null,"love, like, want, know, need, hate"),h("p",null,"No suelen usarse en continuous: ",h("b",null,"I love this song"),", no ",h("s",null,"I'm loving this song"),"."))));}
+  if(tab==="w"){var vl=h("div",{class:"vl"});ACT.concat(BODY.map(function(b){return [b.en,b.es];})).forEach(function(w){vl.append(h("div",null,h("b",null,w[0]),h("span",{class:"es",style:"display:block;text-align:right"},w[1])));});
+    body.append(h("div",{class:"panel"},vl));}
+  if(tab==="d"){body.append(h("div",{class:"signs"},SIGNS.map(function(s){return h("div",{style:"text-align:center"},signEl(s),h("div",{style:"font-weight:800;margin-top:6px"},s.en),h("div",{class:"sub",style:"font-size:.95rem"},s.es));})));}
+  wrap.append(body);ov.append(wrap);}
+
+/* ---------- wiring ---------- */
+document.getElementById("home").addEventListener("click",function(){closeOv();home();});
+document.getElementById("es-b").addEventListener("click",function(e){S.es=!S.es;document.body.classList.toggle("es-on",S.es);e.target.textContent="Español: "+(S.es?"sí":"no");e.target.setAttribute("aria-pressed",S.es?"true":"false");});
+document.getElementById("cheat-b").addEventListener("click",function(){cheat();});
+document.getElementById("pod-b").addEventListener("click",podium);
+document.getElementById("fs-b").addEventListener("click",function(){try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(function(){});}catch(e){}});
+document.addEventListener("keydown",function(e){var t=e.target&&e.target.tagName;if(t==="INPUT"||t==="SELECT"||t==="TEXTAREA")return;
+  if(e.key==="Escape"){closeOv();return;}if(!ov.hidden)return;
+  if(e.key>="1"&&e.key<="6"&&cur&&cur.i<cur.items.length){var i=+e.key-1;if(i<S.n){S.score[i]+=S.pts;drawDock(i);}return;}
+  if(!cur)return;
+  if(e.key===" "||e.key==="Enter"){if(e.target.tagName==="BUTTON")return;e.preventDefault();if(cur.i>=cur.items.length)return;if(!cur.rev)reveal();else next();}
+  else if(e.key==="ArrowRight"){next();}else if(e.key==="ArrowLeft"&&cur.i>0){cur.i--;draw();}});
+drawDock();home();
+})();
+</script>
+
+</body></html>

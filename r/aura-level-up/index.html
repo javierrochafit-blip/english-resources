@@ -1,0 +1,841 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AURA LEVEL-UP — Starter Unit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B0716; --panel:#1B1233; --panel-2:#241A42; --line:rgba(255,255,255,0.10);
+    --text:#F3EEFF; --text-soft:#B4A8DE;
+    --cyan:#28E0FF; --pink:#FF3FA6; --gold:#FFD23F; --purple:#9B5CFF; --green:#2CE897;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;min-height:100vh;background:var(--bg);color:var(--text);
+    font-family:'Manrope',system-ui,sans-serif;
+    background-image:
+      radial-gradient(circle at 12% 10%, rgba(155,92,255,0.20), transparent 42%),
+      radial-gradient(circle at 90% 15%, rgba(40,224,255,0.14), transparent 40%),
+      radial-gradient(circle at 50% 100%, rgba(255,63,166,0.12), transparent 45%);
+  }
+  h1,h2,h3{font-family:'Bungee',system-ui,sans-serif;font-weight:400;margin:0;}
+  .wrap{max-width:880px;margin:0 auto;padding:0 22px;}
+
+  .topbar{
+    position:sticky;top:0;z-index:60;background:rgba(11,7,22,0.94);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);padding:12px 0;
+  }
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+  .brand{font-family:'Bungee';font-size:0.95rem;color:var(--gold);}
+  .levelnav{display:flex;align-items:center;gap:8px;}
+  .dots{display:flex;gap:5px;flex-wrap:wrap;max-width:280px;}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--line);cursor:pointer;border:none;padding:0;}
+  .dot.active{background:var(--gold);width:20px;border-radius:5px;}
+  .navbtn{background:var(--panel-2);border:1px solid var(--line);color:var(--text);border-radius:9px;padding:7px 12px;font-weight:700;cursor:pointer;font-size:0.82rem;}
+  .navbtn:hover{border-color:var(--purple);}
+
+  .level{display:none;padding:40px 0 70px;animation:fade .3s ease;}
+  .level.active{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+  .lvl-head{margin-bottom:22px;}
+  .kicker{color:var(--text-soft);font-weight:700;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.08em;}
+  .lvl-head h2{font-size:clamp(1.5rem,4.2vw,2.1rem);margin:8px 0;}
+  .lvl-head .es{color:var(--text-soft);font-size:0.95rem;max-width:64ch;}
+
+  .rulebox{
+    background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--cyan);
+    border-radius:14px;padding:18px 20px;margin-bottom:24px;
+  }
+  .rulebox h4{font-family:'Bungee';font-size:0.95rem;color:var(--cyan);margin-bottom:10px;}
+  .rulebox ul{margin:0;padding-left:20px;}
+  .rulebox li{margin-bottom:7px;font-size:0.98rem;}
+  .rulebox li b{color:var(--gold);}
+  .rulebox .formula{
+    display:inline-block;background:var(--panel-2);border-radius:8px;padding:3px 9px;font-weight:700;
+    font-family:'Manrope';color:var(--pink);
+  }
+
+  .vocab-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;}
+  .vchip{background:var(--panel);border:1px solid var(--line);border-radius:100px;padding:7px 14px;font-size:0.92rem;}
+
+  .task{
+    background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:12px 16px;
+    margin-bottom:18px;font-size:0.94rem;color:var(--text-soft);
+  }
+  .task b{color:var(--text);font-family:'Bungee';font-size:0.8rem;display:block;margin-bottom:3px;}
+
+  /* vocab flip cards */
+  .flipgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-bottom:20px;}
+  .flip{perspective:1200px;height:100px;cursor:pointer;}
+  .flip-inner{position:relative;width:100%;height:100%;transition:transform .5s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d;}
+  .flip.flipped .flip-inner{transform:rotateY(180deg);}
+  .flip-face{
+    position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;
+    display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:10px;
+    border:1px solid var(--line);background:var(--panel);
+  }
+  .flip-front{font-weight:700;font-size:0.98rem;}
+  .flip-front .hint{color:var(--text-soft);font-size:0.72rem;margin-top:4px;font-weight:400;}
+  .flip-back{transform:rotateY(180deg);background:linear-gradient(160deg, rgba(155,92,255,0.28), var(--panel));border-color:var(--purple);}
+  .flip-back .es-word{font-family:'Bungee';font-size:0.92rem;color:var(--gold);}
+  .flip-back .ex{font-size:0.74rem;color:var(--text-soft);margin-top:4px;}
+
+  /* quick MCQ practice */
+  .practice-head{
+    font-family:'Bungee';font-size:0.85rem;color:var(--pink);margin:6px 0 12px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .qitem{
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;
+    display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:9px;
+  }
+  .qitem .clue{font-size:1.4rem;flex:0 0 auto;}
+  .qitem .clue.txt{font-size:0.92rem;color:var(--text-soft);flex:1;min-width:180px;}
+  .qbtns{display:flex;gap:8px;}
+  .qbtns button{
+    font-family:'Manrope';font-weight:700;font-size:0.85rem;padding:7px 12px;border-radius:9px;
+    border:1.5px solid var(--line);background:var(--panel-2);color:var(--text);cursor:pointer;
+  }
+  .qbtns button.correct{background:var(--green);border-color:var(--green);color:#0B2E1E;}
+  .qbtns button.wrong{background:#FF5B6E;border-color:#FF5B6E;color:#2E0B10;}
+
+  .exercise{list-style:none;margin:0 0 18px;padding:0;counter-reset:ex;}
+  .exercise li{
+    counter-increment:ex;background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    padding:12px 16px 12px 44px;margin-bottom:9px;position:relative;font-size:1rem;
+  }
+  .exercise li::before{
+    content:counter(ex);position:absolute;left:12px;top:50%;transform:translateY(-50%);
+    width:22px;height:22px;border-radius:50%;background:var(--purple);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-family:'Bungee';font-size:0.72rem;
+  }
+  .exercise li .blank{border-bottom:2px dashed var(--text-soft);padding:0 6px;}
+
+  .keybtn{
+    font-family:'Bungee';background:var(--gold);color:#160B2E;border:none;border-radius:100px;
+    padding:10px 22px;font-size:0.85rem;cursor:pointer;
+  }
+  .keybox{
+    display:none;margin-top:14px;background:var(--panel-2);border:1px solid var(--green);border-radius:12px;
+    padding:14px 18px;font-size:0.94rem;color:var(--text-soft);
+  }
+  .keybox.open{display:block;}
+  .keybox b{color:var(--green);}
+  .keybox div{margin-bottom:4px;}
+
+  footer.end{text-align:center;padding:20px 0 70px;color:var(--text-soft);}
+  footer.end .trophy{font-size:2.2rem;}
+
+  .chatlog{display:flex;flex-direction:column;gap:10px;margin-bottom:20px;}
+  .bubble{max-width:80%;padding:11px 15px;border-radius:16px;font-size:1rem;line-height:1.45;}
+  .bubble.l{align-self:flex-start;background:var(--panel);border:1px solid var(--line);border-bottom-left-radius:4px;}
+  .bubble.r{align-self:flex-end;background:linear-gradient(135deg, var(--purple), var(--pink));border-bottom-right-radius:4px;color:#fff;}
+  .bubble .verb{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;font-weight:700;}
+  .bubble.r .verb{text-decoration-color:#fff;}
+  .datatable{width:100%;border-collapse:collapse;margin:0 0 18px;font-size:0.95rem;background:var(--panel);border-radius:12px;overflow:hidden;}
+  .datatable th{background:var(--panel-2);color:var(--gold);font-family:'Bungee';font-weight:400;font-size:0.75rem;padding:10px;text-align:left;}
+  .datatable td{padding:10px;border-top:1px solid var(--line);}
+  .datatable td:first-child{font-weight:800;}
+  .vs{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:9px;}
+  .vs .big{font-size:1.5rem;}
+  .vs .q{flex:1;min-width:200px;font-size:0.92rem;color:var(--text-soft);}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand">✨ AURA LEVEL-UP</div>
+    <div class="levelnav">
+      <button class="navbtn" onclick="go(current-1)">← Prev</button>
+      <div class="dots" id="dots"></div>
+      <button class="navbtn" onclick="go(current+1)">Next →</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- 0: INTRO -->
+  <section class="level active" data-level="0">
+    <div style="text-align:center;padding:30px 0;">
+      <div style="font-size:2.6rem;">✨💀✨</div>
+      <h1 style="font-size:clamp(2rem,7vw,3.2rem);background:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;">AURA LEVEL-UP</h1>
+      <p style="color:var(--text-soft);margin-top:14px;max-width:52ch;margin-left:auto;margin-right:auto;">11 stations. Every station = one part of the Starter Unit. Work alone or in pairs, in your notebook.</p>
+      <p style="color:var(--text-soft);font-size:0.9rem;margin-top:8px;max-width:52ch;margin-left:auto;margin-right:auto;">11 estaciones. Cada una es una parte de la Starter Unit. Trabajad solos o en pareja, en el cuaderno.</p>
+      <div style="margin-top:26px;color:var(--text-soft);font-size:0.88rem;">📓 Notebook out &nbsp;·&nbsp; ✏️ Copy the number + your answer &nbsp;·&nbsp; 🤫 No shouting the answers</div>
+    </div>
+  </section>
+
+  <!-- 1: SPORTS -->
+  <section class="level" data-level="1">
+    <div class="lvl-head">
+      <div class="kicker">Station 1 · Vocabulary</div>
+      <h2>Sports</h2>
+      <p class="es">Deportes — vocabulario básico antes de empezar.</p>
+    </div>
+    <div class="flipgrid">
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">athletics<div class="hint">tap →</div></div>
+        <div class="flip-face flip-back"><div class="es-word">atletismo</div><div class="ex">He does athletics.</div></div>
+      </div></div>
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">basketball<div class="hint">tap →</div></div>
+        <div class="flip-face flip-back"><div class="es-word">baloncesto</div><div class="ex">We play basketball.</div></div>
+      </div></div>
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">cycling<div class="hint">tap →</div></div>
+        <div class="flip-face flip-back"><div class="es-word">ciclismo</div><div class="ex">She goes cycling.</div></div>
+      </div></div>
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">gymnastics<div class="hint">tap →</div></div>
+        <div class="flip-face flip-back"><div class="es-word">gimnasia</div><div class="ex">He does gymnastics.</div></div>
+      </div></div>
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">karate<div class="hint">tap →</div></div>
+        <div class="flip-face flip-back"><div class="es-word">kárate</div><div class="ex">I do karate.</div></div>
+      </div></div>
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">ice skating<div class="hint">tap →</div></div>
+        <div class="flip-face flip-back"><div class="es-word">patinaje sobre hielo</div><div class="ex">They go ice skating.</div></div>
+      </div></div>
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">snowboarding<div class="hint">tap →</div></div>
+        <div class="flip-face flip-back"><div class="es-word">snowboard</div><div class="ex">He goes snowboarding.</div></div>
+      </div></div>
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">surfing<div class="hint">tap →</div></div>
+        <div class="flip-face flip-back"><div class="es-word">surf</div><div class="ex">We go surfing.</div></div>
+      </div></div>
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">volleyball<div class="hint">tap →</div></div>
+        <div class="flip-face flip-back"><div class="es-word">voleibol</div><div class="ex">They play volleyball.</div></div>
+      </div></div>
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">sailing<div class="hint">tap →</div></div>
+        <div class="flip-face flip-back"><div class="es-word">vela / navegar</div><div class="ex">She goes sailing.</div></div>
+      </div></div>
+    </div>
+    <div class="task"><b>IN YOUR NOTEBOOK</b>Write 3 sports from the list you do, and 1 you'd like to try. / Escribe 3 deportes que practicas y 1 que te gustaría probar.</div>
+    <div class="practice-head">🎮 Quick practice — guess the sport</div>
+    <div class="qitem"><span class="clue">🏄</span><div class="qbtns"><button data-correct="true">surfing</button><button data-correct="false">sailing</button></div></div>
+    <div class="qitem"><span class="clue">🥋</span><div class="qbtns"><button data-correct="true">karate</button><button data-correct="false">gymnastics</button></div></div>
+    <div class="qitem"><span class="clue">🏐</span><div class="qbtns"><button data-correct="true">volleyball</button><button data-correct="false">basketball</button></div></div>
+    <div class="qitem"><span class="clue">🏂</span><div class="qbtns"><button data-correct="true">snowboarding</button><button data-correct="false">ice skating</button></div></div>
+  </section>
+
+  <!-- 2: DO / PLAY / GO -->
+  <section class="level" data-level="2">
+    <div class="lvl-head">
+      <div class="kicker">Station 2 · Grammar + Vocabulary</div>
+      <h2>Sports verbs: DO, PLAY, GO</h2>
+      <p class="es">La regla que faltaba — cuándo usar cada uno.</p>
+    </div>
+    <div class="rulebox">
+      <h4>THE RULE</h4>
+      <ul>
+        <li><b>DO</b> + individual sports / martial arts / exercise (no ball, no team) → <span class="formula">do athletics, do karate, do yoga, do gymnastics, do martial arts</span></li>
+        <li><b>PLAY</b> + sports with a ball or an opponent → <span class="formula">play basketball, play volleyball, play tennis, play football</span></li>
+        <li><b>GO</b> + activities that end in <b>-ING</b> → <span class="formula">go cycling, go surfing, go swimming, go snowboarding, go sailing</span></li>
+      </ul>
+    </div>
+    <div class="task"><b>IN YOUR NOTEBOOK (alone or in pairs)</b>Copy and complete with do, play or go. / Copiad y completad con do, play o go.</div>
+    <ol class="exercise">
+      <li>Real legends <span class="blank">___</span> yoga every morning.</li>
+      <li>He <span class="blank">___</span> football with his cousins on Sundays.</li>
+      <li>They <span class="blank">___</span> ice skating in winter.</li>
+      <li>I always <span class="blank">___</span> martial arts on Tuesdays.</li>
+      <li>Do you <span class="blank">___</span> tennis?</li>
+      <li>We sometimes <span class="blank">___</span> swimming after school.</li>
+    </ol>
+    <button class="keybtn" onclick="toggleKey('k2')">Show answers</button>
+    <div class="keybox" id="k2">
+      <div>1. <b>do</b> yoga</div><div>2. <b>plays</b> football</div><div>3. <b>go</b> ice skating</div>
+      <div>4. <b>do</b> martial arts</div><div>5. <b>play</b> tennis</div><div>6. <b>go</b> swimming</div>
+    </div>
+  </section>
+
+  <!-- 3: READING - DEDUCE THE TENSES -->
+  <section class="level" data-level="3">
+    <div class="lvl-head">
+      <div class="kicker">Station 3 · Reading</div>
+      <h2>The Group Chat</h2>
+      <p class="es">Leed el chat. No os enseño la gramática todavía — la vais a descubrir vosotros.</p>
+    </div>
+    <div class="chatlog">
+      <div class="bubble l">Ok but has anyone checked the aura rankings this week?</div>
+      <div class="bubble r">Right now, half the class <span class="verb">is losing</span> points because of the maths exam 💀</div>
+      <div class="bubble l">I <span class="verb">never lose</span> my aura in maths, I don't even try 😭</div>
+      <div class="bubble r">Wait... is Sara literally <span class="verb">crying</span> right now??</div>
+      <div class="bubble l">Yeah, she <span class="verb">is crying</span>. Aura minus 50.</div>
+      <div class="bubble r">Meanwhile Carlos always <span class="verb">wins</span>. He <span class="verb">does</span> his homework every single day. Freak.</div>
+      <div class="bubble l">I'm not joking, he <span class="verb">is smiling</span> at the teacher right now. Free aura.</div>
+      <div class="bubble r">We usually <span class="verb">forget</span> our homework on Mondays. Every. Single. Monday.</div>
+    </div>
+    <div class="task"><b>IN YOUR NOTEBOOK (pairs)</b>Copy the underlined verbs into two columns. Column A: things that are ALWAYS true / habits. Column B: things happening RIGHT NOW, at this exact moment. You don't need the grammar names yet — just group them by meaning. / Copiad los verbos subrayados en dos columnas: cosas que SIEMPRE pasan (costumbres) y cosas que están pasando AHORA MISMO. No hace falta saber el nombre todavía.</div>
+  </section>
+
+  <!-- 4: PRESENT SIMPLE VS CONTINUOUS -->
+  <section class="level" data-level="4">
+    <div class="lvl-head">
+      <div class="kicker">Station 4 · Grammar</div>
+      <h2>Present simple vs present continuous</h2>
+      <p class="es">Costumbres vs. lo que está pasando ahora mismo.</p>
+    </div>
+    <div class="rulebox">
+      <h4>THE RULE</h4>
+      <ul>
+        <li><b>Present simple</b> <span class="formula">I/you/we/they + verb · he/she/it + verb-s</span> → habits, routines, facts. Words: always, usually, often, sometimes, never.</li>
+        <li><b>Present continuous</b> <span class="formula">am/is/are + verb-ing</span> → happening right now. Words: now, right now, at the moment.</li>
+      </ul>
+    </div>
+    <div class="task"><b>QUICK CHECK</b>Look at your two columns from Station 3. Column A = present simple. Column B = present continuous. Were you right? / Mirad vuestras dos columnas de la Estación 3. Columna A = present simple. Columna B = present continuous. ¿Acertasteis?</div>
+    <div class="task"><b>IN YOUR NOTEBOOK</b>Copy and write the correct form of the verb in brackets. / Copiad y escribid la forma correcta del verbo.</div>
+    <ol class="exercise">
+      <li>Look! Marcos <span class="blank">___ (lose)</span> his aura right now.</li>
+      <li>My sister <span class="blank">___ (never / gain)</span> aura before 10 a.m.</li>
+      <li>Right now, the whole class <span class="blank">___ (stare)</span> at the new kid.</li>
+      <li>We <span class="blank">___ (go)</span> to school every day.</li>
+      <li>Shh — the teacher <span class="blank">___ (watch)</span> us.</li>
+      <li>I <span class="blank">___ (usually / wear)</span> my lucky socks for good aura.</li>
+    </ol>
+    <button class="keybtn" onclick="toggleKey('k3')">Show answers</button>
+    <div class="keybox" id="k3">
+      <div>1. <b>is losing</b></div><div>2. <b>never gains</b></div><div>3. <b>is staring</b></div>
+      <div>4. <b>go</b></div><div>5. <b>is watching</b></div><div>6. <b>usually wear</b></div>
+    </div>
+
+    <div class="practice-head" style="margin-top:28px;">🎮 Practice 1 — NOW or ALWAYS? (10 rounds)</div>
+    <div class="task"><b>TAP</b>Which tense is it? Tap the right one. / ¿Qué tiempo es? Pulsa el correcto.</div>
+    <div class="qitem"><span class="clue txt">I play video games every night.</span><div class="qbtns"><button data-correct="true">simple</button><button data-correct="false">continuous</button></div></div>
+    <div class="qitem"><span class="clue txt">Look! She is dancing on the table.</span><div class="qbtns"><button data-correct="false">simple</button><button data-correct="true">continuous</button></div></div>
+    <div class="qitem"><span class="clue txt">He never does his homework.</span><div class="qbtns"><button data-correct="true">simple</button><button data-correct="false">continuous</button></div></div>
+    <div class="qitem"><span class="clue txt">They are filming a TikTok right now.</span><div class="qbtns"><button data-correct="false">simple</button><button data-correct="true">continuous</button></div></div>
+    <div class="qitem"><span class="clue txt">We usually eat at 2 p.m.</span><div class="qbtns"><button data-correct="true">simple</button><button data-correct="false">continuous</button></div></div>
+    <div class="qitem"><span class="clue txt">I am listening to music at the moment.</span><div class="qbtns"><button data-correct="false">simple</button><button data-correct="true">continuous</button></div></div>
+    <div class="qitem"><span class="clue txt">My dad works in a bank.</span><div class="qbtns"><button data-correct="true">simple</button><button data-correct="false">continuous</button></div></div>
+    <div class="qitem"><span class="clue txt">Shh! The baby is sleeping.</span><div class="qbtns"><button data-correct="false">simple</button><button data-correct="true">continuous</button></div></div>
+    <div class="qitem"><span class="clue txt">She often posts photos on Instagram.</span><div class="qbtns"><button data-correct="true">simple</button><button data-correct="false">continuous</button></div></div>
+    <div class="qitem"><span class="clue txt">It is raining right now.</span><div class="qbtns"><button data-correct="false">simple</button><button data-correct="true">continuous</button></div></div>
+
+    <div class="practice-head" style="margin-top:28px;">🎮 Practice 2 — pick the correct sentence (8 rounds)</div>
+    <div class="qitem"><span class="clue txt">Every Saturday, my cousin ___ football.</span><div class="qbtns"><button data-correct="true">plays</button><button data-correct="false">is playing</button></div></div>
+    <div class="qitem"><span class="clue txt">Be quiet! We ___ a test.</span><div class="qbtns"><button data-correct="false">have</button><button data-correct="true">are having</button></div></div>
+    <div class="qitem"><span class="clue txt">I ___ coffee. I hate it.</span><div class="qbtns"><button data-correct="true">don't drink</button><button data-correct="false">am not drinking</button></div></div>
+    <div class="qitem"><span class="clue txt">Look at Pablo! He ___ his phone again.</span><div class="qbtns"><button data-correct="false">checks</button><button data-correct="true">is checking</button></div></div>
+    <div class="qitem"><span class="clue txt">She ___ to school by bus every day.</span><div class="qbtns"><button data-correct="true">goes</button><button data-correct="false">is going</button></div></div>
+    <div class="qitem"><span class="clue txt">Right now, my parents ___ TV.</span><div class="qbtns"><button data-correct="false">watch</button><button data-correct="true">are watching</button></div></div>
+    <div class="qitem"><span class="clue txt">Water ___ at 100 degrees.</span><div class="qbtns"><button data-correct="true">boils</button><button data-correct="false">is boiling</button></div></div>
+    <div class="qitem"><span class="clue txt">Why ___ you ___ at me? Do I have something on my face?</span><div class="qbtns"><button data-correct="false">do / look</button><button data-correct="true">are / looking</button></div></div>
+
+    <div class="practice-head" style="margin-top:28px;">✏️ Practice 3 — find the mistake</div>
+    <div class="task"><b>IN YOUR NOTEBOOK (pairs)</b>Each sentence has ONE mistake. Rewrite it correctly. / Cada frase tiene UN error. Reescribidla bien.</div>
+    <ol class="exercise">
+      <li>Right now, I eat a sandwich.</li>
+      <li>My brother is playing video games every day.</li>
+      <li>She never is late for class.</li>
+      <li>Look! It rains outside.</li>
+      <li>They are go to the beach every summer.</li>
+      <li>We watching a film at the moment.</li>
+    </ol>
+    <button class="keybtn" onclick="toggleKey('k4b')">Show answers</button>
+    <div class="keybox" id="k4b">
+      <div>1. Right now, I <b>am eating</b> a sandwich.</div>
+      <div>2. My brother <b>plays</b> video games every day.</div>
+      <div>3. She <b>is never</b> late for class.</div>
+      <div>4. Look! It <b>is raining</b> outside.</div>
+      <div>5. They <b>go</b> to the beach every summer.</div>
+      <div>6. We <b>are watching</b> a film at the moment.</div>
+    </div>
+
+    <div class="practice-head" style="margin-top:28px;">✏️ Practice 4 — about YOU</div>
+    <div class="task"><b>IN YOUR NOTEBOOK</b>Write 3 sentences about your life and 3 about what is happening RIGHT NOW in the classroom. Start like this: / Escribe 3 frases sobre tu vida y 3 sobre lo que pasa AHORA en clase. Empieza así:</div>
+    <ol class="exercise">
+      <li>Every day, I ______ (habit)</li>
+      <li>I usually ______ at the weekend. (habit)</li>
+      <li>I never ______ (habit)</li>
+      <li>Right now, I am ______ (now)</li>
+      <li>My teacher is ______ (now)</li>
+      <li>My classmates are ______ (now)</li>
+    </ol>
+  </section>
+
+  <!-- 5: HOW OFTEN + FREQUENCY -->
+  <section class="level" data-level="5">
+    <div class="lvl-head">
+      <div class="kicker">Station 5 · Grammar</div>
+      <h2>How often...? &amp; adverbs of frequency</h2>
+      <p class="es">Con qué frecuencia pasa algo — y dónde va la palabra en la frase.</p>
+    </div>
+    <div class="rulebox">
+      <h4>THE RULE</h4>
+      <ul>
+        <li>Scale: <span class="formula">never → rarely → sometimes → often → usually → always</span> (0% → 100%)</li>
+        <li>Position: <b>after</b> the verb <i>be</i> → <span class="formula">I am never late.</span> / <b>before</b> other verbs → <span class="formula">I sometimes lose.</span></li>
+        <li>Question: <span class="formula">How often + do/does + subject + verb?</span></li>
+      </ul>
+    </div>
+    <div class="task"><b>IN YOUR NOTEBOOK (pairs)</b>Order the words to make correct sentences. / Ordenad las palabras para formar frases correctas.</div>
+    <ol class="exercise">
+      <li>lose / How / you / your aura / often / do / ?</li>
+      <li>late / never / I / am / for class.</li>
+      <li>brag / rarely / he / about his aura.</li>
+      <li>on TikTok / sometimes / We / post.</li>
+    </ol>
+    <button class="keybtn" onclick="toggleKey('k4')">Show answers</button>
+    <div class="keybox" id="k4">
+      <div>1. <b>How often do you lose your aura?</b></div>
+      <div>2. <b>I am never late for class.</b></div>
+      <div>3. <b>He rarely brags about his aura.</b></div>
+      <div>4. <b>We sometimes post on TikTok.</b></div>
+    </div>
+  </section>
+
+  <!-- 6: WEEKEND ACTIVITIES + PERSONALITY -->
+  <section class="level" data-level="6">
+    <div class="lvl-head">
+      <div class="kicker">Station 6 · Vocabulary</div>
+      <h2>Weekend activities &amp; personality</h2>
+      <p class="es">Vocabulario rápido — sin gramática nueva.</p>
+    </div>
+    <div class="flipgrid">
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">go out to eat<div class="hint">tap →</div></div>
+        <div class="flip-face flip-back"><div class="es-word">salir a comer fuera</div></div>
+      </div></div>
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">go shopping<div class="hint">tap →</div></div>
+        <div class="flip-face flip-back"><div class="es-word">ir de compras</div></div>
+      </div></div>
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">go to a football match<div class="hint">tap →</div></div>
+        <div class="flip-face flip-back"><div class="es-word">ir a un partido de fútbol</div></div>
+      </div></div>
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">go to an amusement park<div class="hint">tap →</div></div>
+        <div class="flip-face flip-back"><div class="es-word">ir a un parque de atracciones</div></div>
+      </div></div>
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">have a barbecue<div class="hint">tap →</div></div>
+        <div class="flip-face flip-back"><div class="es-word">hacer una barbacoa</div></div>
+      </div></div>
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">have a party<div class="hint">tap →</div></div>
+        <div class="flip-face flip-back"><div class="es-word">dar una fiesta</div></div>
+      </div></div>
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">have a sleepover<div class="hint">tap →</div></div>
+        <div class="flip-face flip-back"><div class="es-word">quedarse a dormir en casa de un amigo</div></div>
+      </div></div>
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">hang out with friends<div class="hint">tap →</div></div>
+        <div class="flip-face flip-back"><div class="es-word">quedar con amigos</div></div>
+      </div></div>
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">visit relatives<div class="hint">tap →</div></div>
+        <div class="flip-face flip-back"><div class="es-word">visitar a familiares</div></div>
+      </div></div>
+    </div>
+    <div class="flipgrid">
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">cheerful<div class="hint">tap →</div></div>
+        <div class="flip-face flip-back"><div class="es-word">alegre</div></div>
+      </div></div>
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">funny<div class="hint">tap →</div></div>
+        <div class="flip-face flip-back"><div class="es-word">gracioso/a</div></div>
+      </div></div>
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">helpful<div class="hint">tap →</div></div>
+        <div class="flip-face flip-back"><div class="es-word">servicial</div></div>
+      </div></div>
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">honest<div class="hint">tap →</div></div>
+        <div class="flip-face flip-back"><div class="es-word">honesto/a</div></div>
+      </div></div>
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">lazy<div class="hint">tap →</div></div>
+        <div class="flip-face flip-back"><div class="es-word">perezoso/a</div></div>
+      </div></div>
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">sensible<div class="hint">tap →</div></div>
+        <div class="flip-face flip-back"><div class="es-word">sensato/a</div></div>
+      </div></div>
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">shy<div class="hint">tap →</div></div>
+        <div class="flip-face flip-back"><div class="es-word">tímido/a</div></div>
+      </div></div>
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">smart<div class="hint">tap →</div></div>
+        <div class="flip-face flip-back"><div class="es-word">listo/a</div></div>
+      </div></div>
+    </div>
+    <div class="task"><b>IN YOUR NOTEBOOK</b>1) Tick (✓) the weekend activities you did last weekend. 2) Write 2 adjectives that describe you and 2 that describe your best friend.</div>
+    <div class="practice-head">🎮 Quick practice — which one is it?</div>
+    <div class="qitem"><span class="clue txt">Your friend never studies and stays in bed all day.</span><div class="qbtns"><button data-correct="true">lazy</button><button data-correct="false">sensible</button></div></div>
+    <div class="qitem"><span class="clue txt">Your friend always makes everyone laugh.</span><div class="qbtns"><button data-correct="true">funny</button><button data-correct="false">shy</button></div></div>
+    <div class="qitem"><span class="clue txt">You invite 20 people to your house and put music on.</span><div class="qbtns"><button data-correct="true">have a party</button><button data-correct="false">go shopping</button></div></div>
+    <div class="qitem"><span class="clue txt">You cook meat outside on a grill.</span><div class="qbtns"><button data-correct="true">have a barbecue</button><button data-correct="false">have a sleepover</button></div></div>
+  </section>
+
+  <!-- 7: PRESENT CONTINUOUS FOR FUTURE -->
+  <section class="level" data-level="7">
+    <div class="lvl-head">
+      <div class="kicker">Station 7 · Grammar</div>
+      <h2>Present continuous for future</h2>
+      <p class="es">La misma forma que "ahora mismo", pero para planes ya decididos.</p>
+    </div>
+    <div class="rulebox">
+      <h4>THE RULE</h4>
+      <ul>
+        <li>Present continuous also talks about <b>future plans already arranged</b> → <span class="formula">am/is/are + verb-ing</span></li>
+        <li>Future time words: <span class="formula">tonight, tomorrow, this weekend, next week, next month, next year</span></li>
+      </ul>
+    </div>
+    <div class="task"><b>IN YOUR NOTEBOOK</b>Copy and complete with the correct form. / Copiad y completad con la forma correcta.</div>
+    <ol class="exercise">
+      <li>Tonight, I <span class="blank">___ (meet)</span> my friends for the aura battle.</li>
+      <li><span class="blank">___ you ___ (do)</span> anything next weekend?</li>
+      <li>She isn't <span class="blank">___ (come)</span> to school tomorrow.</li>
+      <li>We <span class="blank">___ (have)</span> a party next Saturday.</li>
+    </ol>
+    <button class="keybtn" onclick="toggleKey('k7')">Show answers</button>
+    <div class="keybox" id="k7">
+      <div>1. <b>am meeting</b></div><div>2. <b>Are you doing</b></div>
+      <div>3. <b>coming</b></div><div>4. <b>are having</b></div>
+    </div>
+  </section>
+
+  <!-- 8: HABITATS + WEATHER -->
+  <section class="level" data-level="8">
+    <div class="lvl-head">
+      <div class="kicker">Station 8 · Vocabulary</div>
+      <h2>Habitats &amp; weather</h2>
+      <p class="es">Vocabulario rápido.</p>
+    </div>
+    <div class="flipgrid">
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">beach<div class="hint">tap →</div></div>
+        <div class="flip-face flip-back"><div class="es-word">playa</div></div>
+      </div></div>
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">desert<div class="hint">tap →</div></div>
+        <div class="flip-face flip-back"><div class="es-word">desierto</div></div>
+      </div></div>
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">forest<div class="hint">tap →</div></div>
+        <div class="flip-face flip-back"><div class="es-word">bosque</div></div>
+      </div></div>
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">hill<div class="hint">tap →</div></div>
+        <div class="flip-face flip-back"><div class="es-word">colina</div></div>
+      </div></div>
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">island<div class="hint">tap →</div></div>
+        <div class="flip-face flip-back"><div class="es-word">isla</div></div>
+      </div></div>
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">lake<div class="hint">tap →</div></div>
+        <div class="flip-face flip-back"><div class="es-word">lago</div></div>
+      </div></div>
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">mountain<div class="hint">tap →</div></div>
+        <div class="flip-face flip-back"><div class="es-word">montaña</div></div>
+      </div></div>
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">ocean<div class="hint">tap →</div></div>
+        <div class="flip-face flip-back"><div class="es-word">océano</div></div>
+      </div></div>
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">rainforest<div class="hint">tap →</div></div>
+        <div class="flip-face flip-back"><div class="es-word">selva tropical</div></div>
+      </div></div>
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">river<div class="hint">tap →</div></div>
+        <div class="flip-face flip-back"><div class="es-word">río</div></div>
+      </div></div>
+    </div>
+    <div class="flipgrid">
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">sunny<div class="hint">tap →</div></div>
+        <div class="flip-face flip-back"><div class="es-word">soleado</div></div>
+      </div></div>
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">cloudy<div class="hint">tap →</div></div>
+        <div class="flip-face flip-back"><div class="es-word">nublado</div></div>
+      </div></div>
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">raining<div class="hint">tap →</div></div>
+        <div class="flip-face flip-back"><div class="es-word">lloviendo</div></div>
+      </div></div>
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">windy<div class="hint">tap →</div></div>
+        <div class="flip-face flip-back"><div class="es-word">ventoso</div></div>
+      </div></div>
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">cold<div class="hint">tap →</div></div>
+        <div class="flip-face flip-back"><div class="es-word">frío</div></div>
+      </div></div>
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">warm<div class="hint">tap →</div></div>
+        <div class="flip-face flip-back"><div class="es-word">templado</div></div>
+      </div></div>
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">hot<div class="hint">tap →</div></div>
+        <div class="flip-face flip-back"><div class="es-word">caluroso</div></div>
+      </div></div>
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">foggy<div class="hint">tap →</div></div>
+        <div class="flip-face flip-back"><div class="es-word">con niebla</div></div>
+      </div></div>
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">icy<div class="hint">tap →</div></div>
+        <div class="flip-face flip-back"><div class="es-word">helado</div></div>
+      </div></div>
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">snowing<div class="hint">tap →</div></div>
+        <div class="flip-face flip-back"><div class="es-word">nevando</div></div>
+      </div></div>
+    </div>
+    <div class="task"><b>IN YOUR NOTEBOOK (pairs)</b>Match one habitat with the weather you'd expect there. Write 3 pairs. Example: desert → hot and sunny.</div>
+    <div class="practice-head">🎮 Quick practice — guess the weather</div>
+    <div class="qitem"><span class="clue">☀️</span><div class="qbtns"><button data-correct="true">sunny</button><button data-correct="false">raining</button></div></div>
+    <div class="qitem"><span class="clue">🌧️</span><div class="qbtns"><button data-correct="true">raining</button><button data-correct="false">windy</button></div></div>
+    <div class="qitem"><span class="clue">🌫️</span><div class="qbtns"><button data-correct="true">foggy</button><button data-correct="false">icy</button></div></div>
+    <div class="qitem"><span class="clue">❄️</span><div class="qbtns"><button data-correct="true">snowing</button><button data-correct="false">cloudy</button></div></div>
+  </section>
+
+  <!-- 9: TRAVEL ADJECTIVES -->
+  <section class="level" data-level="9">
+    <div class="lvl-head">
+      <div class="kicker">Station 9 · Vocabulary</div>
+      <h2>Travel adjectives</h2>
+      <p class="es">Vocabulario rápido para describir lugares.</p>
+    </div>
+    <div class="flipgrid">
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">beautiful<div class="hint">tap →</div></div>
+        <div class="flip-face flip-back"><div class="es-word">hermoso</div></div>
+      </div></div>
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">crowded<div class="hint">tap →</div></div>
+        <div class="flip-face flip-back"><div class="es-word">abarrotado</div></div>
+      </div></div>
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">historic<div class="hint">tap →</div></div>
+        <div class="flip-face flip-back"><div class="es-word">histórico</div></div>
+      </div></div>
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">modern<div class="hint">tap →</div></div>
+        <div class="flip-face flip-back"><div class="es-word">moderno</div></div>
+      </div></div>
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">peaceful<div class="hint">tap →</div></div>
+        <div class="flip-face flip-back"><div class="es-word">tranquilo</div></div>
+      </div></div>
+      <div class="flip"><div class="flip-inner">
+        <div class="flip-face flip-front">scenic<div class="hint">tap →</div></div>
+        <div class="flip-face flip-back"><div class="es-word">pintoresco</div></div>
+      </div></div>
+    </div>
+    <div class="task"><b>IN YOUR NOTEBOOK</b>Write one sentence describing a place you know using one of these adjectives.</div>
+    <div class="practice-head">🎮 Quick practice — which one is it?</div>
+    <div class="qitem"><span class="clue txt">Times Square on New Year's Eve.</span><div class="qbtns"><button data-correct="true">crowded</button><button data-correct="false">peaceful</button></div></div>
+    <div class="qitem"><span class="clue txt">A quiet countryside village with no cars.</span><div class="qbtns"><button data-correct="true">peaceful</button><button data-correct="false">modern</button></div></div>
+    <div class="qitem"><span class="clue txt">A 500-year-old castle.</span><div class="qbtns"><button data-correct="true">historic</button><button data-correct="false">modern</button></div></div>
+  </section>
+
+  <!-- 10: COMPARATIVE AND SUPERLATIVE -->
+  <section class="level" data-level="10">
+    <div class="lvl-head">
+      <div class="kicker">Station 10 · Grammar</div>
+      <h2>Comparative and superlative</h2>
+      <p class="es">Comparar dos cosas (comparative) o más de dos (superlative).</p>
+    </div>
+    <div class="rulebox">
+      <h4>THE RULE</h4>
+      <ul>
+        <li>Short adjectives (1 syllable): <span class="formula">+er / the +est</span> → fast → faster → the fastest</li>
+        <li>Long adjectives (2+ syllables): <span class="formula">more / the most + adjective</span> → unusual → more unusual → the most unusual</li>
+        <li>Ending in consonant + y: <span class="formula">y → ier / iest</span> → noisy → noisier → the noisiest</li>
+        <li>Irregular: <span class="formula">good → better → the best · bad → worse → the worst</span></li>
+      </ul>
+    </div>
+    <div class="task"><b>IN YOUR NOTEBOOK</b>Copy and complete with the comparative or superlative form. / Copiad y completad con comparativo o superlativo.</div>
+    <ol class="exercise">
+      <li>My cousin is <span class="blank">___ (cool)</span> than me. Unfair.</li>
+      <li>This is <span class="blank">___ (unusual)</span> aura I've ever seen.</li>
+      <li>My friend is <span class="blank">___ (good)</span> at gaining aura than me.</li>
+      <li>That was <span class="blank">___ (bad)</span> aura fail of the year.</li>
+    </ol>
+    <button class="keybtn" onclick="toggleKey('k9x')">Show answers</button>
+    <div class="keybox" id="k9x">
+      <div>1. <b>cooler</b></div><div>2. <b>the most unusual</b></div>
+      <div>3. <b>better</b></div><div>4. <b>the worst</b></div>
+    </div>
+
+    <div class="subhead" style="margin-top:34px;">🌦️ WEATHER LAB — comparatives &amp; superlatives</div>
+    <p class="es" style="margin-top:0;">Usamos el vocabulario del tiempo para practicar comparativos y superlativos de formas distintas.</p>
+
+    <div class="practice-head">📊 Game 1 — Read the data (4 cities)</div>
+    <table class="datatable">
+      <tr><th>City</th><th>🌡️ Temperature</th><th>🌧️ Rain</th><th>💨 Wind</th></tr>
+      <tr><td>Cairo</td><td>40°C</td><td>0 mm</td><td>12 km/h</td></tr>
+      <tr><td>Singapore</td><td>31°C</td><td>20 mm</td><td>8 km/h</td></tr>
+      <tr><td>London</td><td>17°C</td><td>6 mm</td><td>20 km/h</td></tr>
+      <tr><td>Reykjavik</td><td>5°C</td><td>4 mm</td><td>35 km/h</td></tr>
+    </table>
+    <div class="qitem"><span class="clue txt">Cairo is ___ than London.</span><div class="qbtns"><button data-correct="true">hotter</button><button data-correct="false">colder</button></div></div>
+    <div class="qitem"><span class="clue txt">Reykjavik is the ___ city.</span><div class="qbtns"><button data-correct="false">hottest</button><button data-correct="true">coldest</button></div></div>
+    <div class="qitem"><span class="clue txt">Singapore is the ___ city.</span><div class="qbtns"><button data-correct="true">wettest</button><button data-correct="false">driest</button></div></div>
+    <div class="qitem"><span class="clue txt">Cairo is the ___ city.</span><div class="qbtns"><button data-correct="false">wettest</button><button data-correct="true">driest</button></div></div>
+    <div class="qitem"><span class="clue txt">London is ___ than Reykjavik.</span><div class="qbtns"><button data-correct="false">windier</button><button data-correct="true">less windy</button></div></div>
+    <div class="qitem"><span class="clue txt">Reykjavik is the ___ city.</span><div class="qbtns"><button data-correct="true">windiest</button><button data-correct="false">least windy</button></div></div>
+    <div class="qitem"><span class="clue txt">Singapore is ___ than London, but not as ___ as Cairo.</span><div class="qbtns"><button data-correct="true">hotter / hot</button><button data-correct="false">colder / cold</button></div></div>
+
+    <div class="practice-head" style="margin-top:28px;">⚔️ Game 2 — Weather VS (who wins?)</div>
+    <div class="vs"><span class="big">🌪️ vs 🍃</span><span class="q">A tornado is ___ than a breeze.</span><div class="qbtns"><button data-correct="true">windier</button><button data-correct="false">more windy</button></div></div>
+    <div class="vs"><span class="big">☀️ vs ☁️</span><span class="q">A sunny day is ___ than a cloudy day.</span><div class="qbtns"><button data-correct="true">brighter</button><button data-correct="false">more bright</button></div></div>
+    <div class="vs"><span class="big">⛈️ vs 🌦️</span><span class="q">A storm is ___ than a shower.</span><div class="qbtns"><button data-correct="false">more good</button><button data-correct="true">worse</button></div></div>
+    <div class="vs"><span class="big">🏜️ vs 🌴</span><span class="q">The desert is ___ than the rainforest.</span><div class="qbtns"><button data-correct="true">drier</button><button data-correct="false">more dry</button></div></div>
+    <div class="vs"><span class="big">❄️ vs 🔥</span><span class="q">Winter is ___ hot as summer.</span><div class="qbtns"><button data-correct="true">not as</button><button data-correct="false">more</button></div></div>
+    <div class="vs"><span class="big">🌫️ vs 🌞</span><span class="q">A foggy morning is ___ pleasant than a sunny morning.</span><div class="qbtns"><button data-correct="true">less</button><button data-correct="false">the least</button></div></div>
+
+    <div class="practice-head" style="margin-top:28px;">🏆 Game 3 — Superlative challenge</div>
+    <div class="qitem"><span class="clue txt">Antarctica is the ___ place on Earth.</span><div class="qbtns"><button data-correct="true">coldest</button><button data-correct="false">more cold</button></div></div>
+    <div class="qitem"><span class="clue txt">The Sahara is one of the ___ deserts in the world.</span><div class="qbtns"><button data-correct="false">more hot</button><button data-correct="true">hottest</button></div></div>
+    <div class="qitem"><span class="clue txt">The Pacific is the ___ ocean.</span><div class="qbtns"><button data-correct="true">biggest</button><button data-correct="false">most big</button></div></div>
+    <div class="qitem"><span class="clue txt">In my opinion, rain is the ___ weather for a picnic.</span><div class="qbtns"><button data-correct="false">best</button><button data-correct="true">worst</button></div></div>
+    <div class="qitem"><span class="clue txt">The rainforest is the ___ habitat. It rains almost every day.</span><div class="qbtns"><button data-correct="false">driest</button><button data-correct="true">wettest</button></div></div>
+
+    <div class="practice-head" style="margin-top:28px;">🌡️ Activity 4 — Order the weather (notebook)</div>
+    <div class="task"><b>IN YOUR NOTEBOOK</b>Write the 4 cities in order, from the hottest to the coldest. Then write 3 sentences with <i>-er than</i>, <i>the -est</i> and <i>not as...as</i>. / Ordena las 4 ciudades de más calor a más frío y escribe 3 frases.</div>
+    <button class="keybtn" onclick="toggleKey('k10w')">Show answers</button>
+    <div class="keybox" id="k10w">
+      <div>1. <b>Cairo → Singapore → London → Reykjavik</b></div>
+      <div>Example: Cairo is hotter than Singapore. · Cairo is the hottest city. · London isn't as hot as Singapore.</div>
+    </div>
+
+    <div class="practice-head" style="margin-top:28px;">✏️ Activity 5 — Complete the sentence (notebook)</div>
+    <ol class="exercise">
+      <li>Summer is <span class="blank">___ (hot)</span> than spring.</li>
+      <li>January is <span class="blank">___ (cold)</span> month of the year in Spain.</li>
+      <li>A foggy day is <span class="blank">___ (dangerous)</span> than a sunny day for driving.</li>
+      <li>Snow is <span class="blank">___ (fun)</span> than rain for kids.</li>
+      <li>The Amazon is <span class="blank">___ (wet)</span> place I know.</li>
+      <li>London is <span class="blank">___ (not / sunny)</span> Madrid. (not as...as)</li>
+      <li>This is <span class="blank">___ (bad)</span> weather ever!</li>
+    </ol>
+    <button class="keybtn" onclick="toggleKey('k10y')">Show answers</button>
+    <div class="keybox" id="k10y">
+      <div>1. <b>hotter</b></div><div>2. <b>the coldest</b></div><div>3. <b>more dangerous</b></div><div>4. <b>more fun</b></div>
+      <div>5. <b>the wettest</b></div><div>6. <b>isn't as sunny as</b></div><div>7. <b>the worst</b></div>
+    </div>
+
+    <div class="practice-head" style="margin-top:28px;">🕵️ Activity 6 — Find the mistake</div>
+    <div class="task"><b>IN YOUR NOTEBOOK (pairs)</b>One mistake in each sentence. Rewrite it. / Un error en cada frase.</div>
+    <ol class="exercise">
+      <li>Today is more hot than yesterday.</li>
+      <li>This is the most good day of summer.</li>
+      <li>The desert is dryer that the forest.</li>
+      <li>Spain is not as cold like Norway.</li>
+      <li>July is the more sunny month.</li>
+    </ol>
+    <button class="keybtn" onclick="toggleKey('k10z')">Show answers</button>
+    <div class="keybox" id="k10z">
+      <div>1. Today is <b>hotter</b> than yesterday.</div><div>2. This is <b>the best</b> day of summer.</div>
+      <div>3. The desert is <b>drier than</b> the forest.</div><div>4. Spain is not as cold <b>as</b> Norway.</div>
+      <div>5. July is <b>the sunniest</b> month.</div>
+    </div>
+
+    <div class="practice-head" style="margin-top:28px;">🎤 Activity 7 — Be the weather presenter</div>
+    <div class="task"><b>IN YOUR NOTEBOOK</b>Write a mini weather report for 3 places (use the habitats from Station 8). Use at least: 1 comparative, 1 superlative and 1 <i>not as...as</i>. Example: "Tomorrow, the mountain will be colder than the beach. The island is the sunniest place." / Escribe un mini parte del tiempo de 3 lugares con 1 comparativo, 1 superlativo y 1 not as...as.</div>
+  </section>
+
+  <!-- 11: LESS, THE LEAST, NOT AS...AS -->
+  <section class="level" data-level="11">
+    <div class="lvl-head">
+      <div class="kicker">Station 11 · Grammar</div>
+      <h2>Less, the least, not as...as</h2>
+      <p class="es">Para comparar en negativo — lo contrario de more / the most.</p>
+    </div>
+    <div class="rulebox">
+      <h4>THE RULE</h4>
+      <ul>
+        <li><span class="formula">less + adjective + than</span> → opposite of more...than</li>
+        <li><span class="formula">the least + adjective</span> → opposite of the most</li>
+        <li><span class="formula">not as + adjective + as</span> → same meaning as less...than, more common in speech</li>
+      </ul>
+    </div>
+    <div class="task"><b>IN YOUR NOTEBOOK</b>Copy and complete. / Copiad y completad.</div>
+    <ol class="exercise">
+      <li>The NPC has <span class="blank">___ (less)</span> aura <span class="blank">___</span> the Legend.</li>
+      <li>Out of the three players, the NPC has <span class="blank">___ (the least)</span> aura.</li>
+      <li>My little brother isn't <span class="blank">___ confident ___</span> me.</li>
+    </ol>
+    <button class="keybtn" onclick="toggleKey('k10x')">Show answers</button>
+    <div class="keybox" id="k10x">
+      <div>1. <b>less ... than</b></div><div>2. <b>the least</b></div><div>3. <b>as ... as</b></div>
+    </div>
+  </section>
+
+  <footer class="end">
+    <div class="trophy">🏆</div>
+    <h2 style="font-size:1.2rem;">STARTER UNIT — MAPPED</h2>
+    <p>Now open the book — you've already seen it all once. / Ahora abrimos el libro — ya lo habéis visto todo una vez.</p>
+  </footer>
+
+</div>
+
+<script>
+let current = 0;
+const levels = document.querySelectorAll('.level');
+const dotsWrap = document.getElementById('dots');
+levels.forEach((lvl,i)=>{
+  const d = document.createElement('button');
+  d.className = 'dot' + (i===0 ? ' active':'');
+  d.onclick = ()=> go(i);
+  dotsWrap.appendChild(d);
+});
+function go(n){
+  if(n<0 || n>=levels.length) return;
+  levels[current].classList.remove('active');
+  dotsWrap.children[current].classList.remove('active');
+  current = n;
+  levels[current].classList.add('active');
+  dotsWrap.children[current].classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function toggleKey(id){
+  document.getElementById(id).classList.toggle('open');
+}
+
+// vocab flip cards
+document.querySelectorAll('.flip').forEach(card=>{
+  card.addEventListener('click', ()=> card.classList.toggle('flipped'));
+});
+
+// quick MCQ practice
+document.querySelectorAll('.qbtns').forEach(group=>{
+  group.querySelectorAll('button').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      if(group.dataset.answered) return;
+      group.dataset.answered = "1";
+      group.querySelectorAll('button').forEach(b=>{
+        b.classList.add(b.dataset.correct === "true" ? 'correct' : 'wrong');
+      });
+    });
+  });
+});
+</script>
+
+</body>
+</html>
+
+</body></html>

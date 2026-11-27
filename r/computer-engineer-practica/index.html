@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unit 1 · The Computer Engineer — Práctica guiada</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+  :root {
+    --bg1: #eef3ff; --bg2: #fbf3ff; --panel: #ffffff; --panel-alt: #f5f2ff;
+    --border: #e4e0f7; --text: #241f3d; --muted: #6b6483; --accent: #6c5ce7;
+    --accent-ink: #ffffff; --accent2: #00b8d9; --accent3: #ff6b6b; --success: #17a673; --code-bg: #f2effc;
+    padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg1: #171226; --bg2: #1f1533; --panel: #221b38; --panel-alt: #281f42;
+      --border: #382c58; --text: #f3efff; --muted: #b6acd9; --accent: #a78bfa;
+      --accent-ink: #1b1330; --accent2: #22d3ee; --accent3: #ff8a8a; --success: #4ade80; --code-bg: #2a2147;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg1: #171226; --bg2: #1f1533; --panel: #221b38; --panel-alt: #281f42;
+    --border: #382c58; --text: #f3efff; --muted: #b6acd9; --accent: #a78bfa;
+    --accent-ink: #1b1330; --accent2: #22d3ee; --accent3: #ff8a8a; --success: #4ade80; --code-bg: #2a2147;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body {
+    margin: 0; min-height: 100%; background: linear-gradient(160deg, var(--bg1), var(--bg2)); color: var(--text);
+    font-family: 'Nunito', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    display: flex; flex-direction: column; align-items: center; padding: 32px 16px 64px;
+  }
+  .display { font-family: 'Fredoka', 'Nunito', sans-serif; }
+  .wrap { width: 100%; max-width: 920px; }
+
+  .hero { background: var(--panel); border: 1px solid var(--border); border-radius: 28px; padding: 30px 34px 24px; box-shadow: 0 18px 40px -24px rgba(108, 92, 231, 0.35); text-align: center; }
+  .hero .float-emoji { font-size: 38px; display: flex; justify-content: center; gap: 12px; margin-bottom: 4px; }
+  .hero h1 { font-size: 26px; margin: 4px 0 6px; font-weight: 700; }
+  .hero p { color: var(--muted); margin: 0; font-size: 15px; }
+
+  nav.stepper { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 22px 0 6px; }
+  .step-pill {
+    font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 14px; width: 38px; height: 38px;
+    border-radius: 50%; border: 2px solid var(--border); background: var(--panel); color: var(--muted); cursor: pointer; flex-shrink: 0;
+  }
+  .step-pill.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .step-pill.done { border-color: var(--success); color: var(--success); }
+  .progress-caption { text-align: center; font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 14px; color: var(--muted); margin-bottom: 22px; }
+
+  section.panel { background: var(--panel); border: 1px solid var(--border); border-radius: 24px; padding: 32px; margin-bottom: 16px; display: none; }
+  section.panel.active { display: block; }
+  h2.display { font-size: 22px; margin: 0 0 14px; display: flex; align-items: center; gap: 10px; }
+
+  .steps-box { background: var(--code-bg); border: 2px solid var(--border); border-radius: 16px; padding: 16px 20px; margin-bottom: 22px; display: flex; flex-direction: column; gap: 6px; }
+  .steps-box .step { font-size: 15px; font-weight: 700; display: flex; gap: 8px; align-items: flex-start; }
+  .steps-box .step span.n { background: var(--accent); color: #fff; border-radius: 50%; width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; }
+
+  .group-select { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+  .group-pill { font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 14px; width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--border); background: var(--panel-alt); color: var(--muted); cursor: pointer; flex-shrink: 0; }
+  .group-pill.active { background: var(--accent2); color: #06222a; border-color: var(--accent2); }
+
+  .flashzone { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+  .card { width: 100%; max-width: 420px; height: 250px; background: var(--panel-alt); border: 2px solid var(--border); border-radius: 22px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; cursor: pointer; padding: 20px; }
+  .card .icon { font-size: 56px; }
+  .card .en { font-size: 25px; font-weight: 700; font-family: 'Fredoka', sans-serif; }
+  .card .es { font-size: 21px; color: var(--accent); font-weight: 700; font-family: 'Fredoka', sans-serif; }
+  .card .def { font-size: 15px; color: var(--muted); }
+  .card .flip-hint { font-size: 13px; color: var(--muted); }
+  .card .badge { font-family: 'Fredoka', sans-serif; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 4px 12px; }
+  .card .badge.known { background: #dcf7ec; color: #0d7a54; }
+  .card .badge.new { background: #ffe9cf; color: #a15c00; }
+  .row-controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: center; }
+  button.ghost { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 14px; background: var(--panel); color: var(--text); border: 2px solid var(--border); border-radius: 999px; padding: 10px 18px; cursor: pointer; }
+  button.primary { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 14px; background: var(--accent); color: var(--accent-ink); border: 2px solid var(--accent); border-radius: 999px; padding: 10px 18px; cursor: pointer; }
+  .counter { font-size: 13px; color: var(--muted); font-weight: 700; }
+
+  .speak-list { display: flex; flex-wrap: wrap; gap: 10px; }
+  .speak-item { display: flex; align-items: center; gap: 10px; background: var(--panel-alt); border: 2px solid var(--border); border-radius: 999px; padding: 8px 8px 8px 16px; }
+  .speak-item .word { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+  .speak-item button { font-family: 'Fredoka', sans-serif; font-size: 13px; font-weight: 600; background: var(--accent2); color: #06222a; border: none; border-radius: 999px; padding: 7px 13px; cursor: pointer; }
+
+  .role-tags { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+  .role-tag { display: flex; align-items: center; gap: 8px; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 14px; padding: 8px 14px; border-radius: 999px; }
+  .role-tag.a { background: #ffe3e3; color: #b3261e; }
+  .role-tag.b { background: #e1f7fb; color: #036f83; }
+  .streamer-card { display: flex; align-items: center; gap: 14px; background: var(--code-bg); border: 2px solid var(--border); border-radius: 16px; padding: 16px 20px; margin-bottom: 20px; }
+  .streamer-card .av { font-size: 40px; }
+  .streamer-card .name { font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 20px; }
+  .streamer-card .sub { font-size: 14px; color: var(--muted); }
+  .bubble-row { display: flex; margin-bottom: 12px; gap: 10px; align-items: flex-end; }
+  .bubble-row.b { flex-direction: row-reverse; }
+  .avatar { font-size: 26px; flex-shrink: 0; }
+  .bubble { max-width: 78%; padding: 12px 16px; border-radius: 18px; font-size: 16px; line-height: 1.5; }
+  .bubble-row.a .bubble { background: #ffe9e9; color: #5c1414; border-bottom-left-radius: 4px; }
+  .bubble-row.b .bubble { background: #dff5fa; color: #0a3a44; border-bottom-right-radius: 4px; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .bubble-row.a .bubble { background: #3a1f28; color: #ffd7d7; }
+    :root:not([data-theme="light"]) .bubble-row.b .bubble { background: #123540; color: #cdf3fc; }
+  }
+  :root[data-theme="dark"] .bubble-row.a .bubble { background: #3a1f28; color: #ffd7d7; }
+  :root[data-theme="dark"] .bubble-row.b .bubble { background: #123540; color: #cdf3fc; }
+  .bubble b { text-decoration: underline; text-decoration-thickness: 2px; }
+  .bubble .speak-mini { font-family: 'Fredoka', sans-serif; font-size: 11px; font-weight: 600; background: rgba(0,0,0,0.08); border: none; border-radius: 999px; padding: 3px 9px; margin-top: 8px; cursor: pointer; display: inline-block; }
+  .phrase-box { margin-top: 10px; background: var(--code-bg); border: 2px dashed var(--border); border-radius: 18px; padding: 20px 22px; }
+  .phrase-box h3 { margin: 0 0 12px; font-family: 'Fredoka', sans-serif; font-size: 16px; }
+  .phrase-chip { display: inline-block; background: var(--panel); border: 2px solid var(--border); border-radius: 999px; padding: 8px 14px; margin: 4px 6px 4px 0; font-size: 14px; font-weight: 700; color: var(--accent); }
+  .problem-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 10px; }
+  .problem-card { background: var(--panel-alt); border: 2px solid var(--border); border-radius: 14px; padding: 16px 18px; }
+  .problem-card .tag { font-size: 12px; font-weight: 700; color: var(--muted); font-family: 'Fredoka', sans-serif; }
+  .problem-card .txt { font-size: 17px; font-weight: 700; margin-top: 4px; }
+
+  .match-board { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .match-col { display: flex; flex-direction: column; gap: 10px; }
+  .match-item { background: var(--panel-alt); border: 2px solid var(--border); border-radius: 14px; padding: 14px 16px; font-size: 16px; font-weight: 600; cursor: pointer; user-select: none; }
+  .match-item.selected { border-color: #f5a623; background: var(--code-bg); }
+  .match-item.correct { border-color: var(--success); color: var(--success); background: var(--code-bg); cursor: default; }
+  .match-item.wrong { border-color: var(--accent3); animation: shake 0.3s; }
+  @keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+  .match-status { margin-top: 18px; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 14px; color: var(--muted); }
+
+  .quiz-progress { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+  .quiz-question { font-size: 22px; font-weight: 700; margin-bottom: 18px; font-family: 'Fredoka', sans-serif; }
+  .quiz-options { display: flex; flex-direction: column; gap: 10px; }
+  .quiz-option { background: var(--panel-alt); border: 2px solid var(--border); border-radius: 14px; padding: 14px 16px; font-size: 16px; font-weight: 600; text-align: left; cursor: pointer; }
+  .quiz-option.correct { border-color: var(--success); background: var(--code-bg); color: var(--success); }
+  .quiz-option.wrong { border-color: var(--accent3); background: var(--code-bg); color: var(--accent3); }
+  .quiz-option[disabled] { cursor: default; }
+  .quiz-result { text-align: center; }
+  .quiz-result .score { font-size: 46px; font-weight: 700; color: #f5a623; font-family: 'Fredoka', sans-serif; }
+
+  .reading-text { font-size: 18px; line-height: 1.8; background: var(--panel-alt); border: 2px solid var(--border); border-radius: 18px; padding: 22px 24px; margin-bottom: 24px; display: flex; flex-direction: column; gap: 16px; }
+  .reading-text b { color: var(--success); }
+  .tf-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+  .tf-item:last-of-type { border-bottom: none; }
+  .tf-item .stmt { font-size: 16px; flex: 1; font-weight: 600; }
+  .tf-buttons { display: flex; gap: 8px; flex-shrink: 0; }
+  .tf-buttons button { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 13px; border: 2px solid var(--border); background: var(--panel); color: var(--text); border-radius: 999px; padding: 8px 14px; cursor: pointer; }
+  .tf-buttons button.chosen-correct { background: var(--success); color: #fff; border-color: var(--success); }
+  .tf-buttons button.chosen-wrong { background: var(--accent3); color: #fff; border-color: var(--accent3); }
+  .reading-check { margin-top: 20px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+
+  .picture-scene { background: var(--panel-alt); border: 2px solid var(--border); border-radius: 20px; padding: 22px; display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-bottom: 18px; }
+  .picture-tile { width: 64px; height: 64px; display: flex; align-items: center; justify-content: center; font-size: 32px; background: var(--panel); border: 2px solid var(--border); border-radius: 14px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
+  .legend-item { display: flex; align-items: center; gap: 8px; background: var(--code-bg); border: 2px solid var(--border); border-radius: 999px; padding: 6px 14px 6px 8px; font-size: 14px; font-weight: 700; }
+  .legend-item .ic { font-size: 20px; }
+
+  .situation-card { background: var(--panel-alt); border: 2px solid var(--border); border-radius: 16px; padding: 22px; margin-bottom: 16px; }
+  .situation-card .tag { font-size: 13px; font-weight: 800; color: var(--muted); font-family: 'Fredoka', sans-serif; }
+  .situation-card .txt { font-size: 18px; margin: 8px 0 12px; line-height: 1.4; }
+  .situation-card .reveal-btn { font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 13px; background: #f5a623; color: #3a2400; border: none; border-radius: 999px; padding: 8px 16px; cursor: pointer; }
+  .situation-card .answer { display: none; margin-top: 12px; background: var(--code-bg); border-radius: 10px; padding: 10px 14px; font-weight: 700; color: var(--success); }
+  .situation-card.revealed .answer { display: block; }
+
+  .yn-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--panel-alt); border: 2px solid var(--border); border-radius: 14px; padding: 16px 20px; margin-bottom: 12px; }
+  .yn-item .txt { font-size: 17px; font-weight: 600; flex: 1; }
+  .yn-buttons { display: flex; gap: 8px; flex-shrink: 0; }
+  .yn-buttons button { font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 13px; border: 2px solid var(--border); background: var(--panel); color: var(--text); border-radius: 999px; padding: 8px 16px; cursor: pointer; }
+  .yn-buttons button.chosen-correct { background: var(--success); color: #fff; border-color: var(--success); }
+  .yn-buttons button.chosen-wrong { background: var(--accent3); color: #fff; border-color: var(--accent3); }
+
+  .recap-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; margin: 20px 0 26px; }
+  .recap-grid p { font-size: 18px; margin: 0; }
+  .score-tiers { display: flex; gap: 16px; flex-wrap: wrap; }
+  .score-tier { flex: 1; min-width: 180px; background: var(--panel-alt); border: 2px solid var(--border); border-radius: 16px; padding: 20px; }
+  .score-tier .range { font-size: 14px; font-weight: 800; color: var(--muted); font-family: 'Fredoka', sans-serif; }
+  .score-tier .label { font-size: 18px; font-weight: 700; margin-top: 6px; }
+  .score-tier.top { background: var(--code-bg); border-color: var(--accent2); }
+
+  .nav-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 26px; gap: 12px; flex-wrap: wrap; }
+  .nav-bottom button { font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 15px; border-radius: 999px; padding: 12px 22px; cursor: pointer; border: 2px solid var(--accent); }
+  .nav-bottom .next-btn { background: var(--accent); color: var(--accent-ink); }
+  .nav-bottom .prev-btn { background: var(--panel); color: var(--accent); }
+  .nav-bottom button[disabled] { opacity: 0.35; cursor: default; }
+
+  footer { max-width: 920px; width: 100%; text-align: center; color: var(--muted); font-size: 13px; font-weight: 700; font-family: 'Fredoka', sans-serif; margin-top: 10px; }
+
+  @media (max-width: 560px) {
+    .hero { padding: 24px 20px 18px; }
+    section.panel { padding: 22px; }
+    .match-board, .problem-cards, .recap-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 21px; }
+    .bubble { max-width: 88%; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="float-emoji">🖥️🎮🧩🚀</div>
+    <h1 class="display">Unit 1: The Computer Engineer</h1>
+    <p>Sistemas Microinformáticos y Redes</p>
+  </div>
+
+  <nav class="stepper" id="stepper"></nav>
+  <p class="progress-caption" id="progress-caption"></p>
+
+  <section class="panel" id="panel-warmup">
+    <h2 class="display">🧠 Antes de empezar: repaso rápido</h2>
+    <div class="steps-box">
+      <div class="step"><span class="n">1</span> En parejas, recordad: ¿qué es un computer engineer? ¿Qué hace?</div>
+      <div class="step"><span class="n">2</span> 2 minutos: decid en voz alta todas las palabras que recordéis de la última clase.</div>
+      <div class="step"><span class="n">3</span> Contestad juntos: hardware, software... ¿o los dos?</div>
+    </div>
+    <div class="recap-grid">
+      <p>🗣️ What skills does a computer engineer need?</p>
+      <p>🗣️ Hardware, software or both?</p>
+      <p>🗣️ Would you like this job? Why?</p>
+      <p>🗣️ What words do you remember from last class?</p>
+    </div>
+    <div class="streamer-card" style="margin-top:6px">
+      <span class="av">🎯</span>
+      <div><div class="name">Objetivo de hoy</div><div class="sub">Al final de la clase: repasarás 16 palabras, aprenderás 6 palabras nuevas y usarás there is / there are para describir una imagen.</div></div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-vocab-cards">
+    <h2 class="display">🗂️ Vocabulario: Tarjetas</h2>
+    <div class="steps-box">
+      <div class="step"><span class="n">1</span> Elige un grupo (1 a 9). Cada tarjeta dice si la palabra es ✅ repaso o 🆕 nueva.</div>
+      <div class="step"><span class="n">2</span> Pulsa la tarjeta para ver la traducción.</div>
+      <div class="step"><span class="n">3</span> Usa ‹ › para pasar de palabra dentro del grupo.</div>
+    </div>
+    <p class="group-caption" id="fc-group-caption">👉 Grupo 1 de 9 — pulsa un número para ver las otras palabras</p>
+    <div class="group-select" id="fc-groups"></div>
+    <div class="flashzone">
+      <div class="counter" id="fc-counter">Grupo 1 · 1 / 4</div>
+      <div class="card" id="fc-card"></div>
+      <div class="row-controls">
+        <button class="ghost" id="fc-prev">‹ Anterior</button>
+        <button class="ghost" id="fc-flip">Girar tarjeta</button>
+        <button class="ghost" id="fc-next">Siguiente ›</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-vocab-match">
+    <h2 class="display">🧩 Vocabulario: Relacionar</h2>
+    <div class="steps-box">
+      <div class="step"><span class="n">1</span> Elige un grupo.</div>
+      <div class="step"><span class="n">2</span> Pulsa una palabra en inglés y después su traducción.</div>
+      <div class="step"><span class="n">3</span> Si aciertas, se quedan verdes.</div>
+    </div>
+    <p class="group-caption" id="match-group-caption">👉 Grupo 1 de 9 — pulsa un número para ver las otras palabras</p>
+    <div class="group-select" id="match-groups"></div>
+    <div class="match-board"><div class="match-col" id="match-en"></div><div class="match-col" id="match-es"></div></div>
+    <div class="match-status" id="match-status">0 / 4 emparejadas</div>
+    <div class="row-controls" style="margin-top:16px; justify-content:flex-start"><button class="ghost" id="match-reset">🔄 Reiniciar grupo</button></div>
+  </section>
+
+  <section class="panel" id="panel-vocab-listen">
+    <h2 class="display">🎤 Vocabulario: Escuchar</h2>
+    <div class="steps-box">
+      <div class="step"><span class="n">1</span> Elige un grupo.</div>
+      <div class="step"><span class="n">2</span> Pulsa 🔊 y repite la palabra en voz alta 3 veces.</div>
+    </div>
+    <p class="group-caption" id="speak-group-caption">👉 Grupo 1 de 9 — pulsa un número para ver las otras palabras</p>
+    <div class="group-select" id="speak-groups"></div>
+    <div class="speak-list" id="speak-list"></div>
+  </section>
+
+  <section class="panel" id="panel-vocab-quiz">
+    <h2 class="display">❓ Vocabulario: Quiz</h2>
+    <div class="steps-box">
+      <div class="step"><span class="n">1</span> Elige un grupo.</div>
+      <div class="step"><span class="n">2</span> Responde a las preguntas de ese grupo.</div>
+    </div>
+    <p class="group-caption" id="quiz-group-caption">👉 Grupo 1 de 9 — pulsa un número para ver las otras palabras</p>
+    <div class="group-select" id="quiz-groups"></div>
+    <div id="quiz-body"></div>
+  </section>
+
+  <section class="panel" id="panel-phrases">
+    <h2 class="display">💬 Frases útiles: hablar de objetivos</h2>
+    <div class="steps-box">
+      <div class="step"><span class="n">1</span> Lee cada frase y su traducción.</div>
+      <div class="step"><span class="n">2</span> Pulsa 🔊 y repite en voz alta.</div>
+      <div class="step"><span class="n">3</span> Completa tus dos frases personales al final.</div>
+    </div>
+    <div class="recap-grid" id="phrases-grid"></div>
+    <div class="phrase-box">
+      <h3 class="display">✍️ Tu turno — completa con tus propias palabras</h3>
+      <div class="fill-box"><span class="display" style="font-size:15px; font-weight:700">My goal is to</span><input type="text" id="phrase-goal" placeholder="become a computer engineer..."></div>
+      <div class="fill-box"><span class="display" style="font-size:15px; font-weight:700">I'd like to</span><input type="text" id="phrase-like" placeholder="work with software..."></div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-grammar">
+    <h2 class="display">📐 Gramática: There is / There are</h2>
+    <div class="steps-box">
+      <div class="step"><span class="n">1</span> Regla importante: <b>software</b> y <b>hardware</b> NUNCA tienen plural en inglés. Aunque veas varios iconos, la frase siempre es "There is".</div>
+      <div class="step"><span class="n">2</span> Mira la leyenda: qué es cada icono.</div>
+      <div class="step"><span class="n">3</span> Cuenta cuántos hay de cada objeto en la imagen — y piensa si ese objeto tiene plural o no.</div>
+      <div class="step"><span class="n">4</span> Completa cada frase con There is o There are.</div>
+      <div class="step"><span class="n">5</span> Pulsa Corregir.</div>
+    </div>
+    <p class="display" style="font-size:15px; font-weight:700; margin-bottom:10px">🔑 Leyenda:</p>
+    <div class="legend" id="legend"></div>
+    <div class="picture-scene" id="scene"></div>
+    <div id="tia-list"></div>
+    <div class="reading-check"><button class="primary" id="tia-check-btn">Corregir</button><span class="counter" id="tia-score"></span></div>
+  </section>
+
+  <section class="panel" id="panel-challenge-hwsw">
+    <h2 class="display">🕹️ Reto 1: Hardware or Software</h2>
+    <div class="steps-box">
+      <div class="step"><span class="n">1</span> Para cada objeto, decide si es HARDWARE o SOFTWARE.</div>
+      <div class="step"><span class="n">2</span> Pulsa tu respuesta.</div>
+      <div class="step"><span class="n">3</span> Pulsa Corregir al final.</div>
+    </div>
+    <div id="hwsw-list"></div>
+    <div class="reading-check"><button class="primary" id="hwsw-check-btn">Corregir</button><span class="counter" id="hwsw-score"></span></div>
+  </section>
+
+  <section class="panel" id="panel-challenge-job">
+    <h2 class="display">🕵️ Reto 2: Guess the Job</h2>
+    <div class="steps-box">
+      <div class="step"><span class="n">1</span> Lee la situación.</div>
+      <div class="step"><span class="n">2</span> Decid en voz alta qué hace ese profesional.</div>
+      <div class="step"><span class="n">3</span> Pulsa "Ver respuesta" para comprobar.</div>
+    </div>
+    <div id="job-list"></div>
+    <div class="phrase-box"><h3 class="display">📚 Vocabulary</h3><span class="phrase-chip">diagnose (diagnosticar)</span><span class="phrase-chip">investigate (investigar)</span><span class="phrase-chip">evaluate (evaluar)</span></div>
+  </section>
+
+  <section class="panel" id="panel-challenge-yesno">
+    <h2 class="display">✅ Reto 3: Computer Engineer or NOT</h2>
+    <div class="steps-box">
+      <div class="step"><span class="n">1</span> Para cada tarea, decide YES (lo hace un computer engineer) o NO.</div>
+      <div class="step"><span class="n">2</span> Pulsa Corregir al final.</div>
+    </div>
+    <div id="yn-list"></div>
+    <div class="reading-check"><button class="primary" id="yn-check-btn">Corregir</button><span class="counter" id="yn-score"></span></div>
+  </section>
+
+  <section class="panel" id="panel-roleplay">
+    <h2 class="display">🎭 Roleplay final: ¡antes del directo!</h2>
+    <div class="steps-box">
+      <div class="step"><span class="n">1</span> Formad parejas. Alumno A = GamerLuna (streamer). Alumno B = ingeniero/a informático/a.</div>
+      <div class="step"><span class="n">2</span> Leed el modelo en voz alta, cada uno su papel. Usad los botones 🔊 si tenéis dudas de pronunciación.</div>
+      <div class="step"><span class="n">3</span> Elegid UNA tarjeta de problema y repetid la conversación cambiando el problema.</div>
+      <div class="step"><span class="n">4</span> Cambiad de papel (A↔B) y repetid con otra tarjeta.</div>
+    </div>
+    <div class="streamer-card">
+      <span class="av">🎥</span>
+      <div><div class="name">GamerLuna</div><div class="sub">500K subscribers · streams every day at 8pm · loves Minecraft and Fortnite</div></div>
+    </div>
+    <div class="role-tags">
+      <span class="role-tag a">🎥 A · GamerLuna</span>
+      <span class="role-tag b">🧑‍💻 B · Ingeniero/a informático/a</span>
+    </div>
+    <div id="roleplay"></div>
+    <div class="phrase-box">
+      <h3 class="display">💬 Frases útiles</h3>
+      <span class="phrase-chip">Hi! I'm GamerLuna.</span>
+      <span class="phrase-chip">I have a problem with my...</span>
+      <span class="phrase-chip">What's the problem?</span>
+      <span class="phrase-chip">Can you describe the problem?</span>
+      <span class="phrase-chip">I think the problem is...</span>
+      <span class="phrase-chip">Let's test / troubleshoot it.</span>
+      <span class="phrase-chip">It's fixed now!</span>
+      <span class="phrase-chip">Thank you! You're a great computer engineer!</span>
+    </div>
+    <p class="display" style="font-size:15px; font-weight:700; margin-top:26px">🃏 Elige UNA tarjeta y repetid la conversación:</p>
+    <div class="problem-cards">
+      <div class="problem-card"><div class="tag">PROBLEM CARD 1</div><div class="txt">🎙️ Your microphone doesn't work.</div></div>
+      <div class="problem-card"><div class="tag">PROBLEM CARD 2</div><div class="txt">🌐 Your internet is very slow. The stream lags.</div></div>
+      <div class="problem-card"><div class="tag">PROBLEM CARD 3</div><div class="txt">📷 Your camera shows a black screen.</div></div>
+      <div class="problem-card"><div class="tag">PROBLEM CARD 4</div><div class="txt">🐛 There's a bug — the screen freezes every 2 minutes.</div></div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-summary">
+    <h2 class="display">🏁 Resumen final</h2>
+    <p class="display" style="font-size:17px; font-weight:700; margin-bottom:6px">A computer engineer can do many things:</p>
+    <div class="recap-grid">
+      <p>✅ Develop innovative software</p>
+      <p>✅ Diagnose technical problems</p>
+      <p>✅ Evaluate hardware options</p>
+      <p>✅ Design creative software</p>
+      <p>✅ Investigate hardware issues</p>
+      <p>✅ Work with hardware and software together</p>
+    </div>
+    <p class="display" style="font-size:17px; font-weight:700; margin-bottom:12px">🏆 Your survival score — count your points from the 3 challenges:</p>
+    <div class="score-tiers">
+      <div class="score-tier"><div class="range">0–2 POINTS</div><div class="label">Getting started</div></div>
+      <div class="score-tier"><div class="range">3–5 POINTS</div><div class="label">You've got potential</div></div>
+      <div class="score-tier top"><div class="range">6–8 POINTS</div><div class="label">Future computer engineer! 🚀</div></div>
+    </div>
+  </section>
+
+  <div class="nav-bottom">
+    <button class="prev-btn" id="nav-prev">‹ Anterior</button>
+    <button class="next-btn" id="nav-next">Siguiente ›</button>
+  </div>
+
+  <footer>🖥️ Unit 1 · The Computer Engineer — Inglés técnico, SMR</footer>
+</div>
+
+<script>
+(function () {
+  var GROUPS = [
+    [
+      { en: "Computer engineer", es: "Ingeniero/a informático/a", def: "A person who designs, builds and studies computer systems (hardware and software).", icon: "🖥️" },
+      { en: "Computer science", es: "Informática", def: "The study of computers and how to write programs.", icon: "💻" },
+      { en: "Mathematical analysis", es: "Análisis matemático", def: "Using maths to study and solve problems.", icon: "🧮" },
+      { en: "Growing field", es: "Campo en crecimiento", def: "An area of work that is becoming bigger and more important.", icon: "🌱" }
+    ],
+    [
+      { en: "Test", es: "Probar / testear", def: "To check if something works correctly.", icon: "🧪" },
+      { en: "Develop", es: "Desarrollar", def: "To create or improve something.", icon: "🛠️" },
+      { en: "Design", es: "Diseñar", def: "To plan how something will look or work.", icon: "✏️" },
+      { en: "Investigate", es: "Investigar", def: "To look closely to find the cause of a problem.", icon: "🔍" }
+    ],
+    [
+      { en: "Hardware", es: "Hardware", def: "The physical parts of a computer.", icon: "🔧" },
+      { en: "Software", es: "Software", def: "Programs that run on a computer.", icon: "💿" },
+      { en: "Evaluate", es: "Evaluar", def: "To judge how good or effective something is.", icon: "⭐" },
+      { en: "Functionality", es: "Funcionalidad", def: "What something can do; its features.", icon: "⚙️" }
+    ],
+    [
+      { en: "Usability", es: "Usabilidad", def: "How easy something is to use.", icon: "👆" },
+      { en: "Cause", es: "Causa", def: "The reason something happens.", icon: "❓" },
+      { en: "Solution", es: "Solución", def: "An answer to a problem.", icon: "💡" },
+      { en: "Gain", es: "Obtener / ganar", def: "To get or obtain something, like experience or skills.", icon: "📈" }
+    ],
+    [
+      { en: "Implement", es: "Implementar", def: "To put a plan or idea into action.", icon: "🚀" },
+      { en: "Fundamental", es: "Fundamental", def: "Very important; a basic part of something.", icon: "🏛️" },
+      { en: "Appropriate", es: "Apropiado / adecuado", def: "Suitable or correct for a situation.", icon: "✅" },
+      { en: "Invaluable", es: "Muy valioso / inestimable", def: "Extremely useful; very valuable.", icon: "💎" }
+    ],
+    [
+      { en: "Potential", es: "Potencial", def: "The possibility of becoming successful in the future.", icon: "🌟" },
+      { en: "Skill", es: "Habilidad", def: "The ability to do something well.", icon: "🎯" },
+      { en: "Career opportunities", es: "Oportunidades profesionales", def: "Chances to get a good job in the future.", icon: "💼" },
+      { en: "Understanding", es: "Comprensión", def: "Knowledge of how something works.", icon: "🧠" }
+    ],
+    [
+      { en: "Knowledge", es: "Conocimiento", def: "Information and understanding about a subject.", icon: "📚" },
+      { en: "Advisor", es: "Asesor / consejero", def: "A person who gives helpful advice.", icon: "🧑‍🏫" },
+      { en: "Recommend", es: "Recomendar", def: "To suggest that something is good.", icon: "👍" },
+      { en: "Achieve", es: "Lograr / conseguir", def: "To succeed in doing something.", icon: "🏆" }
+    ],
+    [
+      { en: "Bug", es: "Error / fallo", def: "A small mistake in a program.", icon: "🐛" },
+      { en: "Server", es: "Servidor", def: "A computer that gives data to other computers.", icon: "🗄️" },
+      { en: "Update", es: "Actualización", def: "A new version that fixes something.", icon: "🔄" }
+    ],
+    [
+      { en: "Troubleshoot", es: "Solucionar problemas", def: "To find and fix a problem.", icon: "🩹" },
+      { en: "Algorithm", es: "Algoritmo", def: "Steps to solve a problem.", icon: "🧩" },
+      { en: "Upgrade", es: "Mejorar / actualizar", def: "To install a better version.", icon: "🚀" }
+    ]
+  ];
+
+  var KNOWN_WORDS = [
+    "Computer engineer", "Computer science", "Mathematical analysis", "Develop", "Software",
+    "Design", "Test", "Investigate", "Hardware", "Evaluate",
+    "Bug", "Server", "Update", "Troubleshoot", "Algorithm", "Upgrade"
+  ];
+  function isKnown(w) { return KNOWN_WORDS.indexOf(w.en) !== -1; }
+
+  var ROLEPLAY = [
+    { role: "a", text: "Hi! I'm <b>GamerLuna</b>. I have a big problem — I go live in 10 minutes!" },
+    { role: "b", text: "Hi GamerLuna! I'm here to help. What's the problem?" },
+    { role: "a", text: "My webcam isn't working." },
+    { role: "b", text: "OK, can you describe the problem exactly?" },
+    { role: "a", text: "The screen is black. There's no image." },
+    { role: "b", text: "I think the problem is the cable. Let's <b>test</b> it." },
+    { role: "a", text: "Wait, there's also no sound in my microphone!" },
+    { role: "b", text: "Let's <b>troubleshoot</b> that too. Is the microphone connected?" },
+    { role: "a", text: "Yes, but I hear a bug in the <b>software</b> — it makes strange noises." },
+    { role: "b", text: "Don't worry. I'll <b>investigate</b> the software and fix the bug." },
+    { role: "a", text: "Can you fix it before I go live?" },
+    { role: "b", text: "Yes! I can troubleshoot it in two minutes... It's fixed! ✅" },
+    { role: "a", text: "Thank you! You're an amazing <b>computer engineer</b>!" },
+    { role: "b", text: "You're welcome! Have a great stream! 🎉" }
+  ];
+
+  var SCENE = [
+    { emoji: "🧑\u200d💻", count: 1, uncountable: false, label: "computer engineer", singular: "a computer engineer", plural: "computer engineers" },
+    { emoji: "💻", count: 3, uncountable: false, label: "laptop", singular: "a laptop", plural: "laptops" },
+    { emoji: "🐛", count: 1, uncountable: false, label: "bug", singular: "a bug", plural: "bugs" },
+    { emoji: "🗄️", count: 2, uncountable: false, label: "server", singular: "a server", plural: "servers" },
+    { emoji: "🔌", count: 1, uncountable: false, label: "cable", singular: "a cable", plural: "cables" },
+    { emoji: "⌨️", count: 4, uncountable: false, label: "keyboard", singular: "a keyboard", plural: "keyboards" },
+    { emoji: "🪛", count: 1, uncountable: false, label: "screwdriver", singular: "a screwdriver", plural: "screwdrivers" },
+    { emoji: "🔄", count: 2, uncountable: false, label: "update icon", singular: "an update icon", plural: "update icons" },
+    { emoji: "💿", count: 3, uncountable: true, label: "software (no plural!)", phrase: "some software" },
+    { emoji: "🔧", count: 2, uncountable: true, label: "hardware (no plural!)", phrase: "some hardware" }
+  ];
+  var NUMBER_WORDS = ["one", "two", "three", "four", "five", "six"];
+
+  var HWSW = [
+    { item: "⌨️ Keyboard", answer: "HARDWARE" },
+    { item: "🖥️ CPU chip", answer: "HARDWARE" },
+    { item: "🖵 Monitor", answer: "HARDWARE" },
+    { item: "🖱️ Mouse", answer: "HARDWARE" },
+    { item: "💻 Code editor", answer: "SOFTWARE" },
+    { item: "🌐 Web browser", answer: "SOFTWARE" }
+  ];
+
+  var JOBS = [
+    { tag: "SITUATION 1", txt: "A computer isn't working. You investigate the problem and find the cause.", answer: "diagnose problems" },
+    { tag: "SITUATION 2", txt: "A program has a bug. You find out exactly what is wrong.", answer: "investigate a problem" },
+    { tag: "SITUATION 3", txt: "You check if a new solution actually works.", answer: "evaluate a solution" }
+  ];
+
+  var YESNO = [
+    { txt: "1. Develop software", answer: "YES" },
+    { txt: "2. Cook a meal", answer: "NO" },
+    { txt: "3. Diagnose a hardware problem", answer: "YES" },
+    { txt: "4. Design a website layout for art class", answer: "NO" },
+    { txt: "5. Test a new app", answer: "YES" },
+    { txt: "6. Walk a dog", answer: "NO" }
+  ];
+
+  var PHRASES = [
+    { en: "My goal is to...", es: "Mi objetivo es...", def: "Used to talk about what you want to achieve.", ex: "My goal is to become a software developer." },
+    { en: "I see you already took...", es: "Veo que ya has hecho...", def: "Used by an advisor to mention courses a student has done.", ex: "I see you already took some computer science courses." },
+    { en: "I want to do...", es: "Quiero hacer...", def: "Used to say what you want to study or work on.", ex: "I want to do something related to software." },
+    { en: "I'd like to... / I'd like to work...", es: "Me gustaría... (más educado)", def: "A polite way to say what you want.", ex: "I'd like to work in cybersecurity." }
+  ];
+
+  var STEPS = [
+    { id: "warmup", label: "Antes de empezar" },
+    { id: "vocab-cards", label: "Vocabulario: Tarjetas" },
+    { id: "vocab-match", label: "Vocabulario: Relacionar" },
+    { id: "vocab-listen", label: "Vocabulario: Escuchar" },
+    { id: "vocab-quiz", label: "Vocabulario: Quiz" },
+    { id: "phrases", label: "Frases útiles" },
+    { id: "grammar", label: "Gramática: There is / There are" },
+    { id: "challenge-hwsw", label: "Reto 1: Hardware or Software" },
+    { id: "challenge-job", label: "Reto 2: Guess the Job" },
+    { id: "challenge-yesno", label: "Reto 3: Engineer or NOT" },
+    { id: "roleplay", label: "Roleplay final" },
+    { id: "summary", label: "Resumen final" }
+  ];
+
+  var currentStep = 0;
+  var stepperEl = document.getElementById("stepper");
+  var captionEl = document.getElementById("progress-caption");
+
+  STEPS.forEach(function (s, i) {
+    var b = document.createElement("button");
+    b.className = "step-pill";
+    b.textContent = i + 1;
+    b.addEventListener("click", function () { goToStep(i); });
+    stepperEl.appendChild(b);
+  });
+
+  function goToStep(idx) {
+    currentStep = Math.max(0, Math.min(STEPS.length - 1, idx));
+    STEPS.forEach(function (s, i) {
+      document.getElementById("panel-" + s.id).classList.toggle("active", i === currentStep);
+    });
+    Array.prototype.forEach.call(stepperEl.children, function (b, i) {
+      b.classList.toggle("active", i === currentStep);
+      b.classList.toggle("done", i < currentStep);
+    });
+    captionEl.textContent = "PASO " + (currentStep + 1) + " DE " + STEPS.length + " · " + STEPS[currentStep].label;
+    document.getElementById("nav-prev").disabled = currentStep === 0;
+    document.getElementById("nav-next").textContent = currentStep === STEPS.length - 1 ? "¡Terminado! 🎉" : "Siguiente ›";
+    document.getElementById("nav-next").disabled = currentStep === STEPS.length - 1;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  document.getElementById("nav-prev").addEventListener("click", function () { goToStep(currentStep - 1); });
+  document.getElementById("nav-next").addEventListener("click", function () { goToStep(currentStep + 1); });
+
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+
+  function renderGroupSelector(container, activeIdx, onSelect) {
+    container.innerHTML = "";
+    GROUPS.forEach(function (g, idx) {
+      var b = document.createElement("button");
+      b.className = "group-pill" + (idx === activeIdx ? " active" : "");
+      b.textContent = idx + 1;
+      b.addEventListener("click", function () { onSelect(idx); });
+      container.appendChild(b);
+    });
+  }
+
+  function speak(text) {
+    try {
+      if (!window.speechSynthesis) return;
+      var clean = text.replace(/<[^>]*>/g, "");
+      var u = new SpeechSynthesisUtterance(clean);
+      u.lang = "en-US"; u.rate = 0.85;
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(u);
+    } catch (e) { /* speech not available */ }
+  }
+
+  /* Flashcards */
+  var fcGroup = 0, fcPos = 0, fcFlipped = false;
+  var fcCard = document.getElementById("fc-card");
+  var fcCounter = document.getElementById("fc-counter");
+  var fcGroupsEl = document.getElementById("fc-groups");
+  function renderFcGroups() {
+    renderGroupSelector(fcGroupsEl, fcGroup, function (idx) { fcGroup = idx; fcPos = 0; fcFlipped = false; renderCard(); renderFcGroups(); });
+    document.getElementById("fc-group-caption").textContent = "👉 Grupo " + (fcGroup + 1) + " de " + GROUPS.length + " (" + GROUPS[fcGroup].length + " palabras) — pulsa un número para ver las otras palabras";
+  }
+  function renderCard() {
+    var w = GROUPS[fcGroup][fcPos];
+    fcCounter.textContent = "Grupo " + (fcGroup + 1) + " · " + (fcPos + 1) + " / " + GROUPS[fcGroup].length;
+    var badge = isKnown(w) ? '<div class="badge known">✅ Ya la viste</div>' : '<div class="badge new">🆕 Nueva</div>';
+    fcCard.innerHTML = !fcFlipped
+      ? badge + '<div class="icon">' + w.icon + '</div><div class="en">' + w.en + '</div><div class="flip-hint">👆 pulsa para traducir</div>'
+      : badge + '<div class="icon">' + w.icon + '</div><div class="es">' + w.es + '</div><div class="def">' + w.def + '</div>';
+  }
+  fcCard.addEventListener("click", function () { fcFlipped = !fcFlipped; renderCard(); });
+  document.getElementById("fc-flip").addEventListener("click", function () { fcFlipped = !fcFlipped; renderCard(); });
+  document.getElementById("fc-next").addEventListener("click", function () { fcPos = (fcPos + 1) % GROUPS[fcGroup].length; fcFlipped = false; renderCard(); });
+  document.getElementById("fc-prev").addEventListener("click", function () { fcPos = (fcPos - 1 + GROUPS[fcGroup].length) % GROUPS[fcGroup].length; fcFlipped = false; renderCard(); });
+  renderFcGroups(); renderCard();
+
+  /* Matching */
+  var matchGroup = 0;
+  var matchGroupsEl = document.getElementById("match-groups");
+  var matchEnEl = document.getElementById("match-en");
+  var matchEsEl = document.getElementById("match-es");
+  var matchStatus = document.getElementById("match-status");
+  var matched = 0, selectedEn = null, selectedEs = null;
+  function renderMatchGroups() {
+    renderGroupSelector(matchGroupsEl, matchGroup, function (idx) { matchGroup = idx; buildMatching(); renderMatchGroups(); });
+    document.getElementById("match-group-caption").textContent = "👉 Grupo " + (matchGroup + 1) + " de " + GROUPS.length + " (" + GROUPS[matchGroup].length + " palabras) — pulsa un número para ver las otras palabras";
+  }
+  function buildMatching() {
+    var words = GROUPS[matchGroup];
+    matchEnEl.innerHTML = ""; matchEsEl.innerHTML = "";
+    matched = 0; selectedEn = null; selectedEs = null;
+    matchStatus.textContent = "0 / " + words.length + " emparejadas";
+    shuffle(words).forEach(function (w) {
+      var el = document.createElement("div");
+      el.className = "match-item"; el.textContent = w.icon + " " + w.en; el.dataset.word = w.en;
+      el.addEventListener("click", function () {
+        if (el.classList.contains("correct")) return;
+        if (selectedEn) selectedEn.classList.remove("selected");
+        selectedEn = el; el.classList.add("selected"); tryMatch(words);
+      });
+      matchEnEl.appendChild(el);
+    });
+    shuffle(words).forEach(function (w) {
+      var el = document.createElement("div");
+      el.className = "match-item"; el.textContent = w.es; el.dataset.word = w.en;
+      el.addEventListener("click", function () {
+        if (el.classList.contains("correct")) return;
+        if (selectedEs) selectedEs.classList.remove("selected");
+        selectedEs = el; el.classList.add("selected"); tryMatch(words);
+      });
+      matchEsEl.appendChild(el);
+    });
+  }
+  function tryMatch(words) {
+    if (!selectedEn || !selectedEs) return;
+    if (selectedEn.dataset.word === selectedEs.dataset.word) {
+      selectedEn.classList.remove("selected"); selectedEs.classList.remove("selected");
+      selectedEn.classList.add("correct"); selectedEs.classList.add("correct");
+      matched++;
+      matchStatus.textContent = matched + " / " + words.length + " emparejadas";
+      selectedEn = null; selectedEs = null;
+      if (matched === words.length) matchStatus.textContent = "🎉 ¡Grupo completado! " + words.length + " / " + words.length;
+    } else {
+      var en = selectedEn, es = selectedEs;
+      en.classList.add("wrong"); es.classList.add("wrong");
+      setTimeout(function () { en.classList.remove("wrong", "selected"); es.classList.remove("wrong", "selected"); }, 350);
+      selectedEn = null; selectedEs = null;
+    }
+  }
+  document.getElementById("match-reset").addEventListener("click", buildMatching);
+  renderMatchGroups(); buildMatching();
+
+  /* Speaking (vocab pronunciation) */
+  var speakGroup = 0;
+  var speakGroupsEl = document.getElementById("speak-groups");
+  var speakListEl = document.getElementById("speak-list");
+  function renderSpeakGroups() {
+    renderGroupSelector(speakGroupsEl, speakGroup, function (idx) { speakGroup = idx; renderSpeakList(); renderSpeakGroups(); });
+    document.getElementById("speak-group-caption").textContent = "👉 Grupo " + (speakGroup + 1) + " de " + GROUPS.length + " (" + GROUPS[speakGroup].length + " palabras) — pulsa un número para ver las otras palabras";
+  }
+  function renderSpeakList() {
+    speakListEl.innerHTML = "";
+    GROUPS[speakGroup].forEach(function (w) {
+      var item = document.createElement("div");
+      item.className = "speak-item";
+      item.innerHTML = '<span class="word"><span>' + w.icon + '</span><span>' + w.en + '</span></span><button type="button">🔊</button>';
+      item.querySelector("button").addEventListener("click", function () { speak(w.en); });
+      speakListEl.appendChild(item);
+    });
+  }
+  renderSpeakGroups(); renderSpeakList();
+
+  /* Quiz */
+  var quizGroup = 0, quizIndex = 0, quizScore = 0;
+  var quizGroupsEl = document.getElementById("quiz-groups");
+  var quizBody = document.getElementById("quiz-body");
+  function renderQuizGroups() {
+    renderGroupSelector(quizGroupsEl, quizGroup, function (idx) { quizGroup = idx; startQuiz(); renderQuizGroups(); });
+    document.getElementById("quiz-group-caption").textContent = "👉 Grupo " + (quizGroup + 1) + " de " + GROUPS.length + " (" + GROUPS[quizGroup].length + " palabras) — pulsa un número para ver las otras palabras";
+  }
+  function startQuiz() { quizIndex = 0; quizScore = 0; renderQuizQuestion(); }
+  function renderQuizQuestion() {
+    var words = GROUPS[quizGroup];
+    if (quizIndex >= words.length) { renderQuizResult(words.length); return; }
+    var w = words[quizIndex];
+    var options = shuffle(words);
+    quizBody.innerHTML = "";
+    var progress = document.createElement("div");
+    progress.className = "quiz-progress";
+    progress.textContent = "Grupo " + (quizGroup + 1) + " · Pregunta " + (quizIndex + 1) + " / " + words.length + " · aciertos: " + quizScore;
+    quizBody.appendChild(progress);
+    var question = document.createElement("div");
+    question.className = "quiz-question";
+    question.textContent = w.icon + "  " + w.en + " = ?";
+    quizBody.appendChild(question);
+    var optWrap = document.createElement("div");
+    optWrap.className = "quiz-options";
+    options.forEach(function (opt) {
+      var b = document.createElement("button");
+      b.className = "quiz-option"; b.textContent = opt.es;
+      b.addEventListener("click", function () {
+        Array.prototype.forEach.call(optWrap.children, function (c) { c.disabled = true; });
+        if (opt.es === w.es) { b.classList.add("correct"); quizScore++; }
+        else {
+          b.classList.add("wrong");
+          Array.prototype.forEach.call(optWrap.children, function (c) { if (c.textContent === w.es) c.classList.add("correct"); });
+        }
+        setTimeout(function () { quizIndex++; renderQuizQuestion(); }, 700);
+      });
+      optWrap.appendChild(b);
+    });
+    quizBody.appendChild(optWrap);
+  }
+  function renderQuizResult(total) {
+    quizBody.innerHTML = '<div class="quiz-result"><div class="score">' + quizScore + ' / ' + total + '</div><p style="color:var(--muted); font-size:15px">🏆 Aciertos en el grupo ' + (quizGroup + 1) + '.</p><button class="primary" id="quiz-retry">Repetir este grupo</button></div>';
+    document.getElementById("quiz-retry").addEventListener("click", startQuiz);
+  }
+  renderQuizGroups(); startQuiz();
+
+  /* Useful phrases */
+  var phrasesGrid = document.getElementById("phrases-grid");
+  PHRASES.forEach(function (p) {
+    var card = document.createElement("div");
+    card.style.cssText = "background:var(--panel-alt); border:2px solid var(--border); border-radius:14px; padding:16px 18px; display:flex; flex-direction:column; gap:6px;";
+    card.innerHTML =
+      '<span class="display" style="font-size:17px; font-weight:700">"' + p.en + '"</span>' +
+      '<span style="font-size:14px; color:var(--accent); font-weight:700">' + p.es + '</span>' +
+      '<span style="font-size:13px; color:var(--muted)">' + p.def + '</span>' +
+      '<span style="font-size:13px; color:var(--muted); font-style:italic">Ex: ' + p.ex + '</span>' +
+      '<button type="button" class="ghost" style="align-self:flex-start; margin-top:4px">🔊 escuchar</button>';
+    card.querySelector("button").addEventListener("click", function () { speak(p.en); });
+    phrasesGrid.appendChild(card);
+  });
+
+  /* Grammar: There is / There are */
+  var legendEl = document.getElementById("legend");
+  SCENE.forEach(function (item) {
+    var chip = document.createElement("div");
+    chip.className = "legend-item";
+    chip.innerHTML = '<span class="ic">' + item.emoji + '</span><span>' + item.label + '</span>';
+    legendEl.appendChild(chip);
+  });
+  var sceneEl = document.getElementById("scene");
+  var tiles = [];
+  SCENE.forEach(function (item) { for (var i = 0; i < item.count; i++) tiles.push(item.emoji); });
+  shuffle(tiles).forEach(function (emoji) {
+    var tile = document.createElement("div");
+    tile.className = "picture-tile"; tile.textContent = emoji;
+    sceneEl.appendChild(tile);
+  });
+  var tiaList = document.getElementById("tia-list");
+  var tiaAnswers = {};
+  var tiaOrder = shuffle(SCENE);
+  tiaOrder.forEach(function (item, idx) {
+    var phrase, right;
+    if (item.uncountable) {
+      phrase = item.phrase; right = "is";
+    } else {
+      var isPlural = item.count > 1;
+      var numberWord = isPlural ? (NUMBER_WORDS[item.count - 1] || item.count) : null;
+      phrase = isPlural ? (numberWord + " " + item.plural) : item.singular;
+      right = isPlural ? "are" : "is";
+    }
+    var row = document.createElement("div");
+    row.className = "tf-item";
+    row.dataset.right = right;
+    row.innerHTML = '<div class="stmt">____ ' + phrase + ' in the picture.</div><div class="tf-buttons"><button type="button" data-val="is">There is</button><button type="button" data-val="are">There are</button></div>';
+    var buttons = row.querySelectorAll("button");
+    buttons.forEach(function (b) {
+      b.addEventListener("click", function () {
+        buttons.forEach(function (bb) { bb.classList.remove("chosen-correct", "chosen-wrong"); });
+        tiaAnswers[idx] = b.dataset.val; b.classList.add("chosen-correct");
+      });
+    });
+    tiaList.appendChild(row);
+  });
+  document.getElementById("tia-check-btn").addEventListener("click", function () {
+    var correct = 0;
+    tiaList.querySelectorAll(".tf-item").forEach(function (row, idx) {
+      var buttons = row.querySelectorAll("button");
+      var right = row.dataset.right;
+      var chosen = tiaAnswers[idx];
+      buttons.forEach(function (b) {
+        b.classList.remove("chosen-correct", "chosen-wrong");
+        if (b.dataset.val === right) b.classList.add("chosen-correct");
+        else if (b.dataset.val === chosen) b.classList.add("chosen-wrong");
+      });
+      if (chosen === right) correct++;
+    });
+    document.getElementById("tia-score").textContent = "✅ " + correct + " / " + tiaOrder.length + " correctas";
+  });
+
+  /* Challenge 1: Hardware or Software */
+  var hwswList = document.getElementById("hwsw-list");
+  var hwswAnswers = {};
+  HWSW.forEach(function (item, idx) {
+    var row = document.createElement("div");
+    row.className = "tf-item";
+    row.innerHTML = '<div class="stmt">' + item.item + '</div><div class="tf-buttons"><button type="button" data-val="HARDWARE">HARDWARE</button><button type="button" data-val="SOFTWARE">SOFTWARE</button></div>';
+    var buttons = row.querySelectorAll("button");
+    buttons.forEach(function (b) {
+      b.addEventListener("click", function () {
+        buttons.forEach(function (bb) { bb.classList.remove("chosen-correct", "chosen-wrong"); });
+        hwswAnswers[idx] = b.dataset.val; b.classList.add("chosen-correct");
+      });
+    });
+    hwswList.appendChild(row);
+  });
+  document.getElementById("hwsw-check-btn").addEventListener("click", function () {
+    var correct = 0;
+    hwswList.querySelectorAll(".tf-item").forEach(function (row, idx) {
+      var buttons = row.querySelectorAll("button");
+      var chosen = hwswAnswers[idx];
+      var right = HWSW[idx].answer;
+      buttons.forEach(function (b) {
+        b.classList.remove("chosen-correct", "chosen-wrong");
+        if (b.dataset.val === right) b.classList.add("chosen-correct");
+        else if (b.dataset.val === chosen) b.classList.add("chosen-wrong");
+      });
+      if (chosen === right) correct++;
+    });
+    document.getElementById("hwsw-score").textContent = "✅ " + correct + " / " + HWSW.length + " correctas";
+  });
+
+  /* Challenge 2: Guess the Job */
+  var jobList = document.getElementById("job-list");
+  JOBS.forEach(function (j) {
+    var card = document.createElement("div");
+    card.className = "situation-card";
+    card.innerHTML = '<div class="tag">' + j.tag + '</div><div class="txt">' + j.txt + '</div><button type="button" class="reveal-btn">🔍 Ver respuesta</button><div class="answer">' + j.answer + '</div>';
+    card.querySelector(".reveal-btn").addEventListener("click", function () { card.classList.add("revealed"); });
+    jobList.appendChild(card);
+  });
+
+  /* Challenge 3: Computer Engineer or NOT */
+  var ynList = document.getElementById("yn-list");
+  var ynAnswers = {};
+  YESNO.forEach(function (t, idx) {
+    var row = document.createElement("div");
+    row.className = "yn-item";
+    row.innerHTML = '<div class="txt">' + t.txt + '</div><div class="yn-buttons"><button type="button" data-val="YES">YES</button><button type="button" data-val="NO">NO</button></div>';
+    var buttons = row.querySelectorAll("button");
+    buttons.forEach(function (b) {
+      b.addEventListener("click", function () {
+        buttons.forEach(function (bb) { bb.classList.remove("chosen-correct", "chosen-wrong"); });
+        ynAnswers[idx] = b.dataset.val; b.classList.add("chosen-correct");
+      });
+    });
+    ynList.appendChild(row);
+  });
+  document.getElementById("yn-check-btn").addEventListener("click", function () {
+    var correct = 0;
+    ynList.querySelectorAll(".yn-item").forEach(function (row, idx) {
+      var buttons = row.querySelectorAll("button");
+      var chosen = ynAnswers[idx];
+      var right = YESNO[idx].answer;
+      buttons.forEach(function (b) {
+        b.classList.remove("chosen-correct", "chosen-wrong");
+        if (b.dataset.val === right) b.classList.add("chosen-correct");
+        else if (b.dataset.val === chosen) b.classList.add("chosen-wrong");
+      });
+      if (chosen === right) correct++;
+    });
+    document.getElementById("yn-score").textContent = "✅ " + correct + " / " + YESNO.length + " correctas";
+  });
+
+  /* Roleplay */
+  var roleplayEl = document.getElementById("roleplay");
+  ROLEPLAY.forEach(function (line) {
+    var row = document.createElement("div");
+    row.className = "bubble-row " + line.role;
+    var avatar = line.role === "a" ? "🎥" : "🧑‍💻";
+    row.innerHTML = '<span class="avatar">' + avatar + '</span><div class="bubble">' + line.text + '<br><button type="button" class="speak-mini">🔊 escuchar</button></div>';
+    row.querySelector(".speak-mini").addEventListener("click", function () { speak(line.text); });
+    roleplayEl.appendChild(row);
+  });
+
+  goToStep(0);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Future Group Chat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* Layout: a messaging app on the class screen — chat bubbles carry each question; a pinned "clue card" panel keeps the four futures visible */
+:root{
+  --bg:#EAF4EE; --panel:#FFFFFF; --ink:#16241C; --muted:#4F6358;
+  --green:#2E7D5B; --green-soft:#D4EDDF; --bubble:#FFFFFF; --mine:#DCF5C9;
+  --will:#E8613C; --going:#2F6FD6; --cont:#8A4FD1; --simple:#C48A00;
+  --ok:#1E9E63; --no:#D64545; --line:rgba(22,36,28,.14);
+  --display:'Lilita One','Arial Rounded MT Bold','Arial Black',sans-serif;
+  --body:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:light;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{background:var(--bg);color:var(--ink)}
+body{margin:0;font-family:var(--body);font-size:19px;line-height:1.45;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 40px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--going);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-block:20px 6px}
+.app{display:flex;align-items:center;gap:14px}
+.avatar{width:56px;height:56px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-family:var(--display);font-size:1.5rem}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(1.8rem,5vw,2.8rem);line-height:1;margin:0;color:var(--green)}
+.online{font-weight:700;color:var(--muted);font-size:.95rem}
+.topbtns{display:flex;gap:8px;flex-wrap:wrap}
+.chipbtn{border:2px solid var(--line);background:var(--panel);border-radius:99px;padding:8px 14px;font-weight:800;font-size:.9rem}
+.chipbtn.on{background:var(--green);border-color:var(--green);color:#fff}
+
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.tab{border:0;background:var(--panel);border-radius:14px;padding:10px 16px;font-weight:900;color:var(--muted);box-shadow:0 1px 0 var(--line)}
+.tab[aria-selected="true"]{background:var(--green);color:#fff}
+.tab small{display:block;font-weight:700;font-size:.78rem;opacity:.85}
+
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;align-items:start}
+@media (max-width:960px){.grid{grid-template-columns:1fr}}
+
+/* clue card */
+.clues{background:var(--panel);border-radius:20px;padding:16px;display:grid;gap:10px}
+.clues h2{font-family:var(--display);font-weight:400;font-size:1.25rem;margin:0;color:var(--green)}
+.clue{border-radius:14px;padding:10px 12px;border-left:8px solid}
+.clue b{display:block;font-family:var(--display);font-weight:400;font-size:1.1rem}
+.clue p{margin:2px 0 0;font-size:.92rem}
+.clue .es{color:var(--muted);font-size:.86rem}
+.c-will{border-color:var(--will);background:#FDECE6}.c-will b{color:var(--will)}
+.c-going{border-color:var(--going);background:#E6EEFB}.c-going b{color:var(--going)}
+.c-cont{border-color:var(--cont);background:#F1E8FB}.c-cont b{color:var(--cont)}
+.c-simple{border-color:var(--simple);background:#FBF2D9}.c-simple b{color:#8A6200}
+
+/* chat stage */
+.chat{background:var(--panel);border-radius:22px;padding:clamp(14px,2.5vw,26px);min-width:0}
+.how{margin:0 0 14px;font-weight:700;color:var(--muted)}
+.how .es{display:block;font-weight:600}
+.progress{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.dot{width:16px;height:16px;border-radius:50%;background:var(--green-soft)}
+.dot.now{background:var(--green)}
+.dot.ok{background:var(--ok)}.dot.no{background:var(--no)}
+.thread{display:flex;flex-direction:column;gap:10px;background:#F3F8F4;border-radius:18px;padding:16px;min-height:170px}
+.msg{max-width:85%;border-radius:18px;padding:12px 16px;box-shadow:0 1px 0 var(--line);font-size:clamp(1.15rem,2.6vw,1.6rem);font-weight:700;line-height:1.35}
+.msg .who{display:block;font-size:.8rem;font-weight:900;color:var(--green);letter-spacing:.04em}
+.msg.them{background:var(--bubble);align-self:flex-start}
+.msg.me{background:var(--mine);align-self:flex-end}
+.gap{display:inline-block;min-width:5.5em;border-bottom:4px dashed var(--muted);text-align:center;color:var(--going)}
+.gap.filled{border-bottom-style:solid}
+.trans{font-size:.95rem;font-weight:600;color:var(--muted);margin-top:4px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;margin-top:16px}
+.opt{border:3px solid var(--line);background:var(--panel);border-radius:16px;padding:14px;font-weight:900;font-size:clamp(1.05rem,2.3vw,1.35rem);text-align:left;display:flex;gap:10px;align-items:center}
+.opt .l{width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:var(--green-soft);display:grid;place-items:center;font-family:var(--display);font-weight:400}
+.opt:hover:not(:disabled){border-color:var(--green)}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--ok);border-color:var(--ok);color:#fff}.opt.right .l{background:#fff;color:var(--ok)}
+.opt.wrong{background:var(--no);border-color:var(--no);color:#fff}.opt.wrong .l{background:#fff;color:var(--no)}
+.fb{margin-top:14px;border-radius:16px;padding:14px 16px;font-weight:700;display:none}
+.fb.show{display:block}
+.fb.good{background:#E3F6EC}.fb.bad{background:#FBE7E7}
+.fb .big{font-family:var(--display);font-weight:400;font-size:1.3rem}
+.fb .es{color:var(--muted);font-weight:600}
+.tag{display:inline-block;border-radius:99px;padding:2px 12px;color:#fff;font-weight:900;font-size:.9rem;margin-right:6px}
+.t-will{background:var(--will)}.t-going{background:var(--going)}.t-cont{background:var(--cont)}.t-simple{background:var(--simple)}
+.foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.foot .count{margin-right:auto;font-weight:900;color:var(--muted)}
+.btn{border:0;border-radius:14px;padding:12px 20px;font-weight:900;background:var(--green);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.35;cursor:default}
+.note{margin-top:10px;font-weight:700;color:var(--muted);font-size:.95rem}
+
+/* builder */
+.target{min-height:76px;border:3px dashed var(--line);border-radius:16px;padding:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;background:#F3F8F4}
+.target.ok{border-color:var(--ok);border-style:solid;background:#E3F6EC}
+.target.no{border-color:var(--no);border-style:solid;background:#FBE7E7}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tile{border:0;border-radius:12px;padding:10px 14px;font-weight:900;font-size:clamp(1.05rem,2.3vw,1.35rem);background:var(--green-soft)}
+.tile.used{visibility:hidden}
+.target .tile{background:var(--panel);box-shadow:0 1px 0 var(--line)}
+
+/* finish */
+.end{text-align:center;padding:20px}
+.end .score{font-family:var(--display);font-size:clamp(3rem,10vw,5rem);color:var(--green);line-height:1}
+.hide-es .es,.hide-es .trans{display:none!important}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="app"><div class="avatar">U1</div><div><h1>Future Group Chat</h1><div class="online">Unit 1 · will · going to · present continuous · present simple</div></div></div>
+  <div class="topbtns"><button class="chipbtn on" id="esBtn">Spanish: ON</button><button class="chipbtn on" id="clueBtn">Clue card: ON</button></div>
+</header>
+
+<div class="tabs" role="tablist">
+  <button class="tab" role="tab" aria-selected="true" data-p="spot">1 · Spot the future<small>¿Qué uso es?</small></button>
+  <button class="tab" role="tab" aria-selected="false" data-p="chat">2 · Complete the chat<small>Elige la forma correcta</small></button>
+  <button class="tab" role="tab" aria-selected="false" data-p="build">3 · Build the message<small>Ordena la frase</small></button>
+</div>
+
+<div class="grid" id="grid">
+  <main class="chat">
+    <!-- 1 SPOT -->
+    <section id="spot">
+      <p class="how">Read the message. Why do we use this future? Write the letter in your notebook, then check.
+        <span class="es">Lee el mensaje. ¿Por qué se usa este futuro? Escribe la letra en tu cuaderno y luego comprobamos.</span></p>
+      <div class="progress" id="sDots"></div>
+      <div class="thread" id="sThread"></div>
+      <div class="opts" id="sOpts"></div>
+      <div class="fb" id="sFb"></div>
+      <div class="foot"><span class="count" id="sCount"></span><button class="btn ghost" id="sPrev">Back</button><button class="btn" id="sNext" disabled>Next message</button></div>
+    </section>
+
+    <!-- 2 CHAT -->
+    <section id="chat" hidden>
+      <p class="how">Complete the message. Choose A, B or C. Look for the clue words!
+        <span class="es">Completa el mensaje. Elige A, B o C. ¡Busca las palabras pista!</span></p>
+      <div class="progress" id="cDots"></div>
+      <div class="thread" id="cThread"></div>
+      <div class="opts" id="cOpts"></div>
+      <div class="fb" id="cFb"></div>
+      <div class="foot"><span class="count" id="cCount"></span><button class="btn ghost" id="cPrev">Back</button><button class="btn" id="cNext" disabled>Next message</button></div>
+    </section>
+
+    <!-- 3 BUILD -->
+    <section id="build" hidden>
+      <p class="how">Tap the words in the correct order to write the message. Then press Send.
+        <span class="es">Pulsa las palabras en el orden correcto para escribir el mensaje. Después pulsa Send.</span></p>
+      <div class="progress" id="bDots"></div>
+      <div class="thread" id="bThread"></div>
+      <div class="target" id="bTarget" aria-label="Your message"></div>
+      <div class="tiles" id="bTiles"></div>
+      <div class="fb" id="bFb"></div>
+      <div class="foot"><span class="count" id="bCount"></span><button class="btn ghost" id="bUndo">Undo</button><button class="btn ghost" id="bClear">Clear</button><button class="btn" id="bSend">Send</button><button class="btn" id="bNext" hidden>Next message</button></div>
+    </section>
+  </main>
+
+  <aside class="clues" id="clues">
+    <h2>Clue card</h2>
+    <div class="clue c-will"><b>will</b><p>Decisions now, predictions, promises, offers</p><p class="es">Decides ahora, predices, prometes, ofreces</p><p><i>I think · maybe · probably · I promise</i></p></div>
+    <div class="clue c-going"><b>be going to</b><p>Plans you already decided · You can SEE it is going to happen</p><p class="es">Planes ya decididos · Lo ves venir</p><p><i>next week · Look! · Watch out!</i></p></div>
+    <div class="clue c-cont"><b>present continuous</b><p>Arrangements with a time or place</p><p class="es">Citas y quedadas con hora o lugar</p><p><i>at 6 p.m. · at the park · tomorrow at…</i></p></div>
+    <div class="clue c-simple"><b>present simple</b><p>Timetables: buses, trains, films, exams</p><p class="es">Horarios fijos</p><p><i>starts · leaves · opens · is on</i></p></div>
+  </aside>
+</div>
+</div>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
+const TAG={will:'<span class="tag t-will">will</span>',going:'<span class="tag t-going">be going to</span>',cont:'<span class="tag t-cont">present continuous</span>',simple:'<span class="tag t-simple">present simple</span>'};
+
+/* tabs + toggles */
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));
+  ['spot','chat','build'].forEach(p=>$(p).hidden=p!==t.dataset.p);
+});
+$('esBtn').onclick=()=>{const on=document.body.classList.toggle('hide-es');$('esBtn').classList.toggle('on',!on);$('esBtn').textContent='Spanish: '+(on?'OFF':'ON');};
+$('clueBtn').onclick=()=>{const c=$('clues');c.hidden=!c.hidden;$('clueBtn').classList.toggle('on',!c.hidden);$('clueBtn').textContent='Clue card: '+(c.hidden?'OFF':'ON');$('grid').style.gridTemplateColumns=c.hidden?'1fr':'';};
+
+function dots(el,n,i,res){el.innerHTML='';for(let k=0;k<n;k++){const d=document.createElement('span');d.className='dot'+(k===i?' now':'')+(res[k]===true?' ok':res[k]===false?' no':'');el.appendChild(d);}}
+function bubble(who,html,mine,tr){return '<div class="msg '+(mine?'me':'them')+'"><span class="who">'+who+'</span>'+html+(tr?'<div class="trans">'+tr+'</div>':'')+'</div>';}
+
+/* ---------- 1 SPOT THE FUTURE ---------- */
+const USES=[
+ {k:'spont',t:'Spontaneous decision',es:'Decisión en el momento',f:'will'},
+ {k:'pred',t:'Prediction / opinion',es:'Predicción u opinión',f:'will'},
+ {k:'prom',t:'Promise / offer',es:'Promesa u ofrecimiento',f:'will'},
+ {k:'plan',t:'Plan (already decided)',es:'Plan ya decidido',f:'going'},
+ {k:'see',t:'I can see it coming',es:'Lo veo venir',f:'going'},
+ {k:'arr',t:'Arrangement (time / place)',es:'Cita o quedada con hora o lugar',f:'cont'},
+ {k:'time',t:'Timetable',es:'Horario fijo',f:'simple'}
+];
+const SPOT=[
+ {th:[['Marta','I\'m so hungry and there\'s no food at home!'],['Pablo','Don\'t worry, I\'ll order a pizza for us.',1]],a:'spont',tr:'Tranquila, pido una pizza.',clue:'He decides right now, when Marta speaks.',cEs:'Decide en ese momento.'},
+ {th:[['Lucía','<b>Look at</b> those black clouds! It\'s going to rain on the concert.']],a:'see',tr:'¡Mira esas nubes negras! Va a llover.',clue:'"Look at…" She can SEE it.',cEs:'Lo está viendo.'},
+ {th:[['Group info','The bus to the Kings League final <b>leaves</b> at 4:15.']],a:'time',tr:'El autobús sale a las 4:15.',clue:'A bus timetable.',cEs:'Es un horario.'},
+ {th:[['Hugo','What are you doing this weekend?'],['Sara','I\'m meeting Álex at the shopping centre <b>at 6 p.m.</b> on Saturday.',1]],a:'arr',tr:'He quedado con Álex en el centro comercial a las 6.',clue:'Time + place: it\'s arranged.',cEs:'Hora y lugar: es una quedada.'},
+ {th:[['Dani','<b>I think</b> Lamine Yamal will win the Ballon d\'Or one day.']],a:'pred',tr:'Creo que ganará el Balón de Oro algún día.',clue:'"I think" = an opinion about the future.',cEs:'Es una opinión sobre el futuro.'},
+ {th:[['Irene','We\'re going to buy tickets for La Velada <b>next year</b>. We\'ve already saved the money!']],a:'plan',tr:'Vamos a comprar entradas el año que viene. Ya hemos ahorrado.',clue:'They decided before. It\'s a plan.',cEs:'Lo decidieron antes: es un plan.'},
+ {th:[['Leo','Can you keep my secret?'],['Nora','<b>I promise</b> I won\'t tell anyone!',1]],a:'prom',tr:'¡Te prometo que no se lo diré a nadie!',clue:'"I promise" → will / won\'t.',cEs:'Promesa → will / won\'t.'},
+ {th:[['Teacher','Remember: the English exam <b>is on</b> Thursday at 8:55.']],a:'time',tr:'El examen es el jueves a las 8:55.',clue:'A fixed school timetable.',cEs:'Horario fijo del instituto.'},
+ {th:[['Álex','<b>Watch out!</b> Your phone is going to fall off the table!']],a:'see',tr:'¡Cuidado! Se te va a caer el móvil.',clue:'"Watch out!" He can SEE it.',cEs:'Lo está viendo venir.'},
+ {th:[['Paula','My bag is really heavy…'],['Iker','I\'ll carry it for you!',1]],a:'prom',tr:'¡Te la llevo yo!',clue:'He offers to help → will.',cEs:'Se ofrece a ayudar.'}
+];
+let si=0,sRes=[];
+function sDraw(){
+  const q=SPOT[si];
+  $('sThread').innerHTML=q.th.map(m=>bubble(m[0],m[1],m[2])).join('')+'<div class="trans" style="align-self:flex-end">'+q.tr+'</div>';
+  const box=$('sOpts');box.innerHTML='';$('sFb').className='fb';$('sNext').disabled=true;
+  USES.forEach((u,ix)=>{const b=document.createElement('button');b.className='opt';b.innerHTML='<span class="l">'+'ABCDEFG'[ix]+'</span><span>'+u.t+'<span class="es" style="display:block;font-weight:700;font-size:.85rem;opacity:.8">'+u.es+'</span></span>';
+    b.onclick=()=>{box.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(USES[j].k===q.a)x.classList.add('right');});
+      const ok=u.k===q.a;if(!ok)b.classList.add('wrong');sRes[si]=ok;
+      const U=USES.find(x=>x.k===q.a);
+      $('sFb').className='fb show '+(ok?'good':'bad');
+      $('sFb').innerHTML='<div class="big">'+(ok?'Correct!':'Not quite!')+' '+U.t+'</div>'+TAG[U.f]+q.clue+' <span class="es">'+q.cEs+'</span>';
+      $('sNext').disabled=false;dots($('sDots'),SPOT.length,si,sRes);};
+    box.appendChild(b);});
+  $('sCount').textContent='Message '+(si+1)+' / '+SPOT.length;dots($('sDots'),SPOT.length,si,sRes);
+  $('sNext').textContent=si===SPOT.length-1?'See my score':'Next message';
+}
+function finish(sec,res,again){const n=res.filter(x=>x===true).length;$(sec+'Thread').innerHTML='<div class="end"><div class="score">'+n+' / '+res.length+'</div><p style="font-weight:800">'+(n>=res.length*0.8?'Amazing! You are a future expert.':n>=res.length*0.5?'Good job! Practise a bit more.':'Keep trying! Look at the clue card.')+'</p></div>';
+  ['Opts','Fb'].forEach(x=>{const e=$(sec+x);if(e){e.innerHTML='';e.className=x==='Fb'?'fb':'opts';}});$(sec+'Next').textContent='Play again';$(sec+'Next').disabled=false;$(sec+'Next').onclick=again;}
+function sNext(){if(si===SPOT.length-1){finish('s',sRes,()=>{si=0;sRes=[];$('sNext').onclick=sNext;sDraw();});return;}si++;sDraw();}
+$('sNext').onclick=sNext;$('sPrev').onclick=()=>{if(si>0){si--;sDraw();}};
+sDraw();
+
+/* ---------- 2 COMPLETE THE CHAT ---------- */
+const CHAT=[
+ {th:[['Lucas','My phone has 1% battery!'],['Ana','Don\'t worry, I ___ you my charger.',1]],o:['\'ll lend','\'m lending','lend'],a:0,f:'will',why:'Offer / decision now.',es:'Se ofrece en ese momento.',tr:'Te dejo mi cargador.'},
+ {th:[['Group info','The bus to the Bad Bunny concert ___ at 6:15, so don\'t be late!']],o:['leaves','is leaving','will leave'],a:0,f:'simple',why:'Bus timetable.',es:'Horario de autobús.',tr:'El bus sale a las 6:15.'},
+ {th:[['Hugo','Plans for summer?'],['Mar','I ___ a summer job. I\'ve already sent my CV!',1]],o:['\'m going to get','\'ll get','get'],a:0,f:'going',why:'A plan she decided before.',es:'Plan ya decidido.',tr:'Voy a buscar un trabajo de verano.'},
+ {th:[['Iker','Watch out! The glass ___ off the table!']],o:['is going to fall','falls','is falling'],a:0,f:'going',why:'He can see it: "Watch out!"',es:'Lo ve venir.',tr:'¡Cuidado! El vaso se va a caer.'},
+ {th:[['Sara','Can we meet tomorrow?'],['Nico','Sorry, I ___ the dentist at 5 p.m. I\'ve got an appointment.',1]],o:['\'m seeing','\'ll see','see'],a:0,f:'cont',why:'Appointment with a time.',es:'Cita con hora.',tr:'Voy al dentista a las 5, tengo cita.'},
+ {th:[['Dani','I think Spain ___ the next World Cup!']],o:['will win','is winning','wins'],a:0,f:'will',why:'"I think" = prediction.',es:'Predicción con I think.',tr:'Creo que España ganará el Mundial.'},
+ {th:[['Paula','It\'s so hot in here!'],['Leo','I ___ the window.',1]],o:['\'ll open','\'m opening','\'m going to open'],a:0,f:'will',why:'Decision right now.',es:'Decide en ese momento.',tr:'Abro la ventana.'},
+ {th:[['Teacher','The English exam ___ on Thursday at 8:55.']],o:['is','is being','are'],a:0,f:'simple',why:'School timetable.',es:'Horario del instituto.',tr:'El examen es el jueves a las 8:55.'},
+ {th:[['Irene','We ___ pizza with my cousins at 9 o\'clock on Saturday. Do you want to come?']],o:['are having','will have','have'],a:0,f:'cont',why:'Arrangement: time + people.',es:'Quedada con hora.',tr:'Vamos a cenar pizza con mis primos a las 9.'},
+ {th:[['Nora','I promise I ___ anyone your secret.']],o:['won\'t tell','am not telling','don\'t tell'],a:0,f:'will',why:'"I promise" → won\'t.',es:'Promesa en negativa.',tr:'Te prometo que no se lo diré a nadie.'},
+ {th:[['Álex','What are your plans for next year?'],['Marta','I ___ study in Madrid. I decided last month.',1]],o:['\'m going to','will','am'],a:0,f:'going',why:'A plan she decided before.',es:'Plan ya decidido.',tr:'Voy a estudiar en Madrid.'},
+ {th:[['Hugo','Are you watching the Kings League tonight?'],['Lucía','Maybe I ___ it… I don\'t know yet!',1]],o:['\'ll watch','\'m watching','watch'],a:0,f:'will',why:'"Maybe" = not decided → will.',es:'Maybe: no está decidido.',tr:'Quizá lo vea, todavía no sé.'}
+].map(q=>{const order=shuffle([0,1,2]);return {...q,o:order.map(i=>q.o[i]),a:order.indexOf(q.a)};});
+let ci=0,cRes=[];
+function cDraw(){
+  const q=CHAT[ci];
+  $('cThread').innerHTML=q.th.map(m=>bubble(m[0],m[1].replace('___','<span class="gap" id="cGap">?</span>'),m[2])).join('')+'<div class="trans" style="align-self:flex-end">'+q.tr+'</div>';
+  const box=$('cOpts');box.innerHTML='';$('cFb').className='fb';$('cNext').disabled=true;
+  q.o.forEach((o,ix)=>{const b=document.createElement('button');b.className='opt';b.innerHTML='<span class="l">'+'ABC'[ix]+'</span><span>'+esc(o)+'</span>';
+    b.onclick=()=>{box.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(j===q.a)x.classList.add('right');});
+      const ok=ix===q.a;if(!ok)b.classList.add('wrong');cRes[ci]=ok;
+      const g=$('cGap');g.textContent=q.o[q.a];g.classList.add('filled');
+      $('cFb').className='fb show '+(ok?'good':'bad');
+      $('cFb').innerHTML='<div class="big">'+(ok?'Correct!':'Not quite! The answer is "'+esc(q.o[q.a])+'".')+'</div>'+TAG[q.f]+q.why+' <span class="es">'+q.es+'</span>';
+      $('cNext').disabled=false;dots($('cDots'),CHAT.length,ci,cRes);};
+    box.appendChild(b);});
+  $('cCount').textContent='Message '+(ci+1)+' / '+CHAT.length;dots($('cDots'),CHAT.length,ci,cRes);
+  $('cNext').textContent=ci===CHAT.length-1?'See my score':'Next message';
+}
+function cNext(){if(ci===CHAT.length-1){finish('c',cRes,()=>{ci=0;cRes=[];$('cNext').onclick=cNext;cDraw();});return;}ci++;cDraw();}
+$('cNext').onclick=cNext;$('cPrev').onclick=()=>{if(ci>0){ci--;cDraw();}};
+cDraw();
+
+/* ---------- 3 BUILD THE MESSAGE ---------- */
+const BUILD=[
+ {ctx:['Marta','This box is too heavy for me!'],w:['I','will','help','you','with','it'],end:'.',f:'will',tr:'Te ayudo con ella.'},
+ {ctx:['Hugo','What are your plans for the summer?'],w:['We','are','going','to','travel','to','London'],end:'.',f:'going',tr:'Vamos a viajar a Londres.'},
+ {ctx:['Sara','Are you free on Friday?'],w:['No,','I\'m','meeting','my','friends','at','six'],end:'.',f:'cont',tr:'No, he quedado con mis amigos a las seis.'},
+ {ctx:['Nico','When does the film start?'],w:['The','film','starts','at','eight','o\'clock'],end:'.',f:'simple',tr:'La peli empieza a las ocho.'},
+ {ctx:['Lucía','Look at the sky!'],w:['It','is','going','to','rain'],end:'!',f:'going',tr:'¡Va a llover!'},
+ {ctx:['Dani','I\'m so nervous about the exam…'],w:['I','think','you','will','pass','it'],end:'.',f:'will',tr:'Creo que aprobarás.'},
+ {ctx:['Leo','Is Ana coming to the party?'],w:['She','isn\'t','coming','because','she\'s','ill'],end:'.',f:'cont',tr:'No viene porque está enferma.'},
+ {ctx:['Group info','What time does the train leave?'],w:['It','leaves','at','9:30','tomorrow'],end:'.',f:'simple',tr:'Sale mañana a las 9:30.'}
+];
+let bi=0,bRes=[],picked=[];
+function bDraw(){
+  const q=BUILD[bi];picked=[];
+  $('bThread').innerHTML=bubble(q.ctx[0],esc(q.ctx[1]),0)+'<div class="trans" style="align-self:flex-end">Pista: '+q.tr+'</div>';
+  $('bTarget').className='target';$('bFb').className='fb';$('bSend').hidden=false;$('bNext').hidden=true;$('bUndo').disabled=false;$('bClear').disabled=false;
+  let order=shuffle(q.w.map((w,i)=>i));if(order.every((v,i)=>v===i))order=order.reverse();
+  const tl=$('bTiles');tl.innerHTML='';
+  order.forEach(i=>{const b=document.createElement('button');b.className='tile';b.textContent=q.w[i];b.dataset.i=i;
+    b.onclick=()=>{if(b.classList.contains('used'))return;b.classList.add('used');picked.push(b);renderT();};tl.appendChild(b);});
+  renderT();$('bCount').textContent='Message '+(bi+1)+' / '+BUILD.length;dots($('bDots'),BUILD.length,bi,bRes);
+}
+function renderT(){const t=$('bTarget');t.innerHTML=picked.length?picked.map(b=>'<span class="tile">'+esc(b.textContent)+'</span>').join(''):'<span style="color:var(--muted);font-weight:700">Your message… / Tu mensaje…</span>';}
+$('bUndo').onclick=()=>{const b=picked.pop();if(b)b.classList.remove('used');renderT();};
+$('bClear').onclick=()=>{picked.forEach(b=>b.classList.remove('used'));picked=[];renderT();};
+$('bSend').onclick=()=>{
+  const q=BUILD[bi];if(picked.length<q.w.length){$('bFb').className='fb show bad';$('bFb').innerHTML='Use all the words! <span class="es">¡Usa todas las palabras!</span>';return;}
+  const got=picked.map(b=>b.textContent).join(' '),want=q.w.join(' ');const ok=got===want;bRes[bi]=ok;
+  $('bTarget').className='target '+(ok?'ok':'no');
+  $('bFb').className='fb show '+(ok?'good':'bad');
+  $('bFb').innerHTML='<div class="big">'+(ok?'Message sent!':'Almost! The correct message is:')+'</div>'+(ok?'':'<div style="font-size:1.3rem;font-weight:900;margin:4px 0">'+esc(want+q.end)+'</div>')+TAG[q.f]+' <span class="es">'+q.tr+'</span>';
+  $('bSend').hidden=true;$('bNext').hidden=false;$('bUndo').disabled=true;$('bClear').disabled=true;
+  $('bNext').textContent=bi===BUILD.length-1?'See my score':'Next message';dots($('bDots'),BUILD.length,bi,bRes);
+};
+$('bNext').onclick=()=>{
+  if(bi===BUILD.length-1){const n=bRes.filter(x=>x).length;$('bThread').innerHTML='<div class="end"><div class="score">'+n+' / '+BUILD.length+'</div><p style="font-weight:800">Well done! Messages sent.</p></div>';
+    $('bTiles').innerHTML='';$('bTarget').className='target';$('bTarget').innerHTML='';$('bFb').className='fb';$('bNext').textContent='Play again';
+    $('bNext').onclick=()=>{bi=0;bRes=[];$('bNext').onclick=bNextH;bDraw();};return;}
+  bi++;bDraw();};
+const bNextH=$('bNext').onclick;
+bDraw();
+})();
+</script>
+</body>
+</html>

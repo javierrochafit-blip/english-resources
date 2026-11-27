@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Exam Ready! Friends, Secrets & Second Chances — 4º ESO Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3F0FA; --bg-2:#E8E2F5; --card:#FFFFFF;
+  --ink:#1F1838; --ink-soft:#554C72;
+  --plum:#4B3A8C; --plum-deep:#2F2460;
+  --gold:#E3A62F; --gold-soft:#FBEBC6;
+  --teal:#23897A; --teal-soft:#D3EEE9;
+  --coral:#C9503E; --coral-soft:#F8DDD8;
+  --ok:#23895A; --no:#C0473B;
+  --border:rgba(31,24,56,.14);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16122A; --bg-2:#221C3E; --card:#231D40;
+    --ink:#F1EEFA; --ink-soft:#C3BCDD;
+    --plum:#9D8CF0; --plum-deep:#C9BEFF;
+    --gold-soft:#4A3A18; --teal-soft:#123F39; --coral-soft:#4A221C;
+    --border:rgba(241,238,250,.16);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16122A; --bg-2:#221C3E; --card:#231D40;
+  --ink:#F1EEFA; --ink-soft:#C3BCDD;
+  --plum:#9D8CF0; --plum-deep:#C9BEFF;
+  --gold-soft:#4A3A18; --teal-soft:#123F39; --coral-soft:#4A221C;
+  --border:rgba(241,238,250,.16);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Bricolage Grotesque','Inter',system-ui,sans-serif;margin:0;letter-spacing:-.01em}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+button{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+
+/* top bar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.bar .wrap{display:flex;align-items:center;gap:8px;padding-top:10px;padding-bottom:10px}
+.bar nav{display:flex;gap:4px;overflow-x:auto;flex:1}
+.bar nav a{flex:0 0 auto;text-decoration:none;color:var(--ink-soft);font-weight:600;font-size:.9rem;padding:7px 13px;border-radius:99px}
+.bar nav a:hover{background:var(--bg-2);color:var(--ink)}
+.score-pill{flex:0 0 auto;background:var(--plum-deep);color:#fff;border-radius:99px;padding:7px 16px;font-weight:700;font-size:.95rem}
+:root[data-theme="dark"] .score-pill{color:#16122A}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .score-pill{color:#16122A}}
+
+/* hero with level path */
+.hero{padding:64px 0 40px}
+.hero h1{font-size:clamp(2.6rem,6.5vw,4.4rem);line-height:.98;font-weight:800;max-width:14ch}
+.hero p{font-size:1.15rem;color:var(--ink-soft);max-width:58ch;margin:18px 0 0}
+.path{display:flex;align-items:center;margin:44px 0 0;gap:0}
+.node{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:var(--ink);flex:0 0 auto;width:92px;text-align:center}
+.node .orb{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-family:'Bricolage Grotesque';font-weight:800;font-size:1.4rem;background:var(--card);border:3px solid var(--border);transition:background .3s,border-color .3s,transform .3s}
+.node span{font-size:.82rem;font-weight:600;color:var(--ink-soft);line-height:1.2}
+.node.done .orb{background:var(--gold);border-color:var(--gold);color:#1F1838;transform:scale(1.06)}
+.link{flex:1;height:4px;background:var(--border);border-radius:2px;margin-bottom:34px;min-width:14px;position:relative;overflow:hidden}
+.link i{position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .5s}
+.link.done i{transform:scaleX(1)}
+.path-end{font-size:.95rem;color:var(--ink-soft);margin-top:18px}
+@media (max-width:640px){.node{width:60px}.node span{display:none}.node .orb{width:46px;height:46px;font-size:1.1rem}}
+
+/* levels */
+section.level{padding:56px 0;border-top:1px solid var(--border)}
+.lv-head{display:flex;align-items:center;gap:16px;margin-bottom:10px}
+.lv-num{flex:0 0 auto;width:52px;height:52px;border-radius:14px;background:var(--plum);color:#fff;display:grid;place-items:center;font-family:'Bricolage Grotesque';font-weight:800;font-size:1.5rem}
+:root[data-theme="dark"] .lv-num{color:#16122A}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .lv-num{color:#16122A}}
+.lv-head h2{font-size:clamp(1.6rem,3.4vw,2.3rem)}
+.lv-note{color:var(--ink-soft);max-width:66ch;margin:0 0 28px}
+.lv-score{font-weight:700;color:var(--plum-deep);margin-top:18px}
+
+/* L1 one-at-a-time quiz */
+.stage{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:32px;min-height:300px;display:flex;flex-direction:column}
+.stage-top{display:flex;justify-content:space-between;color:var(--ink-soft);font-weight:600;font-size:.92rem;margin-bottom:18px}
+.bar-prog{height:6px;background:var(--bg-2);border-radius:3px;overflow:hidden;margin-bottom:26px}
+.bar-prog i{display:block;height:100%;background:var(--plum);width:0;transition:width .3s}
+.q-text{font-size:clamp(1.3rem,2.6vw,1.75rem);font-weight:600;line-height:1.35;margin-bottom:26px}
+.gap{display:inline-block;min-width:110px;border-bottom:3px dashed var(--ink-soft);text-align:center;color:var(--plum-deep)}
+.opts{display:flex;flex-wrap:wrap;gap:12px}
+.opt{border:2px solid var(--border);background:var(--bg);border-radius:12px;padding:12px 20px;font-weight:600;font-size:1.05rem;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--plum)}
+.opt:disabled{cursor:default}
+.opt.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.no{background:var(--no);border-color:var(--no);color:#fff}
+.feedback{margin-top:22px;min-height:28px;font-weight:600}
+.feedback .es{color:var(--teal)}
+.stage-foot{margin-top:auto;padding-top:22px;display:flex;justify-content:flex-end}
+.btn{background:var(--plum-deep);color:#fff;border:0;border-radius:12px;padding:12px 22px;font-weight:700;cursor:pointer}
+:root[data-theme="dark"] .btn{color:#16122A}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn{color:#16122A}}
+.btn:disabled{opacity:.35;cursor:default}
+.btn.ghost{background:transparent;color:var(--plum-deep);border:2px solid var(--plum-deep)}
+
+/* L2 recap */
+.recap{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:720px){.recap{grid-template-columns:1fr}}
+.tbox{border-radius:20px;padding:26px}
+.tbox.ps{background:var(--gold-soft)}
+.tbox.pc{background:var(--teal-soft)}
+.tbox h3{font-size:1.35rem}
+.tbox .use{font-size:.95rem;color:var(--ink-soft);margin:4px 0 14px}
+.formula{font-family:'Bricolage Grotesque';font-weight:700;font-size:1.15rem;background:var(--card);border-radius:10px;padding:8px 14px;display:inline-block;margin-bottom:14px}
+.tbox table{width:100%;border-collapse:collapse;font-size:.98rem}
+.tbox td{padding:6px 0;vertical-align:top}
+.tbox td:first-child{font-weight:700;width:34px;font-size:1.1rem}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+@media (max-width:720px){.rules{grid-template-columns:1fr}}
+.rule{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px}
+.rule h3{font-size:1.1rem;margin-bottom:8px}
+.rule p{margin:0;font-size:.97rem;color:var(--ink-soft)}
+.rule b{color:var(--ink)}
+.hl-ps{background:color-mix(in srgb,var(--gold) 38%,transparent);border-radius:4px;padding:0 3px;color:var(--ink)}
+.hl-pc{background:color-mix(in srgb,var(--teal) 32%,transparent);border-radius:4px;padding:0 3px;color:var(--ink)}
+.irr-title{font-size:1.2rem;margin:34px 0 6px}
+.irr-note{color:var(--ink-soft);font-size:.95rem;margin:0 0 16px}
+.irr{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:2px solid var(--border);background:var(--card);border-radius:12px;padding:10px 16px;cursor:pointer;font-weight:600;min-width:128px;text-align:left}
+.chip small{display:block;font-weight:500;color:var(--ink-soft);font-size:.8rem}
+.chip.open{border-color:var(--gold);background:var(--gold-soft)}
+.chip .past{display:none;color:var(--coral);font-family:'Bricolage Grotesque';font-weight:800;font-size:1.15rem}
+.chip.open .past{display:inline}
+.chip.open .base::after{content:" → "}
+
+/* L3 type it */
+.type-list{display:flex;flex-direction:column;gap:12px}
+.type-item{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.type-item .n{font-weight:800;color:var(--plum);font-family:'Bricolage Grotesque'}
+.type-item .s{flex:1 1 380px;font-size:1.08rem}
+.type-item .hint{color:var(--coral);font-weight:600}
+.type-item input{font:inherit;font-size:1rem;border:2px solid var(--border);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 12px;width:190px}
+.type-item input.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.type-item input.no{border-color:var(--no);background:color-mix(in srgb,var(--no) 12%,var(--bg))}
+.type-item .res{flex-basis:100%;font-size:.93rem;font-weight:600;min-height:0}
+.type-item .res:empty{display:none}
+.small-btn{border:0;background:var(--plum-deep);color:#fff;border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer}
+:root[data-theme="dark"] .small-btn{color:#16122A}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .small-btn{color:#16122A}}
+
+/* L4 spot the mistake */
+.spot-list{display:flex;flex-direction:column;gap:12px}
+.spot{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px 20px}
+.spot .words{display:flex;flex-wrap:wrap;gap:6px;font-size:1.2rem}
+.w{border:0;background:var(--bg-2);border-radius:8px;padding:4px 10px;cursor:pointer;font-weight:500}
+.w:hover:not(:disabled){background:var(--gold-soft)}
+.w:disabled{cursor:default}
+.w.hit{background:var(--ok);color:#fff}
+.w.miss{background:var(--no);color:#fff;text-decoration:line-through}
+.spot .fix{margin-top:12px;font-weight:600;color:var(--teal)}
+.spot .fix:empty{display:none}
+
+/* L5 story */
+.story{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:34px 36px}
+.story h3{font-size:1.6rem;margin-bottom:4px}
+.story .byline{color:var(--ink-soft);font-size:.92rem;margin-bottom:20px}
+.story p{font-size:1.14rem;line-height:2.05;margin:0 0 14px;max-width:75ch}
+.story select{font:inherit;font-size:1rem;font-weight:600;border:2px solid var(--plum);background:var(--bg);color:var(--ink);border-radius:8px;padding:2px 6px}
+.story select.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--bg))}
+.story select.no{border-color:var(--no);background:color-mix(in srgb,var(--no) 14%,var(--bg))}
+.story-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;align-items:center}
+
+/* finish */
+.finish{padding:60px 0 80px;text-align:center;border-top:1px solid var(--border)}
+.finish h2{font-size:clamp(2rem,4.5vw,3rem)}
+.finish .big{font-family:'Bricolage Grotesque';font-weight:800;font-size:clamp(3.5rem,10vw,6rem);color:var(--plum-deep);line-height:1;margin:18px 0 8px}
+.finish p{color:var(--ink-soft);max-width:52ch;margin:0 auto}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="wrap">
+    <nav>
+      <a href="#l1">1 Vocabulary</a>
+      <a href="#l2">2 Grammar</a>
+      <a href="#l3">3 Type it</a>
+      <a href="#l4">4 Spot it</a>
+      <a href="#l5">5 Final boss</a>
+    </nav>
+    <div class="score-pill" id="scorePill">⭐ 0</div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Exam ready: from the Isle to Auradon</h1>
+    <p>Five levels to review all the unit vocabulary and the past simple vs past continuous before the exam. We play as one team: every correct answer adds a star to the class score.</p>
+    <div class="path" id="path"></div>
+    <div class="path-end">Complete all five levels to reach Auradon 🏰</div>
+  </div>
+</header>
+
+<!-- LEVEL 1 -->
+<section class="level" id="l1">
+  <div class="wrap">
+    <div class="lv-head"><div class="lv-num">1</div><h2>Vocabulary in action</h2></div>
+    <p class="lv-note">19 sentences, 19 words from the unit. Read the sentence aloud, decide together, then click. After each answer you'll see the Spanish meaning.</p>
+    <div class="stage">
+      <div class="stage-top"><span id="v-count">1 / 19</span><span id="v-score">0 correct</span></div>
+      <div class="bar-prog"><i id="v-prog"></i></div>
+      <div class="q-text" id="v-q"></div>
+      <div class="opts" id="v-opts"></div>
+      <div class="feedback" id="v-fb"></div>
+      <div class="stage-foot"><button class="btn" id="v-next" disabled>Next sentence</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- LEVEL 2 -->
+<section class="level" id="l2">
+  <div class="wrap">
+    <div class="lv-head"><div class="lv-num">2</div><h2>Grammar power-up</h2></div>
+    <p class="lv-note">The five things you need for the exam. Yellow is past simple, green is past continuous — same colours as in our lesson.</p>
+
+    <div class="recap">
+      <div class="tbox ps">
+        <h3>Past simple</h3>
+        <div class="use">A finished action. Short, complete: <i>it happened.</i></div>
+        <div class="formula">verb + -ed / irregular</div>
+        <table>
+          <tr><td>✅</td><td>Lamine Yamal <span class="hl-ps">scored</span> two goals.</td></tr>
+          <tr><td>❌</td><td>He <span class="hl-ps">didn't score</span> a penalty. <small>(didn't + base form)</small></td></tr>
+          <tr><td>❓</td><td><span class="hl-ps">Did</span> he <span class="hl-ps">score</span>? — Yes, he did.</td></tr>
+        </table>
+      </div>
+      <div class="tbox pc">
+        <h3>Past continuous</h3>
+        <div class="use">An action in progress at a moment in the past: <i>it was happening.</i></div>
+        <div class="formula">was / were + verb-ing</div>
+        <table>
+          <tr><td>✅</td><td>Ibai <span class="hl-pc">was streaming</span> at 10 p.m.</td></tr>
+          <tr><td>❌</td><td>His friends <span class="hl-pc">weren't watching</span>.</td></tr>
+          <tr><td>❓</td><td>What <span class="hl-pc">were</span> you <span class="hl-pc">doing</span>? — I was sleeping!</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="rules">
+      <div class="rule">
+        <h3>was or were?</h3>
+        <p><b>I / he / she / it → was</b><br><b>you / we / they → were</b><br>Careful: <i>everyone</i>, <i>nobody</i> → <b>was</b></p>
+      </div>
+      <div class="rule">
+        <h3>when + short action</h3>
+        <p>Mal <span class="hl-pc">was reading</span> <b>when</b> Ben <span class="hl-ps">called</span>.<br>The long action gets interrupted.</p>
+      </div>
+      <div class="rule">
+        <h3>while + long action</h3>
+        <p><b>While</b> Evie <span class="hl-pc">was sewing</span>, the lights <span class="hl-ps">went</span> out.<br>While → usually past continuous.</p>
+      </div>
+      <div class="rule">
+        <h3>Spelling -ed</h3>
+        <p>stop → <b>stopped</b> · study → <b>studied</b><br>play → <b>played</b> · lie → <b>lied</b> · donate → <b>donated</b></p>
+      </div>
+      <div class="rule">
+        <h3>Spelling -ing</h3>
+        <p>make → <b>making</b> · get → <b>getting</b><br>lie → <b>lying</b> · sit → <b>sitting</b></p>
+      </div>
+      <div class="rule">
+        <h3>After did / didn't</h3>
+        <p>Base form, always!<br><b>Did you go?</b> ✅ &nbsp; <s>Did you went?</s> ❌</p>
+      </div>
+    </div>
+
+    <h3 class="irr-title">Irregular verbs from our unit</h3>
+    <p class="irr-note">Say the past form out loud before you tap.</p>
+    <div class="irr" id="irr"></div>
+    <div class="lv-score"><button class="btn ghost" id="l2-done">We've got it! Complete level 2</button></div>
+  </div>
+</section>
+
+<!-- LEVEL 3 -->
+<section class="level" id="l3">
+  <div class="wrap">
+    <div class="lv-head"><div class="lv-num">3</div><h2>Type it right</h2></div>
+    <p class="lv-note">Write the verb in past simple or past continuous. Watch out for negatives, questions and spelling! Press Enter or Check.</p>
+    <div class="type-list" id="type-list"></div>
+    <div class="lv-score" id="t-score"></div>
+  </div>
+</section>
+
+<!-- LEVEL 4 -->
+<section class="level" id="l4">
+  <div class="wrap">
+    <div class="lv-head"><div class="lv-num">4</div><h2>Spot the mistake</h2></div>
+    <p class="lv-note">Each sentence has one mistake. Click the wrong word. You only get one try per sentence — think first!</p>
+    <div class="spot-list" id="spot-list"></div>
+    <div class="lv-score" id="s-score"></div>
+  </div>
+</section>
+
+<!-- LEVEL 5 -->
+<section class="level" id="l5">
+  <div class="wrap">
+    <div class="lv-head"><div class="lv-num">5</div><h2>Final boss: the Auradon gossip</h2></div>
+    <p class="lv-note">Vocabulary and grammar all mixed up. Choose the right option in every gap, then check all your answers at once.</p>
+    <div class="story" id="story">
+      <h3>Drama at the charity concert</h3>
+      <div class="byline">The Auradon Prep school blog</div>
+      <div id="story-body"></div>
+      <div class="story-actions">
+        <button class="btn" id="story-check">Check my answers</button>
+        <span class="lv-score" id="st-score" style="margin:0"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="finish" id="finish">
+  <div class="wrap">
+    <h2>Class score</h2>
+    <div class="big" id="finalScore">0</div>
+    <p id="finalMsg">out of 53 stars. Keep going!</p>
+  </div>
+</section>
+
+<script>
+(function(){
+  const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+  const norm = s => s.toLowerCase().replace(/[’`]/g,"'").replace(/\s+/g," ").replace(/[?.!]/g,"").trim();
+
+  /* ---------- score + path ---------- */
+  let score = 0; const MAX = 53;
+  const done = {1:false,2:false,3:false,4:false,5:false};
+  const labels = ["Vocabulary","Grammar","Type it","Spot it","Final boss"];
+  const path = document.getElementById('path');
+  labels.forEach((l,i)=>{
+    if(i>0){ const k=document.createElement('div'); k.className='link'; k.id='link'+(i+1); k.innerHTML='<i></i>'; path.appendChild(k); }
+    const a=document.createElement('a'); a.className='node'; a.id='node'+(i+1); a.href='#l'+(i+1);
+    a.innerHTML='<div class="orb">'+(i+1)+'</div><span>'+l+'</span>'; path.appendChild(a);
+  });
+  function addStar(n){ score+=n; render(); }
+  function complete(n){ if(done[n]) return; done[n]=true;
+    document.getElementById('node'+n).classList.add('done');
+    const k=document.getElementById('link'+n); if(k) k.classList.add('done');
+    render(); }
+  function render(){
+    document.getElementById('scorePill').textContent='⭐ '+score;
+    document.getElementById('finalScore').textContent=score;
+    const all=Object.values(done).every(Boolean);
+    const pct=score/MAX;
+    document.getElementById('finalMsg').textContent = 'out of '+MAX+' stars. ' + (!all ? 'Keep going!' :
+      pct>=.85 ? 'Welcome to Auradon, royal team. You are totally exam ready! 👑' :
+      pct>=.6 ? 'You made it to Auradon! Review the red answers once more and you\'re ready. 💪' :
+      'You reached Auradon — now play it again and beat your score! 🔁');
+  }
+
+  /* ---------- LEVEL 1 ---------- */
+  const vocab = [
+    {q:"Zendaya and Tom Holland ___ really well — they're always laughing together.", a:"get along", d:["fall out","pretend"], es:"get along = llevarse bien"},
+    {q:"Mal and Uma ___ all the time. They're rivals!", a:"have arguments", d:["get to know","donate"], es:"have arguments = tener discusiones"},
+    {q:"Mal and Audrey ___ over Ben and stopped talking to each other.", a:"fell out", d:["made up","met up"], es:"fall out = pelearse, enemistarse"},
+    {q:"After a week without talking, Evie and Mal hugged and ___.", a:"made up", d:["made up an excuse","fell out"], es:"make up = reconciliarse"},
+    {q:"Red and Chloe ___ each other in their first week at school.", a:"got to know", d:["trusted","donated"], es:"get to know = llegar a conocer"},
+    {q:"Aitana's fans ___ outside the stadium three hours before the concert.", a:"met up", d:["missed","lied"], es:"meet up = quedar"},
+    {q:"Rosalía was on tour for months, so she ___ her family a lot.", a:"missed", d:["trusted","promised"], es:"miss = echar de menos"},
+    {q:"After the match, the players ___ their shirts to a children's hospital.", a:"donated", d:["pretended","fell out"], es:"donate = donar"},
+    {q:"Chloe ___ a school project to help homeless animals.", a:"got involved in", d:["got along","kept"], es:"get involved in = involucrarse en"},
+    {q:"Ibai asked his friends to ___ with the stage for La Velada.", a:"give him a hand", d:["keep a secret","make up"], es:"give sb a hand = echar una mano"},
+    {q:"On Saturday, the class went to the beach and ___ for two hours.", a:"picked up litter", d:["raised money","made up"], es:"pick up litter = recoger basura"},
+    {q:"MrBeast often uses his videos to ___ for good causes.", a:"raise money", d:["pick up litter","pretend"], es:"raise money = recaudar dinero"},
+    {q:"Jay ___ look after the dragon eggs while Mal was away.", a:"volunteered to", d:["fell out to","got along to"], es:"volunteer to look after = ofrecerse a cuidar de"},
+    {q:"Ben told Mal a secret. She ___ and didn't tell anyone.", a:"kept the secret", d:["lied","made up"], es:"keep a secret = guardar un secreto"},
+    {q:"Chloe ___ to be asleep when her mum opened the door.", a:"pretended", d:["trusted","donated"], es:"pretend = fingir"},
+    {q:"I don't ___ Uma. She never tells the truth!", a:"trust", d:["miss","donate"], es:"trust = confiar"},
+    {q:"Uma ___ about her exam results. She said she got a 10, but she got a 4!", a:"lied", d:["promised","volunteered"], es:"lie = mentir"},
+    {q:"Red didn't want to go to the party, so she ___: \"Sorry, I've got a headache!\"", a:"made up an excuse", d:["made up","got involved"], es:"make up an excuse = inventarse una excusa"},
+    {q:"Audrey ___ Ben: \"I won't tell anyone, I swear.\"", a:"promised", d:["pretended","missed"], es:"promise = prometer"}
+  ];
+  const vOrder = shuffle(vocab); let vi=0, vOk=0;
+  const vq=document.getElementById('v-q'), vo=document.getElementById('v-opts'), vf=document.getElementById('v-fb'), vn=document.getElementById('v-next');
+  function showV(){
+    const it=vOrder[vi];
+    document.getElementById('v-count').textContent=(vi+1)+' / '+vOrder.length;
+    document.getElementById('v-prog').style.width=(vi/vOrder.length*100)+'%';
+    vq.innerHTML=it.q.replace('___','<span class="gap" id="v-gap">?</span>');
+    vf.innerHTML=''; vn.disabled=true; vo.innerHTML='';
+    shuffle([it.a,...it.d]).forEach(o=>{
+      const b=document.createElement('button'); b.className='opt'; b.textContent=o;
+      b.onclick=()=>{
+        vo.querySelectorAll('.opt').forEach(x=>{x.disabled=true; if(x.textContent===it.a) x.classList.add('ok');});
+        if(o===it.a){ vOk++; addStar(1); vf.innerHTML='✅ Correct! <span class="es">'+it.es+'</span>'; }
+        else { b.classList.add('no'); vf.innerHTML='❌ Not this time. <span class="es">'+it.es+'</span>'; }
+        document.getElementById('v-gap').textContent=it.a;
+        document.getElementById('v-score').textContent=vOk+' correct';
+        vn.disabled=false;
+        if(vi===vOrder.length-1){ vn.textContent='Level complete! Go to level 2'; document.getElementById('v-prog').style.width='100%'; complete(1); }
+      };
+      vo.appendChild(b);
+    });
+  }
+  vn.onclick=()=>{ if(vi<vOrder.length-1){ vi++; showV(); } else { location.hash='#l2'; } };
+  showV();
+
+  /* ---------- LEVEL 2 ---------- */
+  const irr=[["fall (out)","fell (out)","pelearse"],["get (along)","got (along)","llevarse bien"],["have","had","tener"],["make (up)","made (up)","reconciliarse"],["meet (up)","met (up)","quedar"],["give","gave","dar"],["keep","kept","guardar"],["tell","told","contar, decir"],["go","went","ir"],["sit","sat","sentarse"],["find (out)","found (out)","descubrir"],["break","broke","romper"]];
+  const irrBox=document.getElementById('irr');
+  irr.forEach(([b,p,es])=>{
+    const c=document.createElement('button'); c.className='chip';
+    c.innerHTML='<span class="base">'+b+'</span><span class="past">'+p+'</span><small>'+es+'</small>';
+    c.onclick=()=>c.classList.toggle('open'); irrBox.appendChild(c);
+  });
+  document.getElementById('l2-done').onclick=function(){ complete(2); this.textContent='Level 2 complete ✔'; this.disabled=true; };
+
+  /* ---------- LEVEL 3 ---------- */
+  const typeItems=[
+    {s:"Lamine Yamal ___ when his phone rang.", h:"train", a:["was training"]},
+    {s:"While Ibai was streaming, his gaming chair ___.", h:"break", a:["broke"]},
+    {s:"Taylor Swift ___ when the lights went out.", h:"not / sing", a:["wasn't singing","was not singing"]},
+    {s:"What ___ when Ben arrived?", h:"Mal / do", a:["was mal doing"]},
+    {s:"Evie ___ to help a little kid.", h:"stop", a:["stopped"]},
+    {s:"At midnight, Bad Bunny and his dancers ___ for the show.", h:"rehearse", a:["were rehearsing"]},
+    {s:"___ with your friends last Saturday?", h:"you / meet up", a:["did you meet up"]},
+    {s:"Rosalía ___ music in Barcelona.", h:"study", a:["studied"]},
+    {s:"The Descendants cast ___ when the music suddenly stopped.", h:"dance", a:["were dancing"]},
+    {s:"Uma ___ to everyone, but nobody believed her.", h:"lie", a:["lied"]},
+    {s:"Chloe and Red ___ last week. They got along really well!", h:"not / fall out", a:["didn't fall out","did not fall out"]},
+    {s:"While we ___ litter on the beach, we found a wallet.", h:"pick up", a:["were picking up"]}
+  ];
+  let tOk=0, tDone=0;
+  const tl=document.getElementById('type-list');
+  typeItems.forEach((it,i)=>{
+    const row=document.createElement('div'); row.className='type-item';
+    row.innerHTML='<span class="n">'+(i+1)+'</span><span class="s">'+it.s.replace('___','<b>______</b>')+' <span class="hint">('+it.h+')</span></span>'+
+      '<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Answer '+(i+1)+'"><button class="small-btn">Check</button><div class="res"></div>';
+    const inp=row.querySelector('input'), btn=row.querySelector('button'), res=row.querySelector('.res');
+    let answered=false;
+    const check=()=>{
+      if(answered || !inp.value.trim()) return;
+      answered=true; tDone++; inp.disabled=true; btn.disabled=true;
+      if(it.a.map(norm).includes(norm(inp.value))){ inp.classList.add('ok'); res.style.color='var(--ok)'; res.textContent='✅ Correct!'; tOk++; addStar(1); }
+      else { inp.classList.add('no'); res.style.color='var(--no)'; res.textContent='❌ Correct answer: '+it.a[0].replace('mal','Mal'); }
+      document.getElementById('t-score').textContent=tOk+' / '+typeItems.length+' correct';
+      if(tDone===typeItems.length) complete(3);
+    };
+    btn.onclick=check; inp.addEventListener('keydown',e=>{ if(e.key==='Enter') check(); });
+    tl.appendChild(row);
+  });
+
+  /* ---------- LEVEL 4 ---------- */
+  const spots=[
+    {w:"I was see a film when you called.", bad:2, fix:"I was watching a film when you called."},
+    {w:"Lamine were playing football when it started to rain.", bad:1, fix:"Lamine was playing football when it started to rain."},
+    {w:"Did you went to Rosalía's concert?", bad:2, fix:"Did you go to Rosalía's concert?"},
+    {w:"They was picking up litter on the beach.", bad:1, fix:"They were picking up litter on the beach."},
+    {w:"Uma didn't lied to Mal.", bad:2, fix:"Uma didn't lie to Mal."},
+    {w:"Evie stoped and gave me a hand.", bad:1, fix:"Evie stopped and gave me a hand."},
+    {w:"What did you doing at 9 p.m. yesterday?", bad:1, fix:"What were you doing at 9 p.m. yesterday?"},
+    {w:"Mal and Evie maked up after the argument.", bad:3, fix:"Mal and Evie made up after the argument."}
+  ];
+  let sOk=0, sDone=0;
+  const sl=document.getElementById('spot-list');
+  spots.forEach(sp=>{
+    const box=document.createElement('div'); box.className='spot';
+    const words=document.createElement('div'); words.className='words';
+    const fix=document.createElement('div'); fix.className='fix';
+    sp.w.split(' ').forEach((t,i)=>{
+      const b=document.createElement('button'); b.className='w'; b.textContent=t;
+      b.onclick=()=>{
+        words.querySelectorAll('.w').forEach(x=>x.disabled=true);
+        const right=words.children[sp.bad]; right.classList.add('hit');
+        if(i===sp.bad){ sOk++; addStar(1); fix.textContent='✅ Well spotted! → '+sp.fix; }
+        else { b.classList.add('miss'); fix.textContent='❌ The mistake was "'+right.textContent+'" → '+sp.fix; }
+        sDone++; document.getElementById('s-score').textContent=sOk+' / '+spots.length+' spotted';
+        if(sDone===spots.length) complete(4);
+      };
+      words.appendChild(b);
+    });
+    box.appendChild(words); box.appendChild(fix); sl.appendChild(box);
+  });
+
+  /* ---------- LEVEL 5 ---------- */
+  // {correct|wrong|wrong}
+  const story=[
+    "Last Friday, the students at Auradon Prep organised a charity concert to {raise money|pick up litter|lie} for the local animal shelter. Everyone wanted to {get involved|fall out|pretend}, and Jay {volunteered|promised|missed} to look after the tickets.",
+    "At 7 p.m., Mal and Evie {were decorating|decorated|decorate} the stage when Uma suddenly {arrived|was arriving|arrives}. Mal and Uma don't {get along|make up|keep a secret} — they {have arguments|give a hand|donate} all the time. Uma {pretended|trusted|volunteered} to be nice, but while the guests {were dancing|was dancing|danced}, she secretly {hid|was hiding|hides} all the microphones!",
+    "When Ben {found|was finding|finds} them behind the stage, Uma {made up an excuse|made up|got to know}: \"I was just keeping them safe!\" Nobody {trusted|promised|missed} her. But in the end, Uma said sorry, gave everyone a hand, and she and Mal finally {made up|fell out|lied}."
+  ];
+  const sb=document.getElementById('story-body'); const selects=[];
+  story.forEach(par=>{
+    const p=document.createElement('p');
+    p.innerHTML=par.replace(/\{([^}]+)\}/g,(m,g)=>{
+      const opts=g.split('|'); const idx=selects.length; selects.push(opts[0]);
+      return '<select data-i="'+idx+'" aria-label="Gap '+(idx+1)+'"><option value="">— choose —</option>'+shuffle(opts).map(o=>'<option>'+o+'</option>').join('')+'</select>';
+    });
+    sb.appendChild(p);
+  });
+  let storyChecked=false;
+  document.getElementById('story-check').onclick=function(){
+    if(storyChecked) return;
+    const sels=sb.querySelectorAll('select');
+    const empty=[...sels].filter(s=>!s.value).length;
+    const out=document.getElementById('st-score');
+    if(empty){ out.textContent='Fill in all the gaps first — '+empty+' still empty.'; return; }
+    storyChecked=true; let ok=0;
+    sels.forEach(s=>{ const right=selects[+s.dataset.i]; s.disabled=true;
+      if(s.value===right){ s.classList.add('ok'); ok++; } else { s.classList.add('no'); s.title='Correct: '+right; const o=[...s.options].find(x=>x.text===s.value); if(o) o.text=s.value+'  ✗ → '+right; } });
+    addStar(ok);
+    out.textContent=ok+' / '+sels.length+' correct'+(ok<sels.length?' — red gaps show the right answer.':' — flawless! 👑');
+    this.disabled=true; complete(5);
+  };
+
+  render();
+})();
+</script>
+</body>
+</html>

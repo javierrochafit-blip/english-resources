@@ -1,0 +1,465 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Present Perfect Studio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* Layout: a studio with six rooms (tabs). Colour code is constant everywhere: have/has blue, participle green, just/already/yet/for/since each its own chip colour */
+:root{
+  --bg:#F3F1FB; --panel:#FFFFFF; --ink:#16142B; --muted:#5A5775; --line:rgba(22,20,43,.14);
+  --brand:#D9462B; --brand-soft:#FDE3DC;
+  --have:#2F6FD6; --have-soft:#E2ECFC; --pp:#1E9E63; --pp-soft:#DDF3E8;
+  --just:#C2410C; --already:#7C3AED; --yet:#0F766E; --ever:#B45309; --for:#1D4ED8; --since:#BE185D;
+  --ok:#1E9E63; --ok-soft:#E1F5EA; --no:#D64545; --no-soft:#FBE6E6; --soft:#F7F6FD;
+  --display:'Lilita One','Arial Rounded MT Bold','Arial Black',sans-serif;
+  --body:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{background:var(--bg);color:var(--ink)}
+body{font-family:var(--body);font-size:19px;line-height:1.5;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,select:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+header{padding-block:22px 6px;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:flex-end;justify-content:space-between}
+.kick{font-weight:900;letter-spacing:.16em;font-size:.8rem;color:var(--muted)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(2.1rem,6vw,3.5rem);line-height:1;margin:2px 0 0;color:var(--brand)}
+.tg{border:2px solid var(--line);background:var(--panel);border-radius:99px;padding:7px 14px;font-weight:800;font-size:.9rem}
+.tg.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.tab{border:0;background:var(--panel);border-radius:14px;padding:10px 14px;font-weight:900;color:var(--muted);box-shadow:0 1px 0 var(--line);text-align:left}
+.tab small{display:block;font-weight:700;font-size:.78rem}
+.tab[aria-selected="true"]{background:var(--brand);color:#fff}
+.stage{background:var(--panel);border-radius:22px;padding:clamp(16px,3vw,30px)}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(1.5rem,3.6vw,2.2rem);margin:0;color:var(--brand)}
+h3{font-family:var(--display);font-weight:400;font-size:1.3rem;margin:0 0 6px}
+.how{margin:6px 0 18px;font-weight:700;color:var(--muted)}
+.es{color:var(--muted);font-weight:600}
+.how .es{display:block}
+.h{color:var(--have);font-weight:900}.p{color:var(--pp);font-weight:900}
+.chip{display:inline-block;border-radius:8px;padding:0 7px;color:#fff;font-weight:900}
+.c-just{background:var(--just)}.c-already{background:var(--already)}.c-yet{background:var(--yet)}.c-ever{background:var(--ever)}.c-for{background:var(--for)}.c-since{background:var(--since)}
+.btn{border:0;border-radius:14px;padding:11px 18px;font-weight:900;background:var(--brand);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.35;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.row .sp{margin-right:auto;font-weight:900;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.box{background:var(--soft);border-radius:18px;padding:16px;min-width:0}
+.ex{font-size:1.12rem;font-weight:800;margin:4px 0}
+.note{background:#FFF7E0;border-radius:14px;padding:10px 14px;font-weight:700;margin-top:12px}
+
+/* form */
+.formula{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;font-family:var(--display);font-size:clamp(1.1rem,2.8vw,1.6rem);margin:10px 0}
+.formula span{border-radius:12px;padding:8px 14px;background:var(--soft)}
+.formula .fh{background:var(--have);color:#fff}.formula .fp{background:var(--pp);color:#fff}
+.tscroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th{text-align:left;font-size:.8rem;letter-spacing:.1em;color:var(--muted);padding:8px;border-bottom:3px solid var(--line)}
+td{padding:9px 8px;border-bottom:1px solid var(--line);font-weight:800;font-size:1.08rem}
+.parts{display:flex;flex-wrap:wrap;gap:8px}
+.pt{background:#fff;border:2px solid var(--line);border-radius:12px;padding:6px 10px;font-weight:800;text-align:center;min-width:120px}
+.pt small{display:block;color:var(--muted);font-weight:700;font-size:.8rem}
+.pt b{color:var(--pp)}
+
+/* uses */
+.uses{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px}
+.use{border-radius:18px;padding:16px;border-left:10px solid;background:var(--soft)}
+.use .pos{font-size:.92rem;font-weight:800;color:var(--muted);margin-top:6px}
+.timeline{position:relative;height:56px;margin:10px 4px 4px}
+.timeline .ln{position:absolute;left:0;right:0;top:26px;height:4px;background:var(--line);border-radius:2px}
+.timeline .now{position:absolute;right:0;top:12px;font-weight:900;font-size:.8rem;color:var(--brand)}
+.timeline .mk{position:absolute;top:18px;width:20px;height:20px;border-radius:50%}
+.timeline .bar{position:absolute;top:22px;height:12px;border-radius:6px}
+.timeline .lbl{position:absolute;top:38px;font-weight:800;font-size:.78rem;color:var(--muted);white-space:nowrap}
+
+/* quiz */
+.card{background:var(--soft);border-radius:18px;padding:18px;font-size:clamp(1.2rem,2.8vw,1.6rem);font-weight:800;line-height:1.35}
+.card .tr{display:block;font-size:.95rem;font-weight:600;color:var(--muted);margin-top:6px}
+.gap{display:inline-block;min-width:4.5em;border-bottom:4px dashed var(--muted);text-align:center;color:var(--brand)}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.dot{width:15px;height:15px;border-radius:50%;background:var(--brand-soft)}
+.dot.now{background:var(--brand)}.dot.ok{background:var(--ok)}.dot.no{background:var(--no)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;margin-top:14px}
+.opt{border:3px solid var(--line);background:#fff;border-radius:16px;padding:12px;font-weight:900;font-size:clamp(1.02rem,2.2vw,1.25rem)}
+.opt:hover:not(:disabled){border-color:var(--brand)}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{background:var(--no);border-color:var(--no);color:#fff}
+.fb{margin-top:14px;border-radius:16px;padding:12px 16px;font-weight:700;display:none}
+.fb.show{display:block}.fb.good{background:var(--ok-soft)}.fb.bad{background:var(--no-soft)}
+.fb .big{font-family:var(--display);font-weight:400;font-size:1.25rem}
+.end{text-align:center;padding:16px}
+.end .score{font-family:var(--display);font-size:clamp(3rem,10vw,5rem);color:var(--brand);line-height:1}
+
+/* listening */
+.player{background:var(--ink);color:#fff;border-radius:20px;padding:16px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.player .title{font-family:var(--display);font-size:1.3rem;margin-right:auto}
+.player .btn.ghost{color:#fff;border-color:rgba(255,255,255,.35)}
+.speed{display:flex;gap:6px}
+.speed button{border:2px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:10px;padding:6px 10px;font-weight:800}
+.speed button.on{background:#fff;color:var(--ink)}
+.warn{background:var(--no-soft);border-radius:14px;padding:10px 14px;font-weight:700;margin-top:10px}
+.script{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.line{display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:10px;align-items:start;background:var(--soft);border-radius:14px;padding:8px 12px;font-weight:700}
+.line .who{font-weight:900}
+.line.playing{outline:3px solid var(--brand);background:#fff}
+.line .rp{border:0;background:#fff;border-radius:10px;padding:4px 10px;font-weight:900;font-size:.85rem}
+.script.hidden .txt{filter:blur(7px);user-select:none}
+.wbox{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.wbox span{background:#fff;border:2px solid var(--line);border-radius:99px;padding:3px 12px;font-weight:800}
+.task{margin-top:16px}
+.tf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center}
+.tf .q{font-weight:800}
+.tfb{display:flex;gap:6px}
+.tfb button{border:3px solid var(--line);background:#fff;border-radius:10px;padding:6px 14px;font-weight:900}
+.tfb button.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.tfb button.wrong{background:var(--no);border-color:var(--no);color:#fff}
+.gapline{font-weight:800;font-size:1.08rem;margin:6px 0}
+.gapline select{border:3px solid var(--brand);border-radius:10px;padding:2px 6px;font-weight:800;background:#fff;max-width:100%}
+.gapline select.ok{border-color:var(--ok);background:var(--ok-soft)}.gapline select.no{border-color:var(--no);background:var(--no-soft)}
+.gapline .fix{color:var(--no);font-size:.9rem}
+
+/* reading */
+.review{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+@media (max-width:900px){.review{grid-template-columns:1fr}}
+.paper{background:#FFFDF8;border:2px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,28px)}
+.paper .mag{font-weight:900;letter-spacing:.16em;font-size:.78rem;color:var(--brand)}
+.paper h3{font-family:var(--display);font-size:clamp(1.6rem,4vw,2.3rem);margin:4px 0}
+.paper .by{font-weight:800;color:var(--muted);margin-bottom:6px}
+.stars{font-family:var(--display);color:var(--ever);font-size:1.4rem;letter-spacing:.1em}
+.para{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;margin-top:12px}
+.para .n{width:36px;height:36px;border-radius:10px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-family:var(--display);font-size:1.2rem}
+.para p{margin:0;font-size:1.08rem;font-weight:600}
+.gloss{background:var(--soft);border-radius:18px;padding:14px}
+.gloss dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:.95rem}
+.gloss dt{font-weight:900}.gloss dd{margin:0;color:var(--muted);font-weight:700}
+.match{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px}
+.match .m{background:var(--soft);border-radius:12px;padding:8px 12px;font-weight:800;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.match select{border:3px solid var(--brand);border-radius:10px;padding:2px 6px;font-weight:800;background:#fff}
+.match select.ok{border-color:var(--ok);background:var(--ok-soft)}.match select.no{border-color:var(--no);background:var(--no-soft)}
+.toolkit{border:3px dashed var(--brand);border-radius:18px;padding:16px;margin-top:16px}
+.toolkit ul{margin:6px 0 0;padding-left:20px}
+.toolkit li{margin:3px 0;font-weight:700}
+.hide-es .es,.hide-es .tr{display:none!important}
+[hidden]{display:none!important}
+</style>
+
+<div class="wrap">
+<header>
+  <div><div class="kick">UNIT 1 · IT'S ALL ABOUT ME · 4º ESO</div><h1>Present Perfect Studio</h1></div>
+  <button class="tg on" id="esBtn">Spanish: ON</button>
+</header>
+
+<div class="tabs" role="tablist">
+  <button class="tab" role="tab" aria-selected="true" data-p="form">1 · The form<small>La estructura</small></button>
+  <button class="tab" role="tab" aria-selected="false" data-p="uses">2 · The uses<small>ever · just · already · yet · for · since</small></button>
+  <button class="tab" role="tab" aria-selected="false" data-p="vs">3 · Perfect or past?<small>¿Present perfect o past simple?</small></button>
+  <button class="tab" role="tab" aria-selected="false" data-p="prac">4 · Practice<small>Practica</small></button>
+  <button class="tab" role="tab" aria-selected="false" data-p="listen">5 · Listening<small>The talent show</small></button>
+  <button class="tab" role="tab" aria-selected="false" data-p="read">6 · Reading<small>A series review</small></button>
+</div>
+
+<!-- 1 FORM -->
+<section class="stage" id="form">
+  <h2>The form</h2>
+  <p class="how">The present perfect has two parts: <span class="h">have / has</span> + <span class="p">past participle</span>.
+    <span class="es">Dos piezas: have/has (como "haber") + el participio (3ª columna). Es como el pretérito perfecto: <b>he comido</b> = <b>I have eaten</b>.</span></p>
+  <div class="formula"><span>I / you / we / they</span><span class="fh">have</span><span>+</span><span class="fp">past participle</span></div>
+  <div class="formula"><span>he / she / it</span><span class="fh">has</span><span>+</span><span class="fp">past participle</span></div>
+  <div class="tscroll" style="margin-top:12px"><table>
+    <thead><tr><th></th><th>EXAMPLE</th><th>SHORT FORM</th><th class="es">ESPAÑOL</th></tr></thead>
+    <tbody>
+      <tr><td>+</td><td>I <span class="h">have</span> <span class="p">finished</span> my homework.</td><td>I<span class="h">'ve</span> · she<span class="h">'s</span></td><td class="es">He terminado los deberes.</td></tr>
+      <tr><td>+</td><td>She <span class="h">has</span> <span class="p">seen</span> the film.</td><td>She<span class="h">'s</span> seen it.</td><td class="es">Ha visto la peli.</td></tr>
+      <tr><td>−</td><td>We <span class="h">haven't</span> <span class="p">eaten</span> yet.</td><td>haven't · hasn't</td><td class="es">Todavía no hemos comido.</td></tr>
+      <tr><td>−</td><td>He <span class="h">hasn't</span> <span class="p">called</span> me.</td><td>has not = hasn't</td><td class="es">No me ha llamado.</td></tr>
+      <tr><td>?</td><td><span class="h">Have</span> you <span class="p">finished</span>?</td><td>Yes, I <span class="h">have</span>. / No, I <span class="h">haven't</span>.</td><td class="es">¿Has terminado? Sí. / No.</td></tr>
+      <tr><td>?</td><td><span class="h">Has</span> she <span class="p">replied</span>?</td><td>Yes, she <span class="h">has</span>. / No, she <span class="h">hasn't</span>.</td><td class="es">¿Ha contestado?</td></tr>
+    </tbody></table></div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="box"><h3>Regular verbs: + <span class="p">-ed</span></h3>
+      <div class="parts"><div class="pt">play<small>→ <b>played</b></small></div><div class="pt">watch<small>→ <b>watched</b></small></div><div class="pt">study<small>→ <b>studied</b></small></div><div class="pt">stop<small>→ <b>stopped</b></small></div></div>
+      <p class="es" style="margin:8px 0 0">Igual que en el past simple.</p></div>
+    <div class="box"><h3>Irregular verbs: <span class="p">3rd column</span></h3>
+      <div class="parts"><div class="pt">go<small>went → <b>gone / been</b></small></div><div class="pt">see<small>saw → <b>seen</b></small></div><div class="pt">eat<small>ate → <b>eaten</b></small></div><div class="pt">write<small>wrote → <b>written</b></small></div><div class="pt">do<small>did → <b>done</b></small></div><div class="pt">buy<small>bought → <b>bought</b></small></div></div>
+      <p class="es" style="margin:8px 0 0">¡La tercera columna de vuestro examen de irregulares!</p></div>
+  </div>
+  <div class="note">Careful! <b>He's seen</b> = He <u>has</u> seen (present perfect). <b>He's tired</b> = He <u>is</u> tired. <span class="es">'s puede ser has o is: mira si detrás va un participio.</span></div>
+</section>
+
+<!-- 2 USES -->
+<section class="stage" id="uses" hidden>
+  <h2>The uses</h2>
+  <p class="how">We use the present perfect when the past is connected to NOW, and we don't say exactly when.
+    <span class="es">Pasado conectado con el AHORA, sin decir cuándo exactamente.</span></p>
+  <div class="uses" id="useList"></div>
+</section>
+
+<!-- 3 VS -->
+<section class="stage" id="vs" hidden>
+  <h2>Present perfect or past simple?</h2>
+  <p class="how">The secret is the time expression. Finished time → past simple. No time / time until now → present perfect.
+    <span class="es">El truco está en la expresión de tiempo: si dices CUÁNDO (yesterday, in 2020) → past simple.</span></p>
+  <div class="grid2">
+    <div class="box" style="border-left:10px solid var(--have)"><h3 class="h">Present perfect</h3>
+      <p class="ex">I <span class="h">'ve</span> <span class="p">been</span> to London.</p><p class="es">He estado en Londres (alguna vez, no digo cuándo).</p>
+      <p class="ex">She <span class="h">has</span> just <span class="p">arrived</span>.</p>
+      <p style="font-weight:800;margin-top:8px">ever · never · just · already · yet · for · since · this week · today</p></div>
+    <div class="box" style="border-left:10px solid var(--brand)"><h3 style="color:var(--brand)">Past simple</h3>
+      <p class="ex">I <b>went</b> to London <u>last summer</u>.</p><p class="es">Fui a Londres el verano pasado (digo cuándo).</p>
+      <p class="ex">She <b>arrived</b> <u>at 9 o'clock</u>.</p>
+      <p style="font-weight:800;margin-top:8px">yesterday · last week · in 2020 · two days ago · when I was ten</p></div>
+  </div>
+  <div class="note">Typical conversation: <b>Have you ever been to Paris?</b> — Yes, I <b>have</b>. I <b>went</b> there <u>in 2023</u>. <span class="es">La pregunta general en present perfect; los detalles (cuándo, cómo) en past simple.</span></div>
+  <div class="task"><h3>Quick check: perfect or past?</h3><div id="vsQ"></div></div>
+</section>
+
+<!-- 4 PRACTICE -->
+<section class="stage" id="prac" hidden>
+  <h2>Practice</h2>
+  <p class="how">Choose the correct option. Look for the clue words!<span class="es">Elige la opción correcta. ¡Busca las palabras pista!</span></p>
+  <div id="pQ"></div>
+</section>
+
+<!-- 5 LISTENING -->
+<section class="stage" id="listen" hidden>
+  <h2>Listening: The talent show</h2>
+  <p class="how">Marta and Hugo are talking after school. Hugo is going to sing at the school talent show. Listen and do the tasks.
+    <span class="es">Marta y Hugo hablan al salir de clase. Hugo va a cantar en el concurso de talentos del instituto. Escucha y haz las tareas.</span></p>
+  <div class="player">
+    <span class="title">Conversation · 2 speakers</span>
+    <div class="speed"><button data-r="0.75">Slow</button><button data-r="0.9" class="on">Normal</button></div>
+    <button class="btn" id="lPlay">Play</button><button class="btn ghost" id="lStop">Stop</button>
+    <button class="btn ghost" id="lScript">Show text</button>
+  </div>
+  <div class="warn" id="lWarn" hidden>This browser can't play the audio. Read the conversation aloud with a student (press "Show text"). <span class="es">Este navegador no puede reproducir el audio: leed el diálogo en voz alta.</span></div>
+  <div class="wbox" style="margin-top:12px"><span class="es">Word box:</span><span>talent show = concurso de talentos</span><span>poster = cartel</span><span>band = grupo de música</span><span>lyrics = letra</span><span>front row = primera fila</span><span>audience = público</span><span>film = grabar</span><span>step = paso</span></div>
+  <div class="script hidden" id="lLines"></div>
+  <div class="task box"><h3>A. True or false?</h3><p class="es" style="margin:0 0 8px">¿Verdadero o falso?</p><div class="tf" id="lTF"></div></div>
+  <div class="task box"><h3>B. Listen again and complete</h3><p class="es" style="margin:0 0 4px">Escucha otra vez y completa.</p>
+    <div id="lGaps"></div><div class="row"><span class="sp"></span><button class="btn" id="lCheck">Check</button></div><div class="fb" id="lFb"></div></div>
+  <div class="task box"><h3>C. Talk about it</h3><p class="ex">Have you ever performed in front of people? How did you feel?</p><p class="ex">What do you dream of doing one day?</p><p class="es" style="margin:0">¿Has actuado alguna vez delante de gente? ¿Cómo te sentiste? ¿Con qué sueñas?</p></div>
+</section>
+
+<!-- 6 READING -->
+<section class="stage" id="read" hidden>
+  <h2>Reading: a series review</h2>
+  <p class="how">Read Lucía's review. This is a model for YOUR review at the end of the unit!
+    <span class="es">Lee la reseña de Lucía. ¡Es el modelo para TU reseña al final de la unidad!</span></p>
+  <div class="review">
+    <article class="paper">
+      <div class="mag">TEEN SCREEN · STUDENT REVIEWS</div>
+      <h3>Stranger Things: the end of an adventure</h3>
+      <div class="by">by Lucía, 15 · <span class="stars">★★★★☆</span></div>
+      <div class="para"><span class="n">1</span><p>I <span class="h">have</span> just <span class="p">finished</span> the final season of <i>Stranger Things</i>, and I <span class="h">haven't</span> <span class="p">stopped</span> thinking about it! It's a science fiction series on Netflix. It takes place in Hawkins, a small town in the USA, in the 1980s. I <span class="h">have</span> <span class="p">watched</span> it since I was eleven, so it's a very special series for me.</p></div>
+      <div class="para"><span class="n">2</span><p>The series is about a group of friends who fight against monsters from the Upside Down, a dark and dangerous world. In the final season, the friends prepare for their last battle against Vecna, the villain. I won't tell you the ending, don't worry!</p></div>
+      <div class="para"><span class="n">3</span><p>The characters are the best thing about it. Eleven is incredibly confident and brave. Dustin is really optimistic and sociable, and he always makes me laugh. My favourite character is Steve: at first he was mean and not very reliable, but now he is the most reliable person in Hawkins. He really cares about the kids.</p></div>
+      <div class="para"><span class="n">4</span><p>In my opinion, the music and the special effects are amazing. However, some episodes are too long, and sometimes I couldn't concentrate on the story. That's why I've given it four stars, not five.</p></div>
+      <div class="para"><span class="n">5</span><p>I really recommend it, especially if you like adventure and a bit of horror. <span class="h">Have</span> you <span class="p">seen</span> it yet? If not, you're going to love it!</p></div>
+    </article>
+    <aside class="gloss"><h3>Word box</h3>
+      <dl>
+        <dt>takes place</dt><dd>ocurre, transcurre</dd>
+        <dt>fight against</dt><dd>luchar contra</dd>
+        <dt>the Upside Down</dt><dd>el Mundo del Revés</dd>
+        <dt>battle</dt><dd>batalla</dd>
+        <dt>villain</dt><dd>el malo, villano</dd>
+        <dt>ending</dt><dd>final</dd>
+        <dt>brave</dt><dd>valiente</dd>
+        <dt>at first</dt><dd>al principio</dd>
+        <dt>special effects</dt><dd>efectos especiales</dd>
+        <dt>however</dt><dd>sin embargo</dd>
+        <dt>That's why</dt><dd>por eso</dd>
+        <dt>recommend</dt><dd>recomendar</dd>
+      </dl></aside>
+  </div>
+  <div class="task box"><h3>A. How is a review organised?</h3><p class="es" style="margin:0 0 8px">¿Qué hace cada párrafo? Elige.</p><div class="match" id="rMatch"></div><div class="row"><span class="sp"></span><button class="btn" id="rMCheck">Check</button></div></div>
+  <div class="task box"><h3>B. True or false?</h3><div class="tf" id="rTF"></div></div>
+  <div class="task box"><h3>C. Find it in the text</h3><p class="es" style="margin:0 0 8px">Búscalo en el texto y pulsa para ver la respuesta.</p><div id="rFind"></div></div>
+  <div class="toolkit"><h3>Your review toolkit</h3><p class="es" style="margin:0">Frases útiles para tu reseña:</p>
+    <ul>
+      <li>I've just watched / finished… · I've seen it three times.</li>
+      <li>It's a (comedy / horror film / series) on (Netflix…). It takes place in…</li>
+      <li>It's about… · The main character is… He / She is really (confident, reliable…).</li>
+      <li>The best thing about it is… · However,… · In my opinion,…</li>
+      <li>I really recommend it. / I don't recommend it. · I give it … stars.</li>
+    </ul></div>
+</section>
+</div>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
+const TABS=['form','uses','vs','prac','listen','read'];
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{stopAudio();document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));TABS.forEach(s=>$(s).hidden=s!==t.dataset.p);});
+$('esBtn').onclick=()=>{const off=document.body.classList.toggle('hide-es');$('esBtn').classList.toggle('on',!off);$('esBtn').textContent='Spanish: '+(off?'OFF':'ON');};
+const H=w=>'<span class="h">'+w+'</span>',P=w=>'<span class="p">'+w+'</span>',C=(k,w)=>'<span class="chip c-'+k+'">'+w+'</span>';
+
+/* ---------- USES ---------- */
+const TL=(parts)=>'<div class="timeline"><div class="ln"></div><span class="now">NOW</span>'+parts+'</div>';
+const USES=[
+ {k:'ever',t:'Experiences: ever / never',es:'Experiencias en tu vida: alguna vez / nunca',
+  ex:[H('Have')+' you '+C('ever','ever')+' '+P('been')+' to London?','I'+H('\'ve')+' '+C('ever','never')+' '+P('eaten')+' sushi.'],
+  pos:'ever: in questions, before the participle · never = not ever (no "not"!)',
+  tl:TL('<span class="mk" style="left:12%;background:var(--ever)"></span><span class="mk" style="left:38%;background:var(--ever)"></span><span class="mk" style="left:64%;background:var(--ever)"></span><span class="lbl" style="left:8%">some time in my life… when? not important</span>')},
+ {k:'just',t:'just = acaba de',es:'Algo que ha pasado hace un momento',
+  ex:['I'+H('\'ve')+' '+C('just','just')+' '+P('finished')+' the exam!','She'+H('\'s')+' '+C('just','just')+' '+P('posted')+' a story.'],
+  pos:'Position: between have/has and the participle',
+  tl:TL('<span class="mk" style="left:78%;background:var(--just)"></span><span class="lbl" style="left:56%">a moment ago</span>')},
+ {k:'already',t:'already = ya',es:'Ya ha pasado (antes de lo que esperabas)',
+  ex:['I'+H('\'ve')+' '+C('already','already')+' '+P('done')+' my homework.',H('Has')+' he '+C('already','already')+' '+P('left')+'?'],
+  pos:'Position: between have/has and the participle',
+  tl:TL('<span class="mk" style="left:60%;background:var(--already)"></span><span class="lbl" style="left:46%">before now</span>')},
+ {k:'yet',t:'yet = todavía (no) / ¿ya…?',es:'Negativas: todavía no · Preguntas: ¿ya…?',
+  ex:['I '+H('haven\'t')+' '+P('finished')+' '+C('yet','yet')+'.',H('Have')+' you '+P('seen')+' the new season '+C('yet','yet')+'?'],
+  pos:'Position: at the END of the sentence · only negatives and questions',
+  tl:TL('<span class="lbl" style="left:55%">not yet… but soon →</span>')},
+ {k:'for',t:'for = durante, desde hace',es:'Un periodo de tiempo: cuánto tiempo',
+  ex:['I'+H('\'ve')+' '+P('had')+' this phone '+C('for','for')+' two years.','We'+H('\'ve')+' '+P('known')+' each other '+C('for','for')+' ages.'],
+  pos:'for + a period: two years, three days, ages, a long time',
+  tl:TL('<span class="bar" style="left:30%;right:4%;background:var(--for)"></span><span class="lbl" style="left:40%">two years</span>')},
+ {k:'since',t:'since = desde',es:'El momento en que empezó',
+  ex:['I'+H('\'ve')+' '+P('lived')+' here '+C('since','since')+' 2020.','She '+H('hasn\'t')+' '+P('called')+' '+C('since','since')+' Monday.'],
+  pos:'since + a starting point: 2020, Monday, September, I was ten',
+  tl:TL('<span class="mk" style="left:28%;background:var(--since)"></span><span class="bar" style="left:30%;right:4%;background:var(--since);opacity:.35"></span><span class="lbl" style="left:22%">2020 → now</span>')}
+];
+$('useList').innerHTML=USES.map(u=>'<div class="use" style="border-color:var(--'+u.k+')"><h3 style="color:var(--'+u.k+')">'+u.t+'</h3><p class="es" style="margin:0">'+u.es+'</p>'+u.tl+u.ex.map(e=>'<p class="ex">'+e+'</p>').join('')+'<div class="pos">'+u.pos+'</div></div>').join('');
+
+/* ---------- generic MC ---------- */
+function mc(box,items){
+  let k=0,ok=0;const res=[];const list=items.map(it=>{const o=shuffle(it.o.map((t,j)=>({t,j})));return {...it,o:o.map(x=>x.t),a:o.findIndex(x=>x.j===0)};});
+  function draw(){const it=list[k];
+    $(box).innerHTML='<div class="dots">'+list.map((_,j)=>'<span class="dot'+(j===k?' now':'')+(res[j]===true?' ok':res[j]===false?' no':'')+'"></span>').join('')+'</div>'+
+     '<div class="card">'+esc(it.q).replace('___','<span class="gap" id="'+box+'g">?</span>')+(it.tr?'<span class="tr">'+esc(it.tr)+'</span>':'')+'</div><div class="opts" id="'+box+'o"></div><div class="fb" id="'+box+'f"></div><div class="row"><span class="sp">'+(k+1)+' / '+list.length+'</span><button class="btn" id="'+box+'n" disabled>'+(k===list.length-1?'See score':'Next')+'</button></div>';
+    it.o.forEach((o,j)=>{const b=document.createElement('button');b.className='opt';b.textContent=o;
+      b.onclick=()=>{const good=j===it.a;$(box+'o').querySelectorAll('.opt').forEach((x,m)=>{x.disabled=true;if(m===it.a)x.classList.add('right');});
+        if(!good)b.classList.add('wrong');res[k]=good;if(good)ok++;$(box+'g').textContent=it.o[it.a];
+        $(box+'f').className='fb show '+(good?'good':'bad');$(box+'f').innerHTML='<div class="big">'+(good?'Correct!':'Not quite!')+'</div>'+esc(it.w)+(it.e?' <span class="es">'+esc(it.e)+'</span>':'');$(box+'n').disabled=false;};
+      $(box+'o').appendChild(b);});
+    $(box+'n').onclick=()=>{if(k===list.length-1){$(box).innerHTML='<div class="end"><div class="score">'+ok+' / '+list.length+'</div><p style="font-weight:900">'+(ok>=list.length*.8?'Excellent!':ok>=list.length*.5?'Good job!':'Look at the uses again and try once more.')+'</p><button class="btn" id="'+box+'r">Play again</button></div>';$(box+'r').onclick=()=>mc(box,items);}else{k++;draw();}};
+  }draw();
+}
+mc('vsQ',[
+ {q:'I ___ to Paris last summer.',o:['went','have been'],w:'"last summer" = finished time → past simple.',e:'Dice cuándo.',tr:'Fui a París el verano pasado.'},
+ {q:'___ you ever ___ a horror film alone?',o:['Have … watched','Did … watch'],w:'"ever" = experience → present perfect.',e:'Experiencia.',tr:'¿Has visto alguna vez…?'},
+ {q:'She ___ her phone two days ago.',o:['lost','has lost'],w:'"two days ago" → past simple.',e:'"ago" = past simple.',tr:'Perdió el móvil hace dos días.'},
+ {q:'We ___ here since 2019.',o:['have lived','lived'],w:'"since" + until now → present perfect.',e:'Hasta ahora.',tr:'Vivimos aquí desde 2019.'},
+ {q:'Oh no! I ___ my keys! I can\'t open the door.',o:['\'ve lost','lost'],w:'Result now (I can\'t open the door) → present perfect.',e:'Consecuencia en el presente.',tr:'¡He perdido las llaves!'},
+ {q:'When ___ the match ___?',o:['did … start','has … started'],w:'"When…?" asks for a time → past simple.',e:'When → past simple.',tr:'¿Cuándo empezó el partido?'}
+]);
+mc('pQ',[
+ {q:'I\'ve ___ finished the exam. I\'m so happy!',o:['just','yet','since'],w:'just = acaba de (a moment ago).',e:'Acabo de terminar.',tr:'Acabo de terminar el examen.'},
+ {q:'Have you done your homework ___?',o:['yet','already','just'],w:'yet in questions, at the end = ¿ya…?',e:'Pregunta → yet al final.',tr:'¿Ya has hecho los deberes?'},
+ {q:'She ___ never been to London.',o:['has','have','is'],w:'she → has.',e:'Tercera persona → has.',tr:'Nunca ha estado en Londres.'},
+ {q:'We\'ve been friends ___ primary school.',o:['since','for','yet'],w:'since + starting point (primary school).',e:'Desde la primaria.',tr:'Somos amigos desde primaria.'},
+ {q:'I haven\'t seen Lucas ___ three weeks.',o:['for','since','already'],w:'for + period (three weeks).',e:'Periodo de tiempo.',tr:'No veo a Lucas desde hace tres semanas.'},
+ {q:'Don\'t tell me the ending! I haven\'t watched it ___.',o:['yet','already','ever'],w:'Negative + yet = todavía no.',e:'Todavía no.',tr:'Todavía no lo he visto.'},
+ {q:'Have you ever ___ a famous person?',o:['met','meet','meeting'],w:'have + past participle: meet → met → met.',e:'Participio.',tr:'¿Has conocido alguna vez a un famoso?'},
+ {q:'My brother has ___ bought the tickets. We don\'t need to buy them.',o:['already','yet','for'],w:'already = ya (before we expected).',e:'Ya las ha comprado.',tr:'Mi hermano ya ha comprado las entradas.'},
+ {q:'They ___ written the song yet.',o:['haven\'t','hasn\'t','didn\'t'],w:'they → haven\'t + yet.',e:'They → haven\'t.',tr:'Todavía no han escrito la canción.'},
+ {q:'___ Hugo finished his project?',o:['Has','Have','Did'],w:'Question: Has + he/she/it + participle.',e:'Pregunta con Has.',tr:'¿Ha terminado Hugo su proyecto?'},
+ {q:'I\'ve ___ eaten sushi. I\'d like to try it!',o:['never','ever','yet'],w:'never = nunca (no "not").',e:'Nunca.',tr:'Nunca he comido sushi.'},
+ {q:'He\'s ___ his leg! He can\'t play tomorrow.',o:['broken','broke','break'],w:'has + past participle: break → broke → broken.',e:'Participio.',tr:'¡Se ha roto la pierna!'}
+]);
+
+/* ---------- LISTENING ---------- */
+const LINES=[
+ ['M','Marta','Hi Hugo! Have you heard the news? The talent show starts at seven on Friday!'],
+ ['H','Hugo','I know! I\'ve just seen the poster. I\'m so nervous.'],
+ ['M','Marta','Why? You\'ve sung in front of people before.'],
+ ['H','Hugo','Yes, but I\'ve never sung alone. I usually sing with my band.'],
+ ['M','Marta','How long have you been in the band?'],
+ ['H','Hugo','Since September. We\'ve practised every week for three months.'],
+ ['M','Marta','So, what\'s the problem? Have you learned the song yet?'],
+ ['H','Hugo','I\'ve already learned the lyrics, but Lucas hasn\'t sent me the music yet. He\'s so unreliable!'],
+ ['M','Marta','Don\'t worry about Lucas. I\'ll ask my cousin. She\'s really organized and she\'s got the music.'],
+ ['H','Hugo','Really? Thanks, Marta. You\'re so generous!'],
+ ['M','Marta','No problem. Just concentrate on your voice. You\'re going to succeed, I\'m sure.'],
+ ['H','Hugo','I hope so. I\'ve always dreamed of singing at a big festival one day.'],
+ ['M','Marta','Well, this is your first step! I\'m going to sit in the front row.'],
+ ['H','Hugo','Great! But please don\'t film me. I\'m going to forget about the audience and think about the music.'],
+ ['M','Marta','Okay, I promise I won\'t film you… much!']
+];
+$('lLines').innerHTML=LINES.map((l,i)=>'<div class="line" id="ln'+i+'"><span class="who" style="color:'+(l[0]==='M'?'var(--since)':'var(--have)')+'">'+l[1]+'</span><span class="txt">'+esc(l[2])+'</span><button class="rp" data-i="'+i+'" aria-label="Play this line">Play</button></div>').join('');
+const synth=window.speechSynthesis;let rate=0.9,playing=false,voices=[];
+function loadVoices(){try{voices=synth.getVoices().filter(v=>/^en/i.test(v.lang));}catch(e){voices=[];}}
+if(!synth||!window.SpeechSynthesisUtterance){$('lWarn').hidden=false;}else{loadVoices();synth.onvoiceschanged=loadVoices;}
+function voiceFor(s){if(!voices.length)return null;
+  const fem=voices.find(v=>/female|samantha|victoria|karen|moira|serena|kate|zira|susan|libby|sonia|jenny|aria/i.test(v.name));
+  const male=voices.find(v=>/male|daniel|alex|fred|david|george|ryan|guy|arthur|oliver|thomas/i.test(v.name)&&!/female/i.test(v.name));
+  if(s==='M')return fem||voices[0];return male||voices[1]||voices[0];}
+function speakLine(i,cb){
+  const l=LINES[i];const u=new SpeechSynthesisUtterance(l[2]);u.lang='en-GB';const v=voiceFor(l[0]);if(v){u.voice=v;u.lang=v.lang;}
+  u.rate=rate;u.pitch=l[0]==='M'?1.15:0.85;
+  document.querySelectorAll('.line').forEach(x=>x.classList.remove('playing'));$('ln'+i).classList.add('playing');
+  u.onend=()=>{$('ln'+i).classList.remove('playing');if(cb)cb();};u.onerror=()=>{$('ln'+i).classList.remove('playing');playing=false;};
+  synth.speak(u);
+}
+function stopAudio(){playing=false;try{synth&&synth.cancel();}catch(e){}document.querySelectorAll('.line').forEach(x=>x.classList.remove('playing'));}
+$('lPlay').onclick=()=>{if(!synth){$('lWarn').hidden=false;return;}stopAudio();playing=true;let i=0;const next=()=>{if(!playing||i>=LINES.length){playing=false;return;}const j=i++;setTimeout(()=>speakLine(j,next),j?350:0);};next();};
+$('lStop').onclick=stopAudio;
+document.querySelectorAll('.speed button').forEach(b=>b.onclick=()=>{rate=+b.dataset.r;document.querySelectorAll('.speed button').forEach(x=>x.classList.toggle('on',x===b));});
+$('lLines').addEventListener('click',e=>{const b=e.target.closest('.rp');if(!b||!synth)return;stopAudio();speakLine(+b.dataset.i);});
+$('lScript').onclick=()=>{const h=$('lLines').classList.toggle('hidden');$('lScript').textContent=h?'Show text':'Hide text';};
+
+function tf(box,items){
+  $(box).innerHTML=items.map((it,i)=>'<span class="q">'+(i+1)+'. '+esc(it[0])+(it[2]?' <span class="es" style="display:block;font-size:.88rem">'+esc(it[2])+'</span>':'')+'</span><span class="tfb" data-a="'+it[1]+'"><button>T</button><button>F</button></span>').join('');
+  $(box).querySelectorAll('.tfb').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{const a=g.dataset.a;g.querySelectorAll('button').forEach(x=>{x.disabled=true;if(x.textContent===a)x.classList.add('right');});if(b.textContent!==a)b.classList.add('wrong');}));
+}
+tf('lTF',[
+ ['The talent show is on Friday at seven.','T','El concurso es el viernes a las siete.'],
+ ['Hugo has sung alone many times.','F','Hugo ha cantado solo muchas veces.'],
+ ['Hugo has been in the band since September.','T','Está en el grupo desde septiembre.'],
+ ['Lucas has already sent Hugo the music.','F','Lucas ya le ha mandado la música.'],
+ ['Marta\'s cousin is very organized.','T','La prima de Marta es muy organizada.'],
+ ['Marta promises she won\'t go to the show.','F','Marta promete que no irá al concurso.']
+]);
+const GAPS=[
+ ['I\'ve {0} seen the poster.',['just','already','yet']],
+ ['I\'ve {0} sung alone.',['never','ever','just']],
+ ['We\'ve practised every week {0} three months.',['for','since','yet']],
+ ['Have you learned the song {0}?',['yet','already','just']],
+ ['He\'s so {0}!',['unreliable','reliable','optimistic']],
+ ['Don\'t {0} Lucas.',['worry about','think of','care for']],
+ ['Just {0} your voice.',['concentrate on','prepare for','complain about']],
+ ['I\'ve always {0} singing at a big festival.',['dreamed of','dreamed with','dreamed on']]
+];
+const gsel=GAPS.map(g=>shuffle(g[1].map((t,j)=>({t,j}))));
+$('lGaps').innerHTML='<div class="wbox"><span class="es">Word box:</span>'+shuffle(GAPS.flatMap(g=>[g[1][0]])).map(w=>'<span>'+esc(w)+'</span>').join('')+'</div>'+
+ GAPS.map((g,i)=>'<div class="gapline">'+(i+1)+'. '+esc(g[0]).replace('{0}','<select id="g'+i+'" aria-label="Gap '+(i+1)+'"><option value="">…</option>'+gsel[i].map(o=>'<option value="'+o.j+'">'+esc(o.t)+'</option>').join('')+'</select>')+' <span class="fix" id="gf'+i+'"></span></div>').join('');
+$('lCheck').onclick=()=>{let ok=0;GAPS.forEach((g,i)=>{const s=$('g'+i);const good=s.value==='0';s.className=good?'ok':'no';$('gf'+i).textContent=good?'':'→ '+g[1][0];if(good)ok++;});
+  $('lFb').className='fb show '+(ok>=6?'good':'bad');$('lFb').innerHTML='<div class="big">'+ok+' / '+GAPS.length+'</div><span class="es">Las incorrectas tienen la respuesta al lado.</span>';};
+
+/* ---------- READING ---------- */
+const PARTS=['Introduction: what it is and where','The story (no spoilers!)','The characters','Good and bad points','Recommendation'];
+const PES=['Introducción: qué es y dónde','La historia','Los personajes','Lo bueno y lo malo','Recomendación'];
+const ord=shuffle(PARTS.map((t,j)=>({t,j})));
+$('rMatch').innerHTML=PARTS.map((_,i)=>'<div class="m"><span>Paragraph '+(i+1)+'</span><select id="pm'+i+'" aria-label="Paragraph '+(i+1)+'"><option value="">…</option>'+ord.map(o=>'<option value="'+o.j+'">'+esc(o.t)+'</option>').join('')+'</select></div>').join('');
+$('rMCheck').onclick=()=>{PARTS.forEach((_,i)=>{const s=$('pm'+i);s.className=+s.value===i&&s.value!==''?'ok':'no';});};
+tf('rTF',[
+ ['Lucía started watching the series when she was eleven.','T','Empezó a verla con once años.'],
+ ['The story takes place in a big city in the 2020s.','F','Ocurre en una gran ciudad en los años 2020.'],
+ ['Lucía tells us the ending of the series.','F','Lucía nos cuenta el final.'],
+ ['Steve was not very reliable at the beginning.','T','Al principio Steve no era muy fiable.'],
+ ['Lucía thinks all the episodes are perfect.','F','Lucía cree que todos los episodios son perfectos.']
+]);
+const FIND=[
+ ['A present perfect with "just"','I have just finished the final season'],
+ ['A present perfect in the negative','I haven\'t stopped thinking about it'],
+ ['A present perfect with "since"','I have watched it since I was eleven'],
+ ['A question with "yet"','Have you seen it yet?'],
+ ['Three personality adjectives','confident, optimistic, sociable, mean, reliable…'],
+ ['A verb + preposition from the unit','prepare for · care about · concentrate on'],
+ ['A future with "be going to"','you\'re going to love it']
+];
+$('rFind').innerHTML=FIND.map((f,i)=>'<div class="gapline">'+(i+1)+'. '+esc(f[0])+' <button class="btn ghost" style="padding:4px 10px" data-i="'+i+'">Show</button> <span class="p" id="fd'+i+'"></span></div>').join('');
+$('rFind').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('fd'+b.dataset.i).textContent=FIND[+b.dataset.i][1];b.hidden=true;});
+})();
+</script>
+
+</body></html>

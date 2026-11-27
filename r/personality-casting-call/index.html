@@ -1,0 +1,289 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Personality Casting Call</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* Layout: a cinema marquee — one stage card per activity, big projector-readable type, tabs as ticket stubs */
+:root{
+  --night:#14101F; --curtain:#2A1530; --velvet:#7A1E3A; --bulb:#FFC94A; --screen:#F6F1E7;
+  --ink:#F6F1E7; --muted:#BFB3CF; --ok:#3CC48B; --no:#FF6B5E; --teamA:#55B7FF; --teamB:#FF8AC8;
+  --card:#211A33; --line:rgba(246,241,231,.16);
+  --display:'Bungee','Arial Black',Impact,sans-serif;
+  --body:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{background:var(--night);color:var(--ink)}
+body{font-family:var(--body);font-size:18px;line-height:1.45;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 40px;
+  background:radial-gradient(ellipse at top,var(--curtain),var(--night) 60%) fixed}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--bulb);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* marquee header */
+header{padding-block:28px 18px;text-align:center}
+.marquee{display:inline-block;border:4px solid var(--bulb);border-radius:18px;padding:14px 28px;position:relative;
+  box-shadow:0 0 0 6px var(--night),0 0 0 9px var(--velvet),0 0 40px rgba(255,201,74,.25)}
+.marquee::before,.marquee::after{content:"";position:absolute;left:10px;right:10px;height:8px;
+  background:radial-gradient(circle,var(--bulb) 3px,transparent 4px) 0 0/20px 8px repeat-x}
+.marquee::before{top:-14px}.marquee::after{bottom:-14px}
+.marquee small{display:block;font-weight:800;letter-spacing:.25em;color:var(--bulb);font-size:.8rem}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(1.9rem,6vw,3.6rem);line-height:1;margin:6px 0 0;color:var(--screen);text-wrap:balance}
+.sub{color:var(--muted);margin:22px auto 0;max-width:60ch}
+
+/* ticket tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:22px 0}
+.tab{border:0;background:var(--card);border:2px dashed var(--line);border-radius:12px;padding:10px 18px;font-weight:800;color:var(--muted)}
+.tab b{font-family:var(--display);font-weight:400;color:var(--bulb);margin-right:6px}
+.tab[aria-selected="true"]{background:var(--bulb);color:var(--night);border-color:var(--bulb)}
+.tab[aria-selected="true"] b{color:var(--velvet)}
+
+.stage{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,34px)}
+.stage h2{font-family:var(--display);font-weight:400;font-size:clamp(1.4rem,3.4vw,2.2rem);margin:0;color:var(--bulb)}
+.how{color:var(--muted);margin:6px 0 20px}
+.how i{color:var(--ink);font-style:normal;opacity:.85}
+
+/* flashcards */
+.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.pair{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:stretch}
+.vs{align-self:center;font-family:var(--display);color:var(--velvet);font-size:.9rem}
+.flip{border:2px solid var(--line);background:var(--night);border-radius:14px;padding:14px 10px;min-height:96px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:4px}
+.flip .en{font-family:var(--display);font-size:clamp(1rem,2.2vw,1.35rem);color:var(--screen)}
+.flip .es{font-weight:800;color:var(--bulb);display:none}
+.flip .who{font-size:.85rem;color:var(--muted);display:none}
+.flip.on{border-color:var(--bulb)}
+.flip.on .es,.flip.on .who{display:block}
+.single{grid-template-columns:1fr}
+.row-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{border:0;border-radius:12px;padding:12px 20px;font-weight:800;background:var(--bulb);color:var(--night)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.35;cursor:default}
+
+/* scoreboard */
+.score{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.team{flex:1 1 180px;border-radius:14px;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;border:3px solid transparent;background:var(--night)}
+.team span{font-weight:800}
+.team strong{font-family:var(--display);font-size:2rem;font-weight:400;font-variant-numeric:tabular-nums}
+.team.a strong{color:var(--teamA)}.team.b strong{color:var(--teamB)}
+.team.turn.a{border-color:var(--teamA)}.team.turn.b{border-color:var(--teamB)}
+.team .t{font-size:.75rem;color:var(--muted);letter-spacing:.12em}
+
+/* question */
+.q{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;background:var(--screen);color:var(--night);border-radius:18px;padding:22px}
+.badge{width:clamp(70px,12vw,110px);aspect-ratio:1;border-radius:50%;background:var(--velvet);display:grid;place-items:center;font-size:clamp(2.2rem,6vw,3.6rem)}
+.q .meta{font-weight:800;letter-spacing:.12em;font-size:.8rem;color:var(--velvet)}
+.q .name{font-family:var(--display);font-size:clamp(1.3rem,3.6vw,2.2rem);line-height:1.05;margin:4px 0 8px}
+.q .clue{font-size:clamp(1.1rem,2.6vw,1.5rem);font-weight:600;line-height:1.35;min-width:0}
+.q .clue mark{background:var(--bulb);border-radius:6px;padding:0 6px}
+@media (max-width:520px){.q{grid-template-columns:1fr;text-align:center}.badge{margin:0 auto}}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:18px}
+.opt{border:3px solid var(--line);background:var(--night);border-radius:14px;padding:16px;font-family:var(--display);font-size:clamp(1rem,2.4vw,1.35rem)}
+.opt:hover:not(:disabled){border-color:var(--bulb)}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--ok);border-color:var(--ok);color:var(--night)}
+.opt.wrong{background:var(--no);border-color:var(--no);color:var(--night)}
+.fb{min-height:30px;margin-top:14px;font-weight:800;font-size:1.1rem}
+.fb .es{color:var(--bulb)}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;color:var(--muted)}
+
+/* closing */
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:6px 0 4px}
+.chip{font-family:var(--display);font-size:clamp(1rem,2.6vw,1.5rem);background:var(--velvet);color:var(--screen);border-radius:99px;padding:8px 18px}
+.chip.hide{background:var(--night);color:var(--night);border:2px dashed var(--line)}
+.hint{text-align:center;font-weight:600;font-size:1.15rem;margin-top:12px;color:var(--muted)}
+.hint.hidden{visibility:hidden}
+.reveal{margin-top:16px;text-align:center;min-height:70px}
+.reveal .star{font-family:var(--display);font-size:clamp(1.6rem,5vw,3rem);color:var(--bulb)}
+.reveal .from{color:var(--muted)}
+.frame{margin-top:22px;border:3px dashed var(--bulb);border-radius:18px;padding:20px;text-align:center}
+.frame p{font-size:clamp(1.15rem,3vw,1.7rem);font-weight:600;margin:6px 0}
+.frame .blank{display:inline-block;min-width:4.5em;border-bottom:3px solid var(--bulb)}
+.bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.bank span{border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-weight:600;color:var(--muted)}
+[hidden]{display:none!important}
+.scale{margin-top:22px;border-top:1px dashed var(--line);padding-top:18px}
+.scale h3{font-family:var(--display);font-weight:400;color:var(--bulb);margin:0 0 4px;font-size:1.2rem}
+.steps{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-end;margin-top:12px}
+.step{flex:1 1 110px;background:var(--night);border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center;font-weight:800}
+.step small{display:block;color:var(--muted);font-weight:600;font-size:.8rem}
+.bonus{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.bonus .ans{font-family:var(--display);color:var(--bulb);font-size:1.2rem}
+.q .quote{font-size:clamp(1.1rem,2.6vw,1.5rem);font-weight:600;font-style:italic;line-height:1.35}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="marquee"><small>UNIT 1 · IT'S ALL ABOUT ME · NOW SHOWING</small><h1>Personality Casting Call</h1></div>
+  <p class="sub">Characters from films and series, plus some famous influencers, need the right adjective. Can your team cast them?</p>
+</header>
+
+<div class="tabs" role="tablist">
+  <button class="tab" role="tab" aria-selected="true" data-p="cast"><b>1</b>Meet the cast</button>
+  <button class="tab" role="tab" aria-selected="false" data-p="warm"><b>2</b>Warm-up: Who's who?</button>
+  <button class="tab" role="tab" aria-selected="false" data-p="close"><b>3</b>Closing: Guess the star</button>
+</div>
+
+<!-- 1 flashcards -->
+<section class="stage" id="cast">
+  <h2>Meet the cast</h2>
+  <p class="how">Read the adjective out loud. Can the class say what it means? Click to reveal the Spanish and a famous character.<br><i>Lee el adjetivo. ¿Qué significa? Pulsa para ver la traducción y un personaje.</i></p>
+  <div class="pairs" id="pairs"></div>
+  <div class="row-btns"><button class="btn ghost" id="showAll">Reveal all</button><button class="btn ghost" id="hideAll">Hide all</button></div>
+  <div class="scale">
+    <h3>How much? Add an adverb</h3>
+    <p class="how" style="margin:0">Make your description more precise. <i>Usa un adverbio para decir cuánto: "I'm <b>pretty</b> confident", "He's <b>not very</b> reliable".</i></p>
+    <div class="steps">
+      <div class="step">not … at all<small>nada</small></div>
+      <div class="step">not very<small>no muy</small></div>
+      <div class="step">a bit<small>un poco</small></div>
+      <div class="step">quite / fairly<small>bastante</small></div>
+      <div class="step">pretty<small>bastante, muy</small></div>
+      <div class="step">very / really / so<small>muy</small></div>
+      <div class="step">extremely / incredibly<small>extremadamente</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 warm-up -->
+<section class="stage" id="warm" hidden>
+  <h2>Who's who?</h2>
+  <p class="how">Read what the character says (or what the influencer does). Which adjective describes them? Teams take turns. Bonus point if your team also says the <b>opposite</b>!<br><i>Lee lo que dice el personaje y elige el adjetivo. Punto extra si decís también el contrario.</i></p>
+  <div class="score">
+    <div class="team a turn" id="tA"><div><div class="t">TEAM</div><span>A</span></div><strong id="sA">0</strong></div>
+    <div class="team b" id="tB"><div><div class="t">TEAM</div><span>B</span></div><strong id="sB">0</strong></div>
+  </div>
+  <div class="q"><div class="badge" id="wEmoji"></div><div style="min-width:0"><div class="meta" id="wFrom"></div><div class="name" id="wName"></div><div class="clue" id="wClue"></div></div></div>
+  <div class="opts" id="wOpts"></div>
+  <div class="fb" id="wFb"></div>
+  <div class="bonus" id="wBonus" hidden><button class="btn ghost" id="wOppBtn">Show the opposite</button><span class="ans" id="wOpp"></span><button class="btn" id="wBonusPt">Bonus +1</button></div>
+  <div class="foot"><span id="wCount"></span><span class="row-btns" style="margin:0"><button class="btn ghost" id="wReset">Restart</button><button class="btn" id="wNext" disabled>Next character</button></span></div>
+</section>
+
+<!-- 3 closing -->
+<section class="stage" id="close" hidden>
+  <h2>Guess the star</h2>
+  <p class="how">Here is a description. Who is the character? Explain your answer! Need help? Show the hint.<br><i>¿Quién es el personaje? Explica por qué. Si cuesta, muestra la pista.</i></p>
+  <div class="chips" id="cChips"></div>
+  <p class="hint hidden" id="cHint"></p>
+  <div class="reveal" id="cReveal"></div>
+  <div class="foot"><span id="cCount"></span><span class="row-btns" style="margin:0"><button class="btn ghost" id="cHintBtn">Show hint</button><button class="btn ghost" id="cShow">Reveal the star</button><button class="btn" id="cNext">Next star</button></span></div>
+  <div class="frame">
+    <div style="font-family:var(--display);color:var(--bulb)">YOUR TURN</div>
+    <p>I think I'm like <span class="blank"></span> because I'm <span class="blank"></span> <span class="blank"></span>, but I'm not very <span class="blank"></span>.</p>
+    <p style="font-size:1rem;color:var(--muted)">Creo que me parezco a … porque soy (adverbio + adjetivo), pero no soy muy …</p>
+    <div class="bank" id="bank"></div>
+  </div>
+</section>
+</div>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
+
+/* tabs */
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));
+  ['cast','warm','close'].forEach(p=>$(p).hidden=p!==t.dataset.p);
+});
+
+/* 1 flashcards: [en, es, example] */
+const PAIRS=[
+ [["confident","seguro de sí mismo","Tony Stark (Iron Man)"],["nervous","nervioso","Ron Weasley"]],
+ [["organized","organizado","Hermione Granger"],["disorganized","desorganizado","Mr. Bean"]],
+ [["generous","generoso","Robin Hood"],["mean","tacaño","Ebenezer Scrooge"]],
+ [["optimistic","optimista","Ted Lasso"],["pessimistic","pesimista","Dr. House"]],
+ [["reliable","fiable, de confianza","Samwise Gamgee (Lord of the Rings)"],["unreliable","poco fiable","Jack Sparrow"]],
+ [["careful","prudente, cuidadoso","Batman"]],
+ [["creative","creativo","Willy Wonka"]],
+ [["friendly","simpático, amable","Hagrid"]],
+ [["sociable","sociable","Nairobi (La Casa de Papel)"]]
+];
+const card=a=>{const b=document.createElement('button');b.className='flip';b.innerHTML='<span class="en">'+a[0]+'</span><span class="es">'+a[1]+'</span><span class="who">e.g. '+a[2]+'</span>';b.onclick=()=>b.classList.toggle('on');return b;};
+PAIRS.forEach(p=>{const d=document.createElement('div');d.className='pair'+(p.length===1?' single':'');
+  d.appendChild(card(p[0])); if(p[1]){const v=document.createElement('span');v.className='vs';v.textContent='VS';d.appendChild(v);d.appendChild(card(p[1]));}
+  $('pairs').appendChild(d);});
+$('showAll').onclick=()=>document.querySelectorAll('.flip').forEach(f=>f.classList.add('on'));
+$('hideAll').onclick=()=>document.querySelectorAll('.flip').forEach(f=>f.classList.remove('on'));
+
+/* 2 warm-up */
+const ADJ=["confident","nervous","organized","disorganized","generous","mean","optimistic","pessimistic","reliable","unreliable","careful","creative","friendly","sociable"];
+const OPP={confident:"nervous",nervous:"confident",organized:"disorganized",disorganized:"organized",generous:"mean",mean:"generous",optimistic:"pessimistic",pessimistic:"optimistic",reliable:"unreliable",unreliable:"reliable",careful:"careless",friendly:"unfriendly",sociable:"unsociable",creative:"uncreative"};
+const NEAR={careful:["nervous","organized"],creative:["sociable","optimistic"],friendly:["generous","sociable"],sociable:["friendly","confident"]};
+const W=[
+ {e:"🎭",n:"El Profesor",f:"La Casa de Papel",c:"Every step must be safe. If we make one mistake, we all go to prison, so we check everything twice.",a:"careful",es:"prudente"},
+ {e:"💣",n:"Tokyo",f:"La Casa de Papel",c:"Yes, I promised to follow the plan… and then I did exactly what I wanted. Again.",a:"unreliable",es:"poco fiable"},
+ {e:"🖤",n:"Wednesday Addams",f:"Wednesday",c:"This school year will be a complete disaster. I'm sure of it. As usual.",a:"pessimistic",es:"pesimista"},
+ {e:"🏏",n:"Steve Harrington",f:"Stranger Things",c:"Kids, don't worry. Whatever happens tonight, I'll be there. You can count on me.",a:"reliable",es:"fiable"},
+ {e:"🎙️",n:"Ibai Llanos",f:"Streamer · La Velada del Año",c:"He streams with hundreds of people, chats with everyone on Twitch and loves meeting new streamers and footballers.",a:"sociable",es:"sociable",real:1},
+ {e:"💰",n:"Mr. Burns",f:"The Simpsons",c:"Give money to charity? Never! Every single penny in this town belongs to me.",a:"mean",es:"tacaño"},
+ {e:"💸",n:"MrBeast",f:"YouTuber",c:"In his videos he gives away cars, houses and thousands of dollars to people he doesn't even know.",a:"generous",es:"generoso",real:1},
+ {e:"⚽",n:"Cristiano Ronaldo",f:"Footballer · most-followed person on Instagram",c:"Before every big match he says he's the best. He takes the penalties and celebrates with his famous \"Siuuu!\"",a:"confident",es:"seguro de sí mismo",real:1},
+ {e:"😅",n:"Chandler Bing",f:"Friends",c:"Could I BE any more stressed? When I speak in public, my hands start shaking!",a:"nervous",es:"nervioso"},
+ {e:"🧽",n:"Monica Geller",f:"Friends",c:"Everything in my kitchen has a label, and my towels are in eleven different categories.",a:"organized",es:"organizada"},
+ {e:"🍩",n:"Homer Simpson",f:"The Simpsons",c:"My car keys? My wallet? No idea. And… wait, where's Bart?",a:"disorganized",es:"desorganizado"},
+ {e:"🤷",n:"Khaby Lame",f:"TikToker",c:"He doesn't say a word in his videos, but he always finds a new and original way to make millions of people laugh.",a:"creative",es:"creativo",real:1},
+ {e:"💗",n:"Barbie",f:"Barbie (2023)",c:"Every day is the best day ever! And tomorrow will be even better!",a:"optimistic",es:"optimista"},
+ {e:"🕷️",n:"Peter Parker",f:"Spider-Man",c:"I help people in my neighbourhood, I say hello to everyone and I always smile.",a:"friendly",es:"simpático"}
+];
+let wq=[],wi=0,turn='A',sc={A:0,B:0},bonusUsed=false;
+function wStart(){wq=shuffle(W);wi=0;sc={A:0,B:0};turn='A';wDraw();}
+function wScore(){$('sA').textContent=sc.A;$('sB').textContent=sc.B;$('tA').classList.toggle('turn',turn==='A');$('tB').classList.toggle('turn',turn==='B');}
+function wDraw(){
+  const it=wq[wi];$('wEmoji').textContent=it.e;$('wName').textContent=it.n;$('wFrom').textContent=it.f.toUpperCase();$('wClue').innerHTML=it.real?it.c:'<span class="quote">“'+it.c+'”</span>';
+  $('wFb').innerHTML='';$('wNext').disabled=true;$('wBonus').hidden=true;$('wOpp').textContent='';bonusUsed=false;$('wBonusPt').disabled=false;
+  $('wCount').textContent='Round '+(wi+1)+' of '+wq.length+' · Team '+turn+' answers';
+  const opp=ADJ.includes(OPP[it.a])?[OPP[it.a]]:[];
+  const near=(NEAR[it.a]||[]).filter(x=>!opp.includes(x));
+  let pool=shuffle(ADJ.filter(x=>x!==it.a&&!opp.includes(x)&&!near.includes(x)));
+  const d=[...opp,...near].slice(0,2); while(d.length<3)d.push(pool.shift());
+  const box=$('wOpts');box.innerHTML='';
+  shuffle([it.a,...d]).forEach(o=>{const b=document.createElement('button');b.className='opt';b.textContent=o;
+    b.onclick=()=>{box.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.textContent===it.a)x.classList.add('right');});
+      if(o===it.a){sc[turn]++;$('wFb').innerHTML='Correct! '+it.n+' is '+it.a+'. <span class="es">('+it.es+')</span>';}
+      else{b.classList.add('wrong');$('wFb').innerHTML='Not quite! '+it.n+' is <u>'+it.a+'</u>. <span class="es">('+it.es+')</span>';}
+      $('wBonus').hidden=false;
+      $('wNext').disabled=false;$('wNext').textContent=wi===wq.length-1?'See the winner':'Next character';wScore();};
+    box.appendChild(b);});
+  wScore();
+}
+$('wOppBtn').onclick=()=>{$('wOpp').textContent='Opposite: '+OPP[wq[wi].a];};
+$('wBonusPt').onclick=()=>{if(bonusUsed)return;bonusUsed=true;sc[turn]++;$('wBonusPt').disabled=true;wScore();};
+$('wNext').onclick=()=>{
+  if(wi===wq.length-1){const w=sc.A===sc.B?"It's a draw!":'Team '+(sc.A>sc.B?'A':'B')+' wins!';
+    $('wFb').innerHTML='🏆 '+w+' <span class="es">Team A '+sc.A+' – '+sc.B+' Team B</span>';$('wNext').disabled=true;$('wBonus').hidden=true;return;}
+  wi++;turn=turn==='A'?'B':'A';wDraw();};
+$('wReset').onclick=wStart;
+wStart();
+
+/* 3 closing */
+const C=[
+ {s:"Jack Sparrow",f:"Pirates of the Caribbean",adj:["incredibly confident","totally unreliable","quite creative"],h:"He's a pirate captain who is always looking for his ship, the Black Pearl."},
+ {s:"Hermione Granger",f:"Harry Potter",adj:["extremely organized","very reliable","a bit nervous before exams"],h:"She's the cleverest student at Hogwarts."},
+ {s:"Eleven",f:"Stranger Things",adj:["really reliable","not very sociable","pretty confident with her powers"],h:"She loves Eggo waffles."},
+ {s:"Sheldon Cooper",f:"The Big Bang Theory / Young Sheldon",adj:["extremely organized","really confident","not sociable at all"],h:"\"Bazinga!\" He always sits in the same place on the sofa."},
+ {s:"Berlin",f:"La Casa de Papel / Berlín",adj:["incredibly confident","quite mean","very creative"],h:"He's El Profesor's brother, and now he has his own series."},
+ {s:"Ron Weasley",f:"Harry Potter",adj:["pretty nervous","quite disorganized","really reliable"],h:"Harry's best friend. He's terrified of spiders."},
+ {s:"Tony Stark",f:"Iron Man / The Avengers",adj:["extremely confident","very generous","a bit unreliable"],h:"\"I am Iron Man.\""},
+ {s:"Mr. Bean",f:"Mr. Bean",adj:["incredibly disorganized","quite friendly","not very careful"],h:"He almost never speaks and drives a small green car."},
+ {s:"Ebenezer Scrooge",f:"A Christmas Carol",adj:["extremely mean","really pessimistic","not friendly at all"],h:"Three ghosts visit him on Christmas Eve."},
+ {s:"Nairobi",f:"La Casa de Papel",adj:["really sociable","very generous with her friends","pretty optimistic"],h:"She's in charge of printing the money in the Royal Mint."}
+];
+let cq=shuffle(C),ci=0;
+function cDraw(){
+  const it=cq[ci];$('cChips').innerHTML=it.adj.map(a=>'<span class="chip">'+a+'</span>').join('');
+  $('cHint').textContent='Hint: '+it.h;$('cHint').classList.add('hidden');$('cReveal').innerHTML='';
+  $('cCount').textContent='Star '+(ci+1)+' of '+cq.length;
+}
+$('cHintBtn').onclick=()=>$('cHint').classList.remove('hidden');
+$('cShow').onclick=()=>{const it=cq[ci];$('cReveal').innerHTML='<div class="star">'+it.s+'</div><div class="from">'+it.f+'</div>';};
+$('cNext').onclick=()=>{ci=(ci+1)%cq.length;if(ci===0)cq=shuffle(C);cDraw();};
+cDraw();
+$('bank').innerHTML=ADJ.concat(["a bit","quite","pretty","very","extremely"]).map(a=>'<span>'+a+'</span>').join('');
+})();
+</script>
+
+</body></html>

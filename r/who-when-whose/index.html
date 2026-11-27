@@ -1,0 +1,610 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Who, When &amp; Whose</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700;800&family=Lexend+Exa:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* Layout: one teaching board. Three zones (questions, time, pronouns) + final, each a numbered sequence learn → practise → game. Big type for the class whiteboard. */
+:root{
+  --bg:#eef2ef; --panel:#ffffff; --ink:#17202a; --soft:#55626d; --line:#cbd5cf;
+  --accent:#2350c2; --accent-ink:#ffffff; --hl:#ffd84a;
+  --ok:#1b8752; --okbg:#dcf2e5; --bad:#c23b2e; --badbg:#fbe3df;
+  --s:#6b3cc4; --sbg:#efe7fc; --a:#b9550b; --abg:#fdebdb; --o:#167f55; --obg:#daf2e5; --p:#1b62b5; --pbg:#e0ebfb;
+  --past:#d5f0df; --to:#fde2cb; --es:#2350c2;
+  --f-display:"Lexend Exa","Lexend",Verdana,Arial,sans-serif;
+  --f-body:"Lexend",Verdana,Arial,sans-serif;
+  --r:16px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12181d; --panel:#1b242c; --ink:#edf2f5; --soft:#a6b3bd; --line:#32404b;
+  --accent:#7ea4ff; --accent-ink:#0b1220; --hl:#ffd84a;
+  --ok:#62d29b; --okbg:#153827; --bad:#ff8d80; --badbg:#44201c;
+  --s:#bba0ff; --sbg:#2a2145; --a:#ffad6e; --abg:#41290f; --o:#72dfaa; --obg:#13392a; --p:#8bbaff; --pbg:#172b46;
+  --past:#1d3c2a; --to:#4a2e15; --es:#93b6ff; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12181d; --panel:#1b242c; --ink:#edf2f5; --soft:#a6b3bd; --line:#32404b;
+  --accent:#7ea4ff; --accent-ink:#0b1220; --hl:#ffd84a;
+  --ok:#62d29b; --okbg:#153827; --bad:#ff8d80; --badbg:#44201c;
+  --s:#bba0ff; --sbg:#2a2145; --a:#ffad6e; --abg:#41290f; --o:#72dfaa; --obg:#13392a; --p:#8bbaff; --pbg:#172b46;
+  --past:#1d3c2a; --to:#4a2e15; --es:#93b6ff; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:18px;line-height:1.5;letter-spacing:.015em}
+button{font-family:inherit;color:inherit;cursor:pointer;font-size:inherit}
+button:focus-visible{outline:4px solid var(--hl);outline-offset:2px}
+.app{max-width:1320px;margin:0 auto;padding-inline:clamp(16px,2.5vw,32px);padding-block:14px 40px;display:flex;flex-direction:column;gap:14px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--f-display);font-weight:800;font-size:clamp(20px,2.2vw,28px);letter-spacing:-.01em;background:none;border:none;padding:0;text-align:left}
+.tools{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.tool{border:2px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 14px;font-size:15px;font-weight:500}
+.tool[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+.es{color:var(--es);font-weight:400}
+body.noes .es{display:none}
+.zones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.zone{background:var(--panel);border:3px solid var(--line);border-radius:var(--r);padding:10px 14px;text-align:left;display:flex;flex-direction:column;gap:2px;min-width:0}
+.zone .zn{font-weight:700;font-size:18px}
+.zone .es{font-size:15px}
+.zone .zp{font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
+.zone.on{border-color:var(--accent);box-shadow:inset 0 -5px 0 var(--accent)}
+.rail{list-style:none;margin:0;padding:0;display:flex;gap:8px;flex-wrap:wrap}
+.rail button{border:2px solid var(--line);background:transparent;border-radius:999px;padding:6px 14px 6px 6px;font-size:16px;display:flex;align-items:center;gap:8px}
+.rail .sn{width:28px;height:28px;border-radius:50%;background:var(--panel);border:2px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:14px}
+.rail button.on{border-color:var(--accent);background:var(--panel)}
+.rail button.on .sn{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.rail button.done .sn{background:var(--ok);color:#fff;border-color:var(--ok)}
+.rail .es{font-size:14px}
+.stage{background:var(--panel);border:3px solid var(--line);border-radius:22px;padding:clamp(16px,2.4vw,30px);min-height:420px}
+h1,h2,h3{text-wrap:balance;margin:0}
+h2{font-size:clamp(24px,2.8vw,36px);line-height:1.15}
+h2 .es{font-size:.6em}
+.ahead{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.aright{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dots{display:flex;gap:5px;flex-wrap:wrap}
+.dots i{width:13px;height:13px;border-radius:50%;border:2px solid var(--soft)}
+.dots i.f{background:var(--soft)}
+.pill{border:2px solid var(--line);border-radius:999px;padding:3px 12px;font-size:15px;font-variant-numeric:tabular-nums}
+.lead{font-size:clamp(18px,1.8vw,22px);margin:0 0 14px;max-width:70ch}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.row.end{justify-content:flex-end}
+.btn{border:none;background:var(--accent);color:var(--accent-ink);border-radius:14px;padding:12px 24px;font-size:clamp(17px,1.7vw,21px);font-weight:700}
+.btn.ghost{background:transparent;color:var(--ink);border:3px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.listen{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--accent);color:var(--accent);background:transparent;border-radius:12px;padding:5px 12px;font-size:15px;font-weight:600}
+.listen svg{width:18px;height:18px}
+/* prompt + options */
+.prompt{border:3px solid var(--line);border-radius:18px;padding:16px 20px;margin-bottom:14px;display:flex;flex-direction:column;gap:6px}
+.ptext{font-size:clamp(25px,3.1vw,42px);font-weight:700;line-height:1.3}
+.ptext .aline{display:block;font-weight:500;font-size:.8em;color:var(--soft)}
+.pes{font-size:clamp(16px,1.6vw,20px)}
+.gap{display:inline-block;min-width:3.4em;border-bottom:6px solid var(--hl);text-align:center;margin:0 .1em;line-height:1.1}
+.ptag{color:var(--soft);font-weight:600}
+.mark{background:var(--hl);color:#17202a;border-radius:6px;padding:0 .2em}
+.orig u{text-decoration-thickness:4px;text-underline-offset:5px;text-decoration-color:var(--hl)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px}
+.opt{background:var(--panel);border:4px solid var(--line);border-radius:18px;padding:12px 16px;font-size:clamp(20px,2.4vw,30px);font-weight:700;display:flex;align-items:center;gap:12px;text-align:left;min-height:70px}
+.opt .key{flex:none;width:34px;height:34px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:16px;color:var(--soft)}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt.dim{opacity:.4}
+.opt.fam-s{border-color:var(--s);background:var(--sbg)} .opt.fam-a{border-color:var(--a);background:var(--abg)}
+.opt.fam-o{border-color:var(--o);background:var(--obg)} .opt.fam-p{border-color:var(--p);background:var(--pbg)}
+.opt.fam-s.right,.opt.fam-a.right,.opt.fam-o.right,.opt.fam-p.right{outline:5px solid var(--ok);outline-offset:2px}
+.opt small{display:block;font-size:.55em;font-weight:500;color:var(--soft)}
+.fb{border-radius:14px;padding:12px 18px;margin:14px 0;font-size:clamp(17px,1.8vw,22px)}
+.fb.ok{background:var(--okbg);border-left:8px solid var(--ok)}
+.fb.no{background:var(--badbg);border-left:8px solid var(--bad)}
+.visual{display:flex;justify-content:center;margin-bottom:12px}
+.visual svg{width:min(240px,60vw);height:auto}
+/* home */
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center;margin-bottom:22px}
+.hero h1{font-family:var(--f-display);font-size:clamp(32px,5vw,64px);line-height:1.02;letter-spacing:-.02em}
+.hero h1 span{display:block}
+.hero h1 .w1{color:var(--accent)} .hero h1 .w2{color:var(--o)} .hero h1 .w3{color:var(--a)}
+.hero p{font-size:clamp(18px,1.8vw,22px);margin:12px 0 0;max-width:46ch}
+.hero .clockwrap svg{width:100%;max-width:300px;height:auto;display:block;margin:0 auto}
+.hcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:14px}
+.hcard{background:var(--bg);border:3px solid var(--line);border-radius:18px;padding:16px;text-align:left;display:flex;flex-direction:column;gap:6px}
+.hcard h3{font-size:22px}
+.hcard ol{margin:4px 0 0;padding-left:22px;font-size:16px}
+.hcard .go{margin-top:auto;align-self:flex-start}
+.kbd{font-size:14px;color:var(--soft);margin-top:16px}
+/* wh learn */
+.whgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:12px}
+.whc{background:var(--bg);border:3px solid var(--line);border-radius:18px;padding:12px 14px;text-align:left;display:flex;flex-direction:column;gap:4px;min-width:0}
+.whc .top{display:flex;align-items:center;gap:10px}
+.whc svg.ic{width:38px;height:38px;flex:none;color:var(--accent)}
+.whc .w{font-size:26px;font-weight:800}
+.whc .ab{font-size:15px;color:var(--soft)}
+.whc .ex{font-size:16px;border-top:2px dashed var(--line);padding-top:6px;margin-top:4px}
+.whc.on{border-color:var(--accent);background:var(--panel)}
+.rule{border:3px solid var(--accent);border-radius:16px;padding:12px 16px;font-size:clamp(17px,1.7vw,21px);margin-top:14px}
+/* builder */
+.build{min-height:78px;border:3px dashed var(--line);border-radius:18px;padding:10px 14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:clamp(22px,2.6vw,34px);font-weight:700}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.chip{border:3px solid var(--accent);background:var(--panel);border-radius:14px;padding:8px 16px;font-size:clamp(20px,2.4vw,30px);font-weight:700}
+.chip.wh{border-color:var(--a)}
+.chip.used{visibility:hidden}
+/* sort */
+.sortcards{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;min-height:60px}
+.scard{border:3px solid var(--line);background:var(--bg);border-radius:14px;padding:8px 14px;font-size:clamp(17px,1.9vw,23px);font-weight:600}
+.scard.sel{border-color:var(--accent);background:var(--panel);box-shadow:0 0 0 4px var(--hl)}
+.scard.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.baskets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:12px}
+.basket{border:3px solid var(--line);border-radius:18px;padding:10px;min-height:120px;background:var(--panel);text-align:left;display:flex;flex-direction:column;gap:6px}
+.basket .bh{font-size:24px;font-weight:800}
+.basket .bh .es{font-size:15px}
+.basket .in{font-size:15px;background:var(--okbg);border-radius:8px;padding:3px 8px}
+.basket.ready{border-color:var(--accent);border-style:dashed}
+/* time */
+.tlearn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px;align-items:start}
+.tlearn .clockbox svg{width:100%;max-width:380px;display:block;margin:0 auto;touch-action:none}
+.say{font-size:clamp(26px,3.4vw,46px);font-weight:800;line-height:1.15}
+.say .pastw{color:var(--o)} .say .tow{color:var(--a)}
+.digital{font-size:clamp(22px,2.4vw,32px);font-variant-numeric:tabular-nums;font-weight:700;border:3px solid var(--line);display:inline-block;border-radius:12px;padding:2px 14px}
+.steps3{list-style:none;padding:0;margin:14px 0;display:flex;flex-direction:column;gap:8px;font-size:clamp(16px,1.6vw,20px)}
+.steps3 li{display:flex;gap:10px;align-items:flex-start}
+.steps3 .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:800;font-size:15px}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.ctrl .lab{font-size:15px;color:var(--soft);min-width:70px}
+.sbtn{border:3px solid var(--line);background:var(--panel);border-radius:12px;padding:6px 14px;font-size:18px;font-weight:700;min-width:52px}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.quick button{border:2px solid var(--line);background:var(--bg);border-radius:999px;padding:5px 12px;font-size:15px}
+.memgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.mcard{aspect-ratio:1/1;max-width:100%;border:3px solid var(--line);border-radius:16px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:clamp(15px,1.8vw,22px);font-weight:700;padding:8px;text-align:center}
+.mcard.open{background:var(--panel);color:var(--ink)}
+.mcard.got{background:var(--okbg);color:var(--ink);border-color:var(--ok)}
+.mcard svg{width:85%;height:auto}
+.mcard .back{font-family:var(--f-display);font-size:clamp(22px,3vw,40px)}
+/* pronouns */
+.famhead{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.fh{border-radius:16px;padding:10px 12px;border:3px solid;min-width:0}
+.fh .nm{font-weight:800;font-size:clamp(16px,1.6vw,20px);line-height:1.2}
+.fh .q{font-size:15px;margin-top:4px}
+.fh .pos{font-size:14px;margin-top:4px;font-weight:600}
+.f-s{border-color:var(--s);background:var(--sbg)} .f-a{border-color:var(--a);background:var(--abg)}
+.f-o{border-color:var(--o);background:var(--obg)} .f-p{border-color:var(--p);background:var(--pbg)}
+.w-s{color:var(--s)} .w-a{color:var(--a)} .w-o{color:var(--o)} .w-p{color:var(--p)}
+.tablewrap{overflow-x:auto}
+table.fam{width:100%;border-collapse:separate;border-spacing:6px;font-size:clamp(18px,2vw,26px)}
+table.fam th{font-size:14px;text-align:left;color:var(--soft);font-weight:600}
+table.fam td{border-radius:10px;padding:6px 12px;font-weight:700}
+table.fam td.who{background:var(--bg);font-weight:500;font-size:16px;white-space:nowrap}
+table.fam tr{cursor:pointer}
+table.fam tr.on td{outline:3px solid var(--ink);outline-offset:-3px}
+table.fam td .es{display:block;font-size:13px;font-weight:400}
+.story{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.st{border-radius:14px;padding:10px 12px;border:3px solid;font-size:clamp(17px,1.8vw,22px);min-width:0}
+.st b{font-size:1.15em}
+.st .es{display:block;font-size:14px}
+.st .tag{font-size:13px;font-weight:700;display:block;margin-bottom:2px}
+.traps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:14px}
+.trap{border:3px solid var(--line);border-radius:18px;padding:14px;background:var(--bg)}
+.trap h3{font-size:24px;margin-bottom:8px}
+.trap .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.trap .tw{border-radius:12px;padding:8px 10px;border:3px solid;font-size:19px}
+.trap .tw small{display:block;font-size:13px;font-weight:600;color:var(--soft)}
+.trap .tw.f-x{border-color:var(--line);background:var(--panel)}
+.trap .tes{font-size:15px;margin-top:8px}
+.machine .who{font-family:var(--f-display);font-size:clamp(36px,5vw,64px);font-weight:800;text-align:center;margin-bottom:8px}
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.slot{border:3px dashed;border-radius:16px;min-height:120px;padding:8px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:6px;text-align:center}
+.slot .nm{font-size:14px;font-weight:700}
+.slot .val{font-size:clamp(24px,3vw,40px);font-weight:800;min-height:1.3em}
+.slot.good{border-style:solid;box-shadow:0 0 0 4px var(--ok)}
+.slot.badslot{border-style:solid;box-shadow:0 0 0 4px var(--bad)}
+.pool{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:16px 0}
+.tile{border:3px solid var(--ink);background:var(--panel);border-radius:14px;padding:8px 18px;font-size:clamp(22px,2.6vw,32px);font-weight:800}
+.tile.sel{box-shadow:0 0 0 5px var(--hl)}
+.finish{text-align:center;padding:30px 10px;display:flex;flex-direction:column;gap:14px;align-items:center}
+.finish .big{font-size:clamp(22px,2.6vw,32px);font-weight:700;margin:0}
+.finish .row{justify-content:center}
+@media (max-width:900px){.hero,.tlearn{grid-template-columns:1fr}.zones{grid-template-columns:repeat(2,minmax(0,1fr))}.famhead,.story,.slots{grid-template-columns:repeat(2,minmax(0,1fr))}.memgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:480px){.trap .pair{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="app">
+  <header>
+    <button class="brand" onclick="go('home')">Who, When &amp; Whose</button>
+    <div class="tools">
+      <button class="tool" id="t-es" aria-pressed="true" onclick="toggleEs()">Spanish help</button>
+      <button class="tool" id="t-snd" aria-pressed="true" onclick="toggleSound()">Sound</button>
+    </div>
+  </header>
+  <nav class="zones" id="zones" aria-label="Topics"></nav>
+  <ol class="rail" id="rail" aria-label="Steps"></ol>
+  <main class="stage" id="stage"></main>
+</div>
+
+<script>
+/* ===== helpers ===== */
+const $=s=>document.querySelector(s);
+const stage=()=>$("#stage");
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pickN=(a,n)=>shuffle(a).slice(0,n);
+let SOUND=true, actx=null;
+function tone(fs,d){if(!SOUND)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const t=actx.currentTime;fs.forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(.0001,t+i*d);g.gain.exponentialRampToValueAtTime(.2,t+i*d+.02);g.gain.exponentialRampToValueAtTime(.0001,t+i*d+d);o.connect(g).connect(actx.destination);o.start(t+i*d);o.stop(t+i*d+d+.05)})}catch(e){}}
+const good=()=>tone([660,880],.11), bad=()=>tone([200],.22), win=()=>tone([523,659,784,1046],.12);
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/<[^>]+>/g,"").replace(/___/g,"blank"));u.lang="en-GB";u.rate=.82;speechSynthesis.speak(u)}catch(e){}}
+function toggleEs(){document.body.classList.toggle("noes");$("#t-es").setAttribute("aria-pressed",!document.body.classList.contains("noes"))}
+function toggleSound(){SOUND=!SOUND;$("#t-snd").setAttribute("aria-pressed",SOUND)}
+function confetti(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const c=document.createElement("canvas");c.style.cssText="position:fixed;inset:0;pointer-events:none;z-index:50";document.body.appendChild(c);
+  const x=c.getContext("2d"),W=c.width=innerWidth,H=c.height=innerHeight,cols=["#6b3cc4","#b9550b","#167f55","#1b62b5","#ffd84a","#c23b2e"];
+  const ps=Array.from({length:140},()=>({x:W/2,y:H/3,vx:(Math.random()-.5)*16,vy:-Math.random()*14-4,s:6+Math.random()*7,c:cols[Math.floor(Math.random()*cols.length)],r:Math.random()*6}));
+  let f=0;(function tick(){x.clearRect(0,0,W,H);ps.forEach(p=>{p.vy+=.45;p.x+=p.vx;p.y+=p.vy;p.r+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);x.restore()});if(++f<110)requestAnimationFrame(tick);else c.remove()})();
+}
+const IC={
+ person:'<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 9a7 7 0 0 1 14 0"/>',
+ box:'<path d="M3 7l9-4 9 4-9 4-9-4Zm0 0v10l9 4 9-4V7M12 11v10"/>',
+ pin:'<path d="M12 22s7-7.5 7-13a7 7 0 0 0-14 0c0 5.5 7 13 7 13Z"/><circle cx="12" cy="9" r="2.5"/>',
+ cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/>',
+ smile:'<circle cx="12" cy="12" r="9"/><path d="M8 14a5 5 0 0 0 8 0M9 9.5h.01M15 9.5h.01"/>',
+ cake:'<path d="M4 21h16v-8H4v8ZM4 16c2 1.5 4 1.5 6 0s4-1.5 6 0 3 1.5 4 0M12 13V9M12 6c-1-1 0-3 0-3s1 2 0 3"/>',
+ count:'<path d="M5 5v14M10 5v14M15 5v14M3 15l16-6"/>',
+ key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/>',
+ speaker:'<path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/>'
+};
+const icon=(k,cls="ic")=>`<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
+const listenBtn=(fn)=>`<button class="listen" onclick="${fn}">${icon("speaker","")} Listen</button>`;
+
+/* ===== clock + time words ===== */
+const NUM=["","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen","twenty","twenty-one","twenty-two","twenty-three","twenty-four","twenty-five","twenty-six","twenty-seven","twenty-eight","twenty-nine"];
+const ESH=["","una","dos","tres","cuatro","cinco","seis","siete","ocho","nueve","diez","once","doce"];
+const ESM={5:"cinco",10:"diez",20:"veinte",25:"veinticinco"};
+const nxt=h=>h%12+1;
+function tw(h,m){if(m===0)return `${NUM[h]} o'clock`;if(m===15)return `quarter past ${NUM[h]}`;if(m===30)return `half past ${NUM[h]}`;if(m===45)return `quarter to ${NUM[nxt(h)]}`;if(m<30)return `${NUM[m]} past ${NUM[h]}`;return `${NUM[60-m]} to ${NUM[nxt(h)]}`}
+function twHtml(h,m){return tw(h,m).replace(" past ",' <span class="pastw">past</span> ').replace(" to ",' <span class="tow">to</span> ')}
+function tes(h,m){const art=x=>x===1?"Es la una":`Son las ${ESH[x]}`;if(m===0)return art(h)+" en punto";if(m<=30)return art(h)+" y "+(m===15?"cuarto":m===30?"media":ESM[m]);return art(nxt(h))+" menos "+(m===45?"cuarto":ESM[60-m])}
+const dig=(h,m)=>`${h}:${String(m).padStart(2,"0")}`;
+function clockSVG(h,m,{halves=false,id="",labels=false}={}){
+  const c=110,r=96;let s=`<svg viewBox="0 0 220 220" ${id?`id="${id}"`:""} role="img" aria-label="Clock showing ${dig(h,m)}">`;
+  if(halves){s+=`<path d="M${c} ${c} L${c} ${c-r} A${r} ${r} 0 0 1 ${c} ${c+r} Z" fill="var(--past)"/><path d="M${c} ${c} L${c} ${c+r} A${r} ${r} 0 0 1 ${c} ${c-r} Z" fill="var(--to)"/>`}
+  else s+=`<circle cx="${c}" cy="${c}" r="${r}" fill="var(--panel)"/>`;
+  s+=`<circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="var(--ink)" stroke-width="6"/>`;
+  for(let i=0;i<60;i++){const a=i*6*Math.PI/180,l=i%5?6:12;s+=`<line x1="${c+(r-3)*Math.sin(a)}" y1="${c-(r-3)*Math.cos(a)}" x2="${c+(r-3-l)*Math.sin(a)}" y2="${c-(r-3-l)*Math.cos(a)}" stroke="var(--ink)" stroke-width="${i%5?1.5:3}"/>`}
+  for(let n=1;n<=12;n++){const a=n*30*Math.PI/180;s+=`<text x="${c+74*Math.sin(a)}" y="${c-74*Math.cos(a)+7}" text-anchor="middle" font-size="20" font-weight="700" font-family="Lexend,Verdana,sans-serif" fill="var(--ink)">${n}</text>`}
+  if(labels){s+=`<text x="${c+44}" y="${c+42}" text-anchor="middle" font-size="13" font-weight="800" fill="var(--o)" font-family="Lexend,sans-serif">PAST</text><text x="${c-44}" y="${c+42}" text-anchor="middle" font-size="13" font-weight="800" fill="var(--a)" font-family="Lexend,sans-serif">TO</text>`}
+  const am=m*6,ah=((h%12)+m/60)*30;
+  s+=`<line ${id?`id="${id}hh"`:""} x1="${c}" y1="${c}" x2="${c}" y2="${c-48}" stroke="var(--bad)" stroke-width="10" stroke-linecap="round" transform="rotate(${ah} ${c} ${c})"/>`;
+  s+=`<line ${id?`id="${id}mh"`:""} x1="${c}" y1="${c}" x2="${c}" y2="${c-80}" stroke="var(--accent)" stroke-width="6" stroke-linecap="round" transform="rotate(${am} ${c} ${c})"/>`;
+  s+=`<circle cx="${c}" cy="${c}" r="8" fill="var(--ink)"/></svg>`;return s;
+}
+function setHands(id,h,m){const a=document.getElementById(id+'hh'),b=document.getElementById(id+'mh');if(a)a.setAttribute('transform',`rotate(${((h%12)+m/60)*30} 110 110)`);if(b)b.setAttribute('transform',`rotate(${m*6} 110 110)`)}
+function attachDrag(id,get,set){
+  const svg=document.getElementById(id);if(!svg)return;let drag=false;
+  const angle=e=>{const b=svg.getBoundingClientRect(),x=e.clientX-b.left-b.width/2,y=e.clientY-b.top-b.height/2;let a=Math.atan2(x,-y)*180/Math.PI;return (a+360)%360};
+  const move=e=>{const t=get();let m=Math.round(angle(e)/30)*5%60;let h=t.h;if(t.m>=45&&m<=15)h=nxt(h);else if(t.m<=15&&m>=45)h=h===1?12:h-1;if(m!==t.m||h!==t.h)set(h,m)};
+  svg.addEventListener("pointerdown",e=>{drag=true;svg.setPointerCapture(e.pointerId);move(e)});
+  svg.addEventListener("pointermove",e=>{if(drag)move(e)});
+  svg.addEventListener("pointerup",()=>drag=false);
+}
+
+/* ===== content ===== */
+const WH=[
+ {w:"Who",es:"quién",ab:"a person",abes:"una persona",ic:"person",q:"Who is your best friend?",a:"Marta is my best friend.",qes:"¿Quién es tu mejor amigo/a?"},
+ {w:"What",es:"qué",ab:"a thing",abes:"una cosa",ic:"box",q:"What is your favourite food?",a:"Pizza!",qes:"¿Cuál es tu comida favorita?"},
+ {w:"Where",es:"dónde",ab:"a place",abes:"un lugar",ic:"pin",q:"Where are you from?",a:"I'm from Mérida.",qes:"¿De dónde eres?"},
+ {w:"When",es:"cuándo",ab:"a day, a month, a date",abes:"un día, un mes, una fecha",ic:"cal",q:"When is your birthday?",a:"It's in May.",qes:"¿Cuándo es tu cumpleaños?"},
+ {w:"What time",es:"qué hora / a qué hora",ab:"the time on the clock",abes:"la hora del reloj",ic:"clock",q:"What time is it?",a:"It's half past ten.",qes:"¿Qué hora es?"},
+ {w:"Why",es:"por qué",ab:"a reason (answer: Because…)",abes:"una razón (respuesta: Because…)",ic:"bulb",q:"Why are you happy?",a:"Because it's Friday!",qes:"¿Por qué estás contento/a?"},
+ {w:"How",es:"cómo",ab:"how you are, how something is",abes:"cómo estás, cómo es algo",ic:"smile",q:"How are you?",a:"I'm fine, thanks.",qes:"¿Cómo estás?"},
+ {w:"How old",es:"cuántos años",ab:"age",abes:"la edad",ic:"cake",q:"How old are you?",a:"I'm twelve.",qes:"¿Cuántos años tienes?"},
+ {w:"How many",es:"cuántos / cuántas",ab:"a number of things",abes:"una cantidad",ic:"count",q:"How many cousins have you got?",a:"Five.",qes:"¿Cuántos primos tienes?"},
+ {w:"Whose",es:"de quién",ab:"the owner",abes:"el dueño",ic:"key",q:"Whose phone is this?",a:"It's mine!",qes:"¿De quién es este móvil?"}
+];
+const WHW=WH.map(x=>x.w);
+const WHQ=[
+ {w:"Who",q:"___ is that girl?",a:"She's my sister, Lucía.",es:"¿Quién es esa chica?"},
+ {w:"Where",q:"___ is your mum?",a:"She's in the kitchen.",es:"¿Dónde está tu madre?"},
+ {w:"When",q:"___ is the party?",a:"On Saturday.",es:"¿Cuándo es la fiesta?"},
+ {w:"What",q:"___ is in your lunchbox?",a:"A sandwich and an apple.",es:"¿Qué hay en tu fiambrera?"},
+ {w:"Why",q:"___ are you tired?",a:"Because I've got a lot of homework.",es:"¿Por qué estás cansado/a?"},
+ {w:"How old",q:"___ is your cousin?",a:"She's thirteen.",es:"¿Cuántos años tiene tu prima?"},
+ {w:"How many",q:"___ pets have you got?",a:"Three: two cats and a dog.",es:"¿Cuántas mascotas tienes?"},
+ {w:"What time",q:"___ is your English class?",a:"At ten o'clock.",es:"¿A qué hora es tu clase de inglés?"},
+ {w:"How",q:"___ are you today?",a:"I'm very well, thanks.",es:"¿Cómo estás hoy?"},
+ {w:"Whose",q:"___ bike is this?",a:"It's Hugo's.",es:"¿De quién es esta bici?"},
+ {w:"When",q:"___ is your birthday?",a:"It's in July.",es:"¿Cuándo es tu cumpleaños?"},
+ {w:"Who",q:"___ is your maths teacher?",a:"Mr García.",es:"¿Quién es tu profesor de mates?"},
+ {w:"Where",q:"___ are my keys?",a:"They're on the table.",es:"¿Dónde están mis llaves?"},
+ {w:"Why",q:"___ is she happy?",a:"Because it's her birthday!",es:"¿Por qué está contenta?"},
+ {w:"How many",q:"___ students are in your class?",a:"Twenty-five.",es:"¿Cuántos alumnos hay en tu clase?"},
+ {w:"What",q:"___ is your favourite sport?",a:"Basketball.",es:"¿Cuál es tu deporte favorito?"},
+ {w:"What time",q:"___ is the film?",a:"At half past six.",es:"¿A qué hora es la película?"},
+ {w:"Whose",q:"___ trainers are these?",a:"They're mine.",es:"¿De quién son estas zapatillas?"}
+];
+const BUILD=[
+ {s:"Where are you from ?",es:"¿De dónde eres?"},{s:"What is your name ?",es:"¿Cómo te llamas?"},
+ {s:"How old is your brother ?",es:"¿Cuántos años tiene tu hermano?"},{s:"When is your birthday ?",es:"¿Cuándo es tu cumpleaños?"},
+ {s:"Who is your favourite singer ?",es:"¿Quién es tu cantante favorito/a?"},{s:"Why are you sad ?",es:"¿Por qué estás triste?"},
+ {s:"How many cousins have you got ?",es:"¿Cuántos primos tienes?"},{s:"What time is it ?",es:"¿Qué hora es?"},
+ {s:"Whose pen is this ?",es:"¿De quién es este boli?"}
+];
+const SORT={bins:[["Who","quién"],["Where","dónde"],["When","cuándo"],["What time","a qué hora"],["How old","cuántos años"],["Why","por qué"]],
+ cards:[["My best friend, Leo.","Who"],["Ms Smith, my teacher.","Who"],["In Madrid.","Where"],["Under the bed.","Where"],["On Monday.","When"],["In December.","When"],["At seven o'clock.","What time"],["At quarter past four.","What time"],["I'm eleven.","How old"],["She's fourteen.","How old"],["Because I'm hungry.","Why"],["Because it's cold.","Why"]]};
+
+const FAM=[
+ {k:"s",name:"Subject pronoun",es:"pronombre sujeto",q:"Who does the action?",qes:"¿Quién hace la acción?",pos:"Goes BEFORE the verb",poses:"antes del verbo"},
+ {k:"a",name:"Possessive adjective",es:"adjetivo posesivo",q:"Whose? + a thing",qes:"¿De quién? + una cosa",pos:"Goes BEFORE a thing",poses:"delante de una cosa"},
+ {k:"o",name:"Object pronoun",es:"pronombre objeto",q:"Who receives the action?",qes:"¿A quién? Recibe la acción",pos:"Goes AFTER the verb",poses:"después del verbo (o de with, to, for…)"},
+ {k:"p",name:"Possessive pronoun",es:"pronombre posesivo",q:"Whose? (alone)",qes:"¿De quién? (solo)",pos:"Goes ALONE, no thing after it",poses:"solo, sin cosa detrás"}
+];
+const PR=[
+ {p:"I",pes:"yo",f:["I","my","me","mine"],fes:["yo","mi","me / a mí","mío/a"],st:[["<b>I</b> have got a cat.","Yo tengo un gato."],["<b>My</b> cat is black.","Mi gato es negro."],["The cat loves <b>me</b>.","El gato me quiere."],["The cat is <b>mine</b>.","El gato es mío."]]},
+ {p:"you",pes:"tú",f:["you","your","you","yours"],fes:["tú","tu","te / a ti","tuyo/a"],st:[["<b>You</b> have got a pen.","Tú tienes un boli."],["<b>Your</b> pen is blue.","Tu boli es azul."],["I can see <b>you</b>.","Te veo."],["The pen is <b>yours</b>.","El boli es tuyo."]]},
+ {p:"he",pes:"él",f:["he","his","him","his"],fes:["él","su (de él)","le / lo","suyo (de él)"],st:[["<b>He</b> has got a bike.","Él tiene una bici."],["<b>His</b> bike is red.","Su bici es roja."],["I like <b>him</b>.","Él me cae bien."],["The bike is <b>his</b>.","La bici es suya."]]},
+ {p:"she",pes:"ella",f:["she","her","her","hers"],fes:["ella","su (de ella)","le / la","suyo (de ella)"],st:[["<b>She</b> has got a phone.","Ella tiene un móvil."],["<b>Her</b> phone is new.","Su móvil es nuevo."],["I call <b>her</b>.","La llamo."],["The phone is <b>hers</b>.","El móvil es suyo."]]},
+ {p:"it",pes:"cosa / animal",f:["it","its","it","—"],fes:["(cosa / animal)","su","le / lo","no existe"],st:[["<b>It</b> is a dog.","Es un perro."],["<b>Its</b> name is Rex.","Su nombre es Rex."],["I walk <b>it</b> every day.","Lo paseo todos los días."],["No possessive pronoun for <b>it</b>.","It no tiene pronombre posesivo."]]},
+ {p:"we",pes:"nosotros/as",f:["we","our","us","ours"],fes:["nosotros","nuestro/a","nos","nuestro/a"],st:[["<b>We</b> have got a big classroom.","Tenemos una clase grande."],["<b>Our</b> classroom is on the first floor.","Nuestra clase está en el primer piso."],["The teacher helps <b>us</b>.","La profe nos ayuda."],["The classroom is <b>ours</b>.","La clase es nuestra."]]},
+ {p:"you",pes:"vosotros/as",f:["you","your","you","yours"],fes:["vosotros","vuestro/a","os","vuestro/a"],st:[["<b>You</b> have got a ball.","Vosotros tenéis un balón."],["<b>Your</b> ball is old.","Vuestro balón es viejo."],["I can see <b>you</b>.","Os veo."],["The ball is <b>yours</b>.","El balón es vuestro."]]},
+ {p:"they",pes:"ellos/as",f:["they","their","them","theirs"],fes:["ellos","su (de ellos)","les / los","suyo (de ellos)"],st:[["<b>They</b> have got a house.","Ellos tienen una casa."],["<b>Their</b> house is new.","Su casa es nueva."],["I visit <b>them</b>.","Los visito."],["The house is <b>theirs</b>.","La casa es suya."]]}
+];
+const TRAPS=[
+ {t:"her",es:"«her» está en dos familias: su (her bag) y la / le (I see her).",x:[["a","This is <b>her</b> bag.","+ a thing → possessive adjective"],["o","I can see <b>her</b>.","after the verb → object pronoun"]]},
+ {t:"his",es:"«his» es igual en dos familias. Mira si hay una cosa detrás.",x:[["a","<b>His</b> bike is red.","+ a thing → possessive adjective"],["p","The bike is <b>his</b>.","alone → possessive pronoun"]]},
+ {t:"my / mine",es:"my + cosa. mine solo. Nunca «mine pen».",x:[["a","This is <b>my</b> pen.","+ a thing"],["p","This pen is <b>mine</b>.","alone"]]},
+ {t:"your / yours",es:"your + cosa. yours solo.",x:[["a","Is this <b>your</b> phone?","+ a thing"],["p","Is this phone <b>yours</b>?","alone"]]},
+ {t:"I / me",es:"I hace la acción. me la recibe.",x:[["s","<b>I</b> like football.","before the verb → subject"],["o","My dad helps <b>me</b>.","after the verb → object"]]},
+ {t:"its / it's",es:"its = su (de una cosa o animal), sin apóstrofo. it's = it is.",x:[["a","The cat loves <b>its</b> toy.","its = su"],["x","<b>It's</b> a cat.","it's = it is"]]}
+];
+const WHICH=[
+ ["<span class='mark'>She</span> is my best friend.",0,"Before the verb (is) → she does the action."],
+ ["This is <span class='mark'>her</span> bag.",1,"A thing comes after it (bag)."],
+ ["I can see <span class='mark'>her</span>.",2,"After the verb (see). Same word as «her bag», different family!"],
+ ["The red bag is <span class='mark'>hers</span>.",3,"Alone at the end, no thing after it."],
+ ["<span class='mark'>His</span> name is Leo.",1,"A thing comes after it (name)."],
+ ["That bike is <span class='mark'>his</span>.",3,"Alone, no thing after it."],
+ ["Call <span class='mark'>me</span> tomorrow!",2,"After the verb (call)."],
+ ["<span class='mark'>We</span> are in 1º ESO.",0,"Before the verb (are)."],
+ ["Is this pen <span class='mark'>yours</span>?",3,"Alone, no thing after it."],
+ ["<span class='mark'>Their</span> house is very big.",1,"A thing comes after it (house)."],
+ ["I play with <span class='mark'>them</span> every day.",2,"After «with» → object pronoun."],
+ ["<span class='mark'>They</span> are from Italy.",0,"Before the verb (are)."],
+ ["<span class='mark'>Our</span> teacher is great.",1,"A thing (a person) comes after it: teacher."],
+ ["The trainers are <span class='mark'>mine</span>.",3,"Alone at the end."],
+ ["Listen to <span class='mark'>us</span>!",2,"After «to» → object pronoun."],
+ ["<span class='mark'>He</span> has got a dog.",0,"Before the verb (has got)."]
+];
+const CHOOSE=[
+ ["he","___ is my brother.",["He","His","Him"],0,"Es mi hermano."],["he","___ name is Pablo.",["He","His","Him"],1,"Su nombre es Pablo."],["he","I like ___.",["he","his","him"],2,"Me cae bien."],
+ ["she","This phone is ___.",["her","hers","she"],1,"Este móvil es suyo."],["she","___ eyes are green.",["She","Her","Hers"],1,"Sus ojos son verdes."],
+ ["I","Help ___, please!",["I","me","my"],1,"¡Ayúdame, por favor!"],["I","The blue pen is ___.",["my","mine","me"],1,"El boli azul es mío."],["I","___ am from Mérida.",["I","Me","My"],0,"Soy de Mérida."],
+ ["we","___ classroom is on the first floor.",["We","Our","Us"],1,"Nuestra clase está en el primer piso."],["we","The teacher helps ___.",["we","our","us"],2,"La profe nos ayuda."],
+ ["they","___ are my cousins.",["They","Their","Them"],0,"Son mis primos."],["they","I visit ___ on Sundays.",["they","their","them"],2,"Los visito los domingos."],["they","This dog isn't ___.",["their","theirs","them"],1,"Este perro no es suyo."],
+ ["you","Is this ___ backpack?",["you","your","yours"],1,"¿Es esta tu mochila?"],["you","Is this backpack ___?",["you","your","yours"],2,"¿Es tuya esta mochila?"],
+ ["it","The cat is hungry. ___ food is fish.",["It","Its","It's"],1,"Su comida es pescado."]
+];
+const SWAP=[
+ ["<u>Tom</u> plays football.","___ plays football.",["He","Him","His"],0],
+ ["I like <u>Tom</u>.","I like ___.",["he","him","his"],1],
+ ["This is <u>Tom's</u> ball.","This is ___ ball.",["he","him","his"],2],
+ ["<u>Ana and Leo</u> are friends.","___ are friends.",["They","Them","Their"],0],
+ ["I call <u>Ana and Leo</u>.","I call ___.",["they","them","their"],1],
+ ["<u>Lucía's</u> mum is a doctor.","___ mum is a doctor.",["She","Her","Hers"],1],
+ ["The book is <u>Lucía's</u>.","The book is ___.",["she","her","hers"],2],
+ ["<u>Marco and I</u> are in the same class.","___ are in the same class.",["We","Us","Our"],0],
+ ["Ms Smith helps <u>Marco and me</u>.","Ms Smith helps ___.",["we","us","our"],1],
+ ["The dog is <u>the children's</u>.","The dog is ___.",["their","theirs","them"],1]
+];
+const FAMOPTS=FAM.map(f=>({label:`${f.name}<small class="es">${f.es}</small>`,cls:"fam-"+f.k,fill:""}));
+
+/* ===== structure ===== */
+const ZONES=[
+ {id:"wh",name:"Wh- questions",es:"Preguntas",steps:[["wh-learn","The question words","Las palabras"],["wh-detect","Which word?","¿Qué palabra falta?"],["wh-build","Build the question","Ordena la pregunta"],["wh-sort","Sort it!","Clasifica"]]},
+ {id:"time",name:"Telling the time",es:"La hora",steps:[["t-learn","The clock","El reloj"],["t-read","Read the clock","Lee el reloj"],["t-set","Set the clock","Pon la hora"],["t-memory","Time memory","Memory de horas"]]},
+ {id:"pro",name:"Pronouns",es:"Pronombres",steps:[["p-learn","The 4 families","Las 4 familias"],["p-traps","The traps","Las trampas"],["p-which","Which family?","¿Qué familia es?"],["p-choose","Choose the word","Elige la palabra"],["p-swap","Swap it","Cámbialo"],["p-machine","Pronoun machine","La máquina"]]},
+ {id:"final",name:"Final challenge",es:"Reto final",steps:[["final","Mixed challenge","Reto mezclado"]]}
+];
+const STEP={};ZONES.forEach(z=>z.steps.forEach((s,i)=>STEP[s[0]]={z:z.id,t:s[1],es:s[2],i}));
+const order=ZONES.flatMap(z=>z.steps.map(s=>s[0]));
+const done=new Set();let cur="home",Q={};
+function renderNav(){
+  const zid=STEP[cur]?.z;
+  $("#zones").innerHTML=ZONES.map(z=>`<button class="zone ${zid===z.id?"on":""}" onclick="go('${z.steps[0][0]}')"><span class="zn">${z.name}</span><span class="es">${z.es}</span><span class="zp">${z.steps.filter(s=>done.has(s[0])).length} / ${z.steps.length} done</span></button>`).join("");
+  const z=ZONES.find(z=>z.id===zid);
+  $("#rail").hidden=!z||z.steps.length<2;
+  if(z)$("#rail").innerHTML=z.steps.map((s,i)=>`<li><button class="${cur===s[0]?"on":""} ${done.has(s[0])?"done":""}" onclick="go('${s[0]}')"><span class="sn">${i+1}</span>${s[1]} <span class="es">${s[2]}</span></button></li>`).join("");
+}
+function go(id){cur=id;Q={};clearInterval(window._tmr);try{speechSynthesis.cancel()}catch(e){}renderNav();(R[id]||R.home)();window.scrollTo({top:0})}
+function ahead(id,right=""){const s=STEP[id];return `<div class="ahead"><h2>${s.t} <span class="es">${s.es}</span></h2><div class="aright">${right}</div></div>`}
+const dots=(i,n)=>`<div class="dots" aria-label="Question ${i+1} of ${n}">${Array.from({length:n},(_,k)=>`<i class="${k<=i?"f":""}"></i>`).join("")}</div>`;
+function finish(id,line){
+  done.add(id);renderNav();confetti();win();
+  const n=order[order.indexOf(id)+1];
+  stage().innerHTML=`<div class="finish"><h2>Well done!</h2><p class="big">${line}</p><div class="row"><button class="btn ghost" onclick="go('${id}')">Play again</button>${n?`<button class="btn" onclick="go('${n}')">Next: ${STEP[n].t}</button>`:`<button class="btn" onclick="go('home')">Back to start</button>`}</div></div>`;
+}
+
+/* ===== generic multiple choice ===== */
+function mc(id,build,intro=""){if(!Q.list){Q.list=build();Q.i=0;Q.ans=null;Q.score=0;Q.streak=0;Q.best=0;Q.intro=intro}drawMC(id)}
+function drawMC(id){
+  const it=Q.list[Q.i],n=Q.list.length,ans=Q.ans;
+  const fill=ans===null?"&nbsp;":(it.options[it.a].fill??it.options[it.a].label);
+  const text=it.prompt.replace("___",`<span class="gap">${fill}</span>`);
+  stage().innerHTML=ahead(id,`${dots(Q.i,n)}<span class="pill">Streak <b>${Q.streak}</b></span>`)+(Q.intro?`<p class="lead">${Q.intro}</p>`:"")+
+  (it.visual?`<div class="visual">${it.visual}</div>`:"")+
+  `<div class="prompt"><div class="ptext">${text}</div>${it.es?`<div class="es pes">${it.es}</div>`:""}<div>${listenBtn("sayCur()")}</div></div>
+  <div class="opts">${it.options.map((o,k)=>`<button class="opt ${o.cls||""} ${ans===null?"":k===it.a?"right":k===ans?"wrong":"dim"}" onclick="pickMC('${id}',${k})" ${ans!==null?"disabled":""}><span class="key">${k+1}</span><span>${o.label}</span></button>`).join("")}</div>`+
+  (ans!==null?`<div class="fb ${ans===it.a?"ok":"no"}"><b>${ans===it.a?"Correct!":"Not quite."}</b> ${it.explain||""}</div><div class="row end"><button class="btn" id="nextbtn" onclick="nextMC('${id}')">${Q.i<n-1?"Next":"Finish"}</button></div>`:"");
+}
+function sayCur(){const it=Q.list[Q.i];speak(it.say||it.prompt)}
+function pickMC(id,k){if(Q.ans!==null)return;Q.ans=k;const it=Q.list[Q.i];if(k===it.a){Q.score++;Q.streak++;Q.best=Math.max(Q.best,Q.streak);good();if(it.sayOk)speak(it.sayOk)}else{Q.streak=0;bad()}drawMC(id);$("#nextbtn")?.focus()}
+function nextMC(id){if(Q.i<Q.list.length-1){Q.i++;Q.ans=null;drawMC(id)}else finish(id,`${Q.score} / ${Q.list.length} correct · best streak ${Q.best}`)}
+document.addEventListener("keydown",e=>{if(!Q.list||e.target.tagName==="INPUT")return;const it=Q.list[Q.i];if(!it||!it.options)return;const k=parseInt(e.key,10);if(Q.ans===null&&k>=1&&k<=it.options.length)pickMC(cur,k-1);});
+
+/* item builders */
+const whItem=x=>{const o=shuffle([x.w,...pickN(WHW.filter(w=>w!==x.w),2)]);const info=WH.find(w=>w.w===x.w);
+  return {prompt:`${x.q}<span class="aline">— ${x.a}</span>`,es:x.es,options:o.map(w=>({label:w})),a:o.indexOf(x.w),
+  explain:`«${x.a}» is ${info.ab} → <b>${x.w}</b>. <span class="es">(${info.abes})</span>`,say:x.q,sayOk:x.q.replace("___",x.w)+" "+x.a}};
+function randTime(){return {h:1+Math.floor(Math.random()*12),m:5*Math.floor(Math.random()*12)}}
+function timeItem(t){const {h,m}=t,c=tw(h,m),nh=nxt(h),alts=[];
+  if(m===0)alts.push(`half past ${NUM[h]}`,`${NUM[nh]} o'clock`);
+  else if(m<=30){alts.push(m===15?`quarter to ${NUM[h]}`:m===30?`${NUM[h]} o'clock`:`${NUM[m]} to ${NUM[h]}`);alts.push(m===15?`quarter past ${NUM[nh]}`:m===30?`half past ${NUM[nh]}`:`${NUM[m]} past ${NUM[nh]}`)}
+  else{const r=60-m;alts.push(m===45?`quarter to ${NUM[h]}`:`${NUM[r]} to ${NUM[h]}`);alts.push(m===45?`quarter past ${NUM[nh]}`:`${NUM[r]} past ${NUM[nh]}`)}
+  const o=shuffle([c,...alts]);
+  const why=m===0?"The long hand is on 12 → o'clock.":m<=30?`The long hand is on the RIGHT side → <b>past</b> + ${NUM[h]}.`:`The long hand is on the LEFT side → <b>to</b> + the NEXT hour (${NUM[nh]}).`;
+  return {prompt:"What time is it?<br>It's ___.",visual:clockSVG(h,m),options:o.map(x=>({label:x})),a:o.indexOf(c),explain:`${why} <span class="es">${tes(h,m)}.</span>`,say:"What time is it?",sayOk:`It's ${c}`}}
+function distinctTimes(n){const out=[],seen=new Set();while(out.length<n){const t=randTime();const k=t.h+":"+t.m;if(!seen.has(k)){seen.add(k);out.push(t)}}return out}
+const whichItem=x=>({prompt:x[0],es:"Which family is the yellow word? ¿De qué familia es la palabra amarilla?",options:FAMOPTS,a:x[1],explain:x[2],say:x[0]});
+const chooseItem=x=>({prompt:`<span class="ptag">(${x[0]})</span> ${x[1]}`,es:x[4],options:x[2].map(l=>({label:l})),a:x[3],say:x[1],sayOk:x[1].replace("___",x[2][x[3]]),explain:`<b>${x[2][x[3]]}</b>: ${famWhy(x[2][x[3]],x[1])}`});
+function famWhy(w,s){const lw=w.toLowerCase();const idx=s.indexOf("___"),after=s.slice(idx+3).trim();
+  if(["i","he","she","we","they"].includes(lw)||(lw==="you"&&idx===0))return "before the verb → subject pronoun.";
+  if(["mine","yours","hers","ours","theirs"].includes(lw)||(lw==="his"&&/^[.?!]/.test(after)))return "alone, no thing after it → possessive pronoun.";
+  if(["my","your","his","her","its","our","their"].includes(lw)&&!/^[.?!,]/.test(after))return "a thing comes after it → possessive adjective.";
+  return "after the verb → object pronoun.";}
+const swapItem=x=>({prompt:`<span class="orig">${x[0]}</span><br>→ ${x[1]}`,options:x[2].map(l=>({label:l})),a:x[3],say:x[1],sayOk:x[1].replace("___",x[2][x[3]]),explain:`<b>${x[2][x[3]]}</b>: ${famWhy(x[2][x[3]],x[1])}`});
+
+/* ===== screens ===== */
+const R={};
+R.home=()=>{
+  stage().innerHTML=`<div class="hero"><div><h1><span class="w1">Who?</span><span class="w2">When?</span><span class="w3">Whose?</span></h1>
+  <p>Question words, telling the time and the four pronoun families. Learn first, then practise, then play.<br><span class="es">Primero aprendemos, después practicamos y al final jugamos.</span></p></div>
+  <div class="clockwrap">${clockSVG(10,10,{halves:true,labels:true})}</div></div>
+  <div class="hcards">${ZONES.map(z=>`<div class="hcard"><h3>${z.name} <span class="es">· ${z.es}</span></h3><ol>${z.steps.map(s=>`<li>${s[1]}</li>`).join("")}</ol><button class="btn go" onclick="go('${z.steps[0][0]}')">Start</button></div>`).join("")}</div>
+  <p class="kbd">For the teacher: keys 1–4 choose an answer. Progress resets when you reload the page.</p>`;
+};
+R["wh-learn"]=()=>{
+  Q.sel=Q.sel??0;const s=WH[Q.sel];
+  stage().innerHTML=ahead("wh-learn")+`<p class="lead">Touch a word. Listen to the question and the answer. <span class="es">Toca una palabra y escucha la pregunta y la respuesta.</span></p>
+  <div class="whgrid">${WH.map((x,i)=>`<button class="whc ${i===Q.sel?"on":""}" onclick="whSel(${i})"><span class="top">${icon(x.ic)}<span><span class="w">${x.w}</span><br><span class="es">${x.es}</span></span></span><span class="ab">asks about: ${x.ab}</span>${i===Q.sel?`<span class="ex"><b>${x.q}</b><br>${x.a}<br><span class="es">${x.qes}</span></span>`:""}</button>`).join("")}</div>
+  <div class="rule"><b>The rule:</b> the question word goes <b>first</b>, then the verb: <b>Where are</b> you from? · <b>How old is</b> your brother? <span class="es">· La palabra Wh- va primero, después el verbo.</span></div>
+  <div class="row end" style="margin-top:14px">${listenBtn("speak(WH[Q.sel].q+' '+WH[Q.sel].a)")}<button class="btn" onclick="done.add('wh-learn');go('wh-detect')">Practise</button></div>`;
+};
+function whSel(i){Q.sel=i;R["wh-learn"]();speak(WH[i].w+". "+WH[i].q+" "+WH[i].a)}
+R["wh-detect"]=()=>mc("wh-detect",()=>pickN(WHQ,12).map(whItem),"Read the answer. Which question word is missing? <span class='es'>Lee la respuesta. ¿Qué palabra falta en la pregunta?</span>");
+R["wh-build"]=()=>{
+  if(!Q.list){Q.list=pickN(BUILD,6);Q.i=0;Q.picked=[];Q.state=null;Q.score=0;Q.failed=false}
+  const it=Q.list[Q.i],w=it.s.split(" ");
+  if(Q.orderFor!==Q.i){let o;do{o=shuffle(w.map((_,k)=>k))}while(o.every((v,k)=>v===k));Q.order=o;Q.orderFor=Q.i}
+  const isWh=t=>WHW.some(x=>x.split(" ")[0]===t)||t==="old"||t==="many"||t==="time";
+  stage().innerHTML=ahead("wh-build",dots(Q.i,Q.list.length))+`<p class="lead">Touch the words in order. Start with the question word! <span class="es">Toca las palabras en orden: ${it.es}</span></p>
+  <div class="build">${Q.picked.map(k=>`<span>${w[k]}</span>`).join(" ")}${Q.picked.length<w.length?'<span class="gap">&nbsp;</span>':""}</div>
+  <div class="chips">${Q.order.map(k=>`<button class="chip ${isWh(w[k])?"wh":""} ${Q.picked.includes(k)?"used":""}" onclick="bChip(${k})">${w[k]}</button>`).join("")}</div>
+  ${Q.state==="bad"?`<div class="fb no"><b>Almost!</b> Remember: question word → verb → person. <span class="es">Palabra Wh- → verbo → persona.</span></div>`:""}
+  ${Q.state==="ok"?`<div class="fb ok"><b>Correct!</b> ${it.s.replace(" ?","?")}</div><div class="row end"><button class="btn" onclick="bNext()">${Q.i<Q.list.length-1?"Next":"Finish"}</button></div>`:`<div class="row"><button class="btn ghost" onclick="Q.picked.pop();Q.state=null;R['wh-build']()">Undo</button><button class="btn ghost" onclick="Q.picked=[];Q.state=null;R['wh-build']()">Start again</button></div>`}`;
+};
+function bChip(k){if(Q.state==="ok"||Q.picked.includes(k))return;Q.picked.push(k);const it=Q.list[Q.i],w=it.s.split(" ");
+  if(Q.picked.length===w.length){if(Q.picked.map(i=>w[i]).join(" ")===it.s){if(!Q.failed)Q.score++;Q.state="ok";good();speak(it.s)}else{Q.state="bad";Q.failed=true;bad()}}R["wh-build"]()}
+function bNext(){if(Q.i<Q.list.length-1){Q.i++;Q.picked=[];Q.state=null;Q.failed=false;R["wh-build"]()}else finish("wh-build",`${Q.score} / ${Q.list.length} right at the first try`)}
+R["wh-sort"]=()=>{
+  if(!Q.cards){Q.cards=shuffle(SORT.cards.map((c,i)=>({t:c[0],w:c[1],i})));Q.placed={};Q.sel=null;Q.err=0;Q.msg="";Q.t0=null}
+  const left=Q.cards.filter(c=>!Q.placed[c.i]);
+  stage().innerHTML=ahead("wh-sort",`<span class="pill" id="sorttime">Time ${Q.t0?Math.floor((Date.now()-Q.t0)/1000):0} s</span><span class="pill">Mistakes <b>${Q.err}</b></span>`)+
+  `<p class="lead">Touch an answer, then touch its question word. <span class="es">Toca una respuesta y después su palabra.</span></p>
+  <div class="sortcards">${left.map(c=>`<button class="scard ${Q.sel===c.i?"sel":""}" id="sc${c.i}" onclick="sSel(${c.i})">${c.t}</button>`).join("")}</div>
+  ${Q.msg?`<div class="fb no">${Q.msg}</div>`:""}
+  <div class="baskets">${SORT.bins.map(([w,es])=>`<button class="basket ${Q.sel!==null?"ready":""}" onclick="sDrop('${w}')"><span class="bh">${w} <span class="es">${es}</span></span>${Q.cards.filter(c=>Q.placed[c.i]===w).map(c=>`<span class="in">${c.t}</span>`).join("")}</button>`).join("")}</div>`;
+};
+function sSel(i){Q.sel=i;Q.msg="";if(!Q.t0){Q.t0=Date.now();clearInterval(window._tmr);window._tmr=setInterval(()=>{const e=$("#sorttime");if(e&&Q.t0)e.textContent=`Time ${Math.floor((Date.now()-Q.t0)/1000)} s`},1000)}R["wh-sort"]()}
+function sDrop(w){if(Q.sel===null)return;const c=Q.cards.find(c=>c.i===Q.sel);
+  if(c.w===w){Q.placed[c.i]=w;Q.sel=null;Q.msg="";good();speak(c.t);
+    if(Object.keys(Q.placed).length===Q.cards.length){clearInterval(window._tmr);const s=Math.floor((Date.now()-Q.t0)/1000);window._best=Math.min(window._best||1e9,s);return finish("wh-sort",`${s} seconds · ${Q.err} mistakes · class record today: ${window._best} s`)}}
+  else{Q.err++;bad();const info=WH.find(x=>x.w===c.w);Q.msg=`<b>Not ${w}.</b> «${c.t}» is ${info.ab}. <span class="es">(${info.abes})</span>`}
+  R["wh-sort"]();}
+
+/* time */
+R["t-learn"]=()=>{
+  if(!Q.t){Q.t={h:7,m:20}}const {h,m}=Q.t;
+  stage().innerHTML=ahead("t-learn")+`<div class="tlearn"><div class="clockbox">${clockSVG(h,m,{halves:true,labels:true,id:"lc"})}
+   <div class="ctrl"><span class="lab">Hour</span><button class="sbtn" onclick="tStep(-60)" aria-label="Hour back">−</button><button class="sbtn" onclick="tStep(60)" aria-label="Hour forward">+</button><span class="lab">Minutes</span><button class="sbtn" onclick="tStep(-5)" aria-label="5 minutes back">−5</button><button class="sbtn" onclick="tStep(5)" aria-label="5 minutes forward">+5</button></div>
+   <p style="font-size:15px;margin:8px 0 0;color:var(--soft)">You can also drag the long hand. <span class="es">Puedes arrastrar la aguja larga.</span></p></div>
+   <div><div id="tinfo"></div>
+   <div class="quick"><button onclick="tSet(Q.t.h,0)">o'clock</button><button onclick="tSet(Q.t.h,15)">quarter past</button><button onclick="tSet(Q.t.h,30)">half past</button><button onclick="tSet(Q.t.h,45)">quarter to</button><button onclick="const r=randTime();tSet(r.h,r.m)">Surprise me</button></div>
+   <div class="rule"><b class="w-o">past</b> = 1–30 minutes <span class="es">(y)</span> · <b class="w-a">to</b> = 31–59 minutes <span class="es">(menos)</span><br>Never say «thirty-five past». Say <b>twenty-five to</b>!</div>
+   <div class="row end" style="margin-top:14px"><button class="btn" onclick="done.add('t-learn');go('t-read')">Practise</button></div></div></div>`;
+  tInfo();
+  attachDrag("lc",()=>Q.t,(h,m)=>tSet(h,m,true));
+};
+function tInfo(){const {h,m}=Q.t;
+  const side=m===0?"on 12":m<=30?"on the RIGHT side":"on the LEFT side";
+  const st=m===0?`<li><span class="n">1</span><span>The long hand is on <b>12</b> → say the hour + <b>o'clock</b>.</span></li>`:
+   `<li><span class="n">1</span><span>Look at the <b style="color:var(--accent)">long hand</b>: it is ${side} → <b class="${m<=30?"w-o":"w-a"}">${m<=30?"PAST":"TO"}</b>. <span class="es">${m<=30?"past = y":"to = menos"}</span></span></li>
+   <li><span class="n">2</span><span>Say the <b>minutes first</b>: ${m===15||m===45?"<b>quarter</b> (15)":m===30?"<b>half</b> (30)":`<b>${NUM[m<=30?m:60-m]}</b> (${m<=30?m:60-m})`}.</span></li>
+   <li><span class="n">3</span><span>Then the <b style="color:var(--bad)">hour</b> (short hand): <b>${m<=30?NUM[h]:NUM[nxt(h)]}</b>${m>30?" — the NEXT hour!":""}</span></li>`;
+  $("#tinfo").innerHTML=`<div class="row"><span class="digital">${dig(h,m)}</span>${listenBtn("sayTime()")}</div>
+   <p class="say" style="margin:10px 0 2px">It's ${twHtml(h,m)}.</p><p class="es" style="font-size:20px;margin:0">${tes(h,m)}</p><ol class="steps3">${st}</ol>`;}
+function sayTime(){speak("It's "+tw(Q.t.h,Q.t.m))}
+function tSet(h,m,quiet){Q.t={h,m};setHands("lc",h,m);tInfo();if(!quiet)sayTime()}
+function tStep(d){let tot=((Q.t.h%12)*60+Q.t.m+d+720)%720;let h=Math.floor(tot/60);h=h===0?12:h;tSet(h,tot%60)}
+R["t-read"]=()=>mc("t-read",()=>{const t=distinctTimes(9);t.splice(2,0,{h:4,m:45});return t.map(timeItem)},"Look at the clock and choose. <span class='es'>Mira el reloj y elige.</span>");
+R["t-set"]=()=>{
+  if(!Q.list){Q.list=distinctTimes(8);Q.i=0;Q.t={h:12,m:0};Q.state=null;Q.score=0;Q.failed=false}
+  const g=Q.list[Q.i];
+  stage().innerHTML=ahead("t-set",dots(Q.i,Q.list.length))+`<div class="tlearn"><div class="clockbox">${clockSVG(Q.t.h,Q.t.m,{id:"sc"})}
+   <div class="ctrl"><span class="lab">Hour</span><button class="sbtn" onclick="sStep(-60)" aria-label="Hour back">−</button><button class="sbtn" onclick="sStep(60)" aria-label="Hour forward">+</button><span class="lab">Minutes</span><button class="sbtn" onclick="sStep(-5)" aria-label="5 minutes back">−5</button><button class="sbtn" onclick="sStep(5)" aria-label="5 minutes forward">+5</button></div>
+   <p style="font-size:15px;margin:8px 0 0;color:var(--soft)">Drag the long hand or use the buttons. <span class="es">Arrastra la aguja larga o usa los botones.</span></p></div>
+   <div><p class="lead">Come to the board! Put the hands on the clock. <span class="es">Sal a la pizarra y coloca las agujas.</span></p>
+   <div class="prompt"><div class="ptext">It's ${tw(g.h,g.m)}.</div><div>${listenBtn("sayTarget()")}</div></div><div id="setfb"></div></div></div>`;
+  setFb();
+  attachDrag("sc",()=>Q.t,(h,m)=>{if(Q.state==="ok")return;Q.t={h,m};setHands("sc",h,m);if(Q.state){Q.state=null;setFb()}});
+};
+function sayTarget(){const g=Q.list[Q.i];speak("It's "+tw(g.h,g.m))}
+function setFb(){const g=Q.list[Q.i];
+  $("#setfb").innerHTML=(Q.state==="bad"?`<div class="fb no"><b>Not yet.</b> Your clock says <b>${tw(Q.t.h,Q.t.m)}</b>. ${g.m>30?"Remember: <b>to</b> = the long hand is on the LEFT, and the hour is the NEXT one.":g.m===0?"o'clock = the long hand is on 12.":"Remember: <b>past</b> = the long hand is on the RIGHT."}</div>`:"")+
+  (Q.state==="ok"?`<div class="fb ok"><b>Correct!</b> ${dig(g.h,g.m)} · <span class="es">${tes(g.h,g.m)}</span></div><div class="row end"><button class="btn" onclick="setNext()">${Q.i<Q.list.length-1?"Next":"Finish"}</button></div>`:`<div class="row end"><button class="btn" onclick="setCheck()">Check</button></div>`)}
+function sStep(d){if(Q.state==="ok")return;let tot=((Q.t.h%12)*60+Q.t.m+d+720)%720;let h=Math.floor(tot/60);Q.t={h:h===0?12:h,m:tot%60};setHands("sc",Q.t.h,Q.t.m);if(Q.state){Q.state=null;setFb()}}
+function setCheck(){const g=Q.list[Q.i];if(g.h===Q.t.h&&g.m===Q.t.m){if(!Q.failed)Q.score++;Q.state="ok";good();sayTarget()}else{Q.state="bad";Q.failed=true;bad()}setFb()}
+function setNext(){if(Q.i<Q.list.length-1){Q.i++;Q.t={h:12,m:0};Q.state=null;Q.failed=false;R["t-set"]()}else finish("t-set",`${Q.score} / ${Q.list.length} right at the first try`)}
+R["t-memory"]=()=>{
+  if(!Q.cards){const ts=distinctTimes(6);Q.cards=shuffle(ts.flatMap((t,i)=>[{p:i,k:"c",t},{p:i,k:"w",t}]));Q.open=[];Q.got=new Set();Q.moves=0;Q.lock=false}
+  stage().innerHTML=ahead("t-memory",`<span class="pill">Moves <b>${Q.moves}</b></span><span class="pill">Pairs <b>${Q.got.size} / 6</b></span>`)+
+  `<p class="lead">Find the pairs: a clock and its time in words. <span class="es">Encuentra las parejas: un reloj y su hora en palabras.</span></p>
+  <div class="memgrid">${Q.cards.map((c,i)=>{const show=Q.open.includes(i)||Q.got.has(c.p);return `<button class="mcard ${Q.got.has(c.p)?"got":show?"open":""}" onclick="mFlip(${i})" aria-label="Card ${i+1}">${show?(c.k==="c"?clockSVG(c.t.h,c.t.m):`It's ${tw(c.t.h,c.t.m)}`):`<span class="back">?</span>`}</button>`}).join("")}</div>`;
+};
+function mFlip(i){if(Q.lock||Q.open.includes(i)||Q.got.has(Q.cards[i].p))return;Q.open.push(i);
+  if(Q.open.length===2){Q.moves++;const [a,b]=Q.open.map(k=>Q.cards[k]);
+    if(a.p===b.p){Q.got.add(a.p);Q.open=[];good();speak("It's "+tw(a.t.h,a.t.m));if(Q.got.size===6)return setTimeout(()=>{if(cur==="t-memory")finish("t-memory",`6 pairs in ${Q.moves} moves`)},700)}
+    else{Q.lock=true;setTimeout(()=>{Q.open=[];Q.lock=false;if(cur==="t-memory")R["t-memory"]()},1300)}}
+  R["t-memory"]()}
+
+/* pronouns */
+const famHead=()=>`<div class="famhead">${FAM.map(f=>`<div class="fh f-${f.k}"><div class="nm w-${f.k}">${f.name}</div><div class="es">${f.es}</div><div class="q"><b>${f.q}</b> <span class="es">${f.qes}</span></div><div class="pos">${f.pos} <span class="es">${f.poses}</span></div></div>`).join("")}</div>`;
+R["p-learn"]=()=>{
+  Q.row=Q.row??3;const r=PR[Q.row];
+  stage().innerHTML=ahead("p-learn")+`<p class="lead">Each person has <b>4 forms</b>. Touch a row to see the four forms in a story. <span class="es">Cada persona tiene 4 formas. Toca una fila para verlas en una historia.</span></p>
+  ${famHead()}
+  <div class="tablewrap"><table class="fam"><thead><tr><th>Person</th>${FAM.map(f=>`<th class="w-${f.k}">${f.name}</th>`).join("")}</tr></thead><tbody>
+  ${PR.map((p,i)=>`<tr class="${i===Q.row?"on":""}" onclick="pRow(${i})" tabindex="0" onkeydown="if(event.key==='Enter')pRow(${i})"><td class="who">${p.p} <span class="es">${p.pes}</span></td>${p.f.map((w,k)=>`<td class="f-${FAM[k].k}">${w}<span class="es">${p.fes[k]}</span></td>`).join("")}</tr>`).join("")}
+  </tbody></table></div>
+  <h3 style="margin-top:16px;font-size:22px">Story: ${r.p} <span class="es">(${r.pes})</span></h3>
+  <div class="story">${r.st.map((s,k)=>`<div class="st f-${FAM[k].k}"><span class="tag w-${FAM[k].k}">${FAM[k].name}</span>${s[0].replace("<b>",`<b class="w-${FAM[k].k}">`)}<span class="es">${s[1]}</span></div>`).join("")}</div>
+  <div class="row end" style="margin-top:14px">${listenBtn("speak(PR[Q.row].st.map(s=>s[0]).join(' '))")}<button class="btn" onclick="done.add('p-learn');go('p-traps')">Next: the traps</button></div>`;
+};
+function pRow(i){Q.row=i;R["p-learn"]();speak(PR[i].st.map(s=>s[0]).join(" "))}
+R["p-traps"]=()=>{
+  const fn=k=>k==="x"?"":FAM.find(f=>f.k===k).name;
+  stage().innerHTML=ahead("p-traps")+`<p class="lead">These words are easy to mix up. Look at what comes <b>after</b> the word. <span class="es">Estas palabras se confunden mucho. Mira qué va detrás.</span></p>
+  <div class="traps">${TRAPS.map((t,i)=>`<div class="trap"><h3>${t.t}</h3><div class="pair">${t.x.map(x=>`<div class="tw f-${x[0]}"><small class="w-${x[0]}">${fn(x[0])||"it's = it is"}</small>${x[1].replace("<b>",`<b class="w-${x[0]==="x"?"s":x[0]}">`)}<small>${x[2]}</small></div>`).join("")}</div><p class="tes es">${t.es}</p><button class="listen" onclick="speak(TRAPS[${i}].x.map(x=>x[1]).join(' '))">${icon("speaker","")} Listen</button></div>`).join("")}</div>
+  <div class="rule"><b>The big test:</b> is there a thing after the word? <b>Yes</b> → possessive adjective (my, your, his, her…). <b>No</b> → possessive pronoun (mine, yours, his, hers…). <span class="es">¿Hay una cosa detrás? Sí → adjetivo. No → pronombre.</span></div>
+  <div class="row end" style="margin-top:14px"><button class="btn" onclick="done.add('p-traps');go('p-which')">Practise</button></div>`;
+};
+R["p-which"]=()=>mc("p-which",()=>shuffle(WHICH).slice(0,12).map(whichItem),"Which family is the yellow word? Look at what comes before and after it. <span class='es'>¿De qué familia es? Mira qué va antes y después.</span>");
+R["p-choose"]=()=>mc("p-choose",()=>pickN(CHOOSE,12).map(chooseItem),"The person is in brackets. Choose the right form. <span class='es'>La persona está entre paréntesis. Elige la forma correcta.</span>");
+R["p-swap"]=()=>mc("p-swap",()=>shuffle(SWAP).map(swapItem),"Change the underlined words for a pronoun. <span class='es'>Cambia las palabras subrayadas por un pronombre.</span>");
+R["p-machine"]=()=>{
+  if(!Q.rounds){Q.rounds=shuffle([0,1,2,3,5,7]);Q.r=0;Q.score=0;newRound()}
+  const p=PR[Q.rounds[Q.r]];
+  stage().innerHTML=ahead("p-machine",dots(Q.r,Q.rounds.length))+`<div class="machine"><p class="lead">Touch a word, then touch its family box. <span class="es">Toca una palabra y después su caja.</span></p>
+  <div class="who">${p.p} <span class="es" style="font-size:.4em">${p.pes}</span></div>
+  <div class="slots">${FAM.map((f,k)=>`<button class="slot f-${f.k} ${Q.res?(Q.res[k]?"good":"badslot"):""}" onclick="mSlot(${k})"><span class="nm w-${f.k}">${f.name}</span><span class="val">${Q.slots[k]!==null?Q.tiles[Q.slots[k]]:""}</span><span class="es" style="font-size:13px">${f.q}</span></button>`).join("")}</div>
+  <div class="pool">${Q.tiles.map((t,i)=>Q.slots.includes(i)?"":`<button class="tile ${Q.sel===i?"sel":""}" onclick="mTile(${i})">${t}</button>`).join("")}</div>
+  ${Q.ok?`<div class="fb ok"><b>Perfect!</b> ${p.f.join(" · ")} <span class="es">${p.st.map(s=>s[0]).join(" ").replace(/<\/?b>/g,"")}</span></div><div class="row end"><button class="btn" onclick="mNext()">${Q.r<Q.rounds.length-1?"Next person":"Finish"}</button></div>`
+   :Q.res?`<div class="fb no"><b>Some boxes are wrong.</b> Touch a red box to take the word out and try again.</div>`
+   :`<div class="row end"><button class="btn" onclick="mCheck()" ${Q.slots.includes(null)?"disabled":""}>Check</button></div>`}</div>`;
+};
+function newRound(){const p=PR[Q.rounds[Q.r]];const others=[...new Set(PR.flatMap(x=>x.f))].filter(w=>w!=="—"&&!p.f.includes(w));Q.tiles=shuffle([...p.f,...pickN(others,3)]);Q.slots=[null,null,null,null];Q.sel=null;Q.res=null;Q.ok=false;Q.fail=false}
+function mTile(i){if(Q.ok)return;Q.sel=i;R["p-machine"]()}
+function mSlot(k){if(Q.ok)return;if(Q.sel!==null){Q.slots[k]=Q.sel;Q.sel=null}else if(Q.slots[k]!==null){Q.slots[k]=null}Q.res=null;R["p-machine"]()}
+function mCheck(){const p=PR[Q.rounds[Q.r]];Q.res=Q.slots.map((t,k)=>Q.tiles[t]===p.f[k]);if(Q.res.every(Boolean)){Q.ok=true;if(!Q.fail)Q.score++;good();speak(p.f.join(", "))}else{Q.fail=true;bad()}R["p-machine"]()}
+function mNext(){if(Q.r<Q.rounds.length-1){Q.r++;newRound();R["p-machine"]()}else finish("p-machine",`${Q.score} / ${Q.rounds.length} people right at the first try`)}
+
+R.final=()=>mc("final",()=>shuffle([...pickN(WHQ,5).map(whItem),...distinctTimes(4).map(timeItem),...pickN(WHICH,3).map(whichItem),...pickN(CHOOSE,3).map(chooseItem)]),"15 mixed questions. How long can your streak be? <span class='es'>15 preguntas mezcladas. ¿Hasta dónde llega tu racha?</span>");
+
+renderNav();R.home();
+</script>
+
+</body></html>

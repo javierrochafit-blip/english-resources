@@ -1,0 +1,232 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Entertain Us Arcade</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: marquee header > phase tabs (Warm-up / Review) > activity stage. One centered column, big type so it also works projected.
+   Palette: cinema ink + marquee yellow + curtain red. Type: Bungee (marquee signage) for titles, Rubik for everything else. */
+:root{
+  --bg:#eef0f7; --surface:#ffffff; --fg:#15142b; --muted:#5e5c78; --line:#d9dbeb;
+  --accent:#d1203f; --on-accent:#ffffff; --marq:#ffc233; --on-marq:#15142b;
+  --ok:#17803f; --ok-bg:#dcf4e5; --bad:#c3213c; --bad-bg:#fde2e7; --sel:#2b3aa8; --on-sel:#fff;
+  --display:'Bungee','Impact',sans-serif; --body:'Rubik','Segoe UI',system-ui,sans-serif; --shadow:0 3px 0 rgba(21,20,43,.14);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12111c; --surface:#1e1c31; --fg:#f4f2ff; --muted:#aaa6c9; --line:#38355a;
+  --accent:#ff5d78; --on-accent:#1a0b10; --marq:#ffc233; --on-marq:#15142b;
+  --ok:#6fdc9c; --ok-bg:#1c3a2b; --bad:#ff8397; --bad-bg:#3f1f29; --sel:#8fa0ff; --on-sel:#10133a;
+  --shadow:0 3px 0 rgba(0,0,0,.4); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12111c; --surface:#1e1c31; --fg:#f4f2ff; --muted:#aaa6c9; --line:#38355a;
+  --accent:#ff5d78; --on-accent:#1a0b10; --marq:#ffc233; --on-marq:#15142b;
+  --ok:#6fdc9c; --ok-bg:#1c3a2b; --bad:#ff8397; --bad-bg:#3f1f29; --sel:#8fa0ff; --on-sel:#10133a;
+  --shadow:0 3px 0 rgba(0,0,0,.4); color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.45;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:18px 44px}
+.app{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+.marquee{background:var(--accent);color:var(--on-accent);border-radius:18px;padding:16px 20px 14px;position:relative;box-shadow:var(--shadow);overflow:hidden}
+.marquee::before,.marquee::after{content:"";position:absolute;left:10px;right:10px;height:8px;background:radial-gradient(circle,var(--marq) 3px,transparent 3.5px) 0 0/18px 8px repeat-x}
+.marquee::before{top:4px}.marquee::after{bottom:4px}
+.marquee h1{font-family:var(--display);font-weight:400;margin:6px 0 0;font-size:clamp(1.5rem,6vw,2.4rem);line-height:1.05;letter-spacing:.02em;text-wrap:balance}
+.marquee p{margin:2px 0 6px;font-weight:500;opacity:.92}
+.pills{display:flex;gap:8px;margin-top:4px;flex-wrap:wrap}.pill{background:var(--marq);color:var(--on-marq);font-weight:700;border-radius:99px;padding:2px 14px;font-variant-numeric:tabular-nums}
+.phase{display:flex;flex-direction:column;gap:8px}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.grp{font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:flex;gap:8px;align-items:center}
+.tab{font-weight:600;font-size:.95rem;background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:10px 4px;box-shadow:var(--shadow);min-width:0;line-height:1.2}
+.tab[aria-selected="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.stage{background:var(--surface);border:2px solid var(--line);border-radius:22px;padding:clamp(16px,4vw,30px);display:flex;flex-direction:column;gap:16px;min-height:420px;min-width:0}
+h2{font-family:var(--display);font-weight:400;font-size:1.35rem;margin:0;letter-spacing:.02em}
+.how{color:var(--muted);margin:0}
+.meta{display:flex;justify-content:space-between;gap:10px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.btn{font-weight:700;border-radius:14px;border:2px solid var(--fg);padding:10px 20px;background:var(--surface);box-shadow:var(--shadow)}
+.btn.primary{background:var(--marq);color:var(--on-marq);border-color:var(--on-marq)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+/* genre match */
+.cols{display:grid;grid-template-columns:1.4fr 1fr;gap:12px}
+.cols>div{display:flex;flex-direction:column;gap:8px;min-width:0}
+.it{font-weight:600;text-align:left;border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow);min-width:0;overflow-wrap:anywhere}
+.it.sel{background:var(--sel);color:var(--on-sel);border-color:var(--sel)}
+.it.done{background:var(--ok-bg);border-color:var(--ok);color:var(--ok);opacity:.8}
+.it.wrong{background:var(--bad-bg);border-color:var(--bad)}
+/* talk */
+.talk{border:3px solid var(--fg);border-radius:20px;padding:clamp(18px,5vw,34px);text-align:center;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.talk .q{font-family:var(--display);font-size:clamp(1.3rem,5vw,1.9rem);line-height:1.2}
+.talk .stem{font-weight:600;color:var(--accent);font-size:1.15rem}
+.timer{font-family:var(--display);font-size:2rem;font-variant-numeric:tabular-nums}
+/* quiz */
+.ladder{display:flex;gap:4px;flex-wrap:wrap}.ladder i{flex:1;min-width:14px;height:8px;border-radius:4px;background:var(--line)}.ladder i.on{background:var(--marq)}.ladder i.cur{background:var(--accent)}
+.prize{font-family:var(--display);font-size:1.6rem;color:var(--accent);text-align:center}
+.qt{font-size:clamp(1.15rem,4vw,1.5rem);font-weight:600;text-align:center;text-wrap:balance}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{font-weight:600;font-size:1.1rem;border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:14px 10px;box-shadow:var(--shadow);min-width:0;overflow-wrap:anywhere}
+.opt.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}.opt.bad{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}.opt.out{visibility:hidden}
+/* sprint */
+.big{font-family:var(--display);font-size:clamp(1.8rem,8vw,3rem);text-align:center;line-height:1.1}
+.ex{text-align:center;color:var(--muted);font-weight:500;min-height:1.5em}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.fb{text-align:center;font-weight:700;min-height:1.6em}
+/* build */
+.slots{min-height:64px;border:2px dashed var(--line);border-radius:14px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.w{font-weight:600;font-size:1.05rem;border:2px solid var(--fg);background:var(--bg);border-radius:10px;padding:6px 12px;box-shadow:var(--shadow)}
+.w.used{visibility:hidden}.slots .w{background:var(--marq);color:var(--on-marq);border-color:var(--on-marq)}
+.slots.ok{border-color:var(--ok);background:var(--ok-bg)}.slots.bad{border-color:var(--bad);background:var(--bad-bg)}
+.sum{text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center}.sum .sc{font-family:var(--display);font-size:3rem;color:var(--accent)}
+@media (max-width:560px){.cols,.opts{grid-template-columns:1fr}.tabs{grid-template-columns:repeat(3,1fr)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="app">
+  <div class="marquee"><h1>Entertain Us</h1><p>Unit 1 · films, TV, music · verbs + gerund or infinitive · past simple</p>
+    <div class="pills"><span class="pill">Puntos <b id="pts">0</b></span><span class="pill">Racha <b id="str">0</b></span></div></div>
+  <div class="phase"><div class="grp">Antes de la unidad · Warm-up</div>
+    <div class="tabs" id="t1" style="grid-template-columns:repeat(2,1fr)"><button class="tab" data-a="genres">Genre match</button><button class="tab" data-a="talk">Talk time</button></div>
+    <div class="grp">Al terminar la unidad · Review</div>
+    <div class="tabs" id="t2" style="grid-template-columns:repeat(3,1fr)"><button class="tab" data-a="quiz">Quiz show</button><button class="tab" data-a="sprint">-ing or to?</button><button class="tab" data-a="build">Build it</button></div></div>
+  <main class="stage" id="stage" aria-live="polite"></main>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),stage=$('#stage');
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let pts=0,str=0;const upd=()=>{$('#pts').textContent=pts;$('#str').textContent=str};
+let best={};try{best=JSON.parse(localStorage.getItem('ent-v1')||'{}')}catch(e){}
+const setBest=(k,v)=>{const n=!(best[k]>=v);if(n){best[k]=v;try{localStorage.setItem('ent-v1',JSON.stringify(best))}catch(e){}}return n};
+const win=(k,v)=>{pts+=v;str++;upd()};const lose=()=>{str=0;upd()};
+
+/* ---------- 1 GENRE MATCH ---------- */
+const GM=[['Avengers: Endgame','action'],['Raya and the Last Dragon','animation'],['Never Have I Ever','comedy'],['The Tonight Show Starring Jimmy Fallon','chat show'],['Life in Colour with David Attenborough','documentary'],['The Lord of the Rings','fantasy'],['The Conjuring','horror'],['Who Wants to Be a Millionaire?','quiz show'],['Love Island','reality show'],['Star Wars: The Rise of Skywalker','sci-fi']];
+let gm;
+function genres(){gm={L:shuf(GM),R:shuf(GM.map(x=>x[1])),sel:null,done:new Set(),moves:0,busy:false};gmDraw()}
+function gmDraw(){
+  stage.innerHTML=`<h2>Genre match</h2><p class="how">¿Qué tipo de película o programa es? Toca un título y después su género.</p>
+  <div class="meta"><span>Intentos ${gm.moves}</span><span>${gm.done.size} de ${gm.L.length}</span></div>
+  <div class="cols"><div>${gm.L.map((x,i)=>`<button class="it ${gm.done.has(x[1])?'done':''} ${gm.sel===i?'sel':''}" data-l="${i}">${x[0]}</button>`).join('')}</div>
+  <div>${gm.R.map((g,i)=>`<button class="it ${gm.done.has(g)?'done':''}" data-r="${i}">${g}</button>`).join('')}</div></div>`;
+  stage.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{const i=+b.dataset.l;if(gm.done.has(gm.L[i][1])||gm.busy)return;gm.sel=gm.sel===i?null:i;gmDraw()});
+  stage.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{
+    if(gm.sel===null||gm.busy)return;const g=gm.R[+b.dataset.r];if(gm.done.has(g))return;gm.moves++;
+    if(gm.L[gm.sel][1]===g){gm.done.add(g);gm.sel=null;win('g',10);
+      if(gm.done.size===gm.L.length){const n=setBest('genres',-gm.moves);return end('¡Todos emparejados!',gm.moves+' intentos',n?'¡Nuevo récord!':'Tu récord: '+(-best.genres)+' intentos.',genres)}
+      gmDraw()}
+    else{lose();gm.busy=true;b.classList.add('wrong');stage.querySelector(`[data-l="${gm.sel}"]`).classList.add('wrong');setTimeout(()=>{gm.busy=false;gm.sel=null;gmDraw()},650)}});
+}
+function end(t,s,sub,again){stage.innerHTML=`<div class="sum"><h2>${t}</h2><div class="sc">${s}</div><p>${sub}</p><div class="row"><button class="btn primary" id="ag">Otra vez</button></div></div>`;$('#ag').onclick=again}
+
+/* ---------- 2 TALK TIME ---------- */
+const TK=[['What kind of films do you enjoy watching? Why?','I enjoy watching … because …'],['Which type of programme do you hate watching?','I hate watching …'],['What would you like to watch this weekend?',"I'd like to watch …"],['Do you want to be an actor, a director or a YouTuber? Why?','I want to be … because …'],['What did you watch last weekend?','Last weekend I watched …'],['Did you go to the cinema last month? What did you see?','I went … / I didn’t go …'],['What music do you love listening to?','I love listening to …'],['What did you do yesterday evening?','Yesterday evening I …'],['Do you prefer watching films at home or at the cinema?','I prefer … because …'],['What is your favourite series? What type is it?','My favourite series is … It’s a …'],['Do you mind watching films with subtitles?',"I don't mind … / I mind …"],['What did you not like about the last film you watched?',"I didn't like …"]];
+let tk,tt;
+function talk(){tk={q:shuf(TK),i:0,sec:60,run:false};tkDraw()}
+function tkDraw(){
+  const [q,s]=tk.q[tk.i%tk.q.length];
+  stage.innerHTML=`<h2>Talk time</h2><p class="how">En parejas: uno pregunta, otro responde con la frase de ayuda. Después cambiáis.</p>
+  <div class="talk"><div class="q">${q}</div><div class="stem">${s}</div><div class="timer" id="tm">${tk.sec}</div></div>
+  <div class="row"><button class="btn" id="tp">Anterior</button><button class="btn" id="ts">${tk.run?'Parar':'Empezar 60 s'}</button><button class="btn primary" id="tn">Siguiente pregunta</button></div>
+  <p class="how" style="text-align:center">Pregunta ${tk.i%tk.q.length+1} de ${tk.q.length}</p>`;
+  $('#tp').onclick=()=>{clearInterval(tt);tk.run=false;tk.sec=60;tk.i=(tk.i+tk.q.length-1)%tk.q.length;tkDraw()};
+  $('#tn').onclick=()=>{clearInterval(tt);tk.run=false;tk.sec=60;tk.i++;pts+=2;upd();tkDraw()};
+  $('#ts').onclick=()=>{if(tk.run){clearInterval(tt);tk.run=false;tkDraw();return}tk.run=true;tkDraw();tt=setInterval(()=>{tk.sec--;const t=$('#tm');if(t)t.textContent=tk.sec;if(tk.sec<=0){clearInterval(tt);tk.run=false;tk.sec=60;tkDraw()}},1000)};
+}
+
+/* ---------- 3 QUIZ SHOW ---------- */
+const PR=[100,200,300,500,1000,2000,4000,8000,16000,32000,64000,125000,250000,500000,1000000];
+const QZ=[
+['A programme where people answer questions to win money is a…',['quiz show','chat show','reality show','documentary'],0],
+['A film with cartoon characters is an…',['animation','action film','documentary','horror film'],0],
+['I enjoy ___ horror films.',['watching','to watch','watch','watched'],0],
+['She wants ___ an actress.',['to be','being','be','been'],0],
+['What is the past simple of “go”?',['went','goed','gone','going'],0],
+['The Conjuring is a…',['horror film','comedy','quiz show','animation'],0],
+['Yesterday we ___ a comedy.',['watched','watch','watching','did watch'],0],
+['I ___ the ending. (negative)',["didn't like","not liked","don't liked","didn't liked"],0],
+['___ you see the film last night?',['Did','Do','Were','Have'],0],
+['He decided ___ a documentary.',['to watch','watching','watch','watched'],0],
+['Life in Colour with David Attenborough is a…',['documentary','reality show','quiz show','chat show'],0],
+["She doesn't mind ___ with subtitles.",['watching','to watch','watch','watched'],0],
+['What did you ___ after the concert?',['do','did','done','doing'],0],
+['We ___ the tickets yesterday. (buy)',['bought','buyed','buy','boughted'],0],
+['Which sentence is correct?',['I hope to win an Oscar.','I hope winning an Oscar.','I hoped win an Oscar.','I hope win an Oscar.'],0]];
+let qz;
+function quiz(){qz={i:0,fifty:true,skip:true,lock:false,order:null};qzDraw()}
+function qzDraw(){
+  const [q,o]=QZ[qz.i];qz.lock=false;qz.order=shuf(o.map((t,k)=>({t,k})));
+  stage.innerHTML=`<h2>Quiz show</h2>
+  <div class="ladder">${PR.map((p,i)=>`<i class="${i<qz.i?'on':i===qz.i?'cur':''}"></i>`).join('')}</div>
+  <div class="prize">Pregunta ${qz.i+1} · ${PR[qz.i].toLocaleString('en-US')} pts</div>
+  <div class="qt">${q}</div>
+  <div class="opts">${qz.order.map((x,n)=>`<button class="opt" data-n="${n}">${'ABCD'[n]}. ${x.t}</button>`).join('')}</div>
+  <div class="row"><button class="btn" id="f5" ${qz.fifty?'':'disabled'}>50 : 50</button><button class="btn" id="sk" ${qz.skip?'':'disabled'}>Saltar pregunta</button></div>`;
+  stage.querySelectorAll('.opt').forEach(b=>b.onclick=()=>qzPick(+b.dataset.n));
+  $('#f5').onclick=()=>{qz.fifty=false;let rem=0;qz.order.forEach((x,n)=>{if(x.k!==0&&rem<2){rem++;stage.querySelector(`[data-n="${n}"]`).classList.add('out')}});$('#f5').disabled=true};
+  $('#sk').onclick=()=>{qz.skip=false;qz.i++;qz.i>=QZ.length?qzEnd(true):qzDraw()};
+}
+function qzPick(n){
+  if(qz.lock)return;qz.lock=true;const good=qz.order[n].k===0;
+  stage.querySelectorAll('.opt').forEach((b,m)=>{if(qz.order[m].k===0)b.classList.add('ok')});
+  if(!good){stage.querySelector(`[data-n="${n}"]`).classList.add('bad');lose();return setTimeout(()=>qzEnd(false),1300)}
+  win('q',PR[qz.i]/100);setTimeout(()=>{qz.i++;qz.i>=QZ.length?qzEnd(true):qzDraw()},900);
+}
+function qzEnd(won){
+  const reached=qz.i,pr=reached?PR[reached-1]:0,n=setBest('quiz',reached);
+  stage.innerHTML=`<div class="sum"><h2>${won?'¡Millonario!':'Game over'}</h2><div class="sc">${pr.toLocaleString('en-US')} pts</div><p>${won?'Has contestado las 15 preguntas.':`Llegaste a la pregunta ${reached+1}.`} ${n?'¡Nuevo récord!':'Tu récord: '+best.quiz+' de 15 correctas.'}</p><div class="row"><button class="btn primary" id="ag">Jugar otra vez</button></div></div>`;$('#ag').onclick=quiz;
+}
+
+/* ---------- 4 SPRINT: -ing or to? ---------- */
+const SP=[['enjoy','ing','I enjoy watching comedies.'],['want','to','I want to be an actor.'],['decide','to','She decided to watch a documentary.'],["don't mind",'ing',"I don't mind waiting."],['hope','to','We hope to see the concert.'],['finish','ing','He finished reading the script.'],['like','both','I like watching / to watch horror films.'],['would like','to',"I'd like to go to the cinema."],['love','both','She loves listening / to listen to pop.'],['hate','both','They hate waiting / to wait in queues.'],['need','to','You need to buy a ticket.'],['avoid','ing','I avoid watching scary films.'],['plan','to','We plan to go on Saturday.'],['prefer','both','I prefer watching / to watch films at home.'],['keep','ing','He keeps talking during the film.'],['learn','to','She is learning to play the guitar.']];
+let sp;
+function sprint(){sp={q:shuf(SP),i:0,ok:0,fails:[],lock:false};spDraw()}
+function spDraw(){
+  const [v]=sp.q[sp.i];sp.lock=false;
+  stage.innerHTML=`<h2>-ing or to?</h2><p class="how">¿Qué viene después de este verbo?</p><div class="meta"><span>Verbo ${sp.i+1} de ${sp.q.length}</span><span>${sp.ok} aciertos</span></div>
+  <div class="big">${v}</div><div class="ex" id="ex"></div>
+  <div class="three"><button class="opt" data-a="ing">-ing</button><button class="opt" data-a="to">to + verb</button><button class="opt" data-a="both">both</button></div><div class="fb" id="fb"></div>`;
+  stage.querySelectorAll('.opt').forEach(b=>b.onclick=()=>spPick(b));
+}
+function spPick(b){
+  if(sp.lock)return;sp.lock=true;const [v,a,ex]=sp.q[sp.i];const good=b.dataset.a===a;
+  stage.querySelector(`[data-a="${a}"]`).classList.add('ok');
+  if(good){sp.ok++;win('s',10)}else{b.classList.add('bad');lose();sp.fails.push(v)}
+  $('#ex').textContent=ex;$('#fb').textContent=good?'Correct!':'Casi. Mira la frase de ejemplo.';
+  setTimeout(()=>{sp.i++;if(sp.i>=sp.q.length){const n=setBest('sprint',sp.ok);stage.innerHTML=`<div class="sum"><h2>Ronda terminada</h2><div class="sc">${sp.ok}/${sp.q.length}</div><p>${sp.fails.length?'Repasa: '+sp.fails.join(', ')+'.':'Perfecto.'} ${n?'¡Nuevo récord!':'Récord: '+best.sprint+'.'}</p><div class="row"><button class="btn primary" id="ag">Otra vez</button></div></div>`;$('#ag').onclick=sprint}else spDraw()},1500);
+}
+
+/* ---------- 5 BUILD IT ---------- */
+const BL=['We watched a comedy last night.',"She didn't like the ending.",'Did you see the film yesterday?','What did you do after the concert?','He went to the cinema on Saturday.',"They didn't buy the tickets.",'Did she enjoy the concert?','I listened to rock music all day.','I enjoy watching horror films.','She wants to be an actress.'];
+let bd;
+function build(){bd={q:shuf(BL).slice(0,8),i:0,ok:0,pick:[],lock:false};bdDraw()}
+function bdDraw(){
+  const s=bd.q[bd.i];bd.pick=[];bd.lock=false;bd.words=shuf(s.replace(/[.?]$/,'').split(' ').map((w,k)=>({w,k})));bd.punct=s.slice(-1);
+  stage.innerHTML=`<h2>Build it</h2><p class="how">Toca las palabras en orden para formar la frase.</p><div class="meta"><span>Frase ${bd.i+1} de ${bd.q.length}</span><span>${bd.ok} correctas</span></div>
+  <div class="slots" id="sl"></div><div class="bank" id="bk">${bd.words.map((x,n)=>`<button class="w" data-n="${n}">${x.w}</button>`).join('')}</div>
+  <div class="row"><button class="btn" id="rs">Borrar</button><button class="btn primary" id="ck">Comprobar</button></div><div class="fb" id="fb"></div>`;
+  const redraw=()=>{$('#sl').innerHTML=bd.pick.map(n=>`<button class="w" data-s="${n}">${bd.words[n].w}</button>`).join('');
+    stage.querySelectorAll('#bk .w').forEach(b=>b.classList.toggle('used',bd.pick.includes(+b.dataset.n)));
+    stage.querySelectorAll('#sl .w').forEach(b=>b.onclick=()=>{if(bd.lock)return;bd.pick=bd.pick.filter(x=>x!==+b.dataset.s);redraw()})};
+  stage.querySelectorAll('#bk .w').forEach(b=>b.onclick=()=>{if(bd.lock||bd.pick.includes(+b.dataset.n))return;bd.pick.push(+b.dataset.n);redraw()});
+  $('#rs').onclick=()=>{if(!bd.lock){bd.pick=[];redraw()}};
+  $('#ck').onclick=()=>{
+    if(bd.lock){bd.i++;if(bd.i>=bd.q.length){const n=setBest('build',bd.ok);stage.innerHTML=`<div class="sum"><h2>Ronda terminada</h2><div class="sc">${bd.ok}/${bd.q.length}</div><p>${n?'¡Nuevo récord!':'Récord: '+best.build+'.'}</p><div class="row"><button class="btn primary" id="ag">Otra vez</button></div></div>`;$('#ag').onclick=build}else bdDraw();return}
+    if(bd.pick.length<bd.words.length){$('#fb').textContent='Usa todas las palabras.';return}
+    const got=bd.pick.map(n=>bd.words[n].w).join(' ')+bd.punct,good=got===bd.q[bd.i];bd.lock=true;
+    $('#sl').classList.add(good?'ok':'bad');
+    if(good){bd.ok++;win('b',10);$('#fb').textContent='Correct!'}else{lose();$('#fb').textContent='Era: '+bd.q[bd.i]}
+    $('#ck').textContent=bd.i+1>=bd.q.length?'Ver resultado':'Siguiente';
+  };
+  redraw();
+}
+
+/* ---------- router ---------- */
+const ACT={genres,talk,quiz,sprint,build};
+function route(){clearInterval(tt);const h=location.hash.slice(1);const a=ACT[h]?h:'genres';
+  document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.a===a));ACT[a]()}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{location.hash=b.dataset.a});
+window.addEventListener('hashchange',route);upd();route();
+</script>
+
+</body></html>

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Starter Unit Challenge · 1º ESO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --board:#1f2b26; --board2:#26352f; --chalk:#f3eedf; --dim:#b9b4a6;
+  --yellow:#f6d55c; --pink:#f29bb7; --blue:#8ec5ec; --green:#9fd98a; --orange:#f5a865; --violet:#c3a6f0; --red:#ef7b6e;
+  --ok:#9fd98a; --bad:#ef7b6e;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+:root:not([data-theme="light"]){color-scheme:dark}
+*{box-sizing:inherit}
+html,body{height:100%;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--board);color:var(--chalk);font-family:Lexend,"Segoe UI",Arial,sans-serif;letter-spacing:.02em;line-height:1.45;
+  background-image:radial-gradient(ellipse at 20% 10%,#2c3d36 0,transparent 55%),radial-gradient(ellipse at 85% 90%,#2a3a33 0,transparent 50%)}
+button{font-family:inherit;cursor:pointer;color:inherit}
+.app{display:flex;flex-direction:column;height:100%;max-width:1400px;margin:0 auto;padding:12px 18px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:clamp(18px,2.2vw,26px)}
+.logo small{display:block;font-weight:400;font-size:.55em;color:var(--dim)}
+.hbtns{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.hb{background:transparent;border:2px solid #4d5f57;border-radius:12px;padding:6px 12px;font-size:15px}
+.hb:hover{border-color:var(--chalk)}
+main{flex:1;overflow:auto;padding:14px 0;display:flex;flex-direction:column}
+footer{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding-top:8px;border-top:2px dashed #4d5f57}
+.team{display:flex;align-items:center;gap:8px;background:var(--board2);border:3px solid transparent;border-radius:16px;padding:6px 14px;font-size:clamp(15px,1.6vw,20px)}
+.team.turn{border-color:var(--yellow);box-shadow:0 0 0 4px #f6d55c33}
+.team .sc{font-weight:800;font-size:1.3em;min-width:1.6em;text-align:center}
+.team .st{color:var(--yellow);font-size:.85em}
+h1{font-size:clamp(30px,4.5vw,58px);margin:.2em 0;line-height:1.1}
+h2{font-size:clamp(24px,3vw,38px);margin:.2em 0}
+.es{color:var(--blue)}
+.dim{color:var(--dim)}
+.big-btn{background:var(--yellow);color:#1f2b26;border:none;border-radius:18px;padding:14px 28px;font-size:clamp(18px,2vw,24px);font-weight:800}
+.big-btn.alt{background:transparent;color:var(--chalk);border:3px solid var(--chalk)}
+.big-btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.center{text-align:center;align-items:center;justify-content:center}
+/* setup */
+.setup{max-width:900px;margin:0 auto;width:100%}
+.card{background:var(--board2);border:2px solid #3d4f47;border-radius:20px;padding:18px 22px;margin:12px 0}
+.tinput{display:flex;gap:10px;align-items:center;margin:8px 0;font-size:20px}
+.tinput input{flex:1;font:inherit;background:#17211d;color:var(--chalk);border:2px solid #4d5f57;border-radius:12px;padding:8px 12px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{background:transparent;border:3px solid #4d5f57;border-radius:14px;padding:10px 16px;font-size:17px;text-align:left}
+.seg button.on{border-color:var(--yellow);background:#f6d55c1a}
+.rules{font-size:clamp(18px,2vw,24px)}
+.rules li{margin:.45em 0}
+/* map */
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.stn{position:relative;background:var(--board2);border:3px solid var(--c);border-radius:22px;padding:14px 16px;text-align:left;font-size:18px;min-height:130px;display:flex;flex-direction:column;gap:4px}
+.stn .n{position:absolute;top:10px;right:14px;font-weight:800;color:var(--c);font-size:22px}
+.stn .ic{font-size:36px}
+.stn b{font-size:20px}
+.stn.done{opacity:.55}
+.stn.done::after{content:"✔";position:absolute;bottom:10px;right:14px;font-size:28px;color:var(--ok)}
+/* question */
+.qwrap{flex:1;display:flex;flex-direction:column;gap:14px;max-width:1150px;margin:0 auto;width:100%}
+.qtop{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:18px}
+.pill{border:2px solid var(--c);color:var(--c);border-radius:999px;padding:4px 14px;font-weight:600}
+.turnbox{margin-left:auto;font-size:20px}
+.dots{display:flex;gap:6px}
+.dots span{width:14px;height:14px;border-radius:50%;border:2px solid var(--dim)}
+.dots span.f{background:var(--dim)}
+.qtext{font-size:clamp(28px,4vw,52px);font-weight:600;line-height:1.3}
+.qtext .gap{display:inline-block;min-width:3.2em;border-bottom:5px solid var(--yellow);margin:0 .15em}
+.qes{font-size:clamp(17px,1.8vw,22px)}
+.vis{font-size:clamp(46px,7vw,88px);line-height:1.1}
+.vis svg{width:clamp(150px,20vw,230px);height:auto}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.opt{background:var(--board2);border:4px solid #4d5f57;border-radius:20px;padding:16px;font-size:clamp(24px,3vw,40px);font-weight:600;display:flex;align-items:center;gap:14px;text-align:left;min-height:90px}
+.opt .k{flex:none;width:1.6em;height:1.6em;border-radius:50%;background:var(--chalk);color:var(--board);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.8em}
+.opt.right{border-color:var(--ok);background:#9fd98a26}
+.opt.wrong{opacity:.35}
+.explain{background:#f6d55c1f;border-left:8px solid var(--yellow);border-radius:14px;padding:12px 18px;font-size:clamp(18px,2vw,24px)}
+.award{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:19px}
+.aw{background:transparent;border:3px solid #4d5f57;border-radius:14px;padding:8px 14px;font-size:19px}
+.aw.on{border-color:var(--ok);background:#9fd98a26}
+.timer{height:10px;background:#3d4f47;border-radius:6px;overflow:hidden}
+.timer i{display:block;height:100%;background:var(--yellow);transition:width 1s linear}
+.speak{background:transparent;border:2px solid var(--blue);color:var(--blue);border-radius:12px;padding:6px 12px;font-size:17px}
+/* bonus + stars */
+.overlay{position:fixed;inset:0;background:#0e1512e6;display:flex;align-items:center;justify-content:center;padding:20px;z-index:5}
+.modal{background:var(--board2);border:4px solid var(--yellow);border-radius:28px;padding:28px;max-width:820px;width:100%;text-align:center}
+.modal .ic{font-size:70px}
+.podium{display:flex;gap:16px;align-items:flex-end;justify-content:center;margin:20px 0}
+.pod{background:var(--board2);border:3px solid var(--c);border-radius:18px 18px 0 0;width:min(22vw,200px);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:12px;font-size:20px}
+.pod .e{font-size:48px}
+@media (max-width:760px){.opts{grid-template-columns:1fr}.opt{min-height:64px}.turnbox{margin-left:0}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="logo">🧩 Starter Unit Challenge<small>1º ESO · English</small></div>
+    <div class="hbtns" id="hbtns"></div>
+  </header>
+  <main id="main"></main>
+  <footer id="score"></footer>
+</div>
+<div id="layer"></div>
+
+<script>
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s);
+function clock(h,m){
+  const S=200,c=100,r=92;let s=`<svg viewBox="0 0 ${S} ${S}"><circle cx="${c}" cy="${c}" r="${r}" fill="#f3eedf" stroke="#f6d55c" stroke-width="6"/>`;
+  for(let n=1;n<=12;n++){const a=(n*30-90)*Math.PI/180;s+=`<text x="${c+72*Math.cos(a)}" y="${c+72*Math.sin(a)+8}" font-size="22" text-anchor="middle" font-family="Lexend, Arial, sans-serif" font-weight="800" fill="#1f2b26">${n}</text>`}
+  const am=(m*6-90)*Math.PI/180, ah=((h%12+m/60)*30-90)*Math.PI/180;
+  s+=`<line x1="${c}" y1="${c}" x2="${c+45*Math.cos(ah)}" y2="${c+45*Math.sin(ah)}" stroke="#c0392b" stroke-width="10" stroke-linecap="round"/>`;
+  s+=`<line x1="${c}" y1="${c}" x2="${c+68*Math.cos(am)}" y2="${c+68*Math.sin(am)}" stroke="#2563a8" stroke-width="6" stroke-linecap="round"/><circle cx="${c}" cy="${c}" r="7" fill="#1f2b26"/></svg>`;
+  return s;
+}
+const sw=c=>`<span style="display:inline-block;width:1.4em;height:1.4em;border-radius:50%;background:${c};border:4px solid #f3eedf"></span>`;
+
+/* ---------- question bank ---------- */
+const STATIONS=[
+ {id:"days",ic:"📅",t:"Days & months",es:"Días y meses",c:"var(--pink)",q:[
+  {q:"What day comes after Monday?",es:"¿Qué día va después del lunes?",o:["Tuesday","Thursday","Sunday"],a:0,x:"Monday → <b>Tuesday</b> (lunes → martes)"},
+  {q:"What month comes after March?",es:"¿Qué mes va después de marzo?",o:["May","April","June"],a:1,x:"March → <b>April</b> (marzo → abril)"},
+  {q:"Which day is in the weekend?",es:"¿Qué día es de fin de semana?",o:["Friday","Wednesday","Saturday"],a:2,x:"The weekend = <b>Saturday</b> and <b>Sunday</b>"},
+  {q:"Christmas is in ___.",es:"La Navidad es en…",o:["December","November","January"],a:0,x:"<b>December</b> = diciembre"},
+  {q:"Which is correct?",es:"¿Cuál es correcta?",o:["in Monday","on Monday","at Monday"],a:1,x:"Días con <b>on</b>: on Monday · Meses con <b>in</b>: in May"},
+  {q:"Which months are in summer?",es:"¿Qué meses son de verano?",o:["March, April, May","December, January, February","June, July, August"],a:2,x:"Summer ☀️ = <b>June, July, August</b>"}]},
+ {id:"colours",ic:"🎨",t:"Colours",es:"Colores",c:"var(--violet)",q:[
+  {q:"What colour is it?",es:"¿De qué color es?",v:sw("#8e44ad"),o:["pink","purple","brown"],a:1,x:"<b>purple</b> = morado"},
+  {q:"What colour is it?",es:"¿De qué color es?",v:sw("#9aa0a6"),o:["grey","green","white"],a:0,x:"<b>grey</b> = gris"},
+  {q:"What colour is it?",es:"¿De qué color es?",v:sw("#8b5a2b"),o:["black","red","brown"],a:2,x:"<b>brown</b> = marrón"},
+  {q:"What colour is it?",es:"¿De qué color es?",v:sw("#f7a8c8"),o:["purple","pink","yellow"],a:1,x:"<b>pink</b> = rosa"},
+  {q:"Un coche rojo =",es:"¿Cómo se dice?",o:["a car red","a reds car","a red car"],a:2,x:"El color va <b>antes</b>: a <b>red</b> car"},
+  {q:"Two ___ pencils.",es:"Dos lápices verdes.",o:["green","greens","greenes"],a:0,x:"Los colores <b>no</b> cambian en plural: two <b>green</b> pencils"}]},
+ {id:"numbers",ic:"🔢",t:"Numbers",es:"Números",c:"var(--green)",q:[
+  {q:"15 = ?",es:"¿Cómo se escribe 15?",o:["fifty","fifteen","five"],a:1,x:"13–19 terminan en <b>-teen</b>: fif<b>teen</b>"},
+  {q:"40 = ?",es:"¿Cómo se escribe 40?",o:["forty","fourteen","four"],a:0,x:"Decenas en <b>-ty</b>: for<b>ty</b> (¡sin u!)"},
+  {q:"twenty-one = ?",es:"¿Qué número es?",o:["12","21","20"],a:1,x:"twenty (20) + one (1) = <b>21</b>"},
+  {q:"3rd = ?",es:"¿Cómo se dice 3.º?",o:["three","thirty","third"],a:2,x:"1st first · 2nd second · <b>3rd third</b>"},
+  {q:"1st = ?",es:"¿Cómo se dice 1.º?",o:["first","one","once"],a:0,x:"<b>first</b> = primero"},
+  {q:"100 = ?",es:"¿Cómo se dice 100?",o:["one thousand","one hundred","ten"],a:1,x:"<b>one hundred</b> = cien · one thousand = mil"}]},
+ {id:"countries",ic:"🌍",t:"Countries",es:"Nacionalidades",c:"var(--orange)",q:[
+  {q:"Spain → ?",es:"Nacionalidad de España",o:["Spainish","Spanish","Spainese"],a:1,x:"Spain → <b>Spanish</b> (grupo -ish)"},
+  {q:"Italy → ?",es:"Nacionalidad de Italia",o:["Italian","Italish","Italese"],a:0,x:"Italy → <b>Italian</b> (grupo -an)"},
+  {q:"China → ?",es:"Nacionalidad de China",o:["Chinish","Chinan","Chinese"],a:2,x:"China → <b>Chinese</b> (grupo -ese)"},
+  {q:"Germany → ?",es:"Nacionalidad de Alemania",o:["German","Germanish","Germanese"],a:0,x:"Germany → <b>German</b> (¡es especial!)"},
+  {q:"the UK → ?",es:"Nacionalidad de Reino Unido",o:["English","British","UKese"],a:1,x:"the UK → <b>British</b>"},
+  {q:"I'm from Mexico. I'm ___.",es:"Soy de México. Soy…",o:["Mexican","Mexish","Mexicese"],a:0,x:"Mexico → <b>Mexican</b>"}]},
+ {id:"pronouns",ic:"🙋",t:"Pronouns",es:"Pronombres",c:"var(--violet)",q:[
+  {q:"Tom is my friend. ___ is 12.",es:"Tom es mi amigo. Él tiene 12.",o:["She","He","It"],a:1,x:"Tom (chico) → <b>He</b>"},
+  {q:"I see Ana. I see ___.",es:"Veo a Ana. La veo.",o:["she","hers","her"],a:2,x:"Después del verbo: object pronoun → <b>her</b>"},
+  {q:"This is ___ book. (I)",es:"Este es mi libro.",o:["my","me","mine"],a:0,x:"Con cosa detrás: <b>my</b> book"},
+  {q:"The pen is ___. (you)",es:"El boli es tuyo.",o:["your","yours","you"],a:1,x:"Sin cosa detrás: <b>yours</b>"},
+  {q:"Ana and Leo → ___",es:"Ana y Leo = ellos",o:["We","Them","They"],a:2,x:"Sujeto plural → <b>They</b>"},
+  {q:"Call Leo and me! Call ___!",es:"¡Llámanos!",o:["us","we","our"],a:0,x:"Object de we → <b>us</b>"}]},
+ {id:"this",ic:"👇",t:"This · that · these · those",es:"Demostrativos",c:"var(--green)",q:[
+  {q:"___ is my pencil.",es:"El lápiz está cerca.",v:"🧍✏️",o:["This","That","These"],a:0,x:"1 cosa + cerca → <b>This</b>"},
+  {q:"___ is your bag.",es:"La mochila está lejos.",v:"🧍 · · · · · 🎒",o:["This","Those","That"],a:2,x:"1 cosa + lejos → <b>That</b>"},
+  {q:"___ are my shoes.",es:"Los zapatos están cerca.",v:"🧍👟👟",o:["These","Those","This"],a:0,x:"Varias + cerca → <b>These</b>"},
+  {q:"___ are your books.",es:"Los libros están lejos.",v:"🧍 · · · · · 📚📚",o:["That","Those","These"],a:1,x:"Varias + lejos → <b>Those</b>"},
+  {q:"These ___ my friends.",es:"Estos son mis amigos.",o:["is","am","are"],a:2,x:"these / those + <b>are</b>"},
+  {q:"That ___ my dog.",es:"Ese es mi perro.",o:["is","are","am"],a:0,x:"this / that + <b>is</b>"}]},
+ {id:"poss",ic:"🔑",t:"Possessive 's",es:"Genitivo sajón",c:"var(--red)",q:[
+  {q:"el perro de mi hermano",es:"¿Cómo se dice?",o:["my dog's brother","my brother's dog","my brother dog"],a:1,x:"1º dueño + <b>'s</b> → 2º cosa: my brother<b>'s</b> dog"},
+  {q:"el coche de Ben",es:"¿Cómo se dice?",o:["Ben's car","car's Ben","Ben car"],a:0,x:"<b>Ben's</b> car"},
+  {q:"el móvil de María",es:"¿Cómo se dice?",o:["phone's Maria","Maria phone","Maria's phone"],a:2,x:"<b>Maria's</b> phone"},
+  {q:"el perro de mis primos",es:"Plural terminado en s",o:["my cousins' dog","my cousin's dogs","my cousins dog's"],a:0,x:"Plural con s → solo <b>'</b>: my cousins<b>'</b> dog"},
+  {q:"He's tall. 's = ?",es:"¿Qué significa 's aquí?",o:["has","is","possession"],a:1,x:"He's tall = He <b>is</b> tall"},
+  {q:"la casa de mi tío",es:"¿Cómo se dice?",o:["my uncle house","my house's uncle","my uncle's house"],a:2,x:"my uncle<b>'s</b> house"}]},
+ {id:"be",ic:"🟰",t:"To be & have got",es:"Ser/estar y tener",c:"var(--blue)",q:[
+  {q:"I ___ 12 years old.",es:"Tengo 12 años.",o:["am","is","are"],a:0,x:"I <b>am</b> (¡la edad va con to be!)"},
+  {q:"She ___ happy.",es:"Ella está contenta.",o:["are","is","am"],a:1,x:"he / she / it <b>is</b>"},
+  {q:"They ___ from Spain.",es:"Ellos son de España.",o:["is","am","are"],a:2,x:"you / we / they <b>are</b>"},
+  {q:"He ___ got a cat.",es:"Él tiene un gato.",o:["has","have","is"],a:0,x:"he / she / it <b>has</b> got"},
+  {q:"___ you got a pen?",es:"¿Tienes un boli?",o:["Has","Are","Have"],a:2,x:"<b>Have</b> you got…?"},
+  {q:"We ___ got a dog. ✘",es:"No tenemos perro.",o:["hasn't","haven't","aren't"],a:1,x:"we <b>haven't</b> got"}]},
+ {id:"wh",ic:"❓",t:"Wh- words",es:"Preguntas",c:"var(--orange)",q:[
+  {q:"___ is your name? → Lucía.",es:"¿Cómo te llamas?",o:["Who","What","Where"],a:1,x:"<b>What</b> = qué"},
+  {q:"___ are you from? → Spain.",es:"¿De dónde eres?",o:["Where","When","Why"],a:0,x:"<b>Where</b> = dónde"},
+  {q:"___ is your birthday? → In May.",es:"¿Cuándo es tu cumple?",o:["What","Who","When"],a:2,x:"<b>When</b> = cuándo"},
+  {q:"___ is your teacher? → Mr Smith.",es:"¿Quién es tu profe?",o:["Who","How","What"],a:0,x:"<b>Who</b> = quién (personas)"},
+  {q:"___ are you sad? → Because…",es:"¿Por qué estás triste?",o:["How","Why","Where"],a:1,x:"<b>Why</b>…? → <b>Because</b>…"},
+  {q:"___ old are you? → 12.",es:"¿Cuántos años tienes?",o:["What","Who","How"],a:2,x:"<b>How old</b> = qué edad"}]},
+ {id:"time",ic:"⏰",t:"Telling the time",es:"La hora",c:"var(--yellow)",q:[
+  {q:"What time is it?",es:"¿Qué hora es?",v:clock(7,0),o:["seven o'clock","half past seven","quarter to seven"],a:0,x:"It's <b>seven o'clock</b> (en punto)"},
+  {q:"What time is it?",es:"¿Qué hora es?",v:clock(3,30),o:["quarter past three","half past three","three o'clock"],a:1,x:"It's <b>half past three</b> (y media)"},
+  {q:"What time is it?",es:"¿Qué hora es?",v:clock(9,15),o:["quarter to nine","nine o'clock","quarter past nine"],a:2,x:"It's <b>quarter past nine</b> (y cuarto)"},
+  {q:"What time is it?",es:"¿Qué hora es?",v:clock(4,45),o:["quarter to five","quarter past four","half past four"],a:0,x:"It's <b>quarter to five</b> (menos cuarto)"},
+  {q:"What time is it?",es:"¿Qué hora es?",v:clock(10,10),o:["ten to ten","ten past ten","half past ten"],a:1,x:"It's <b>ten past ten</b> (y diez)"},
+  {q:"PAST = ?",es:"¿Qué significa past?",o:["menos","en punto","y"],a:2,x:"<b>past</b> = y · <b>to</b> = menos"}]},
+ {id:"class",ic:"🏫",t:"Classroom objects",es:"Objetos de clase",c:"var(--pink)",q:[
+  {q:"What is it?",es:"¿Qué es?",v:"✏️",o:["pen","pencil","ruler"],a:1,x:"<b>pencil</b> = lápiz"},
+  {q:"What is it?",es:"¿Qué es?",v:"📏",o:["ruler","rubber","table"],a:0,x:"<b>ruler</b> = regla"},
+  {q:"What is it?",es:"¿Qué es?",v:"🚪",o:["window","board","door"],a:2,x:"<b>door</b> = puerta"},
+  {q:"What is it?",es:"¿Qué es?",v:"🪑",o:["table","chair","poster"],a:1,x:"<b>chair</b> = silla"},
+  {q:"I write in my ___.",es:"Escribo en mi cuaderno.",v:"📓",o:["notebook","dictionary","calculator"],a:0,x:"<b>notebook</b> = cuaderno"},
+  {q:"I look through the ___.",es:"Miro por la ventana.",v:"🪟",o:["door","poster","window"],a:2,x:"<b>window</b> = ventana"}]}
+];
+const BONUS=[
+ {ic:"🤫",t:"Whisper challenge",es:"Todo el equipo susurra los <b>días de la semana</b> en orden."},
+ {ic:"🎭",t:"Mime it!",es:"Una persona del equipo hace mímica de un <b>objeto de clase</b>. Su equipo adivina en inglés."},
+ {ic:"👉",t:"Point and say",es:"Señala algo de la clase de un <b>color</b> y dilo en inglés: <i>It's green!</i>"},
+ {ic:"🔢",t:"Count together",es:"El equipo cuenta del <b>10 al 20</b> en inglés, una persona cada número."},
+ {ic:"🗓️",t:"Birthday month",es:"Cada persona del equipo dice su mes de cumpleaños: <i>My birthday is in May.</i>"},
+ {ic:"🌍",t:"Where are you from?",es:"Elige un país. El equipo dice: <i>I'm from Italy. I'm Italian.</i>"}
+];
+const TEAMS0=[{e:"🦊",n:"Foxes",c:"var(--orange)"},{e:"🐼",n:"Pandas",c:"var(--chalk)"},{e:"🐸",n:"Frogs",c:"var(--green)"},{e:"🐙",n:"Octopuses",c:"var(--violet)"},{e:"🦉",n:"Owls",c:"var(--yellow)"},{e:"🐬",n:"Dolphins",c:"var(--blue)"}];
+
+/* ---------- state ---------- */
+let S=load()||fresh();
+function fresh(){return{screen:"setup",teams:TEAMS0.slice(0,4).map(t=>({...t,s:0,st:0})),mode:"turn",timer:0,turn:0,done:[],cur:null,qi:0,revealed:false,awarded:[],bonusCount:0}}
+function save(){try{localStorage.setItem("suc-state",JSON.stringify(S))}catch(e){}}
+function load(){try{const v=localStorage.getItem("suc-state");return v?JSON.parse(v):null}catch(e){return null}}
+
+/* ---------- render ---------- */
+function render(){save();renderHeader();renderScore();
+  ({setup:rSetup,rules:rRules,map:rMap,q:rQ,stars:rStars,end:rEnd})[S.screen]();}
+function renderHeader(){
+  const b=[];
+  if(S.screen!=="setup"&&S.screen!=="rules")b.push(`<button class="hb" onclick="go('map')">🗺️ Mapa</button>`);
+  if(S.screen!=="setup")b.push(`<button class="hb" onclick="go('rules')">📜 Normas</button>`,`<button class="hb" onclick="go('end')">🏆 Final</button>`);
+  b.push(`<button class="hb" onclick="resetAll()">↺ Nueva partida</button>`);
+  $("#hbtns").innerHTML=b.join("");
+}
+function renderScore(){
+  if(S.screen==="setup"){$("#score").innerHTML="";return}
+  $("#score").innerHTML=S.teams.map((t,i)=>`<div class="team ${S.mode==="turn"&&S.screen==="q"&&i===S.turn?"turn":""}"><span style="font-size:1.4em">${t.e}</span>${t.n}<span class="sc" style="color:${t.c}">${t.s}</span>${t.st?`<span class="st">⭐×${t.st}</span>`:""}</div>`).join("");
+}
+function go(s){S.screen=s;stopTimer();render()}
+function resetAll(){if(confirm("¿Empezar una partida nueva? Se borran los puntos.")){S=fresh();render()}}
+
+function rSetup(){
+  const n=S.teams.length;
+  $("#main").innerHTML=`<div class="setup">
+  <h1>Starter Unit Challenge 🧩</h1>
+  <p class="dim" style="font-size:20px">Repaso por equipos de todo el Starter Unit: 11 estaciones con 6 preguntas cada una.</p>
+  <div class="card"><h2 style="font-size:24px">1. Equipos</h2>
+   <div class="seg">${[2,3,4,5,6].map(k=>`<button class="${k===n?"on":""}" onclick="setTeams(${k})">${k} equipos</button>`).join("")}</div>
+   ${S.teams.map((t,i)=>`<div class="tinput"><span style="font-size:30px">${t.e}</span><input value="${t.n}" aria-label="Nombre del equipo ${i+1}" oninput="S.teams[${i}].n=this.value;save()"></div>`).join("")}
+  </div>
+  <div class="card"><h2 style="font-size:24px">2. ¿Cómo se responde?</h2>
+   <div class="seg">
+    <button class="${S.mode==="turn"?"on":""}" onclick="S.mode='turn';render()">🎯 <b>Por turnos</b><br><span class="dim">Cada pregunta es para un equipo. Si falla, rebota al siguiente.</span></button>
+    <button class="${S.mode==="all"?"on":""}" onclick="S.mode='all';render()">✋ <b>Todos a la vez</b><br><span class="dim">Todos los equipos responden con los dedos (1, 2 o 3) a la cuenta de 3.</span></button>
+   </div></div>
+  <div class="card"><h2 style="font-size:24px">3. Tiempo para pensar</h2>
+   <div class="seg">${[[0,"Sin reloj"],[30,"30 segundos"],[45,"45 segundos"],[60,"60 segundos"]].map(([v,l])=>`<button class="${S.timer===v?"on":""}" onclick="S.timer=${v};render()">⏱ ${l}</button>`).join("")}</div>
+   <p class="dim" style="margin:.6em 0 0">Para alumnado con dislexia, mejor sin reloj o con 60 s: la barra solo avisa, no corta la respuesta.</p></div>
+  <div class="row" style="justify-content:flex-end"><button class="big-btn" onclick="go('rules')">Siguiente: normas →</button></div>
+  </div>`;
+}
+function setTeams(k){const cur=S.teams;S.teams=TEAMS0.slice(0,k).map((t,i)=>cur[i]||{...t,s:0,st:0});render()}
+
+function rRules(){
+  $("#main").innerHTML=`<div class="setup">
+  <h1>📜 Our game rules</h1><p class="es" style="font-size:22px">Las normas del juego</p>
+  <div class="card rules"><ol>
+   <li>🤫 <b>Think in silence.</b> <span class="es">Pensamos en silencio.</span></li>
+   <li>🗣️ <b>Whisper with your team.</b> <span class="es">Con el equipo hablamos susurrando.</span></li>
+   <li>☝️ <b>One speaker per team.</b> <span class="es">Solo habla el portavoz (cambia en cada estación).</span></li>
+   <li>✋ <b>Wait for "3, 2, 1… show me!"</b> <span class="es">No se grita la respuesta.</span></li>
+   <li>⭐ <b>Calm star = 2 points.</b> <span class="es">Al final de cada estación, los equipos tranquilos ganan una estrella.</span></li>
+  </ol></div>
+  <div class="row" style="justify-content:space-between"><button class="big-btn alt" onclick="go('setup')">← Ajustes</button><button class="big-btn" onclick="go('map')">¡A jugar! 🗺️</button></div></div>`;
+}
+
+function rMap(){
+  const left=STATIONS.length-S.done.length;
+  $("#main").innerHTML=`<h2>🗺️ Choose a station <span class="es" style="font-size:.6em">· Elige una estación (${left} sin hacer)</span></h2>
+  <div class="map">${STATIONS.map((st,i)=>`<button class="stn ${S.done.includes(st.id)?"done":""}" style="--c:${st.c}" onclick="startStation('${st.id}')">
+    <span class="n">${i+1}</span><span class="ic">${st.ic}</span><b>${st.t}</b><span class="es">${st.es}</span></button>`).join("")}</div>`;
+}
+function startStation(id){S.cur=id;S.qi=0;S.revealed=false;S.awarded=[];S.screen="q";render()}
+
+let tmr=null,tLeft=0;
+function stopTimer(){if(tmr){clearInterval(tmr);tmr=null}}
+function startTimer(){stopTimer();if(!S.timer)return;tLeft=S.timer;
+  tmr=setInterval(()=>{tLeft--;const bar=$("#tbar");if(bar)bar.style.width=Math.max(0,tLeft/S.timer*100)+"%";if(tLeft<=0)stopTimer()},1000)}
+
+function rQ(){
+  const st=STATIONS.find(s=>s.id===S.cur),q=st.q[S.qi],t=S.teams[S.turn];
+  const qHtml=q.q.replace("___",'<span class="gap"></span>');
+  const who=S.mode==="turn"?`<div class="turnbox">Turno: <b>${t.e} ${t.n}</b></div>`:`<div class="turnbox">✋ <b>Todos los equipos</b> · 1, 2 o 3 con los dedos</div>`;
+  $("#main").innerHTML=`<div class="qwrap" style="--c:${st.c}">
+   <div class="qtop"><span class="pill">${st.ic} ${st.t}</span><div class="dots">${st.q.map((_,i)=>`<span class="${i<=S.qi?"f":""}"></span>`).join("")}</div>${who}</div>
+   ${S.timer&&!S.revealed?`<div class="timer"><i id="tbar" style="width:100%"></i></div>`:""}
+   <div class="row" style="justify-content:space-between;align-items:flex-start;gap:20px">
+     <div style="flex:1;min-width:260px"><div class="qtext">${qHtml}</div><div class="qes es">${q.es}</div>
+     <div style="margin-top:10px"><button class="speak" onclick="speak()">🔊 Read aloud</button></div></div>
+     ${q.v?`<div class="vis">${q.v}</div>`:""}
+   </div>
+   <div class="opts">${q.o.map((o,i)=>`<div class="opt ${S.revealed?(i===q.a?"right":"wrong"):""}"><span class="k">${i+1}</span>${o}</div>`).join("")}</div>
+   ${S.revealed?`<div class="explain">💡 ${q.x}</div>
+     <div class="award"><span>¿Quién ha acertado? <span class="dim">(toca para dar 1 punto)</span></span>${S.teams.map((tm,i)=>`<button class="aw ${S.awarded.includes(i)?"on":""}" onclick="award(${i})">${tm.e} ${tm.n} ${S.awarded.includes(i)?"+1":""}</button>`).join("")}</div>
+     <div class="row" style="justify-content:flex-end"><button class="big-btn" onclick="nextQ()">${S.qi<st.q.length-1?"Siguiente pregunta →":"Terminar estación ⭐"}</button></div>`
+   :`<div class="row" style="justify-content:space-between">
+       ${S.mode==="turn"?`<button class="big-btn alt" onclick="bounce()">↪ Rebote al siguiente equipo</button>`:`<span class="dim" style="font-size:20px">3, 2, 1… show me! ✋</span>`}
+       <button class="big-btn" onclick="reveal()">Ver respuesta ✔</button></div>`}
+  </div>`;
+  if(!S.revealed)startTimer();
+}
+function speak(){try{const q=STATIONS.find(s=>s.id===S.cur).q[S.qi];
+  const txt=q.q.replace("___","blank")+". "+q.o.map((o,i)=>(i+1)+": "+o).join(". ");
+  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang="en-GB";u.rate=.8;speechSynthesis.speak(u)}catch(e){}}
+function bounce(){S.turn=(S.turn+1)%S.teams.length;render()}
+function reveal(){stopTimer();S.revealed=true;if(S.mode==="turn"&&!S.awarded.length){}render()}
+function award(i){const k=S.awarded.indexOf(i);if(k>=0){S.awarded.splice(k,1);S.teams[i].s--}else{S.awarded.push(i);S.teams[i].s++}render()}
+function nextQ(){
+  const st=STATIONS.find(s=>s.id===S.cur);
+  if(S.mode==="turn")S.turn=(S.turn+1)%S.teams.length;
+  S.revealed=false;S.awarded=[];
+  if(S.qi<st.q.length-1){S.qi++;
+    if(S.qi===3){showBonus();return}
+    render();
+  }else{if(!S.done.includes(S.cur))S.done.push(S.cur);S.stars=[];S.screen="stars";render()}
+}
+function showBonus(){
+  const b=BONUS[S.bonusCount++%BONUS.length],t=S.teams[S.turn];
+  render();
+  $("#layer").innerHTML=`<div class="overlay"><div class="modal"><div class="ic">${b.ic}</div><h2>🎲 Bonus card: ${b.t}</h2>
+   <p style="font-size:24px">${S.mode==="turn"?`Para <b>${t.e} ${t.n}</b>: `:"Para <b>todos los equipos</b>: "}${b.es}</p>
+   <div class="award" style="justify-content:center;margin:16px 0">${S.teams.map((tm,i)=>`<button class="aw" onclick="this.classList.toggle('on');S.teams[${i}].s+=this.classList.contains('on')?1:-1;save();renderScore()">${tm.e} +1</button>`).join("")}</div>
+   <button class="big-btn" onclick="$('#layer').innerHTML='';render()">Seguir jugando →</button></div></div>`;
+}
+
+function rStars(){
+  const st=STATIONS.find(s=>s.id===S.cur);S.stars=S.stars||[];
+  $("#main").innerHTML=`<div class="setup center" style="display:flex;flex-direction:column">
+   <div style="font-size:70px">⭐</div><h1>Calm stars</h1><p class="es" style="font-size:22px">¿Qué equipos han jugado tranquilos y respetando el turno en «${st.t}»?</p>
+   <div class="award" style="justify-content:center;margin:18px 0">${S.teams.map((t,i)=>`<button class="aw ${S.stars.includes(i)?"on":""}" style="font-size:24px;padding:12px 20px" onclick="star(${i})">${t.e} ${t.n} ${S.stars.includes(i)?"⭐ +2":""}</button>`).join("")}</div>
+   <div class="row center"><button class="big-btn" onclick="S.stars=null;go(S.done.length===STATIONS.length?'end':'map')">${S.done.length===STATIONS.length?"Ver el podio 🏆":"Volver al mapa 🗺️"}</button></div></div>`;
+}
+function star(i){const k=S.stars.indexOf(i);if(k>=0){S.stars.splice(k,1);S.teams[i].s-=2;S.teams[i].st--}else{S.stars.push(i);S.teams[i].s+=2;S.teams[i].st++}render()}
+
+function rEnd(){
+  const r=S.teams.map((t,i)=>({...t,i})).sort((a,b)=>b.s-a.s);
+  const order=[r[1],r[0],r[2]].filter(Boolean),h={0:220,1:160,2:120};
+  $("#main").innerHTML=`<div class="center" style="display:flex;flex-direction:column"><h1>🏆 Well done, everyone!</h1><p class="es" style="font-size:22px">¡Buen trabajo a todos!</p>
+   <div class="podium">${order.map(t=>{const pos=r.indexOf(t);return`<div class="pod" style="--c:${t.c};height:${h[pos]}px"><span class="e">${t.e}</span><b>${t.n}</b><span>${t.s} pts</span><span style="font-size:30px">${["🥇","🥈","🥉"][pos]}</span></div>`}).join("")}</div>
+   ${r.length>3?`<p style="font-size:20px">${r.slice(3).map(t=>`${t.e} ${t.n}: ${t.s} pts`).join(" · ")}</p>`:""}
+   <p class="dim" style="font-size:20px">Estaciones completadas: ${S.done.length} de ${STATIONS.length}</p></div>`;
+}
+render();
+</script>
+</body>
+</html>

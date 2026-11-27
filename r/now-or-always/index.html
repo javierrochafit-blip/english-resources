@@ -1,0 +1,508 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Now or Always</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap">
+<style>
+/* Concept: a game-show stage. Deep violet set, hot-pink and lime spotlights, chunky arcade buttons, huge type for the projector. */
+:root{
+  --bg:#14103A; --card:#231C63; --card2:#2E2778; --ink:#F4F1FF; --muted:#BDB6EE; --line:#41399A;
+  --pink:#FF4D8D; --lime:#C6F135; --cyan:#3DDCFF; --yel:#FFD23F; --vio:#A78BFA; --org:#FF8A3D;
+  --on:#1B1340; --sign:#2B6CF0; --glow:#FFD23F; --shadow:rgba(0,0,0,.45);
+  --skin:#EDB98F; --hair:#4A2F27; --shirt:#3DDCFF; --pants:#A78BFA;
+  --f-d:'Lilita One','Arial Black',system-ui,sans-serif; --f-b:'Nunito',system-ui,sans-serif;
+  color-scheme:dark}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){
+  --bg:#FFF6E4; --card:#FFFFFF; --card2:#FFEDCC; --ink:#1F1750; --muted:#5B5390; --line:#E3D3AA;
+  --pink:#FF5C93; --lime:#BDEB2C; --cyan:#3FD0F2; --yel:#FFCB2E; --vio:#A58BFB; --org:#FF8A3D;
+  --on:#1B1340; --shadow:rgba(31,23,80,.35); --skin:#EDB98F; --hair:#4A2F27; --shirt:#3FD0F2; --pants:#7C66D9; color-scheme:light}}
+:root[data-theme="light"]{
+  --bg:#FFF6E4; --card:#FFFFFF; --card2:#FFEDCC; --ink:#1F1750; --muted:#5B5390; --line:#E3D3AA;
+  --pink:#FF5C93; --lime:#BDEB2C; --cyan:#3FD0F2; --yel:#FFCB2E; --vio:#A58BFB; --org:#FF8A3D;
+  --on:#1B1340; --shadow:rgba(31,23,80,.35); --skin:#EDB98F; --hair:#4A2F27; --shirt:#3FD0F2; --pants:#7C66D9; color-scheme:light}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-b);font-size:18px;line-height:1.45;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 var(--dockh,190px);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(55vw 45vh at 8% -8%,color-mix(in srgb,var(--pink) 30%,transparent),transparent 70%),
+  radial-gradient(50vw 45vh at 98% 0%,color-mix(in srgb,var(--cyan) 26%,transparent),transparent 70%),
+  radial-gradient(60vw 40vh at 50% 108%,color-mix(in srgb,var(--vio) 28%,transparent),transparent 70%)}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-d);font-weight:400;margin:0;line-height:1.05;text-wrap:balance;letter-spacing:.01em}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:4px solid var(--cyan);outline-offset:3px}
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);
+  margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px))) 0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:10px max(16px,env(safe-area-inset-left,0px));border-bottom:3px solid var(--line)}
+.top .wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.brand{font-family:var(--f-d);font-size:1.5rem;background:none;border:0;padding:0;margin-right:auto;text-align:left}
+.brand b{color:var(--yel);font-weight:400}
+.btn{border:3px solid var(--on);background:var(--yel);color:var(--on);border-radius:14px;padding:8px 16px;font-weight:800;box-shadow:0 5px 0 var(--on);transition:transform .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--on)}
+.btn.pink{background:var(--pink)}.btn.cyan{background:var(--cyan)}.btn.lime{background:var(--lime)}.btn.ghost{background:var(--card);color:var(--ink);border-color:var(--line);box-shadow:0 5px 0 var(--line)}
+.btn.sm{padding:5px 12px;font-size:.92rem;box-shadow:0 4px 0 var(--on)}
+.btn.ghost.sm{box-shadow:0 4px 0 var(--line)}
+.btn.xl{font-family:var(--f-d);font-size:1.6rem;padding:12px 30px;font-weight:400}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.btn.on{background:var(--lime);color:var(--on);border-color:var(--on)}
+/* home */
+.hero{padding-block:clamp(28px,6vw,64px) 14px;text-align:center}
+.eyebrow{display:inline-block;background:var(--cyan);color:var(--on);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.9rem;padding:5px 14px;border-radius:999px;transform:rotate(-2deg)}
+.hero h1{font-size:clamp(3.4rem,12vw,8rem);margin-top:10px;color:var(--ink);text-shadow:4px 4px 0 var(--pink),8px 8px 0 var(--vio)}
+.hero p{max-width:46ch;margin:22px auto 0;color:var(--muted);font-size:1.15rem}
+.panel{background:var(--card);border:3px solid var(--line);border-radius:26px;padding:clamp(16px,2.6vw,28px)}
+.setup{margin-top:24px;display:grid;gap:14px}
+.setup h2{font-size:1.6rem}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cnt{width:52px;height:52px;border-radius:14px;border:3px solid var(--line);background:var(--card2);font-family:var(--f-d);font-size:1.5rem;color:var(--ink)}
+.cnt.on{background:var(--yel);color:var(--on);border-color:var(--on);box-shadow:0 4px 0 var(--on)}
+.names{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.names label{display:flex;align-items:center;gap:8px;background:var(--card2);border-radius:14px;padding:6px 10px 6px 6px;border:3px solid var(--line)}
+.names i{width:30px;height:30px;border-radius:9px;flex:none}
+.names input{flex:1;min-width:0;background:transparent;border:0;color:var(--ink);font:inherit;font-weight:800;padding:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:26px}
+.tile{position:relative;text-align:left;border:3px solid var(--on);border-radius:24px;padding:18px 18px 16px;min-width:0;color:var(--on);box-shadow:0 7px 0 var(--on);overflow:hidden;display:flex;flex-direction:column;gap:6px;min-height:178px;transition:transform .12s}
+.tile:hover{transform:translateY(-4px) rotate(-.6deg)}
+.tile:active{transform:translateY(3px);box-shadow:0 2px 0 var(--on)}
+.tile .no{position:absolute;right:10px;top:-14px;font-family:var(--f-d);font-size:6.5rem;line-height:1;opacity:.22}
+.tile h3{font-size:1.65rem;position:relative}
+.tile p{margin:0;font-weight:700;position:relative;font-size:1rem}
+.tile .done{margin-top:auto;font-weight:800;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase}
+.tile.c-pink{background:var(--pink)}.tile.c-lime{background:var(--lime)}.tile.c-cyan{background:var(--cyan)}.tile.c-yel{background:var(--yel)}.tile.c-vio{background:var(--vio)}.tile.c-org{background:var(--org)}
+.tile.final{background:linear-gradient(135deg,var(--yel),var(--pink))}
+/* round */
+.rhead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:18px 0 12px}
+.rhead h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}
+.rhead .cnt2{margin-left:auto;font-family:var(--f-d);font-size:1.4rem;background:var(--card);border:3px solid var(--line);border-radius:999px;padding:2px 18px}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--yel)}.dots i.now{background:var(--pink);transform:scale(1.35)}
+.stage{background:var(--card);border:4px solid var(--on);border-radius:32px;box-shadow:0 8px 0 var(--on);padding:clamp(16px,2.4vw,30px);min-height:clamp(280px,44vh,520px);display:flex;flex-direction:column;gap:16px;position:relative}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-weight:800;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;padding:4px 12px;border-radius:999px;background:var(--cyan);color:var(--on)}
+.chip.wb{background:var(--lime)}.chip.dbl{background:var(--pink)}
+.prompt{font-family:var(--f-d);font-size:clamp(2.2rem,min(7vw,11vh),5.2rem);text-align:center;line-height:1.05;margin:auto 0;overflow-wrap:anywhere}
+.sent{font-family:var(--f-d);font-size:clamp(1.6rem,min(4.2vw,6.4vh),3rem);text-align:center;line-height:1.35;margin:auto 0}
+.gap{display:inline-block;min-width:3.6em;border-bottom:5px dashed var(--pink);margin:0 .1em;height:1em;vertical-align:baseline}
+.sub{text-align:center;color:var(--muted);font-weight:700;font-size:1.1rem}
+.es{display:none;text-align:center;color:var(--muted);font-style:italic;font-size:1.15rem}
+body.es-on .es{display:block}
+.ans{background:var(--lime);color:var(--on);border:4px solid var(--on);border-radius:22px;padding:14px 20px;text-align:center;animation:pop .35s}
+.ans .a{font-family:var(--f-d);font-size:clamp(1.9rem,5vw,3.4rem);line-height:1.1;overflow-wrap:anywhere}
+.ans .w{font-weight:700;font-size:1.1rem;margin-top:4px}
+.ans .who{font-weight:800;margin-top:6px;font-size:.95rem;letter-spacing:.04em;text-transform:uppercase}
+.spk{border:3px solid var(--on);background:var(--yel);border-radius:50%;width:42px;height:42px;display:inline-grid;place-items:center;vertical-align:middle;margin-left:8px;padding:0}
+.spk svg{width:20px;height:20px;fill:var(--on)}
+@keyframes pop{0%{transform:scale(.85);opacity:0}70%{transform:scale(1.04)}100%{transform:scale(1);opacity:1}}
+.ctrl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.ctrl .sp{flex:1}
+.timer{display:flex;align-items:center;gap:8px;background:var(--card);border:3px solid var(--line);border-radius:14px;padding:4px 8px}
+.timer .t{font-family:var(--f-d);font-size:1.6rem;min-width:2.4ch;text-align:center}
+.tbar{height:10px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:12px}
+.tbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--lime),var(--yel),var(--pink))}
+.timeup{animation:shake .5s 2}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+select.sel{font:inherit;font-weight:800;background:var(--card2);color:var(--ink);border:3px solid var(--line);border-radius:10px;padding:3px 6px}
+/* signs, body, map */
+.sign{width:min(100%,230px);height:auto;display:block;margin:0 auto;filter:drop-shadow(0 6px 0 var(--shadow))}
+.signs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:6px}
+.signs .sign{width:100%}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.bodysvg{width:100%;max-height:42vh;display:block;margin:0 auto}
+.part{stroke:#1B1340;stroke-width:2}
+.part.hl,.part.hl *{stroke:var(--glow);stroke-width:7}
+.part.hl{animation:pulse 1s infinite alternate;filter:drop-shadow(0 0 10px var(--glow))}
+@keyframes pulse{to{filter:drop-shadow(0 0 22px var(--pink))}}
+.mapwrap{background:#E4E0FA;border:4px solid var(--on);border-radius:20px;overflow:hidden}
+.mapsvg{display:block;width:100%;height:auto;max-height:44vh;margin:0 auto}
+.blk{stroke:#1B1340;stroke-width:3}
+.blk.target{stroke:#FF4D8D;stroke-width:8;animation:pulse2 .8s infinite alternate}
+@keyframes pulse2{to{stroke-width:3}}
+.lbl{font-family:'Lilita One','Arial Black',sans-serif;font-size:24px;fill:#1B1340;pointer-events:none}
+.wordbank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.wordbank span{background:var(--card2);border:3px solid var(--line);border-radius:999px;padding:3px 14px;font-weight:800}
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.ab{grid-template-columns:1fr}}
+.ab div{background:var(--card2);border:4px solid var(--line);border-radius:22px;padding:16px;font-family:var(--f-d);font-size:clamp(1.4rem,3vw,2.2rem);text-align:center;position:relative;padding-top:38px}
+.ab b{position:absolute;left:50%;top:-18px;transform:translateX(-50%);width:44px;height:44px;border-radius:50%;background:var(--yel);color:var(--on);display:grid;place-items:center;font-family:var(--f-d);font-size:1.5rem;border:3px solid var(--on)}
+.ab div.win{background:var(--lime);color:var(--on);border-color:var(--on)}
+.endcard{text-align:center;margin:auto}
+.endcard h2{font-size:clamp(2.4rem,7vw,4.4rem)}
+/* dock */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:25;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-top:4px solid var(--line);
+  padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.dock .in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.team{display:flex;align-items:center;gap:8px;border:3px solid var(--on);border-radius:18px;padding:6px 8px 6px 12px;color:var(--on);box-shadow:0 4px 0 var(--on);min-width:0}
+.team .nm{flex:1;min-width:0;font-weight:800;line-height:1.1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.team .sc{font-family:var(--f-d);font-size:2.2rem;min-width:1.6ch;text-align:center;line-height:1}
+.team .sc.bump{animation:pop .35s}
+.team button{border:3px solid var(--on);background:#1B1340;color:#fff;width:40px;height:40px;border-radius:12px;font-family:var(--f-d);font-size:1.15rem;padding:0;flex:none}
+.team button.minus{background:transparent;color:var(--on);width:32px;height:32px;font-size:1rem}
+.team.hint{animation:glow 1s infinite alternate}
+@keyframes glow{to{transform:translateY(-3px)}}
+.k{font-size:.8rem;color:var(--muted);text-align:center;margin-top:6px}
+/* overlay */
+.ov{position:fixed;inset:0;z-index:40;background:color-mix(in srgb,var(--bg) 94%,transparent);overflow:auto;padding:calc(20px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+.ov .wrap{max-width:1000px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.box{border:3px solid var(--on);border-radius:20px;padding:14px 16px;color:var(--on)}
+.box h3{font-size:1.5rem;margin-bottom:6px}
+.box p{margin:6px 0}
+.box .f{font-weight:800;background:var(--on);color:var(--bg);border-radius:10px;padding:4px 10px;display:inline-block;margin:3px 3px 3px 0}
+.vl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 18px}
+.vl div{display:flex;justify-content:space-between;gap:10px;border-bottom:2px dashed var(--line);padding:4px 0}
+.vl b{font-weight:800}
+.podium{display:flex;gap:14px;align-items:flex-end;justify-content:center;margin:30px 0 10px;flex-wrap:wrap}
+.pod{width:min(210px,42vw);border:4px solid var(--on);border-radius:22px 22px 0 0;text-align:center;color:var(--on);padding:12px 8px;box-shadow:0 7px 0 var(--on)}
+.pod .rk{font-family:var(--f-d);font-size:3.4rem;line-height:1}
+.pod .pn{font-weight:800;overflow-wrap:anywhere}.pod .ps{font-family:var(--f-d);font-size:2.4rem}
+.conf{position:fixed;top:-20px;width:12px;height:16px;z-index:50;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+
+/* scenes */
+.scene{display:block;width:100%;max-height:44vh;border-radius:20px;border:4px solid var(--on);background:#CFE8FF}
+.scene *{transform-box:view-box}
+.cue{display:inline-block;font-family:var(--f-d);font-size:clamp(1.4rem,3vw,2.2rem);padding:4px 22px;border-radius:999px;border:4px solid var(--on);color:var(--on)}
+.cue.now{background:var(--pink)}.cue.always{background:var(--cyan)}
+.fline{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.fline span{font-weight:800;padding:4px 14px;border-radius:12px;border:3px solid var(--on);color:var(--on)}
+.fline .s{background:var(--org)}.fline .b{background:var(--cyan)}.fline .v{background:var(--yel)}.fline .p{background:var(--lime)}
+.big3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.mach{border:4px solid var(--on);border-radius:24px;padding:14px;background:var(--card2)}
+.mach .r{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
+.mach .l{font-weight:800;min-width:70px;color:var(--muted)}
+.mc{border:3px solid var(--on);background:var(--card);color:var(--ink);border-radius:10px;padding:4px 12px;font-weight:800}
+.mc.on{background:var(--yel);color:var(--on)}
+.mout{background:var(--card);border:4px dashed var(--pink);border-radius:18px;padding:12px 16px;font-family:var(--f-d);font-size:clamp(1.6rem,4vw,2.8rem);text-align:center;min-height:90px}
+.mout small{display:block;font-family:var(--f-b);font-size:1rem;color:var(--muted);margin-top:4px}
+.hs{color:#FF4D8D;} .ha{color:#1F9BC4;} .hv{text-decoration:underline wavy var(--pink)}
+.he{background:var(--yel);color:var(--on);border-radius:8px;padding:0 6px}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.contrast{grid-template-columns:1fr}}
+.contrast>div{border:4px solid var(--on);border-radius:22px;padding:16px;color:var(--on)}
+.contrast h3{font-size:clamp(1.6rem,3vw,2.2rem)}
+.contrast p{margin:6px 0;font-weight:700}
+.ruleimg{display:grid;gap:10px}
+@keyframes bob{50%{transform:translateY(-5px)}}
+@keyframes armA{0%,100%{transform:rotate(-55deg)}50%{transform:rotate(55deg)}}
+@keyframes armB{0%,100%{transform:rotate(55deg)}50%{transform:rotate(-55deg)}}
+@keyframes legA{0%,100%{transform:rotate(-30deg)}50%{transform:rotate(30deg)}}
+@keyframes legB{0%,100%{transform:rotate(30deg)}50%{transform:rotate(-30deg)}}
+@keyframes eatA{0%,100%{transform:rotate(15deg)}50%{transform:rotate(140deg)}}
+@keyframes strum{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
+@keyframes flt{0%{opacity:0;transform:translateY(12px)}30%{opacity:1}100%{opacity:0;transform:translateY(-34px)}}
+@keyframes drop{0%{transform:translateY(-8px);opacity:0}20%{opacity:1}100%{transform:translateY(64px);opacity:0}}
+@keyframes flashA{0%,78%,100%{opacity:0}88%{opacity:.95}}
+@keyframes wav{to{transform:translateX(-40px)}}
+@keyframes streak{to{transform:translateX(-70px)}}
+@keyframes blinkA{0%,45%{opacity:1}55%,100%{opacity:0}}
+@keyframes blinkB{0%,45%{opacity:0}55%,100%{opacity:1}}
+@keyframes lights{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="bg" aria-hidden="true"></div>
+<div class="top"><div class="wrap">
+  <button class="brand" id="home" aria-label="Menú principal"><b>NOW</b> or ALWAYS</button>
+  <button class="btn sm ghost" id="es-b" aria-pressed="true">Español: sí</button>
+  <button class="btn sm cyan" id="cheat-b">Chuleta</button>
+  <button class="btn sm pink" id="pod-b">Podio</button>
+  <button class="btn sm ghost" id="fs-b">Pantalla completa</button>
+</div></div>
+<div class="wrap" id="app"></div>
+<div class="dock" id="dock"></div>
+<div class="ov" id="ov" hidden></div>
+
+<script>
+(function(){
+"use strict";
+function h(tag,props){var el=document.createElement(tag);if(props)for(var k in props){var v=props[k];if(v==null||v===false)continue;
+  if(k==="class")el.className=v;else if(k==="html")el.innerHTML=v;else if(k.indexOf("on")===0)el.addEventListener(k.slice(2),v);else if(k==="style")el.style.cssText=v;else el.setAttribute(k,v===true?"":v);}
+  for(var i=2;i<arguments.length;i++){var c=arguments[i];(Array.isArray(c)?c:[c]).forEach(function(x){if(x==null||x===false)return;el.append(x&&x.nodeType?x:document.createTextNode(x));});}
+  return el;}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+var SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+function say(t){try{if(!("speechSynthesis" in window))return;var u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+function spk(t){return h("button",{class:"spk","aria-label":"Escuchar: "+t,onclick:function(e){e.stopPropagation();say(t);}, html:SPK});}
+function beep(){try{var C=window.AudioContext||window.webkitAudioContext;var c=new C(),o=c.createOscillator(),g=c.createGain();o.type="square";o.frequency.value=660;g.gain.value=.08;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.35);}catch(e){}}
+var COL=["pink","lime","cyan","yel","vio","org"];
+var COLV={pink:"var(--pink)",lime:"var(--lime)",cyan:"var(--cyan)",yel:"var(--yel)",vio:"var(--vio)",org:"var(--org)"};
+
+/* ---------- state ---------- */
+var KEY="u2show-v1";
+var S={n:2,names:["Team 1","Team 2","Team 3","Team 4","Team 5","Team 6"],score:[0,0,0,0,0,0],es:true,done:{},pts:1};
+try{var o=JSON.parse(localStorage.getItem(KEY)||"null");if(o&&o.names){S.names=o.names;S.n=o.n||2;}}catch(e){}
+function saveS(){try{localStorage.setItem(KEY,JSON.stringify({names:S.names,n:S.n}));}catch(e){}}
+document.body.classList.add("es-on");
+var app=document.getElementById("app"),dock=document.getElementById("dock"),ov=document.getElementById("ov");
+
+/* ---------- dock ---------- */
+function drawDock(bump){dock.innerHTML="";var inn=h("div",{class:"in"});
+  for(var i=0;i<S.n;i++)(function(i){var sc=h("div",{class:"sc"+(bump===i?" bump":"")},S.score[i]);
+    inn.append(h("div",{class:"team","style":"background:"+COLV[COL[i]]},h("div",{class:"nm"},S.names[i]),
+      h("button",{class:"minus","aria-label":"Quitar punto a "+S.names[i],onclick:function(){S.score[i]=Math.max(0,S.score[i]-S.pts);drawDock();}},"−"),sc,
+      h("button",{"aria-label":"Sumar "+S.pts+" a "+S.names[i],onclick:function(){S.score[i]+=S.pts;drawDock(i);}},"+"+S.pts)));})(i);
+  dock.append(inn);dock.append(h("div",{class:"k"},"Atajos: Espacio = mostrar / siguiente · ← → = moverse · 1–"+S.n+" = sumar punto al equipo"));
+  fit();}
+function fit(){try{document.body.style.setProperty("--dockh",(dock.offsetHeight+24)+"px");}catch(e){}}
+try{new ResizeObserver(fit).observe(dock);}catch(e){}
+
+/* ---------- content ---------- */
+var SK="#EDB98F",OL="#1B1340";
+function A(c,d,x){return 'class="'+c+'" style="animation:'+x+';transform-origin:'+d+'"';}
+function HEAD(cx,hair,cy){cy=cy||52;return '<circle cx="'+cx+'" cy="'+cy+'" r="15" fill="'+SK+'" stroke="'+OL+'" stroke-width="2"/><path d="M'+(cx-15)+' '+(cy-2)+' Q'+(cx-14)+' '+(cy-18)+' '+cx+' '+(cy-18)+' Q'+(cx+14)+' '+(cy-18)+' '+(cx+15)+' '+(cy-2)+' Q'+cx+' '+(cy-10)+' '+(cx-15)+' '+(cy-2)+'Z" fill="'+hair+'"/><circle cx="'+(cx-5)+'" cy="'+(cy+2)+'" r="1.8" fill="'+OL+'"/><circle cx="'+(cx+5)+'" cy="'+(cy+2)+'" r="1.8" fill="'+OL+'"/><path d="M'+(cx-4)+' '+(cy+8)+' Q'+cx+' '+(cy+11)+' '+(cx+4)+' '+(cy+8)+'" stroke="'+OL+'" stroke-width="1.5" fill="none"/>';}
+function TORSO(cx,col){return '<rect x="'+(cx-16)+'" y="68" width="32" height="48" rx="11" fill="'+col+'" stroke="'+OL+'" stroke-width="2"/>';}
+function LEG(x,anim){return '<line x1="'+x+'" y1="114" x2="'+x+'" y2="148" stroke="#2B4C6B" stroke-width="10" stroke-linecap="round" '+(anim?A("",x+"px 114px",anim):"")+'/>';}
+function ARM(sx,ex,ey,anim){return '<line x1="'+sx+'" y1="78" x2="'+ex+'" y2="'+ey+'" stroke="'+SK+'" stroke-width="8" stroke-linecap="round" '+(anim?A("",sx+"px 78px",anim):"")+'/>';}
+function FLOOR(col){return '<rect x="0" y="146" width="200" height="14" fill="'+col+'"/>';}
+function NOTE(x,y,d,ch){return '<text x="'+x+'" y="'+y+'" font-size="20" font-weight="800" fill="#FF4D8D" style="animation:flt 2.4s '+d+'s infinite">'+(ch||"♪")+'</text>';}
+function sc(bg,inner,label){return '<svg class="scene" viewBox="0 0 200 160" role="img" aria-label="'+label+'" style="background:'+bg+'">'+inner+'</svg>';}
+var SCENES={
+ dance:function(){return sc("#FFD6E8",'<circle cx="40" cy="30" r="14" fill="#FFD23F" style="animation:lights 1s infinite"/><circle cx="160" cy="30" r="14" fill="#3DDCFF" style="animation:lights 1s .5s infinite"/><circle cx="100" cy="16" r="10" fill="#C6F135" style="animation:lights 1s .25s infinite"/>'+FLOOR("#B77CCF")+
+   '<g '+A("","100px 150px","bob .5s infinite")+'>'+LEG(94,"legA .5s infinite")+LEG(106,"legB .5s infinite")+TORSO(100,"#FF4D8D")+ARM(87,70,56,"armA .5s infinite")+ARM(113,130,56,"armB .5s infinite")+HEAD(100,"#4A2F27")+'</g>',"Una chica bailando");},
+ sleep:function(){return sc("#1F2A6B",'<circle cx="165" cy="30" r="14" fill="#FFF3B0"/><circle cx="170" cy="26" r="12" fill="#1F2A6B"/><rect x="20" y="104" width="160" height="40" rx="8" fill="#6B8CFF" stroke="'+OL+'" stroke-width="2"/><rect x="24" y="92" width="34" height="18" rx="8" fill="#fff"/><circle cx="46" cy="96" r="14" fill="'+SK+'" stroke="'+OL+'" stroke-width="2"/><path d="M33 94 Q34 82 46 82 Q58 82 59 94 Q46 88 33 94Z" fill="#2B1A12"/><path d="M40 98 Q44 100 48 98" stroke="'+OL+'" stroke-width="2" fill="none"/>'+
+   '<rect x="60" y="94" width="112" height="34" rx="14" fill="#FFB347" stroke="'+OL+'" stroke-width="2" style="animation:bob 2.4s infinite"/><text x="70" y="70" font-size="22" font-weight="800" fill="#fff" style="animation:flt 2.4s infinite">Z</text><text x="88" y="56" font-size="28" font-weight="800" fill="#fff" style="animation:flt 2.4s .8s infinite">Z</text><text x="108" y="40" font-size="34" font-weight="800" fill="#fff" style="animation:flt 2.4s 1.6s infinite">Z</text>',"Un chico durmiendo");},
+ eat:function(){return sc("#FFE9C7",FLOOR("#D8A25A")+'<rect x="40" y="112" width="120" height="10" fill="#8B5A2B"/>'+LEG(94)+LEG(106)+TORSO(100,"#3DDCFF")+ARM(87,80,106)+
+   '<g '+A("","113px 78px","eatA 1.6s infinite")+'><line x1="113" y1="78" x2="113" y2="106" stroke="'+SK+'" stroke-width="8" stroke-linecap="round"/><polygon points="113,100 128,120 98,120" fill="#FFC857" stroke="#C0392B" stroke-width="2"/><circle cx="113" cy="112" r="3" fill="#C0392B"/><circle cx="108" cy="116" r="2.5" fill="#C0392B"/></g>'+HEAD(100,"#1B1340"),"Una chica comiendo pizza");},
+ run:function(){return sc("#D9F7C8",'<g style="animation:streak .5s linear infinite"><line x1="20" y1="60" x2="60" y2="60" stroke="#fff" stroke-width="4"/><line x1="120" y1="90" x2="170" y2="90" stroke="#fff" stroke-width="4"/><line x1="170" y1="40" x2="220" y2="40" stroke="#fff" stroke-width="4"/><line x1="40" y1="120" x2="90" y2="120" stroke="#fff" stroke-width="4"/></g>'+FLOOR("#6BBF59")+
+   '<g style="transform:rotate(9deg);transform-origin:100px 148px"><g '+A("","100px 150px","bob .3s infinite")+'>'+LEG(94,"legA .3s infinite")+LEG(106,"legB .3s infinite")+TORSO(100,"#FFD23F")+ARM(87,76,104,"armB .3s infinite")+ARM(113,124,104,"armA .3s infinite")+HEAD(100,"#2B1A12")+'</g></g>',"Un chico corriendo");},
+ photo:function(){return sc("#CFE8FF",FLOOR("#8BC96B")+'<rect x="150" y="70" width="8" height="76" fill="#8B5A2B"/><circle cx="154" cy="62" r="24" fill="#3C9D4E"/><g style="animation:flashA 1.8s infinite"><circle cx="128" cy="62" r="16" fill="#fff"/><path d="M128 36 V44 M128 80 V88 M108 62 H116 M140 62 H148" stroke="#FFD23F" stroke-width="3"/></g>'+LEG(94)+LEG(106)+TORSO(100,"#C6F135")+ARM(87,95,64)+ARM(113,105,64)+HEAD(100,"#7A3E1D")+'<rect x="90" y="54" width="20" height="26" rx="4" fill="#222" stroke="#fff" stroke-width="1.5"/><circle cx="100" cy="62" r="4" fill="#3DDCFF"/>',"Una chica sacando una foto");},
+ music:function(){return sc("#E1D1FF",FLOOR("#A78BFA")+'<g '+A("","100px 150px","bob .7s infinite")+'>'+LEG(94)+LEG(106)+TORSO(100,"#FF8A3D")+ARM(87,80,106)+ARM(113,120,106)+HEAD(100,"#1B1340")+'<path d="M82 52 Q82 30 100 30 Q118 30 118 52" stroke="#333" stroke-width="4" fill="none"/><rect x="78" y="46" width="8" height="14" rx="3" fill="#333"/><rect x="114" y="46" width="8" height="14" rx="3" fill="#333"/></g>'+NOTE(40,90,0)+NOTE(150,80,.8)+NOTE(60,50,1.6,"♫")+NOTE(140,40,2,"♫"),"Un chico escuchando música con auriculares");},
+ guitar:function(){return sc("#FFF1C2",FLOOR("#E0B14A")+LEG(94)+LEG(106)+TORSO(100,"#3DDCFF")+ARM(113,140,78)+
+   '<line x1="108" y1="104" x2="150" y2="76" stroke="#6B3E1C" stroke-width="7" stroke-linecap="round"/><ellipse cx="100" cy="108" rx="24" ry="19" fill="#C47A2C" stroke="'+OL+'" stroke-width="2"/><circle cx="100" cy="108" r="6" fill="#4A2A10"/>'+ARM(87,98,108,"strum .35s infinite")+HEAD(100,"#4A2F27")+NOTE(30,70,0)+NOTE(160,50,1)+NOTE(40,40,1.7,"♫"),"Una chica tocando la guitarra");},
+ swim:function(){return sc("#BDE6FF",'<circle cx="165" cy="28" r="14" fill="#FFD23F"/><g '+A("","100px 100px","bob 1s infinite")+'><circle cx="100" cy="92" r="13" fill="'+SK+'" stroke="'+OL+'" stroke-width="2"/><path d="M87 90 Q88 76 100 76 Q112 76 113 90Z" fill="#FF4D8D"/><circle cx="95" cy="93" r="1.6" fill="'+OL+'"/><circle cx="105" cy="93" r="1.6" fill="'+OL+'"/>'+
+   '<line x1="100" y1="104" x2="132" y2="84" stroke="'+SK+'" stroke-width="8" stroke-linecap="round" '+A("","100px 104px","armA 1s infinite")+'/><line x1="100" y1="104" x2="68" y2="84" stroke="'+SK+'" stroke-width="8" stroke-linecap="round" '+A("","100px 104px","armB 1s infinite")+'/></g>'+
+   '<g style="animation:wav 1.6s linear infinite"><path d="M-40 112 Q-20 102 0 112 T40 112 T80 112 T120 112 T160 112 T200 112 T240 112 V160 H-40Z" fill="#2E8FEA" opacity=".85"/></g>',"Un chico nadando");},
+ chat:function(){return sc("#FFE0D0",FLOOR("#E8A07A")+'<g transform="translate(-40 0)"><g '+A("","100px 150px","bob 1.2s infinite")+'>'+LEG(94)+LEG(106)+TORSO(100,"#FF4D8D")+ARM(87,80,106)+ARM(113,128,70)+HEAD(100,"#4A2F27")+'</g></g><g transform="translate(40 0)"><g '+A("","100px 150px","bob 1.2s .6s infinite")+'>'+LEG(94)+LEG(106)+TORSO(100,"#7B61FF")+ARM(87,72,70)+ARM(113,120,106)+HEAD(100,"#1B1340")+'</g></g>'+
+   '<g style="animation:blinkA 2.4s infinite"><rect x="22" y="8" width="50" height="22" rx="10" fill="#fff" stroke="'+OL+'" stroke-width="2"/><text x="31" y="24" font-size="13" font-weight="800" fill="'+OL+'">Hello!</text></g><g style="animation:blinkB 2.4s infinite"><rect x="128" y="8" width="50" height="22" rx="10" fill="#fff" stroke="'+OL+'" stroke-width="2"/><text x="138" y="24" font-size="13" font-weight="800" fill="'+OL+'">Hi! :)</text></g>',"Dos amigas charlando");},
+ rain:function(){var d="";for(var i=0;i<9;i++)d+='<line x1="'+(30+i*18)+'" y1="48" x2="'+(26+i*18)+'" y2="62" stroke="#2E8FEA" stroke-width="3" stroke-linecap="round" style="animation:drop 1s '+(i%3)*.3+'s infinite"/>';
+   return sc("#B7C4D6",'<ellipse cx="60" cy="40" rx="34" ry="18" fill="#6E7C93"/><ellipse cx="100" cy="32" rx="40" ry="22" fill="#7E8CA3"/><ellipse cx="140" cy="42" rx="32" ry="17" fill="#6E7C93"/>'+d+FLOOR("#5C6B80")+'<rect x="30" y="112" width="40" height="34" fill="#E8C07D" stroke="'+OL+'" stroke-width="2"/><polygon points="24,112 50,92 76,112" fill="#C0392B" stroke="'+OL+'" stroke-width="2"/><ellipse cx="140" cy="148" rx="24" ry="4" fill="#2E8FEA" opacity=".6"/>',"Está lloviendo");}};
+var CAST=[
+ {k:"dance",n:"Sofi",p:"she",be:"is",ing:"dancing",sen:"Sofi is dancing.",es:"Sofi está bailando.",sim:"Sofi dances every Saturday.",sime:"Sofi baila todos los sábados.",cue:"every Saturday"},
+ {k:"sleep",n:"Rubén",p:"he",be:"is",ing:"sleeping",sen:"Rubén is sleeping.",es:"Rubén está durmiendo.",sim:"Rubén sleeps late every Sunday.",sime:"Rubén duerme hasta tarde todos los domingos.",cue:"every Sunday"},
+ {k:"eat",n:"Mei",p:"she",be:"is",ing:"eating pizza",sen:"Mei is eating pizza.",es:"Mei está comiendo pizza.",sim:"Mei eats pizza on Fridays.",sime:"Mei come pizza los viernes.",cue:"on Fridays"},
+ {k:"run",n:"Nico",p:"he",be:"is",ing:"running",sen:"Nico is running.",es:"Nico está corriendo.",sim:"Nico runs in the park every morning.",sime:"Nico corre en el parque todas las mañanas.",cue:"every morning"},
+ {k:"photo",n:"Alba",p:"she",be:"is",ing:"taking a photo",sen:"Alba is taking a photo.",es:"Alba está haciendo una foto.",sim:"Alba takes photos every day.",sime:"Alba hace fotos todos los días.",cue:"every day"},
+ {k:"music",n:"Tariq",p:"he",be:"is",ing:"listening to music",sen:"Tariq is listening to music.",es:"Tariq está escuchando música.",sim:"Tariq listens to music on the bus.",sime:"Tariq escucha música en el autobús.",cue:"on the bus"},
+ {k:"guitar",n:"Yara",p:"she",be:"is",ing:"playing the guitar",sen:"Yara is playing the guitar.",es:"Yara está tocando la guitarra.",sim:"Yara plays the guitar every evening.",sime:"Yara toca la guitarra todas las tardes.",cue:"every evening"},
+ {k:"swim",n:"Dario",p:"he",be:"is",ing:"swimming",sen:"Dario is swimming.",es:"Dario está nadando.",sim:"Dario swims every Sunday.",sime:"Dario nada todos los domingos.",cue:"every Sunday"},
+ {k:"chat",n:"Mei and Alba",p:"they",be:"are",ing:"chatting",sen:"Mei and Alba are chatting.",es:"Mei y Alba están charlando.",sim:"Mei and Alba chat every night.",sime:"Mei y Alba charlan todas las noches.",cue:"every night"},
+ {k:"rain",n:"It",p:"it",be:"is",ing:"raining",sen:"It is raining.",es:"Está lloviendo.",sim:"It rains a lot in winter.",sime:"Llueve mucho en invierno.",cue:"in winter"}];
+
+/* machine */
+var MV=[{l:"play football",b:"play",t:"plays",g:"playing",r:" football"},{l:"listen to music",b:"listen",t:"listens",g:"listening",r:" to music"},{l:"take photos",b:"take",t:"takes",g:"taking",r:" photos"},{l:"go swimming",b:"go",t:"goes",g:"going",r:" swimming"},{l:"chat online",b:"chat",t:"chats",g:"chatting",r:" online"},{l:"dance",b:"dance",t:"dances",g:"dancing",r:" at parties"},{l:"study English",b:"study",t:"studies",g:"studying",r:" English"}];
+var SUBS=["I","You","We","They","He","She","It"];
+function machineEl(kind){var st={sub:"She",v:1,mode:"+",kind:kind||"s"};var host=h("div",{class:"mach"});
+  function sp(c,t){return h("span",{class:c},t);}
+  function diff(b,f){var i=0;while(i<b.length&&i<f.length&&b[i]===f[i])i++;return [f.slice(0,i),f.slice(i)];}
+  function render(out,fl){var v=MV[st.v],s=st.sub,third=/^(He|She|It)$/.test(s),sl=s==="I"?"I":s.toLowerCase(),kids=[],fm=[],note="",shortA="";
+    var pr={I:"you",You:"I",We:"we",They:"they",He:"he",She:"she",It:"it"}[s];
+    if(st.kind==="s"){
+      if(st.mode==="+"){var d=diff(v.b,third?v.t:v.b);kids=[sp("hs",s)," ",d[0],sp("he",d[1]),v.r+"."];fm=[["s",third?"he / she / it":"I / you / we / they"],["v",third?"verbo + S":"verbo igual"]];note=third?"Con he / she / it, el verbo lleva -s.":"Con I / you / we / they, el verbo no cambia.";}
+      if(st.mode==="-"){var ax=third?"doesn't":"don't";kids=[sp("hs",s)," ",sp("ha",ax)," ",v.b,v.r+"."];fm=[["s","sujeto"],["b",third?"doesn't":"don't"],["v","verbo sin -s"]];note=third?"La -s se la lleva doesn't.":"don't + verbo.";}
+      if(st.mode==="?"){var a2=third?"Does":"Do";kids=[sp("ha",a2)," ",sp("hs",sl)," ",v.b,v.r+"?"];fm=[["b",third?"Does":"Do"],["s","sujeto"],["v","verbo sin -s"]];shortA="Yes, "+pr+" "+(third?"does":"do")+".  /  No, "+pr+" "+(third?"doesn't":"don't")+".";note="Do / Does va primero.";}
+    }else{
+      var be={I:"am",He:"is",She:"is",It:"is"}[s]||"are";
+      if(st.mode==="+"){var d2=diff(v.b,v.g);kids=[sp("hs",s)," ",sp("ha",be)," ",d2[0],sp("he",d2[1]),v.r+"."];fm=[["s","sujeto"],["b","am / is / are"],["v","verbo + -ing"]];note="Algo que pasa AHORA MISMO.";}
+      if(st.mode==="-"){var nb=s==="I"?"am not":be==="is"?"isn't":"aren't";var d3=diff(v.b,v.g);kids=[sp("hs",s)," ",sp("ha",nb)," ",d3[0],sp("he",d3[1]),v.r+"."];fm=[["s","sujeto"],["b","am not / isn't / aren't"],["v","verbo + -ing"]];note="Negativo: not detrás de am / is / are.";}
+      if(st.mode==="?"){var q=s==="I"?"Am":be==="is"?"Is":"Are";var d4=diff(v.b,v.g);kids=[sp("ha",q)," ",sp("hs",sl)," ",d4[0],sp("he",d4[1]),v.r+"?"];fm=[["b","Am / Is / Are"],["s","sujeto"],["v","verbo + -ing"]];var bb=pr==="I"?"am":(pr==="he"||pr==="she"||pr==="it")?"is":"are";shortA="Yes, "+pr+" "+bb+".  /  No, "+pr+(bb==="am"?"'m not":" "+(bb==="is"?"isn't":"aren't"))+".";note="Am / Is / Are va primero.";}
+    }
+    out.innerHTML="";var line=h("div",null,kids);out.append(line);if(shortA)out.append(h("small",null,shortA));out.append(h("small",null,note),h("div",null,spk(line.textContent)));
+    fl.innerHTML="";fm.forEach(function(f,k){if(k)fl.append("+");fl.append(h("span",{class:f[0]==="s"?"s":f[0]==="b"?"b":"v"},f[1]));});}
+  function chips(arr,get,on,set){var box=h("div",{class:"r"});arr.forEach(function(x,k){box.append(h("button",{class:"mc"+(on(k,x)?" on":""),onclick:function(){set(k,x);draw();}},get(x)));});return box;}
+  function draw(){host.innerHTML="";var out=h("div",{class:"mout","aria-live":"polite"}),fl=h("div",{class:"fline"});
+    host.append(h("div",{class:"r"},h("span",{class:"l"},"Tiempo"),h("button",{class:"mc"+(st.kind==="s"?" on":""),onclick:function(){st.kind="s";draw();}},"Present Simple"),h("button",{class:"mc"+(st.kind==="c"?" on":""),onclick:function(){st.kind="c";draw();}},"Present Continuous")));
+    host.append(h("div",{class:"r"},h("span",{class:"l"},"Sujeto"),chips(SUBS,function(x){return x;},function(k,x){return x===st.sub;},function(k,x){st.sub=x;})));
+    host.append(h("div",{class:"r"},h("span",{class:"l"},"Verbo"),chips(MV,function(x){return x.l;},function(k){return k===st.v;},function(k){st.v=k;})));
+    host.append(h("div",{class:"r"},h("span",{class:"l"},"Tipo"),chips(["+","-","?"],function(x){return x==="+"?"Afirmativa":x==="-"?"Negativa":"Pregunta";},function(k,x){return x===st.mode;},function(k,x){st.mode=x;})));
+    host.append(fl,out);render(out,fl);}
+  draw();return host;}
+
+/* ---------- item builders ---------- */
+function chips(tag,extra){return h("div",{class:"chips"},h("span",{class:"chip wb"},"Whiteboard time"),h("span",{class:"chip"},tag),extra?h("span",{class:"chip dbl"},extra):null);}
+function sentence(s){var parts=s.split("______"),f=document.createDocumentFragment();parts.forEach(function(p,i){f.append(p);if(i<parts.length-1)f.append(h("span",{class:"gap"}));});return f;}
+function ansBox(a,w,who){return h("div",{class:"ans"},h("div",{class:"a"},a,spk(a.replace(/ \/ /g,". "))),w?h("div",{class:"w"},w):null,who===false?null:h("div",{class:"who"},"¿Quién ha acertado? Pulsa + en su equipo"));}
+function svcItem(it,tag,dbl){return {tag:tag||"Gap fill",show:function(st){st.append(chips(tag||"Gap fill",dbl),h("div",{class:"sent"},sentence(it.s)),h("div",{class:"es"},it.es));},ans:function(){return ansBox(it.a,it.w);}};}
+function fixItem(f,dbl){return {tag:"Fix it",show:function(st){st.append(chips("Fix it",dbl),h("div",{class:"sub"},"There is a mistake. Write the sentence correctly"),h("div",{class:"sent"},f[0]));},ans:function(){return ansBox(f[1],f[2]);}};}
+function fline(parts){return h("div",{class:"fline"},parts.map(function(p){return h("span",{class:p[0]},p[1]);}));}
+function discoverItem(c){return {tag:"Spy Cam",show:function(st){st.append(h("div",{class:"chips"},h("span",{class:"chip dbl"},"Spy Cam · RIGHT NOW")),h("div",{class:"two"},h("div",{html:SCENES[c.k]()}),h("div",null,h("div",{class:"prompt",style:"margin:0;font-size:clamp(1.8rem,min(5vw,8vh),3.4rem)"},"What is "+(c.p==="it"?"happening":c.n+" doing")+"?"),h("div",{class:"sub",style:"margin-top:10px"},"Look and say it in English"))));},
+   ans:function(){var bx=ansBox(c.sen,c.es,false);bx.append(fline(c.p==="it"?[["s","it"],["b","is"],["v","raining"]]:[["s",c.p+(c.p==="they"?" ("+c.n+")":"")],["b",c.be],["v",c.ing]]));return bx;}};}
+function writeItem(c){var now=Math.random()<.5;return {tag:"Write it",show:function(st){st.append(chips("Write it"),h("div",{class:"two"},h("div",{html:SCENES[c.k]()}),h("div",{style:"text-align:center"},h("div",{class:"cue "+(now?"now":"always")},now?"RIGHT NOW":c.cue.toUpperCase()),h("div",{class:"sub",style:"margin-top:14px"},"Write a sentence about "+(c.p==="it"?"the weather":c.n)),h("div",{class:"es"},now?"Ahora mismo: Present Continuous":"Hábito: Present Simple"))));},
+   ans:function(){return ansBox(now?c.sen:c.sim,now?c.es:c.sime);}};}
+function ingItem(v){return {tag:"-ing spelling",show:function(st){st.append(chips("-ing spelling"),h("div",{class:"prompt"},v[0]),h("div",{class:"sub"},"Write the -ing form"));},ans:function(){return ansBox(v[1],v[2]);}};}
+function abItem(t){var sw=Math.random()<.5;return {tag:"Now or Always?",show:function(st){st.append(chips("Now or Always?"),h("div",{class:"sub"},"A = Present Simple (always)  ·  B = Present Continuous (now)"),h("div",{class:"sent"},t[0]),h("div",{class:"es"},t[1]),h("div",{class:"sub"},"Write A or B"));},
+   ans:function(){return ansBox(t[2]==="A"?"A · always (Simple)":"B · now (Continuous)",t[3]);}};}
+function transItem(t){return {tag:t[0],show:function(st){st.append(chips(t[0]),h("div",{class:"sub"},t[0]==="Negative"?"Make it NEGATIVE":t[0]==="Question"?"Make it a QUESTION":"Write the SHORT ANSWER"),h("div",{class:"sent"},t[1]),h("div",{class:"es"},t[2]));},ans:function(){return ansBox(t[3],t[4]);}};}
+function lessonItem(tag,build){return {tag:tag,noAns:true,show:function(st){st.append(h("div",{class:"chips"},h("span",{class:"chip dbl"},tag)));build(st);},ans:function(){return h("div");}};}
+function ruleLesson(){return lessonItem("Rule time",function(st){st.append(h("div",{class:"prompt",style:"margin:0;font-size:clamp(1.8rem,5vw,3.2rem)"},"Present Continuous"),
+  h("div",{class:"big3"},
+   h("div",{class:"box",style:"background:var(--cyan)"},h("h3",null,"+"),h("div",{class:"fline",style:"justify-content:flex-start"},h("span",{class:"s"},"sujeto"),"+",h("span",{class:"b"},"am / is / are"),"+",h("span",{class:"v"},"verbo-ing")),h("p",null,"I ",h("b",null,"am")," dancing · she ",h("b",null,"is")," dancing · they ",h("b",null,"are")," dancing")),
+   h("div",{class:"box",style:"background:var(--pink)"},h("h3",null,"−"),h("p",null,"I ",h("b",null,"'m not")," · he ",h("b",null,"isn't")," · we ",h("b",null,"aren't")," + verbo-ing"),h("p",{class:"es",style:"text-align:left"},"No lo hago ahora mismo.")),
+   h("div",{class:"box",style:"background:var(--lime)"},h("h3",null,"?"),h("p",null,h("b",null,"Is")," she dancing?  Yes, she ",h("b",null,"is"),"."),h("p",null,h("b",null,"Are")," they dancing?  No, they ",h("b",null,"aren't"),"."))),
+  h("div",{class:"sub"},"Pistas de tiempo: now · right now · at the moment · Look! · Shh!"));});}
+function ingLesson(){return lessonItem("Spelling",function(st){st.append(h("div",{class:"prompt",style:"margin:0;font-size:clamp(1.8rem,5vw,3.2rem)"},"How to write -ing"),
+  h("div",{class:"big3"},
+   h("div",{class:"box",style:"background:var(--yel)"},h("h3",null,"+ ing"),h("p",null,"play → playing"),h("p",null,"listen → listening"),h("p",null,"watch → watching")),
+   h("div",{class:"box",style:"background:var(--cyan)"},h("h3",null,"quita la e"),h("p",null,"take → taking"),h("p",null,"dance → dancing"),h("p",null,"write → writing")),
+   h("div",{class:"box",style:"background:var(--pink)"},h("h3",null,"dobla la letra"),h("p",null,"run → running"),h("p",null,"swim → swimming"),h("p",null,"chat → chatting"))));});}
+function contrastLesson(){return lessonItem("Compare",function(st){st.append(h("div",{class:"prompt",style:"margin:0;font-size:clamp(1.8rem,5vw,3.2rem)"},"Always or Now?"),
+  h("div",{class:"contrast"},
+   h("div",{style:"background:var(--cyan)"},h("h3",null,"Present Simple"),h("p",null,"Rutinas y hábitos"),h("p",null,"every day · on Saturdays · usually · never"),h("p",null,"Sofi ",h("b",null,"dances")," every Saturday.")),
+   h("div",{style:"background:var(--pink)"},h("h3",null,"Present Continuous"),h("p",null,"Lo que pasa AHORA"),h("p",null,"now · right now · at the moment · Look!"),h("p",null,"Sofi ",h("b",null,"is dancing")," right now."))));});}
+function machineLesson(kind,title){return lessonItem(title,function(st){st.append(machineEl(kind));});}
+function pick(a,n){return shuffle(a).slice(0,n);}
+
+var SIMPLE=[
+ {s:"Dario ______ (swim) every Sunday.",a:"swims",w:"every Sunday = hábito · Dario = he → +s",es:"Dario nada todos los domingos."},
+ {s:"My cousins ______ (not / play) video games on weekdays.",a:"don't play",w:"cousins = they → don't + verbo",es:"Mis primos no juegan a videojuegos entre semana."},
+ {s:"______ Mei ______ (like) pizza?",a:"Does Mei like",w:"Pregunta en Simple: Does + sujeto + verbo",es:"¿Le gusta la pizza a Mei?"},
+ {s:"I ______ (listen) to music on the bus.",a:"listen",w:"I → verbo sin -s",es:"Escucho música en el autobús."},
+ {s:"Rubén ______ (not / eat) breakfast.",a:"doesn't eat",w:"Rubén = he → doesn't + verbo",es:"Rubén no desayuna."},
+ {s:"How often ______ you ______ (exercise)?",a:"do you exercise",w:"Pregunta: do + sujeto + verbo",es:"¿Cada cuánto haces ejercicio?"},
+ {s:"Alba ______ (take) photos of her dog.",a:"takes",w:"Alba = she → +s",es:"Alba hace fotos a su perro."},
+ {s:"Does Tariq play the guitar? No, he ______.",a:"doesn't",w:"Respuesta corta: No, he doesn't.",es:"¿Toca Tariq la guitarra? No."},
+ {s:"We ______ (go) out on Saturdays.",a:"go",w:"we → sin -s",es:"Salimos los sábados."},
+ {s:"Yara ______ (study) English at five.",a:"studies",w:"consonante + y → ies",es:"Yara estudia inglés a las cinco."}];
+var MIX=[
+ {s:"Look! Sofi ______ (dance) on the table.",a:"is dancing",w:"Look! = ahora → is + -ing",es:"¡Mira! Sofi está bailando encima de la mesa."},
+ {s:"Sofi ______ (dance) every Friday.",a:"dances",w:"every Friday = hábito → +s",es:"Sofi baila todos los viernes."},
+ {s:"Shh! Rubén ______ (sleep).",a:"is sleeping",w:"Shh! = ahora → is + -ing",es:"¡Shh! Rubén está durmiendo."},
+ {s:"Rubén ______ (sleep) nine hours every night.",a:"sleeps",w:"every night = hábito → +s",es:"Rubén duerme nueve horas todas las noches."},
+ {s:"I ______ (not / eat) pizza now.",a:"'m not eating",w:"now → am not + -ing",es:"Ahora no estoy comiendo pizza."},
+ {s:"I ______ (not / eat) meat.",a:"don't eat",w:"hábito → don't + verbo",es:"No como carne."},
+ {s:"Where ______ you ______ (go) right now?",a:"are you going",w:"right now → are + sujeto + -ing",es:"¿Adónde vas ahora mismo?"},
+ {s:"Where ______ you ______ (go) on Sundays?",a:"do you go",w:"on Sundays = hábito → do + sujeto + verbo",es:"¿Adónde vas los domingos?"},
+ {s:"Nico usually ______ (run) in the park, but today he ______ (swim).",a:"runs / is swimming",w:"usually = Simple · today = ahora",es:"Nico normalmente corre en el parque, pero hoy nada."},
+ {s:"They ______ (watch) a film at the moment.",a:"are watching",w:"at the moment → are + -ing",es:"Ahora mismo están viendo una peli."},
+ {s:"She ______ (not / chat) in class.",a:"doesn't chat",w:"hábito → doesn't + verbo",es:"Ella no charla en clase."},
+ {s:"Tariq ______ (listen) to music right now.",a:"is listening",w:"right now → is + -ing",es:"Tariq está escuchando música ahora mismo."},
+ {s:"Is Alba taking photos? Yes, she ______.",a:"is",w:"Respuesta corta en Continuous: Yes, she is.",es:"¿Está Alba haciendo fotos? Sí."},
+ {s:"Do you play the guitar? No, I ______.",a:"don't",w:"Respuesta corta en Simple: No, I don't.",es:"¿Tocas la guitarra? No."}];
+var ING=[["take","taking","quita la e"],["dance","dancing","quita la e"],["run","running","dobla la n"],["swim","swimming","dobla la m"],["chat","chatting","dobla la t"],["play","playing","+ ing"],["listen","listening","+ ing"],["watch","watching","+ ing"],["exercise","exercising","quita la e"],["sit","sitting","dobla la t"],["write","writing","quita la e"],["study","studying","+ ing (la y se queda)"],["go","going","+ ing"],["stop","stopping","dobla la p"]];
+var AB=[
+ ["Yara plays the guitar every evening.","Yara toca la guitarra todas las tardes.","A","every evening = hábito"],
+ ["Look! Yara is playing the guitar.","¡Mira! Yara está tocando la guitarra.","B","Look! = ahora"],
+ ["We usually walk to school.","Normalmente vamos andando al cole.","A","usually = hábito"],
+ ["Shh! The baby is sleeping.","¡Shh! El bebé está durmiendo.","B","Shh! = ahora mismo"],
+ ["Rubén never eats breakfast.","Rubén nunca desayuna.","A","never = hábito"],
+ ["Mei is eating pizza right now.","Mei está comiendo pizza ahora mismo.","B","right now = ahora"],
+ ["They go to the gym on Mondays.","Van al gimnasio los lunes.","A","on Mondays = hábito"],
+ ["At the moment I'm writing in my notebook.","Ahora mismo estoy escribiendo en mi cuaderno.","B","at the moment = ahora"],
+ ["Nico often runs in the park.","Nico corre a menudo en el parque.","A","often = hábito"],
+ ["Hurry up! The bus is coming.","¡Date prisa! Viene el autobús.","B","Hurry up! = ahora"]];
+var TRANS=[
+ ["Negative","Sofi is dancing.","Sofi está bailando.","Sofi isn't dancing.","is → isn't"],
+ ["Negative","They are chatting.","Están charlando.","They aren't chatting.","are → aren't"],
+ ["Negative","I am listening.","Estoy escuchando.","I'm not listening.","am → am not"],
+ ["Negative","Rubén plays football.","Rubén juega al fútbol.","Rubén doesn't play football.","he → doesn't + verbo sin -s"],
+ ["Negative","We go out on Fridays.","Salimos los viernes.","We don't go out on Fridays.","we → don't"],
+ ["Question","Alba is taking photos.","Alba está haciendo fotos.","Is Alba taking photos?","Is delante del sujeto"],
+ ["Question","You are waiting.","Estás esperando.","Are you waiting?","Are delante del sujeto"],
+ ["Question","Tariq listens to rap.","Tariq escucha rap.","Does Tariq listen to rap?","Does + sujeto + verbo sin -s"],
+ ["Question","They travel in summer.","Viajan en verano.","Do they travel in summer?","Do + sujeto + verbo"],
+ ["Short answer","Is Dario swimming? (Yes)","¿Está Dario nadando?","Yes, he is.","Continuous: Yes, he is."],
+ ["Short answer","Does Yara play the guitar? (No)","¿Toca Yara la guitarra?","No, she doesn't.","Simple: No, she doesn't."],
+ ["Short answer","Are they dancing? (No)","¿Están bailando?","No, they aren't.","Continuous: No, they aren't."],
+ ["Short answer","Do you chat online? (Yes)","¿Charlas por internet?","Yes, I do.","Simple: Yes, I do."]];
+var FIX=[
+ ["Dario swim every Sunday.","Dario swims every Sunday.","he → verbo + s"],
+ ["Mei don't eat pizza.","Mei doesn't eat pizza.","Mei = she → doesn't"],
+ ["Do Tariq play the guitar?","Does Tariq play the guitar?","Tariq = he → Does"],
+ ["Look! Nico runs.","Look! Nico is running.","Look! = ahora → is + -ing"],
+ ["Alba is take a photo.","Alba is taking a photo.","is + verbo-ing"],
+ ["They is chatting.","They are chatting.","they → are"],
+ ["Is she dances?","Is she dancing?","Is + sujeto + verbo-ing"],
+ ["We aren't play football now.","We aren't playing football now.","aren't + verbo-ing"]];
+
+var ROUNDS=[
+ {id:"r0",t:"Warm-up: Present Simple",es:"Repaso del Simple antes de empezar",d:"La máquina de frases y diez cartas de repaso: afirmativa, negativa, preguntas y respuestas cortas.",c:"yel",pts:1,build:function(){return [machineLesson("s","Sentence machine")].concat(shuffle(SIMPLE).map(function(x){return svcItem(x,"Simple");}));}},
+ {id:"r1",t:"Spy Cam",es:"Descubre el Present Continuous",d:"Diez ventanas animadas: ¿qué está pasando AHORA? Terminas con la regla, la ortografía y la comparación.",c:"pink",pts:1,build:function(){return shuffle(CAST).map(discoverItem).concat([ruleLesson(),machineLesson("c","Sentence machine"),ingLesson(),contrastLesson()]);}},
+ {id:"r2",t:"Spell the -ing",es:"Ortografía del -ing",d:"Aparece un verbo y escriben su forma en -ing. Tres reglas: +ing, quita la e, dobla la letra.",c:"lime",pts:1,build:function(){return [ingLesson()].concat(shuffle(ING).map(ingItem));}},
+ {id:"r3",t:"Now or Always?",es:"¿Simple o Continuous?",d:"Una frase con pista de tiempo. Escriben A (hábito, Simple) o B (ahora, Continuous).",c:"cyan",pts:1,build:function(){return [contrastLesson()].concat(shuffle(AB).map(abItem));}},
+ {id:"r4",t:"Write it!",es:"Spy Cam: escribe la frase",d:"Una ventana animada y una pista: RIGHT NOW (Continuous) o un hábito (Simple). Escriben la frase correcta.",c:"vio",pts:1,build:function(){return shuffle(CAST).map(writeItem);}},
+ {id:"r5",t:"Gap Fill",es:"Rellena el hueco",d:"Frases con hueco que mezclan los dos tiempos. La pista de tiempo decide.",c:"org",pts:1,build:function(){return pick(MIX,14).map(function(x){return svcItem(x,"Simple / Continuous");});}},
+ {id:"r6",t:"Negative & Questions",es:"Negativas, preguntas y respuestas cortas",d:"Transforman frases en los dos tiempos. Cuidado con do / does y am / is / are.",c:"pink",pts:1,build:function(){return shuffle(TRANS).map(transItem);}},
+ {id:"r7",t:"Final Showdown",es:"Mezcla de todo · puntos dobles",d:"Cartas de todas las rondas mezcladas. Cada acierto vale el doble.",c:"final",pts:2,build:function(){return shuffle([].concat(pick(CAST,3).map(writeItem),pick(MIX,3).map(function(x){return svcItem(x,"Simple / Continuous","x2");}),pick(AB,2).map(abItem),pick(TRANS,3).map(transItem),pick(FIX,2).map(function(x){return fixItem(x,"x2");}),pick(ING,2).map(ingItem)));}}];
+
+/* ---------- screens ---------- */
+var cur=null,tInt=null;
+function stopTimer(){if(tInt){clearInterval(tInt);tInt=null;}}
+function home(){stopTimer();cur=null;S.pts=1;drawDock();app.innerHTML="";window.scrollTo(0,0);
+  app.append(h("div",{class:"hero"},h("span",{class:"eyebrow"},"Present Simple + Continuous"),h("h1",null,"Now or Always"),
+    h("p",null,"Repasa el Simple, descubre el Continuous y juega por equipos: ventanas animadas, pizarras y puntos.")));
+  var setup=h("div",{class:"panel setup"},h("h2",null,"1 · ¿Cuántos equipos?"));
+  var row=h("div",{class:"row"});[2,3,4,5,6].forEach(function(n){row.append(h("button",{class:"cnt"+(S.n===n?" on":""),"aria-label":n+" equipos","aria-pressed":S.n===n?"true":"false",onclick:function(){S.n=n;saveS();home();}},n));});
+  setup.append(row);var names=h("div",{class:"names"});
+  for(var i=0;i<S.n;i++)(function(i){names.append(h("label",null,h("i",{style:"background:"+COLV[COL[i]]}),h("input",{value:S.names[i],"aria-label":"Nombre del equipo "+(i+1),maxlength:"18",oninput:function(e){S.names[i]=e.target.value||("Team "+(i+1));saveS();drawDock();}})));})(i);
+  setup.append(names,h("div",{class:"sub",style:"text-align:left"},"Cada equipo necesita una pizarra pequeña y un rotulador. Los nombres se pueden cambiar."));
+  app.append(setup);
+  app.append(h("h2",{style:"margin-top:30px;font-size:1.6rem"},"2 · Elige una ronda"));
+  var g=h("div",{class:"grid"});
+  ROUNDS.forEach(function(r,i){g.append(h("button",{class:"tile c-"+r.c+(r.c==="final"?" final":""),onclick:function(){openRound(r);}},h("span",{class:"no"},i===7?"★":String(i)),h("h3",null,(i===0?"":i+" · ")+r.t),h("p",null,r.es),h("p",{style:"font-weight:400"},r.d),h("span",{class:"done"},S.done[r.id]?"Hecha":(r.pts>1?"Puntos x2":(i===1?"Enseñar":"Pizarra")))));});
+  app.append(g);
+  app.append(h("p",{class:"sub",style:"margin-top:26px"},"Orden sugerido: 0 repaso del Simple, 1 Spy Cam (aquí enseñas el Continuous), 2 y 3 para fijar, 4 a 6 para jugar y la Final al terminar. Cada ronda dura 8–12 minutos."));}
+
+function openRound(r){stopTimer();var items=r.build();cur={r:r,items:items,i:0,rev:false};S.pts=r.pts;drawDock();draw();}
+function draw(){stopTimer();var r=cur.r,items=cur.items;app.innerHTML="";window.scrollTo(0,0);
+  var end=cur.i>=items.length;
+  app.append(h("div",{class:"rhead"},h("button",{class:"btn sm ghost",onclick:home},"← Menú"),h("h2",null,r.t),h("span",{class:"cnt2"},end?"Fin":(cur.i+1)+" / "+items.length)));
+  var dots=h("div",{class:"dots"});items.forEach(function(_,k){dots.append(h("i",{class:(k<cur.i?"on":"")+(k===cur.i?" now":"")}));});app.append(dots);
+  var st=h("div",{class:"stage"});app.append(st);
+  if(end){S.done[r.id]=1;st.append(h("div",{class:"endcard"},h("h2",null,"Round complete!"),h("p",{class:"sub"},"Mira el marcador de abajo y suma los últimos puntos."),
+    h("div",{class:"row",style:"justify-content:center;margin-top:18px"},h("button",{class:"btn xl lime",onclick:function(){openRound(r);}},"Otra vez (barajado)"),h("button",{class:"btn xl pink",onclick:home},"Menú"),h("button",{class:"btn xl",onclick:podium},"Podio"))));confetti(40);return;}
+  var it=items[cur.i];it.show(st);var ansHost=h("div");st.append(ansHost);cur.ansHost=ansHost;cur.st=st;
+  var tsel=h("select",{class:"sel","aria-label":"Segundos"},[20,30,60].map(function(n){return h("option",{value:n,selected:n===(cur.tsec||30)},n+" s");}));
+  tsel.addEventListener("change",function(){cur.tsec=+tsel.value;});
+  var tt=h("span",{class:"t"},cur.tsec||30),bar=h("div",{class:"tbar"},h("i"));
+  var tbtn=h("button",{class:"btn sm cyan",onclick:function(){if(tInt){stopTimer();bar.firstChild.style.width="100%";tt.textContent=cur.tsec||30;tbtn.textContent="Tiempo";return;}
+    var total=cur.tsec||30,left=total;tbtn.textContent="Parar";tt.textContent=left;bar.firstChild.style.width="100%";
+    tInt=setInterval(function(){left--;tt.textContent=Math.max(left,0);bar.firstChild.style.width=(Math.max(left,0)/total*100)+"%";if(left<=0){stopTimer();tbtn.textContent="Tiempo";beep();st.classList.add("timeup");setTimeout(function(){st.classList.remove("timeup");},1100);}},1000);}},"Tiempo");
+  var rb=h("button",{class:"btn xl pink",id:"rev",onclick:reveal,style:it.noAns?"display:none":""},"Mostrar respuesta");
+  var ctrl=h("div",{class:"ctrl"},h("button",{class:"btn ghost",onclick:function(){if(cur.i>0){cur.i--;draw();}},disabled:cur.i===0},"← Antes"),h("div",{class:"timer"},tsel,tt,tbtn),h("span",{class:"sp"}),rb,h("button",{class:"btn",id:"nx",onclick:next},"Siguiente →"));
+  app.append(ctrl,bar);
+  cur.rev=false;cur.rb=rb;}
+function reveal(){if(!cur||cur.i>=cur.items.length||cur.rev)return;var it=cur.items[cur.i];cur.rev=true;cur.ansHost.append(it.ans(cur.st));if(it.after)it.after(cur.st);
+  cur.rb.disabled=true;[].forEach.call(dock.querySelectorAll(".team"),function(t){t.classList.add("hint");});setTimeout(function(){[].forEach.call(dock.querySelectorAll(".team"),function(t){t.classList.remove("hint");});},3000);}
+function next(){if(!cur)return;cur.i++;draw();}
+
+/* overlays */
+function closeOv(){ov.hidden=true;ov.innerHTML="";}
+function confetti(n){for(var i=0;i<n;i++){var c=h("i",{class:"conf","style":"left:"+Math.random()*100+"vw;background:"+COLV[COL[i%6]]+";animation-duration:"+(2+Math.random()*2.5)+"s;animation-delay:"+Math.random()*.6+"s"});document.body.append(c);setTimeout(function(x){x.remove();}.bind(null,c),5500);}}
+function podium(){ov.hidden=false;ov.innerHTML="";var order=[];for(var i=0;i<S.n;i++)order.push(i);order.sort(function(a,b){return S.score[b]-S.score[a];});
+  var pod=h("div",{class:"podium"});var heights=[210,170,140,120,110,100];
+  order.forEach(function(ti,rank){pod.append(h("div",{class:"pod","style":"background:"+COLV[COL[ti]]+";min-height:"+heights[rank]+"px"},h("div",{class:"rk"},rank+1),h("div",{class:"pn"},S.names[ti]),h("div",{class:"ps"},S.score[ti])));});
+  var dsp=[];if(order.length>=3){dsp=[pod.children[1],pod.children[0],pod.children[2]].concat([].slice.call(pod.children,3));pod.innerHTML="";dsp.forEach(function(x){pod.append(x);});}
+  ov.append(h("div",{class:"wrap"},h("div",{class:"row"},h("h2",{style:"font-size:clamp(2rem,6vw,3.6rem)"},"Podium"),h("button",{class:"btn ghost sm",style:"margin-left:auto",onclick:closeOv},"Cerrar")),pod,
+    h("div",{class:"row",style:"justify-content:center"},h("button",{class:"btn lime",onclick:function(){for(var i=0;i<6;i++)S.score[i]=0;drawDock();closeOv();}},"Poner marcador a cero"))));confetti(70);}
+function cheat(tab){ov.hidden=false;ov.innerHTML="";tab=tab||"s";var wrap=h("div",{class:"wrap"});
+  var tabs=h("div",{class:"tabs"});[["s","Simple"],["c","Continuous"],["i","-ing"],["k","Pistas"]].forEach(function(t){tabs.append(h("button",{class:"btn sm"+(tab===t[0]?" on":" ghost"),onclick:function(){cheat(t[0]);}},t[1]));});
+  wrap.append(h("div",{class:"row"},h("h2",{style:"font-size:clamp(2rem,6vw,3.2rem)"},"Chuleta"),h("button",{class:"btn ghost sm",style:"margin-left:auto",onclick:closeOv},"Cerrar")),tabs);
+  var body=h("div");
+  if(tab==="s")body.append(h("div",{class:"cols"},h("div",{class:"box",style:"background:var(--yel)"},h("h3",null,"Present Simple · +"),h("p",null,"I / you / we / they play"),h("p",null,"he / she / it play",h("b",null,"s")),h("p",null,"go → goes · watch → watches · study → studies · have → has")),
+    h("div",{class:"box",style:"background:var(--pink)"},h("h3",null,"−  y  ?"),h("p",null,"I don't play · she doesn't play"),h("p",null,"Do you play?  Does he play?"),h("p",null,"Yes, I do. · No, he doesn't."))));
+  if(tab==="c")body.append(h("div",{class:"cols"},h("div",{class:"box",style:"background:var(--cyan)"},h("h3",null,"Present Continuous · +"),h("p",null,"I ",h("b",null,"am")," · he / she / it ",h("b",null,"is")," · you / we / they ",h("b",null,"are")),h("p",null,"+ verbo",h("b",null,"-ing"))),
+    h("div",{class:"box",style:"background:var(--lime)"},h("h3",null,"−  y  ?"),h("p",null,"I'm not · he isn't · they aren't + verbo-ing"),h("p",null,"Am I…?  Is she…?  Are they…?"),h("p",null,"Yes, she is. · No, they aren't."))));
+  if(tab==="i")body.append(h("div",{class:"cols"},h("div",{class:"box",style:"background:var(--yel)"},h("h3",null,"+ ing"),h("p",null,"play → playing · listen → listening")),h("div",{class:"box",style:"background:var(--cyan)"},h("h3",null,"quita la e"),h("p",null,"take → taking · dance → dancing")),h("div",{class:"box",style:"background:var(--pink)"},h("h3",null,"dobla la letra"),h("p",null,"run → running · swim → swimming · chat → chatting"))));
+  if(tab==="k")body.append(h("div",{class:"cols"},h("div",{class:"box",style:"background:var(--cyan)"},h("h3",null,"Simple"),h("p",null,"every day · on Saturdays · usually · often · sometimes · never · always")),h("div",{class:"box",style:"background:var(--pink)"},h("h3",null,"Continuous"),h("p",null,"now · right now · at the moment · today · Look! · Shh! · Hurry up!"))));
+  wrap.append(body);ov.append(wrap);}
+
+/* ---------- wiring ---------- */
+document.getElementById("home").addEventListener("click",function(){closeOv();home();});
+document.getElementById("es-b").addEventListener("click",function(e){S.es=!S.es;document.body.classList.toggle("es-on",S.es);e.target.textContent="Español: "+(S.es?"sí":"no");e.target.setAttribute("aria-pressed",S.es?"true":"false");});
+document.getElementById("cheat-b").addEventListener("click",function(){cheat();});
+document.getElementById("pod-b").addEventListener("click",podium);
+document.getElementById("fs-b").addEventListener("click",function(){try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(function(){});}catch(e){}});
+document.addEventListener("keydown",function(e){var t=e.target&&e.target.tagName;if(t==="INPUT"||t==="SELECT"||t==="TEXTAREA")return;
+  if(e.key==="Escape"){closeOv();return;}if(!ov.hidden)return;
+  if(e.key>="1"&&e.key<="6"&&cur&&cur.i<cur.items.length){var i=+e.key-1;if(i<S.n){S.score[i]+=S.pts;drawDock(i);}return;}
+  if(!cur)return;
+  if(e.key===" "||e.key==="Enter"){if(e.target.tagName==="BUTTON")return;e.preventDefault();if(cur.i>=cur.items.length)return;if(!cur.rev&&!cur.items[cur.i].noAns)reveal();else next();}
+  else if(e.key==="ArrowRight"){next();}else if(e.key==="ArrowLeft"&&cur.i>0){cur.i--;draw();}});
+drawDock();home();
+})();
+</script>
+
+</body></html>
