@@ -111,7 +111,6 @@ window.RESOURCES = [
 
   // Para el profesor
   { title: "Situaciones de aprendizaje", course: "1bach", unit: "Programación", type: "teacher", href: C + "BaxvF6dfM5B3QFbdvdiQ9h", desc: "Las situaciones de aprendizaje de 1º Bachillerato.", external: true },
-  { title: "The Book of New Endings", course: "1bach", unit: "Programación", type: "teacher", href: "r/book-of-new-endings/", desc: "Boceto del libro del curso: capítulos, páginas y quién hace qué." },
   { title: "Propuesta de Halloween: Dark Tourism", course: "1bach", unit: "Programación", type: "teacher", href: C + "MY52VbnkudpTcZTwP1oRLj", desc: "La propuesta completa del proyecto.", external: true, tags: "halloween" },
   { title: "Horror Movie Project · Rubric", course: "todos", unit: "Evaluación", type: "teacher", href: C + "8tz94FL47SQh6cTKWRtTgS", desc: "Rúbrica de evaluación del proyecto.", external: true, tags: "halloween" },
   { title: "Mock Exam November · Resolución", course: "todos", unit: "Evaluación", type: "teacher", href: C + "W5BT7J91RfbcoDnuy6y6RT", desc: "Soluciones del simulacro de noviembre.", external: true, tags: "examen" },
