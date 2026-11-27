@@ -42,7 +42,7 @@ window.RESOURCES = [
   { title: "Starter Unit Challenge", course: "1eso", unit: "Starter Unit", type: "game", href: "r/starter-unit-challenge/", desc: "Reto de repaso de toda la Starter Unit.", tags: "examen" },
   { title: "Starter Unit · Práctica interactiva", course: "1eso", unit: "Starter Unit", type: "vocab", href: "r/starter-unit-practica-interactiva/", desc: "Ejercicios con corrección al momento." },
   { title: "Starter Unit · Practice", course: "1eso", unit: "Starter Unit", type: "vocab", href: "r/starter-unit-practice/", desc: "Práctica para 1º ESO B y C." },
-  { title: "Starter Unit · Ficha guiada", course: "1eso", unit: "Starter Unit", type: "vocab", href: C + "67fcPMGFMc6myrMxprUxNQ", desc: "Ficha paso a paso para el cuaderno.", external: true },
+  { title: "Starter Unit · Ficha guiada", course: "1eso", unit: "Starter Unit", type: "vocab", href: "pdf/starter-unit-ficha-guiada.pdf", desc: "Ficha paso a paso para el cuaderno.", pdf: true },
   { title: "Classroom Missions", course: "1eso", unit: "Starter Unit", type: "game", href: "r/classroom-missions/", desc: "Misiones de clase para practicar el inglés del aula." },
   { title: "English Fan Zone", course: "1eso", unit: "Starter Unit", type: "grammar", href: C + "QA3yNkneu4XMFQb7Zc2HED", desc: "Póster de gramática en clave fan.", external: true },
   { title: "Room Raid Live", course: "1eso", unit: "Unit 2 · My place", type: "game", href: "r/room-raid-live/", desc: "Concurso por equipos: be, there is / there are y la casa.", tags: "examen" },
@@ -85,7 +85,7 @@ window.RESOURCES = [
   // 1º Bachillerato
   { title: "Build your Ghost Tour", course: "1bach", unit: "Dark Tourism", type: "slides", href: C + "Vqif5Tob6Vp2V3EEKcD89a", desc: "Guía para diseñar vuestro ghost tour.", external: true, tags: "halloween" },
   { title: "Ghost Tour Guides", course: "1bach", unit: "Dark Tourism", type: "slides", href: C + "31ndVGXHUQGSEe1MYd9ZGi", desc: "Presentación del proyecto de guías.", external: true, tags: "halloween" },
-  { title: "Listening: The Rise of Dark Tourism", course: "1bach", unit: "Dark Tourism", type: "skills", href: C + "E47J18Em61i2adyZs4mKqX", desc: "Listening con preguntas.", external: true, tags: "halloween" },
+  { title: "Listening: The Rise of Dark Tourism", course: "1bach", unit: "Dark Tourism", type: "skills", href: "pdf/listening-dark-tourism.pdf", desc: "Listening con preguntas.", pdf: true, tags: "halloween" },
 
   // FP SMR
   { title: "The Computer Engineer", course: "smr", unit: "Unit 1", type: "slides", href: C + "ReDQoVgayvThtkg8RagGvT", desc: "Presentación de la unidad.", external: true },
@@ -110,9 +110,7 @@ window.RESOURCES = [
   { title: "Calendario My Dream Home", course: "todos", unit: "Proyecto", type: "project", href: C + "9WnfKdcCXX3p5LHJBr89Rm", desc: "Fechas y entregas del proyecto.", external: true },
 
   // Para el profesor
-  { title: "Situaciones de aprendizaje", course: "1bach", unit: "Programación", type: "teacher", href: C + "BaxvF6dfM5B3QFbdvdiQ9h", desc: "Las situaciones de aprendizaje de 1º Bachillerato.", external: true },
-  { title: "Propuesta de Halloween: Dark Tourism", course: "1bach", unit: "Programación", type: "teacher", href: C + "MY52VbnkudpTcZTwP1oRLj", desc: "La propuesta completa del proyecto.", external: true, tags: "halloween" },
-  { title: "Horror Movie Project · Rubric", course: "todos", unit: "Evaluación", type: "teacher", href: C + "8tz94FL47SQh6cTKWRtTgS", desc: "Rúbrica de evaluación del proyecto.", external: true, tags: "halloween" },
-  { title: "Mock Exam November · Resolución", course: "todos", unit: "Evaluación", type: "teacher", href: C + "W5BT7J91RfbcoDnuy6y6RT", desc: "Soluciones del simulacro de noviembre.", external: true, tags: "examen" },
-  { title: "Musical Chairs", course: "todos", unit: "Dinámica", type: "teacher", href: C + "KF4r4SjpqiBq8N8NuLSwF6", desc: "Dinámica de clase de las sillas musicales.", external: true }
+  { title: "Propuesta de Halloween: Dark Tourism", course: "1bach", unit: "Programación", type: "teacher", href: "pdf/propuesta-halloween-dark-tourism.pdf", desc: "La propuesta completa del proyecto.", pdf: true, tags: "halloween" },
+  { title: "Horror Movie Project · Rubric", course: "todos", unit: "Evaluación", type: "teacher", href: "pdf/horror-movie-rubric.pdf", desc: "Rúbrica de evaluación del proyecto.", pdf: true, tags: "halloween" },
+  { title: "Musical Chairs", course: "todos", unit: "Dinámica", type: "teacher", href: "pdf/musical-chairs.pdf", desc: "Dinámica de clase de las sillas musicales.", pdf: true }
 ];
