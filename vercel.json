@@ -1,10 +1,4 @@
 {
   "cleanUrls": true,
-  "trailingSlash": true,
-  "headers": [
-    {
-      "source": "/(.*)\\.(js|css|svg)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600" }]
-    }
-  ]
+  "trailingSlash": true
 }
