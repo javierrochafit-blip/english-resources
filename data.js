@@ -50,6 +50,7 @@ window.RESOURCES = [
 
   // 3º ESO
   { title: "Our Year in English", course: "3eso", unit: "Todo el curso", type: "project", href: "r/our-year-in-english/", desc: "Mapa del curso: las 8 unidades, la gramática y los proyectos." },
+  { title: "Verbs: -ing, to + infinitivo y Past Simple", course: "3eso", unit: "Unit 1 · Entertain Us", type: "grammar", href: "r/verbs-ing-infinitive-past-simple/", desc: "Explicación visual y rápida: cuándo usar -ing, cuándo to + infinitivo y primeros pasos con el past simple.", tags: "examen" },
   { title: "Entertain Us Arcade", course: "3eso", unit: "Unit 1 · Entertain Us", type: "game", href: "r/entertain-us-arcade/", desc: "Cine, series y música: gerund or infinitive y past simple." },
 
   // 4º ESO

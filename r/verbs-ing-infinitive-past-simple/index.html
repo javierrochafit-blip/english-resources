@@ -1,0 +1,163 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verbs: -ing, to + infinitive y Past Simple</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;700;900&display=swap');
+:root{--bg:#fff7e6;--ink:#1d1d3b;--blue:#2f6bff;--orange:#ff7a1a;--green:#17b26a;--pink:#ff3d8b;--purple:#7a4dff;--yel:#ffd23f}
+*{box-sizing:border-box;margin:0}
+body{font-family:Poppins,system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
+nav{display:flex;gap:8px;padding:12px 16px;justify-content:center;flex-wrap:wrap}
+nav button{font:700 clamp(13px,1.6vw,18px) Poppins;border:3px solid var(--ink);background:#fff;border-radius:40px;padding:8px 18px;cursor:pointer;box-shadow:0 4px 0 var(--ink);transition:.1s}
+nav button.on{background:var(--yel)}
+nav button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:10px 16px 30px}
+section{display:none;width:min(1100px,100%);animation:in .4s}
+section.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(20px)}to{opacity:1}}
+h1{font-size:clamp(28px,5vw,58px);font-weight:900;text-align:center;line-height:1.1}
+h2{font-size:clamp(22px,3.4vw,38px);font-weight:900;text-align:center;margin-bottom:6px}
+.sub{text-align:center;font-size:clamp(15px,2vw,22px);margin:6px 0 18px;font-weight:500}
+.card{background:#fff;border:4px solid var(--ink);border-radius:26px;padding:clamp(14px,2.5vw,28px);box-shadow:0 8px 0 var(--ink)}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.big{font-size:clamp(22px,3.6vw,42px);font-weight:900;text-align:center;line-height:1.35}
+.v{background:var(--blue);color:#fff;border-radius:12px;padding:0 10px}
+.i{background:var(--orange);color:#fff;border-radius:12px;padding:0 10px}
+.s{background:var(--green);color:#fff;border-radius:12px;padding:0 10px}
+.n{background:var(--pink);color:#fff;border-radius:12px;padding:0 10px}
+.p{background:var(--purple);color:#fff;border-radius:12px;padding:0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0}
+.chip{font:700 clamp(16px,2.2vw,26px) Poppins;padding:8px 20px;border-radius:40px;border:3px solid var(--ink);background:var(--blue);color:#fff;cursor:pointer;box-shadow:0 4px 0 var(--ink)}
+.chip.o{background:var(--orange)}
+.chip:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.hint{text-align:center;font-size:clamp(14px,1.8vw,20px);opacity:.75;margin-top:8px}
+.tag{display:inline-block;font-weight:900;border-radius:10px;padding:2px 12px;color:#fff}
+.es{font-size:.5em;font-weight:500;display:block;opacity:.8}
+.next{display:block;margin:22px auto 0;font:900 clamp(18px,2.4vw,26px) Poppins;background:var(--green);color:#fff;border:4px solid var(--ink);border-radius:50px;padding:12px 34px;cursor:pointer;box-shadow:0 6px 0 var(--ink)}
+.next:active{transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}
+/* sorter */
+.drop{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px}
+.zone{border:4px dashed var(--ink);border-radius:24px;padding:14px;text-align:center;font-weight:900;font-size:clamp(18px,2.6vw,30px);cursor:pointer;min-height:120px}
+.zone.a{background:#e6eeff}.zone.b{background:#ffefe0}
+.zone small{display:block;font-weight:500;font-size:.55em}
+.word{font:900 clamp(30px,6vw,64px) Poppins;text-align:center;margin:14px 0;min-height:1.3em}
+.score{text-align:center;font-weight:900;font-size:clamp(18px,2.4vw,28px)}
+.flash{animation:fl .5s}
+@keyframes fl{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}
+.good{background:#c9f7de!important}.bad{background:#ffd3d3!important;animation:sh .4s}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+/* timeline */
+.tl{position:relative;height:90px;margin:20px 6px}
+.tl .line{position:absolute;top:44px;left:0;right:0;height:10px;background:var(--ink);border-radius:8px}
+.tl .past{position:absolute;top:44px;left:0;width:60%;height:10px;background:var(--purple);border-radius:8px}
+.tl .now{position:absolute;left:60%;top:20px;transform:translateX(-50%);background:var(--yel);border:4px solid var(--ink);border-radius:50px;padding:4px 16px;font-weight:900}
+.tl .ago{position:absolute;left:3%;top:0;font-weight:900;color:var(--purple);font-size:clamp(14px,2vw,22px)}
+.tl .fut{position:absolute;right:2%;top:60px;font-weight:900;opacity:.5}
+.flip{perspective:800px;cursor:pointer;height:110px}
+.flip div{position:relative;width:100%;height:100%;transition:.5s;transform-style:preserve-3d}
+.flip.f div{transform:rotateY(180deg)}
+.flip span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border:4px solid var(--ink);border-radius:20px;font-weight:900;font-size:clamp(18px,2.4vw,28px);backface-visibility:hidden;background:var(--yel);box-shadow:0 5px 0 var(--ink)}
+.flip span+span{transform:rotateY(180deg);background:var(--purple);color:#fff}
+.opt{display:block;width:100%;margin:8px 0;font:700 clamp(16px,2.2vw,26px) Poppins;padding:12px;border:3px solid var(--ink);border-radius:18px;background:#fff;cursor:pointer;box-shadow:0 4px 0 var(--ink)}
+.opt:hover{background:var(--yel)}
+.q{font-weight:900;font-size:clamp(20px,3vw,34px);text-align:center;margin-bottom:8px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+#conf{position:fixed;inset:0;pointer-events:none}
+</style></head><body>
+<nav id="nav"></nav>
+<main>
+
+<!-- 0 INTRO -->
+<section class="on"><h1>Verbs! <span style="color:var(--blue)">-ing</span> · <span style="color:var(--orange)">to + verb</span> · <span style="color:var(--purple)">Past</span></h1>
+<p class="sub">4 mini-pasos · 10 minutos · ¡toca todo lo que veas!</p>
+<div class="grid">
+<div class="card big"><span class="tag" style="background:var(--blue)">1</span> I like <span class="i">dancing</span><span class="es">gustos → verbo + -ing</span></div>
+<div class="card big"><span class="tag" style="background:var(--orange)">2</span> I want <span class="i">to dance</span><span class="es">deseos y planes → to + infinitivo</span></div>
+<div class="card big"><span class="tag" style="background:var(--purple)">3</span> I <span class="p">danced</span> yesterday<span class="es">pasado terminado → past simple</span></div>
+</div>
+<button class="next" onclick="go(1)">¡Empezamos! ▶</button></section>
+
+<!-- 1 ING -->
+<section><h2>1 · Verbo + <span style="color:var(--blue)">-ing</span></h2>
+<p class="sub">Para hablar de lo que nos <b>gusta o no</b> hacer, usamos estos verbos + <b>-ing</b></p>
+<div class="chips" style="margin:0 0 10px"><span class="tag" style="background:var(--green)">😍 love · like · enjoy</span><span class="tag" style="background:var(--blue)">😐 prefer · don't mind</span><span class="tag" style="background:var(--pink)">😖 dislike · hate · can't stand</span></div>
+<div class="card"><div class="big" id="ing1"><span class="s">I</span> <span class="v">love</span> <span class="i">playing</span> football</div>
+<div class="chips" id="ingChips"></div>
+<p class="hint">👆 toca un verbo y cambia la frase</p></div>
+<div class="grid" style="margin-top:18px">
+<div class="card big" style="font-size:clamp(18px,2.6vw,30px)"><span class="tag" style="background:var(--green)">+</span> She <span class="v">likes</span> <span class="i">reading</span>.</div>
+<div class="card big" style="font-size:clamp(18px,2.6vw,30px)"><span class="tag" style="background:var(--pink)">−</span> He <span class="v">doesn't like</span> <span class="i">cooking</span>.</div>
+<div class="card big" style="font-size:clamp(18px,2.6vw,30px)"><span class="tag" style="background:var(--purple)">?</span> <span class="v">Do</span> you <span class="v">enjoy</span> <span class="i">swimming</span>?</div></div>
+<p class="hint" style="font-size:clamp(14px,1.8vw,20px)">Reglas -ing: play→play<b>ing</b> · dance→danc<b>ing</b> (quita la e) · swim→swim<b>m</b>ing (dobla la consonante)</p>
+<button class="next" onclick="go(2)">Siguiente ▶</button></section>
+
+<!-- 2 TO INF -->
+<section><h2>2 · <span style="color:var(--orange)">to</span> + infinitivo</h2>
+<p class="sub">Para hablar de <b>deseos, planes y necesidades</b>: verbo + to + verbo (sin -ing)</p>
+<div class="card"><div class="big" id="inf1"><span class="s">I</span> <span class="v">want</span> <span class="i">to travel</span> to Japan</div>
+<div class="chips" id="infChips"></div>
+<p class="hint">👆 toca un verbo y cambia la frase</p></div>
+<div class="grid" style="margin-top:18px">
+<div class="card big" style="font-size:clamp(18px,2.6vw,30px)"><span class="tag" style="background:var(--green)">+</span> We <span class="v">need</span> <span class="i">to study</span>.</div>
+<div class="card big" style="font-size:clamp(18px,2.6vw,30px)"><span class="tag" style="background:var(--pink)">−</span> I <span class="v">don't want</span> <span class="i">to go</span>.</div>
+<div class="card big" style="font-size:clamp(18px,2.6vw,30px)"><span class="tag" style="background:var(--purple)">?</span> <span class="v">Do</span> you <span class="v">want</span> <span class="i">to play</span>?</div></div>
+<button class="next" onclick="go(3)">Siguiente ▶</button></section>
+
+<!-- 3 SORT -->
+<section><h2>Juego · ¿<span style="color:var(--blue)">-ing</span> o <span style="color:var(--orange)">to</span>?</h2>
+<p class="sub">Aparece un verbo. Toca la caja donde va. ¡10 aciertos!</p>
+<div class="card"><div class="word" id="sw">…</div>
+<div class="drop"><div class="zone a" onclick="sortAns('ing',this)">verbo + <span style="color:var(--blue)">-ing</span><small>love · like · enjoy · prefer · don't mind · dislike · hate · can't stand</small></div>
+<div class="zone b" onclick="sortAns('to',this)">verbo + <span style="color:var(--orange)">to</span> + inf<small>want · need · hope · decide · would like</small></div></div>
+<p class="score" id="ss" style="margin-top:14px">⭐ 0 / 10</p></div>
+<button class="next" onclick="go(4)">Siguiente ▶</button></section>
+
+<!-- 4 PAST -->
+<section><h2>3 · <span style="color:var(--purple)">Past Simple</span> · el pasado</h2>
+<p class="sub">Acciones <b>terminadas</b> en un momento del pasado</p>
+<div class="card"><div class="tl"><div class="line"></div><div class="past"></div><div class="ago">yesterday · last week · in 2020 · two days ago</div><div class="now">NOW</div><div class="fut">future →</div></div>
+<div class="big"><span class="s">I</span> <span class="p">played</span> football <b>yesterday</b>.</div></div>
+<div class="grid" style="margin-top:18px">
+<div class="card"><h2 style="color:var(--purple)">Regulares: +ed</h2><div class="big" style="font-size:clamp(18px,2.6vw,30px)">play → play<span class="p">ed</span><br>dance → danc<span class="p">ed</span><br>study → stud<span class="p">ied</span></div></div>
+<div class="card"><h2 style="color:var(--pink)">Irregulares: ¡cambian!</h2><div class="grid" style="grid-template-columns:1fr 1fr 1fr;gap:10px" id="flips"></div><p class="hint">👆 toca para girar</p></div></div>
+<div class="grid" style="margin-top:18px">
+<div class="card big" style="font-size:clamp(17px,2.4vw,28px)"><span class="tag" style="background:var(--green)">+</span> I <span class="p">went</span> to Paris.</div>
+<div class="card big" style="font-size:clamp(17px,2.4vw,28px)"><span class="tag" style="background:var(--pink)">−</span> I <span class="n">didn't</span> <span class="v">go</span> to Paris.<span class="es">didn't + verbo normal</span></div>
+<div class="card big" style="font-size:clamp(17px,2.4vw,28px)"><span class="tag" style="background:var(--purple)">?</span> <span class="n">Did</span> you <span class="v">go</span> to Paris?<span class="es">Did + verbo normal</span></div></div>
+<p class="hint">⚠️ Con <b>didn't / Did</b> el verbo vuelve a su forma normal: I didn't <b>went</b> ✗ → I didn't <b>go</b> ✓</p>
+<p class="hint"><b>be</b> en pasado: I/he/she/it <b>was</b> · you/we/they <b>were</b></p>
+<button class="next" onclick="go(5)">Siguiente ▶</button></section>
+
+<!-- 5 QUIZ -->
+<section><h2>🏆 Reto final</h2>
+<div class="card" id="quiz"></div></section>
+</main>
+<canvas id="conf"></canvas>
+<script>
+const names=['Inicio','1 · -ing','2 · to + inf','Juego','3 · Pasado','Reto'];
+const nav=document.getElementById('nav'),secs=[...document.querySelectorAll('section')];
+names.forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>go(i);nav.appendChild(b)});
+function go(i){secs.forEach((s,k)=>s.classList.toggle('on',k==i));[...nav.children].forEach((b,k)=>b.classList.toggle('on',k==i));window.scrollTo(0,0)}
+go(0);
+document.onkeydown=e=>{const c=secs.findIndex(s=>s.classList.contains('on'));if(e.key=='ArrowRight'&&c<5)go(c+1);if(e.key=='ArrowLeft'&&c>0)go(c-1)};
+// chips
+const ing=[['love','playing football'],['like','listening to music'],['enjoy','dancing'],['prefer','watching films'],["don't mind",'washing up'],['dislike','doing homework'],['hate','getting up early'],["can't stand",'waiting']];
+const inf=[['want','to travel to Japan'],['need','to study'],['hope','to pass the exam'],['decide','to learn Italian'],['would like','to be a vet']];
+function chips(id,tgt,arr,cls){const c=document.getElementById(id);arr.forEach(([v,r])=>{const b=document.createElement('button');b.className='chip '+cls;b.textContent=v;b.onclick=()=>{const [a,...rest]=r.split(' ');const t=document.getElementById(tgt);t.innerHTML=`<span class="s">I</span> <span class="v">${v}</span> <span class="i">${a}</span> ${rest.join(' ')}`;t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash')};c.appendChild(b)})}
+chips('ingChips','ing1',ing,'');chips('infChips','inf1',inf,'o');
+// sorter
+const W=[['like','ing'],['want','to'],['love','ing'],['need','to'],['enjoy','ing'],['hope','to'],['hate','ing'],['decide','to'],["don't mind",'ing'],['prefer','ing'],['dislike','ing'],["can't stand",'ing'],['would like','to'],['love','ing'],['want','to']];
+let sq=[...W].sort(()=>Math.random()-.5),sc=0,cur;
+function nextW(){if(sc>=10){document.getElementById('sw').textContent='🎉 ¡Genial!';conf();return}cur=sq[sc%sq.length];document.getElementById('sw').textContent=cur[0]}
+function sortAns(a,el){if(sc>=10)return;if(a==cur[1]){el.classList.add('good');sc++;document.getElementById('ss').textContent='⭐ '+sc+' / 10'}else{el.classList.add('bad')}setTimeout(()=>{el.classList.remove('good','bad');nextW()},450)}
+nextW();
+// flips
+[['go','went'],['eat','ate'],['see','saw'],['have','had'],['buy','bought'],['make','made']].forEach(([a,b])=>{const d=document.createElement('div');d.className='flip';d.innerHTML=`<div><span>${a}</span><span>${b}</span></div>`;d.onclick=()=>d.classList.toggle('f');document.getElementById('flips').appendChild(d)});
+// quiz
+const Q=[['I enjoy ___ music.',['listening to','to listen to','listen'],0],['She wants ___ a doctor.',['being','to be','be'],1],['I ___ pizza yesterday.',['eat','ate','eated'],1],['We ___ to the cinema last week.',['goed','went','go'],1],['He didn\'t ___ his homework.',['did','done','do'],2],['___ you watch TV last night?',['Do','Did','Was'],1],['They hate ___ up early.',['getting','to get','got'],0],['I can\'t stand ___ in queues.',['waiting','to wait','wait'],0],['I need ___ for the exam.',['studying','to study','studied'],1]];
+let qi=0,qs=0;
+function showQ(){const box=document.getElementById('quiz');if(qi>=Q.length){box.innerHTML=`<div class="big">🎉 ${qs} / ${Q.length}<span class="es">${qs>=8?'¡Eres una máquina de los verbos!':'¡Casi! Repasa y vuelve a intentarlo'}</span></div><button class="next" onclick="qi=0;qs=0;showQ()">Otra vez ↻</button>`;if(qs>=8)conf();return}
+const [q,o,a]=Q[qi];box.innerHTML=`<p class="score">Pregunta ${qi+1} / ${Q.length}</p><div class="q">${q}</div><div class="opts">${o.map((t,i)=>`<button class="opt" data-i="${i}">${t}</button>`).join('')}</div>`;
+box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=+b.dataset.i==a;if(ok){qs++;b.classList.add('good')}else{b.classList.add('bad');box.querySelectorAll('.opt')[a].classList.add('good')}box.querySelectorAll('.opt').forEach(x=>x.onclick=null);setTimeout(()=>{qi++;showQ()},ok?700:1500)})}
+showQ();
+// confetti
+function conf(){const c=document.getElementById('conf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const P=Array.from({length:140},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height/2,v:2+Math.random()*4,r:4+Math.random()*6,c:['#2f6bff','#ff7a1a','#17b26a','#ff3d8b','#7a4dff','#ffd23f'][Math.random()*6|0]}));let t=0;(function f(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.y+=p.v;x.fillStyle=p.c;x.fillRect(p.x,p.y,p.r,p.r*1.6)});if(++t<180)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height)})()}
+</script></body></html>
