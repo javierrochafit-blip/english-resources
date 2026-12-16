@@ -73,7 +73,7 @@
       <p>Today's topics: <b>movies, Christmas around the world, myths, secret codes, countries, famous people, songs, false friends, brain teasers and riddles.</b>
       You don't need to know everything: guess, think and learn a few weird facts on the way.</p>
       <p>Work in pairs or groups of three. <b>No speaking required</b> &mdash; just read, think and click or type.
-      Each hint costs <b>+60 seconds</b>. The fastest team wins the bonus.</p>
+      Stuck? Every lock has <b>2 hints</b>. Your first <b>2 hints are free</b>; after that, each hint adds <b>+1 minute</b>. If you are still stuck, you can <b>show one answer (+2 minutes)</b>. The fastest team wins the bonus.</p>
       <p class="small">Answers are in English, no accents needed, capital letters don't matter.</p>
       <p style="margin-top:16px"><label for="team">Team name</label></p>
       <input id="team" type="text" placeholder="e.g. The Null Pointers" maxlength="30" autocomplete="off">
@@ -87,12 +87,13 @@
       <div class="pill">Team: <b id="tname"></b></div>
       <div class="pill">Lock <b id="lnum">1</b>/11</div>
       <div class="pill">Time: <b id="clock">00:00</b></div>
-      <div class="pill">Hints: <b id="hcount">0</b></div>
+      <div class="pill">Hints: <b id="hcount">0</b> · free left: <b id="hfree">2</b></div>
     </div>
     <div class="locks" id="locks"></div>
     <div class="card" id="puzzle"></div>
     <div class="row">
-      <button class="btn ghost" id="hintBtn">Use a hint (+60 s)</button>
+      <button class="btn ghost" id="hintBtn">Hint 1 of 2 (free)</button>
+      <button class="btn ghost hide" id="revealBtn">Show one answer (+2 min)</button>
     </div>
     <div class="teacher" id="teacher"></div>
   </section>
@@ -103,6 +104,7 @@
     <div class="big" id="bigname"></div>
     <div class="card">
       <p style="font-size:20px;text-align:center;margin:6px 0">Final time: <b id="ftime"></b> <span class="small">(hints included)</span></p>
+      <p class="small" style="text-align:center" id="fstats"></p>
       <p style="text-align:center">Your Christmas bonus is: <b style="color:var(--gold)">no homework until January.</b></p>
       <p style="text-align:center;font-size:22px;margin:18px 0 6px">MERRY CHRISTMAS &amp; HAPPY HOLIDAYS</p>
       <p class="small" style="text-align:center">Show this screen to your teacher.</p>
@@ -132,6 +134,7 @@
         {type:"text", emoji:"💍 🌋 🧙", check:function(v){return /lord/.test(v)&&/ring/.test(v)||/senor de los anillos/.test(v)||/lotr/.test(v);}, key:"The Lord of the Rings"}
       ],
       hint: "Number 4: an old man, a house, lots of balloons. Number 5: a ring, a volcano and a wizard.",
+      hint2: "First letters: 1 THE L… K…, 2 T…, 3 S…-M…, 4 U… (only 2 letters!), 5 THE L… OF THE R…",
       fact: "<b>Fun fact:</b> Titanic won 11 Oscars in 1998. Only two other movies have ever won that many: Ben-Hur and The Return of the King."
     },
     {
@@ -143,6 +146,7 @@
         {type:"choice", q:"In Norway, on Christmas Eve people traditionally hide…", options:["The shoes","The brooms","The phones"], correct:1, key:"The brooms"}
       ],
       hint: "Number 1: it's a fast-food restaurant. Number 3: it's about cleaning, and an old legend about witches.",
+      hint2: "1: the restaurant of Colonel Sanders. 2: the name has the Catalan word for “uncle” in it. 3: witches fly on them.",
       fact: "<b>Fun fact:</b> in Japan, KFC Christmas buckets are so popular that many families order them weeks in advance. The brooms in Norway are hidden so witches can't steal them to fly around."
     },
     {
@@ -157,6 +161,7 @@
         {type:"choice", q:"Lightning never strikes the same place twice.", options:TF, correct:1, key:"False"}
       ],
       hint: "Three are true and three are false. Strange-sounding science facts are often true. Common sayings are often false.",
+      hint2: "Statements 1, 2 and 3 are TRUE. Now think about the last three.",
       fact: "<b>Fun fact:</b> edible honey was found in ancient Egyptian tombs, more than 3,000 years old. And the Empire State Building is hit by lightning around 20 times a year."
     },
     {
@@ -169,6 +174,7 @@
         {type:"text", check:function(v){return v==="snow";}, key:"SNOW"}
       ],
       hint: "First symbol: ... (three dots). Look at the chart for the letter S.",
+      hint2: "... = S and -. = N. Now find --- and .-- in the chart.",
       fact: "<b>Fun fact:</b> SOS doesn't really stand for “Save Our Souls”. It was chosen as a distress signal because it is very easy to send in Morse: three dots, three dashes, three dots."
     },
     {
@@ -180,6 +186,7 @@
         {type:"text", q:"“My capital is Reykjavik. I have volcanoes, geysers and the Northern Lights.”", check:function(v){return v==="iceland"||v==="islandia";}, key:"Iceland"}
       ],
       hint: "1: Rome is the capital. 2: north of the USA. 3: it starts with I, and it is not Ireland.",
+      hint2: "1: I _ _ L Y. 2: C _ N _ D A. 3: I C _ L _ N D.",
       fact: "<b>Fun fact:</b> Iceland has no mosquitoes, and Canada has more lakes than any other country in the world."
     },
     {
@@ -193,6 +200,7 @@
         {type:"text", q:"“He wrote Don Quixote, one of the most famous novels in history.”", check:function(v){return /cervantes/.test(v);}, key:"Cervantes"}
       ],
       hint: "1: he plays with the number 10. 2: Apollo 11. 3: Italian Renaissance. 4: she dances very well. 5: Spanish writer from the 16th-17th century.",
+      hint2: "Surnames start with: 1 M…, 2 A…, 3 da V…, 4 S…, 5 C…",
       fact: "<b>Fun fact:</b> Cervantes and Shakespeare both died in 1616, so the two most famous writers in Spanish and English lost their lives in the same year."
     },
     {
@@ -206,6 +214,7 @@
         {type:"text", q:"“I'm Dreaming of a White ______”", check:function(v){return v==="christmas";}, key:"Christmas"}
       ],
       hint: "3: it beats in your chest. 4: an animal that pulls Santa's sleigh.",
+      hint2: "1: Y _ U. 2: B _ L L S. 3: H _ A R T. 4: R _ I N D _ E R. 5: C H R I S T M _ S.",
       fact: "<b>Fun fact:</b> Jingle Bells was the first song broadcast from space: two astronauts of the Gemini 6 mission played it in December 1965."
     },
     {
@@ -219,6 +228,7 @@
         {type:"choice", q:"“Exit” means…", options:["Éxito","Salida","Examen"], correct:1, key:"Salida"}
       ],
       hint: "Think about the Spanish word that looks similar, then check if it really means the same.",
+      hint2: "In all five questions, the option that looks like the Spanish word is the WRONG one.",
       fact: "<b>Fun fact:</b> these are called false friends (falsos amigos). Another famous one: English “sensible” means sensato, and the Spanish word “sensible” is “sensitive” in English."
     },
     {
@@ -227,10 +237,11 @@
       items: [
         {type:"text", q:"A pizza has 8 slices. Three friends eat 2 slices each. How many slices are left?", check:function(v){return v==="2"||v==="two";}, key:"2"},
         {type:"text", q:"You have 3 apples. You take away 2 of them. How many apples do YOU have now?", check:function(v){return v==="2"||v==="two";}, key:"2"},
-        {type:"text", q:"How many months of the year have 28 days?", check:function(v){return v==="12"||v==="twelve";}, key:"12 (all of them)"},
+        {type:"text", q:"How many months of the year have 28 days?", check:function(v){return v==="12"||v==="twelve";}, key:"12 (all of them)", fill:"12"},
         {type:"text", q:"A farmer has 17 sheep. All but 9 run away. How many sheep are left?", check:function(v){return v==="9"||v==="nine";}, key:"9"}
       ],
       hint: "Question 2: who has the apples you took? Question 3: every month has at least 28 days. Question 4: “all but 9” means “all except 9”.",
+      hint2: "1: 8 − 6. 2: you took the apples, so they are in your hands. 3: every month has 28 days. 4: 9 did NOT run away.",
       fact: "<b>Fun fact:</b> these puzzles are called lateral thinking: the trick is in the words, not in the maths. Most people answer too fast."
     },
     {
@@ -242,6 +253,7 @@
         {type:"choice", q:"What is the biggest desert in the world?", options:["Sahara","Antarctica","Gobi"], correct:1, key:"Antarctica"}
       ],
       hint: "1: think about islands far from Europe. 2: it is not the biggest city. 3: a desert is a place with very little rain, not necessarily a hot one.",
+      hint2: "1: it's the only European country in the list. 2: not Sydney, not Melbourne. 3: it's the coldest place on Earth.",
       fact: "<b>Fun fact:</b> Antarctica is technically a desert because it gets almost no precipitation. And Canberra was created as a compromise because Sydney and Melbourne were rivals and both wanted to be the capital."
     },
     {
@@ -253,12 +265,14 @@
         {type:"text", q:"“What has to be broken before you can use it?”", check:function(v){return v==="egg"||v==="an egg"||v==="eggs";}, key:"An egg"}
       ],
       hint: "1: it tells the time. 2: you use it after a shower. 3: you break it to make an omelette.",
+      hint2: "1: C _ O C K. 2: T O _ E L. 3: E _ G.",
       fact: "<b>Fun fact:</b> riddles are thousands of years old. The most famous one is the Sphinx's riddle in ancient Greece: “What walks on four legs in the morning, two at noon and three in the evening?” (A human being.)"
     }
   ];
 
   // ---------- state ----------
-  var cur=0, startT=0, penalty=0, hints=0, timer=null, hintShown=false, pausedAt=0, solved=false, sel=[];
+  var cur=0, startT=0, penalty=0, hints=0, reveals=0, level=0, timer=null, pausedAt=0, solved=false, sel=[];
+  var FREE=2, HINT_COST=60, REVEAL_COST=120;
   var $=function(id){return document.getElementById(id)};
 
   function fmt(s){ s=Math.floor(s); var m=Math.floor(s/60), r=s%60; return (m<10?"0":"")+m+":"+(r<10?"0":"")+r; }
@@ -271,7 +285,7 @@
   }
 
   function render(){
-    var p=P[cur]; hintShown=false; solved=false; sel=[];
+    var p=P[cur]; level=0; solved=false; sel=[];
     $("lnum").textContent=cur+1; drawLocks();
     var h='<h2 style="margin:0 0 10px;color:var(--gold);font-size:18px">'+p.title+'</h2><p style="margin-top:0">'+p.intro+'</p>'+(p.html||"");
     for(var i=0;i<p.items.length;i++){
@@ -291,7 +305,7 @@
     h+='<div class="row" style="margin-top:10px"><button class="btn" id="try">Unlock</button></div>'+
        '<div class="msg" id="msg"></div><div class="hint" id="hint"></div><div id="factbox"></div>';
     $("puzzle").innerHTML=h;
-    $("hintBtn").disabled=false;
+    updateHintUI();
     var t="Answer key — "+p.title+":<br>";
     for(var j=0;j<p.items.length;j++) t+=(j+1)+". "+p.items[j].key+"<br>";
     $("teacher").innerHTML=t;
@@ -324,7 +338,7 @@
     var m=$("msg");
     if(good===p.items.length){
       solved=true; m.className="msg ok"; m.textContent="Lock opened!";
-      $("try").disabled=true; $("hintBtn").disabled=true;
+      $("try").disabled=true; $("hintBtn").disabled=true; $("revealBtn").className="btn ghost hide";
       var ins=$("puzzle").querySelectorAll("input,.opt");
       for(var a=0;a<ins.length;a++) ins[a].disabled=true;
       pausedAt=Date.now(); tick();
@@ -340,10 +354,46 @@
     }
   }
 
+  function nextHintCost(){ return hints<FREE ? 0 : HINT_COST; }
+  function updateHintUI(){
+    var b=$("hintBtn"), r=$("revealBtn");
+    $("hcount").textContent=hints; $("hfree").textContent=Math.max(0,FREE-hints);
+    if(solved) return;
+    if(level<2){
+      var c=nextHintCost();
+      b.disabled=false; b.textContent="Hint "+(level+1)+" of 2 "+(c?"(+1 min)":"(free)");
+    }else{ b.disabled=true; b.textContent="No more hints"; }
+    r.className = (level>=2) ? "btn ghost" : "btn ghost hide";
+  }
+  function showHints(){
+    var h=$("hint"), p=P[cur], t="";
+    if(level>=1) t+="<b>HINT 1:</b> "+p.hint;
+    if(level>=2) t+="<br><b>HINT 2:</b> "+p.hint2;
+    h.style.display=level?"block":"none"; h.innerHTML=t;
+  }
   $("hintBtn").onclick=function(){
-    var h=$("hint"); if(!h) return;
-    if(!hintShown){ hintShown=true; hints++; penalty+=60; $("hcount").textContent=hints; tick(); }
-    h.style.display="block"; h.textContent="HINT: "+P[cur].hint;
+    if(solved||level>=2) return;
+    penalty+=nextHintCost(); hints++; level++;
+    showHints(); updateHintUI(); tick();
+  };
+  $("revealBtn").onclick=function(){
+    if(solved) return;
+    var p=P[cur];
+    for(var i=0;i<p.items.length;i++){
+      var it=p.items[i], box=$("it"+i), ok;
+      if(it.type==="text"){ var inp=box.querySelector("input"); ok=it.check(norm(inp.value)); }
+      else ok=(sel[i]===it.correct);
+      if(ok) continue;
+      if(it.type==="text"){ inp.value=it.fill||it.key; }
+      else{
+        sel[i]=it.correct;
+        var o=box.querySelectorAll(".opt"); for(var k=0;k<o.length;k++) o[k].className="opt"+(k===it.correct?" sel":"");
+      }
+      box.className="item ok"; reveals++; penalty+=REVEAL_COST; tick();
+      var m=$("msg"); m.className="msg"; m.textContent="Answer "+(p.items.length>1?(i+1)+" ":"")+"revealed (+2 min).";
+      return;
+    }
+    var m2=$("msg"); m2.className="msg"; m2.textContent="All your answers are already correct. Press Unlock!";
   };
 
   function finish(){
@@ -351,13 +401,14 @@
     $("game").className="hide"; $("end").className="";
     $("bigname").textContent=$("tname").textContent;
     $("ftime").textContent=fmt(elapsed());
+    $("fstats").textContent="Hints used: "+hints+" (2 free) · Answers revealed: "+reveals;
     snowBoost=true;
   }
 
   $("go").onclick=function(){
     $("tname").textContent=$("team").value.trim()||"Team X";
     $("start").className="hide"; $("game").className="";
-    startT=Date.now(); penalty=0; hints=0; cur=0; pausedAt=0;
+    startT=Date.now(); penalty=0; hints=0; reveals=0; cur=0; pausedAt=0;
     $("hcount").textContent="0";
     render(); timer=setInterval(tick,500);
   };
