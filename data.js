@@ -29,6 +29,7 @@ window.TYPES = {
 
 window.COLLECTIONS = [
   { tag: "halloween", name: "Halloween & Dark Tourism", blurb: "Escape room, proyecto de película de terror, ghost tours y más.", color: "night" },
+  { tag: "navidad",   name: "Christmas", blurb: "Escape rooms y juegos para el último día antes de las vacaciones.", color: "teal" },
   { tag: "examen",    name: "Repasos de examen", blurb: "Juegos de repaso y escape rooms para cerrar cada unidad.", color: "berry" }
 ];
 
@@ -94,6 +95,7 @@ window.RESOURCES = [
   { title: "Seacrest Survey Lab", course: "smr", unit: "Unit 2 · Seacrest Computers", type: "skills", href: "r/seacrest-survey-lab/", desc: "Escribe tu primera encuesta de cliente." },
   { title: "Seacrest Showdown", course: "smr", unit: "Unit 2 · Review", type: "game", href: "r/seacrest-showdown/", desc: "Concurso estilo Windows 95 sobre tipos de ordenadores.", tags: "examen" },
   { title: "Server Room Warm-up", course: "smr", unit: "Units 1 y 2", type: "game", href: "r/server-room-warm-up/", desc: "Ruleta de alumnos con preguntas rápidas." },
+  { title: "Operation Christmas Bonus", course: "smr", unit: "Christmas", type: "game", href: "r/operation-christmas-bonus/", desc: "Escape room navideño: 11 candados para desbloquear la paga extra del servidor. Por parejas o tríos.", tags: "navidad" },
   { title: "Tech Buzzers", course: "smr", unit: "Units 1 y 2 · Final review", type: "game", href: "r/tech-buzzers/", desc: "Concurso de pulsadores por equipos para el repaso final.", tags: "examen" },
 
   // Para todos
