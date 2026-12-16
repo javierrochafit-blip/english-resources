@@ -1,0 +1,228 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Listening · Unit 2 · At the computer shop</title>
+<style>
+:root{--desk:#1700d1;--desk2:#2103d6;--win:#f4f4f4;--ink:#111;--mute:#4a4a55;--btn:#d9d9d9;--orange:#ff7222;--ok:#0a8a3a;--bad:#c4161c;--hi:#fff3e0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.5 "Courier New",monospace;padding:18px 14px 50px;
+ background-image:linear-gradient(45deg,var(--desk2) 25%,transparent 25%,transparent 75%,var(--desk2) 75%),linear-gradient(45deg,var(--desk2) 25%,transparent 25%,transparent 75%,var(--desk2) 75%);background-size:28px 28px;background-position:0 0,14px 14px}
+.wrap{max-width:820px;margin:0 auto}
+.win{background:var(--win);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
+.tb{background:var(--desk);color:#fff;padding:6px 10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:14px}
+.pane{padding:20px 22px 26px}
+h1{font-size:clamp(24px,6vw,40px);line-height:1.1;margin:0 0 8px;text-transform:uppercase}
+h2{font-size:18px;text-transform:uppercase;margin:26px 0 6px;border-bottom:3px solid var(--ink);padding-bottom:4px}
+p{margin:0 0 10px}.es{color:var(--mute);font-size:14px}
+input[type=text]{font:inherit;border:3px solid var(--ink);padding:7px 9px;background:#fff;width:100%}
+input.gap{width:150px;display:inline-block;padding:3px 8px}
+.btn{font:inherit;font-weight:700;text-transform:uppercase;background:var(--btn);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:9px 16px;cursor:pointer;color:var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.main{background:var(--orange)}
+.btn:disabled{opacity:.45;cursor:default}
+.q{border:3px solid var(--ink);background:#fff;padding:10px 12px;margin:10px 0}
+.q.ok{border-color:var(--ok);background:#e6f6ea}.q.bad{border-color:var(--bad);background:#fdeaea}
+.q .t{font-weight:700;margin-bottom:6px}
+.opts label{display:block;padding:4px 6px;cursor:pointer}
+.opts input{margin-right:8px;transform:scale(1.2)}
+.fb{font-size:14px;margin-top:6px;font-weight:700}
+.player{border:3px solid var(--ink);background:var(--hi);padding:14px;margin:12px 0;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.bar{flex:1;min-width:120px;height:16px;border:3px solid var(--ink);background:#fff}.bar div{height:100%;width:0;background:var(--orange)}
+.hide{display:none}
+.result{font-size:26px;font-weight:700;margin:6px 0}
+textarea{width:100%;font:inherit;font-size:13px;border:3px solid var(--ink);padding:8px;min-height:120px}
+.tr{background:#fff;border:3px dashed var(--ink);padding:10px 14px;margin-top:10px;font-size:15px}
+.tr b{color:var(--desk)}
+.warn{background:#ffe5e5;border:3px solid var(--bad);padding:8px 12px;margin:10px 0}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="win">
+<div class="tb">Seacrest Computers · Listening · Unit 2</div>
+<div class="pane">
+
+<section id="start">
+<h1>At the computer shop</h1>
+<p>You are going to listen to a conversation between a shop assistant and a customer at <b>Seacrest Computers</b>. Then you answer the questions.</p>
+<p class="es">Vas a escuchar una conversación entre un dependiente y una clienta. Después contestas a las preguntas.</p>
+<p><b>Rules:</b> you can listen <b>3 times</b>. Use headphones if you can. Answer all the questions and press <b>Check my answers</b> once, at the end.</p>
+<p class="es">Reglas: puedes escuchar 3 veces. Contesta todo y pulsa "Check my answers" una sola vez al final.</p>
+<p><label for="nm"><b>Name and group</b></label><input id="nm" type="text" placeholder="e.g. Ana Pérez · 1º SMR" autocomplete="off"></p>
+<p><button class="btn main" id="go">Start</button></p>
+<div class="warn hide" id="nov">Your browser can't play the audio. Open this file with Google Chrome or Microsoft Edge on a computer.<br><span class="es">Tu navegador no reproduce el audio. Abre el archivo con Chrome o Edge en un ordenador.</span></div>
+</section>
+
+<section id="main" class="hide">
+<div class="player">
+ <button class="btn main" id="play">&#9654; Listen</button>
+ <button class="btn" id="stop">&#9632; Stop</button>
+ <div class="bar"><div id="prog"></div></div>
+ <span id="left"><b>3</b> plays left</span>
+</div>
+<p class="es">Pulsa Listen. Si no se oye nada, comprueba el volumen del ordenador.</p>
+
+<h2>Part 1 · Choose the correct answer</h2>
+<div id="p1"></div>
+<h2>Part 2 · Complete the information</h2>
+<p class="es">Escribe una palabra o un número en cada hueco.</p>
+<div id="p2"></div>
+<h2>Part 3 · True or false?</h2>
+<div id="p3"></div>
+
+<p style="margin-top:22px"><button class="btn main" id="check">Check my answers</button></p>
+<div class="warn hide" id="miss"></div>
+</section>
+
+<section id="end" class="hide">
+<h1>Your result</h1>
+<div class="result" id="score"></div>
+<p id="who"></p>
+<p class="es">Las respuestas están marcadas arriba (verde = bien, rojo = mal). Para entregar la tarea: copia el resultado y pégalo en Classroom, o haz una captura de pantalla.</p>
+<textarea id="out" readonly></textarea>
+<p><button class="btn main" id="copy">Copy my result</button> <span id="cm"></span></p>
+<div class="tr hide" id="trbox"></div>
+<p><button class="btn" id="showtr">Show the transcript</button></p>
+</section>
+
+</div></div></div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim()}
+
+var DIALOGUE=[
+["S","Good morning, welcome to Seacrest Computers. How can I help you?"],
+["M","Hi. I need a new computer for university. I study graphic design, and I travel by train every day."],
+["S","I see. Do you prefer a laptop or a desktop?"],
+["M","A laptop, I think. My old desktop was too heavy, and it was slower than my friend's laptop."],
+["S","Then I recommend this one. It's lighter than most laptops. It weighs only one point four kilos, and it's faster than the older model."],
+["M","How much is it?"],
+["S","It costs nine hundred and fifty euros. But the cheapest laptop in the shop is six hundred euros."],
+["M","Hmm. That one is cheaper, but is it good for graphic design?"],
+["S","Not really. It has only four gigabytes of memory. The model with sixteen gigabytes of memory is the most powerful in this price range, and it's the most popular with students."],
+["M","And what about the battery?"],
+["S","It lasts ten hours. That's the longest battery in our shop."],
+["M","Great. I'll take it. Do you have it in grey?"],
+["S","Yes, we have it in grey and in black. Grey is more popular."],
+["M","Grey, then. Can I pay by card?"],
+["S","Of course. Thank you for your purchase! You will get a short customer survey by email tomorrow."]
+];
+
+var P1=[
+ {q:"What does Maria study?",o:["Computer science","Graphic design","Music"],c:1},
+ {q:"How does she go to university?",o:["By bus","By train","By car"],c:1},
+ {q:"Why doesn't she want a desktop?",o:["It is too expensive.","Her old desktop was heavy and slow.","She doesn't like keyboards."],c:1},
+ {q:"How heavy is the laptop the assistant recommends?",o:["1.2 kilos","1.4 kilos","2.4 kilos"],c:1}
+];
+var P2=[
+ {pre:"The laptop costs",post:"euros.",ok:["950","nine hundred and fifty","nine hundred fifty"]},
+ {pre:"The most powerful model has",post:"GB of memory.",ok:["16","sixteen"]},
+ {pre:"The battery lasts",post:"hours.",ok:["10","ten"]},
+ {pre:"Maria chooses the",post:"laptop.",ok:["grey","gray"]}
+];
+var P3=[
+ {q:"The cheapest laptop in the shop costs 600 euros.",c:true},
+ {q:"The cheaper laptop is good for graphic design.",c:false},
+ {q:"The laptop with 16 GB of memory is the most popular with students.",c:true},
+ {q:"Maria pays in cash.",c:false},
+ {q:"Maria will get a customer survey by email.",c:true}
+];
+
+var html="";
+P1.forEach(function(x,i){html+='<div class="q" id="a'+i+'"><div class="t">'+(i+1)+'. '+x.q+'</div><div class="opts">'+x.o.map(function(t,k){return '<label><input type="radio" name="a'+i+'" value="'+k+'">'+t+'</label>'}).join("")+'</div><div class="fb"></div></div>'});
+$("p1").innerHTML=html;
+html="";
+P2.forEach(function(x,i){html+='<div class="q" id="b'+i+'"><div class="t">'+(i+5)+'. '+x.pre+' <input class="gap" type="text" autocomplete="off" aria-label="answer '+(i+5)+'"> '+x.post+'</div><div class="fb"></div></div>'});
+$("p2").innerHTML=html;
+html="";
+P3.forEach(function(x,i){html+='<div class="q" id="c'+i+'"><div class="t">'+(i+9)+'. '+x.q+'</div><div class="opts"><label><input type="radio" name="c'+i+'" value="1">True</label><label><input type="radio" name="c'+i+'" value="0">False</label></div><div class="fb"></div></div>'});
+$("p3").innerHTML=html;
+
+/* audio */
+var synth=window.speechSynthesis, plays=3, playing=false, token=0, voices=[];
+if(!synth||!window.SpeechSynthesisUtterance){$("nov").className="warn"}
+function loadVoices(){voices=(synth&&synth.getVoices())||[]}
+if(synth){loadVoices();synth.onvoiceschanged=loadVoices}
+function pick(gender){
+  var en=voices.filter(function(v){return /^en/i.test(v.lang)});
+  var gb=en.filter(function(v){return /GB|UK/i.test(v.lang)});
+  var pool=gb.length?gb:en;
+  if(!pool.length)return null;
+  var re=gender==="M"?/female|woman|zira|susan|hazel|libby|sonia|samantha|serena|kate|google uk english female/i:/male|man|david|george|ryan|daniel|mark|thomas|google uk english male/i;
+  var m=pool.filter(function(v){return re.test(v.name)});
+  if(gender==="M"){var f=pool.filter(function(v){return /female|zira|susan|hazel|libby|sonia|samantha|serena|kate/i.test(v.name)});if(f.length)return f[0]}
+  else{var ml=pool.filter(function(v){return /(^|\s)male|david|george|ryan|daniel|mark|thomas/i.test(v.name)&&!/female/i.test(v.name)});if(ml.length)return ml[0]}
+  return pool[0];
+}
+function setLeft(){$("left").innerHTML="<b>"+plays+"</b> play"+(plays===1?"":"s")+" left";$("play").disabled=plays<=0||playing}
+function stop(){token++;if(synth)synth.cancel();playing=false;$("prog").style.width="0";setLeft()}
+function play(){
+  if(!synth||plays<=0||playing)return;
+  loadVoices();
+  plays--;playing=true;setLeft();$("play").disabled=true;
+  var my=++token, i=0, n=DIALOGUE.length;
+  function next(){
+    if(my!==token)return;
+    if(i>=n){playing=false;$("prog").style.width="100%";setLeft();return}
+    var line=DIALOGUE[i];
+    var u=new SpeechSynthesisUtterance(line[1]);
+    u.lang="en-GB";u.rate=.82;
+    var v=pick(line[0]);if(v){u.voice=v;u.lang=v.lang}
+    u.pitch=line[0]==="S"?0.75:1.15;
+    u.onend=function(){i++;$("prog").style.width=Math.round(i/n*100)+"%";setTimeout(next,450)};
+    u.onerror=function(){i++;setTimeout(next,100)};
+    synth.speak(u);
+  }
+  next();
+}
+$("play").onclick=play;$("stop").onclick=stop;
+
+/* flow */
+var student="";
+$("go").onclick=function(){
+  student=$("nm").value.trim();
+  if(!student){$("nm").focus();$("nm").style.borderColor="#c4161c";return}
+  $("start").className="hide";$("main").className="";setLeft();window.scrollTo(0,0);
+};
+var done=false;
+$("check").onclick=function(){
+  if(done)return;
+  var empty=0;
+  P1.forEach(function(x,i){if(!document.querySelector('input[name=a'+i+']:checked'))empty++});
+  P2.forEach(function(x,i){if(!document.querySelector('#b'+i+' input').value.trim())empty++});
+  P3.forEach(function(x,i){if(!document.querySelector('input[name=c'+i+']:checked'))empty++});
+  var m=$("miss");
+  if(empty&&!m.dataset.warned){m.dataset.warned=1;m.className="warn";m.textContent="You have "+empty+" empty answer(s). Press the button again to send anyway. · Te faltan "+empty+" respuesta(s). Pulsa otra vez para continuar.";return}
+  done=true;stop();$("play").disabled=true;$("check").disabled=true;m.className="hide";
+  var pts=0,total=P1.length+P2.length+P3.length,lines=[];
+  function mark(id,ok,fb,detail){var e=$(id);e.className="q "+(ok?"ok":"bad");e.querySelector(".fb").textContent=ok?"✓":"✗  → "+fb;if(ok)pts++}
+  P1.forEach(function(x,i){var s=document.querySelector('input[name=a'+i+']:checked');var ok=!!s&&+s.value===x.c;mark("a"+i,ok,x.o[x.c]);lines.push((i+1)+". "+(s?x.o[+s.value]:"-")+(ok?" ✓":" ✗"))});
+  P2.forEach(function(x,i){var inp=document.querySelector('#b'+i+' input');var v=norm(inp.value);var ok=x.ok.indexOf(v)>-1;inp.disabled=true;mark("b"+i,ok,x.ok[0]);lines.push((i+5)+". "+(inp.value.trim()||"-")+(ok?" ✓":" ✗"))});
+  P3.forEach(function(x,i){var s=document.querySelector('input[name=c'+i+']:checked');var ok=!!s&&((+s.value===1)===x.c);mark("c"+i,ok,x.c?"True":"False");lines.push((i+9)+". "+(s?(+s.value?"True":"False"):"-")+(ok?" ✓":" ✗"))});
+  Array.prototype.forEach.call(document.querySelectorAll("input"),function(e){if(e.type==="radio")e.disabled=true});
+  var nota=Math.round(pts/total*100)/10;
+  $("end").className="";
+  $("score").textContent=pts+" / "+total+"  ·  Mark: "+nota+" / 10";
+  $("who").innerHTML="<b>"+student.replace(/</g,"&lt;")+"</b>";
+  $("out").value="LISTENING UNIT 2 · At the computer shop\n"+student+"\nScore: "+pts+"/"+total+" · Mark: "+nota+"/10\n"+lines.join("\n");
+  $("end").scrollIntoView({behavior:"smooth"});
+};
+$("copy").onclick=function(){
+  var t=$("out").value;
+  function fb(){$("out").select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}$("cm").textContent=ok?"Copied!":"Select the text and copy it by hand."}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){$("cm").textContent="Copied!"},fb)}else fb();
+};
+$("showtr").onclick=function(){
+  var h="";DIALOGUE.forEach(function(l){h+="<p><b>"+(l[0]==="S"?"Sam (assistant)":"Maria (customer)")+":</b> "+l[1]+"</p>"});
+  $("trbox").innerHTML=h;$("trbox").className="tr";$("showtr").style.display="none";
+};
+})();
+</script>
+</body>
+</html>
+
+</body></html>

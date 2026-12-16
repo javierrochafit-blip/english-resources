@@ -92,6 +92,7 @@ window.RESOURCES = [
   { title: "Computer Engineering · Readings", course: "smr", unit: "Unit 1", type: "skills", href: "r/computer-engineering-readings/", desc: "Dos lecturas con preguntas de comprensión." },
   { title: "Bill Gates · Listening", course: "smr", unit: "Unit 1", type: "skills", href: "r/bill-gates-listening/", desc: "Vídeo y 10 preguntas tipo test." },
   { title: "Unit 2 Vocabulary", course: "smr", unit: "Unit 2 · Types of computers", type: "vocab", href: "r/unit-2-vocabulary-ficha/", desc: "Ficha autocorregible: laptop, server, supercomputer…" },
+  { title: "Listening · At the computer shop", course: "smr", unit: "Unit 2 · Seacrest Computers", type: "skills", href: "r/listening-computer-shop/", desc: "Diálogo en la tienda de Seacrest Computers (3 escuchas) con 13 preguntas autocorregibles." },
   { title: "Seacrest Survey Lab", course: "smr", unit: "Unit 2 · Seacrest Computers", type: "skills", href: "r/seacrest-survey-lab/", desc: "Escribe tu primera encuesta de cliente." },
   { title: "Seacrest Showdown", course: "smr", unit: "Unit 2 · Review", type: "game", href: "r/seacrest-showdown/", desc: "Concurso estilo Windows 95 sobre tipos de ordenadores.", tags: "examen" },
   { title: "Server Room Warm-up", course: "smr", unit: "Units 1 y 2", type: "game", href: "r/server-room-warm-up/", desc: "Ruleta de alumnos con preguntas rápidas." },
